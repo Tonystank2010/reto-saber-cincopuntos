@@ -701,3 +701,23 @@ Las versiones históricas, demos y prototipos del proyecto viven en el repositor
 **PWA:** caché subida a `rscp-v47`.
 
 **Verificación:** batería v66 (17 comprobaciones: v65 intacto, cobertura de emojis al 100 % re-verificada sobre el archivo completo, atajos cableados, calendario con navegación y bloqueo de futuro, manifest azul con 2 shortcuts, enlace ?ir= procesado, capa CSS v66, sw v47, popup completo y camino limpio, app viva al terminar) + v63-bloques (33 bloques, copias sincronizadas, sw rscp-v47) + v21 (10.003 preguntas) + contraste AA (8 temas × 12 paletas) + build. Todo en verde.
+
+## v67 — Mapa didáctico serpenteante y camino tipo Duolingo
+
+**Rediseño completo del mapa (nada de camino aburrido):**
+- La línea recta del mapa anterior desaparece. Ahora cada etapa es una **ruta serpenteante estilo cerebro**: los nodos se tejen con **conectores curvos** (curvas Bézier suaves) que giran hacia donde va el camino, con **doble trazo luminoso** (halo amplio + línea de acento).
+- Los conectores que llevan a lecciones **bloqueadas se ven atenuados**: el recorrido encendido muestra exactamente hasta dónde llegaste.
+- El nodo de tu siguiente lección tiene una **burbuja flotante "EMPEZAR"** sobre él (estilo Duolingo), con animación suave, más el anillo de brillo pulsante de v65.
+- Nodos más grandes y con **relieve 3D** (base dura que se hunde al tocar): 72 px en móvil y 84 px en escritorio.
+
+**Cabecera del área con anillo de progreso:**
+- Nueva cabecera tipo tablero: botón de volver, **anillo de progreso circular** con el porcentaje del área completado (como en la referencia) y el resumen de lecciones superadas y etapa actual.
+
+**Camino tipo Duolingo en todos los dispositivos:**
+- Banners de etapa más grandes, con **medallón circular** numerado y sombra dura de 3 px (se hunden los botones al activarse, coherente con el resto de la app).
+- Chips de examen y de área más cómodos (píldoras con más padding y peso).
+- En escritorio: mapa más ancho (430 px), nodos y conectores más grandes, tipografía de cabecera mayor. En móvil se conserva todo el recorrido sin scroll horizontal.
+
+**PWA:** caché subida a `rscp-v48`.
+
+**Verificación:** batería v67 (15 comprobaciones: conectores curvos con doble trazo, sin línea recta, burbuja EMPEZAR, conectores apagados hacia bloqueados, anillo en cabecera, chips/banners pulidos, nodos grandes en escritorio, sw v48, v65 y v66 intactos, cobertura de emojis al 100 %, render real del mapa serpenteante en el arnés, desbloqueo de conectores con el progreso y app viva) + batería v66 (17, con los dos criterios superados por v67 actualizados) + v63-bloques (33 bloques, copias sincronizadas, sw rscp-v48) + v21 (10.003 preguntas) + contraste AA + build. Todo en verde.
