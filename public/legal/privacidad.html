@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tratamiento de datos personales (privacidad) — Reto Saber · Cinco Puntos</title>
+<meta name="robots" content="index,follow">
+<meta name="description" content="Politica de privacidad y tratamiento de datos personales de Reto Saber · Cinco Puntos conforme a la Ley 1581 de 2012 de Colombia: datos tratados, finalidades, menores de edad, derechos del titular y derecho al olvido.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<style>
+:root{--azul:#1d4ed8;--tinta:#0f172a;--gris:#64748b;--fondo:#f6f7fb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--tinta);background:var(--fondo);line-height:1.65}
+main{max-width:820px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(135deg,#1d4ed8 0%,#2563eb 100%);color:#fff;padding:40px 0 44px}
+header .marca{font-weight:800;font-size:14px;letter-spacing:.5px;margin-bottom:18px;opacity:.95}
+header a.marca{color:#fff;text-decoration:none;display:inline-block}
+h1{font-size:clamp(26px,4.5vw,38px);line-height:1.15;letter-spacing:-.02em}
+h2{font-size:20px;margin:34px 0 10px}
+h3{font-size:16px;margin:22px 0 6px}
+section.doc{background:#fff;border-radius:18px;padding:28px 24px;margin:-24px auto 40px;box-shadow:0 1px 2px rgba(15,18,35,.06),0 6px 18px rgba(15,23,42,.06)}
+p,li{font-size:15px;margin-bottom:10px}
+ul{padding-left:22px;margin-bottom:12px}
+.aviso{background:rgba(29,78,216,.07);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--gris);margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0 16px}
+th,td{border:1px solid #e3e6ee;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1f4fb}
+footer{border-top:1px solid #e3e6ee;padding:28px 0 44px;color:var(--gris);font-size:14px}
+footer a{color:var(--azul)}
+</style>
+</head>
+<body>
+<header>
+  <main>
+    <a class="marca" href="/">RETO SABER · CINCO PUNTOS</a>
+    <h1>Tratamiento de datos personales (Política de Privacidad)</h1>
+  </main>
+</header>
+<main>
+<section class="doc">
+<p class="aviso">Versión 1 (v72). Vigente desde su publicación. Este documento se redactó en lenguaje claro siguiendo la Ley 1581 de 2012 (régimen general de habeas data de Colombia), el Decreto 1377 de 2013 y la Ley 1988 de 2019. Debe ser revisado por una persona con conocimiento jurídico antes de operar con usuarios reales a escala.</p>
+
+<h2>1. Responsable del tratamiento</h2>
+<p>El responsable del tratamiento de los datos personales de la plataforma es el equipo del proyecto <b>Reto Saber · Cinco Puntos</b> (en adelante, "Reto Saber"). Canal de contacto para consultas, solicitudes de acceso, actualización, rectificación o supresión: <b>correo del equipo por definir</b> (debe completarse con un correo atendido por una persona natural antes de abrir la plataforma al público). Mientras ese canal no exista, la plataforma no debe capturar datos de personas distintas del equipo de pruebas.</p>
+
+<h2>2. Datos que se tratan y dónde viven</h2>
+<table>
+<tr><th>Dato</th><th>Dónde se guarda</th><th>Quién puede verlo</th></tr>
+<tr><td>Nombre de usuario</td><td>Navegador del dispositivo y, si se usa la nube, base de datos Supabase (tabla perfiles)</td><td>El titular; el profesor del mismo grado; el administrador</td></tr>
+<tr><td>Correo electrónico</td><td>Base de datos Supabase (cuenta de acceso y tabla perfiles)</td><td>El titular; el administrador. El profesor no ve correos</td></tr>
+<tr><td>Grado escolar (opcional)</td><td>Navegador y tabla perfiles</td><td>El titular; el profesor del mismo grado; el administrador</td></tr>
+<tr><td>Progreso académico: puntos, racha, lecciones, misiones, duelos, errores por pregunta</td><td>Navegador y, si se usa la nube, tabla progreso</td><td>El titular; el profesor del mismo grado (panel de acompañamiento); el administrador</td></tr>
+<tr><td>Suscripción de notificaciones (endpoint y claves Web Push)</td><td>Tabla push_suscripciones</td><td>Sistema de envío. Sin contenido de mensajes: solo avisos generados por la plataforma</td></tr>
+<tr><td>Estado de duelos entre usuarios</td><td>Tabla duelos</td><td>Únicamente los dos participantes del duelo</td></tr>
+<tr><td>Registro mínimo de acciones sensibles (baneos, borrado de datos)</td><td>Tabla auditoria</td><td>Solo el administrador. Se guarda el identificador de cuenta, no el nombre</td></tr>
+<tr><td>Contraseña "recordar en este dispositivo"</td><td>Solo en el dispositivo, cifrada con AES-GCM y una clave que no sale del navegador</td><td>Nadie más</td></tr>
+</table>
+<p>La plataforma <b>no</b> trata: documento de identidad, dirección, teléfono, fecha de nacimiento, fotografía, datos financieros ni datos sensibles según el artículo 6 de la Ley 1581 de 2012.</p>
+
+<h2>3. Finalidad del tratamiento</h2>
+<ul>
+<li>Permitir el acceso a la cuenta y conservar el progreso de estudio entre dispositivos.</li>
+<li>Mostrar al estudiante su propio avance, errores y recomendaciones de estudio.</li>
+<li>Permitir al profesor acompañar a los estudiantes de su grado y asignarles tareas.</li>
+<li>Enviar, solo si la persona activó las notificaciones, avisos generados por la plataforma: recordatorio de racha en peligro y aviso de nueva tarea del profesor. No se envía publicidad.</li>
+<li>Operar los duelos entre usuarios registrados.</li>
+</ul>
+<p>Los datos <b>no</b> se venden, ceden, alquilan ni usan para publicidad ni perfiles comerciales.</p>
+
+<h2>4. Menores de edad</h2>
+<p>La plataforma está dirigida a estudiantes que se preparan para los exámenes Saber 11 y Saber TyT, lo que incluye en su mayoría menores de 18 años. Conforme a los artículos 7 y 26 de la Ley 1581 de 2012 y el interés superior del menor:</p>
+<ul>
+<li>El registro exige declarar ser mayor de 18 años o contar con la autorización del acudiente, mediante una casilla de verificación previa a la creación de la cuenta.</li>
+<li>Se aplica protección reforzada: se recogen únicamente los datos mínimos (nombre de usuario, correo, grado opcional) y se prohíbe tratar datos sensibles o de localización de menores.</li>
+<li>El profesor solo puede ver, de cada estudiante de su grado, nombre, grado y progreso académico; nunca el correo.</li>
+<li>El acudiente puede solicitar en cualquier momento la supresión total de los datos del menor a través del canal de contacto o con el botón "Borrar mis datos de la nube".</li>
+</ul>
+
+<h2>5. Consentimiento y aviso de privacidad</h2>
+<p>El tratamiento se basa en la autorización previa, expresa e informada (artículo 9 de la Ley 1581 de 2012), otorgada al crear la cuenta y al activar voluntariamente las notificaciones push. La autorización para notificaciones puede revocarse en cualquier momento desde los ajustes del navegador o desde la tarjeta de notificaciones de la app, sin afectar el resto del servicio.</p>
+
+<h2>6. Terceros que prestan servicios (encargados del tratamiento)</h2>
+<ul>
+<li><b>Supabase</b>: alojamiento de la base de datos y de las cuentas de acceso (autenticación). Trata correos, nombres, grados, progreso, suscripciones de notificaciones y duelos como encargado.</li>
+<li><b>Vercel</b>: alojamiento de la aplicación web estática y entrega por HTTPS.</li>
+<li><b>Servicios de notificaciones push del navegador</b> (por ejemplo Google/Firebase para Chrome en Android): entregan el aviso cifrado al dispositivo; no acceden al contenido de los datos académicos.</li>
+</ul>
+<p class="aviso">Algunos de estos proveedores operan desde otros países, lo que constituye una transferencia internacional de datos conforme al artículo 26 de la Ley 1581 de 2012 y su reglamentación. Se contratan proveedores que aplican garantías adecuadas de protección (cifrado en tránsito, control de acceso y políticas de seguridad públicas).</p>
+
+<h2>7. Tiempos de retención</h2>
+<ul>
+<li><b>Datos locales del navegador</b>: hasta que la persona los borre (opción "Borrar mis datos" o borrado del almacenamiento del navegador).</li>
+<li><b>Datos en la nube</b>: mientras exista la cuenta. La persona puede borrarlos ella misma en cualquier momento (ver sección 8).</li>
+<li><b>Duelos terminados</b>: se conservan como historial de la pareja de jugadores y se eliminan al borrar la cuenta de cualquiera de los dos.</li>
+<li><b>Registro de auditoría</b>: mínimo necesario; al eliminar la cuenta, el identificador queda desvinculado de la persona.</li>
+<li><b>Suscripciones push caducadas</b>: se eliminan automáticamente cuando el servicio de notificaciones reporta que ya no existen.</li>
+</ul>
+
+<h2>8. Derechos del titular y derecho al olvido</h2>
+<p>Conforme a los artículos 8 y 15 de la Ley 1581 de 2012 y la Ley 1988 de 2019, toda persona puede ejercer en cualquier momento sus derechos a conocer, actualizar, rectificar y suprimir sus datos, revocar la autorización y solicitar prueba de la misma:</p>
+<ul>
+<li><b>Conocer y descargar</b>: Perfil, Ajustes, copia de seguridad descargable en JSON.</li>
+<li><b>Suprimir (derecho al olvido)</b>: Perfil, Ajustes, "Borrar mis datos de la nube" borra de inmediato el progreso y el perfil en la nube; la suscripción de notificaciones se elimina al desactivarlas y la cuenta de acceso (correo) la elimina el administrador del proyecto a solicitud de la persona o su acudiente.</li>
+<li><b>Actualizar y rectificar</b>: el nombre se edita desde el propio perfil; el grado lo completa el estudiante o su profesor.</li>
+<li>Las solicitudes ante el responsable se atienden en los términos del Decreto 1377 de 2013 (máximo 10 días hábiles para consultar, 15 para reclamar, con posibilidad de prórroga).</li>
+</ul>
+<p>Si considera que sus derechos no fueron atendidos, puede acudir a la Superintendencia de Industria y Comercio.</p>
+
+<h2>9. Seguridad</h2>
+<p>La plataforma aplica cifrado en tránsito (HTTPS), control de acceso por filas en la base de datos (cada persona solo accede a sus datos; el profesor solo a su grado), cifrado local de la contraseña recordada (AES-GCM), límites a la manipulación de puntos desde el cliente y un registro mínimo de acciones sensibles. Ninguna medida es absoluta: ante un incidente de seguridad que afecte datos personales se informará a los afectados de forma oportuna, conforme a la Ley 1988 de 2019.</p>
+
+<h2>10. Control de cambios</h2>
+<p>v72: primera versión completa publicada en el sitio. Cambios futuros se anunciarán en esta misma página con nueva versión y fecha; si un cambio requiere nueva autorización, se solicitará antes de aplicarlo.</p>
+</section>
+</main>
+<footer>
+  <main>
+    <p><b>Reto Saber · Cinco Puntos</b> — proyecto educativo independiente. No afiliado al Icfes.</p>
+    <p style="margin-top:8px"><a href="/legal/terminos.html">Términos y condiciones</a> · <a href="/legal/privacidad.html">Privacidad</a> · <a href="/legal/cookies.html">Cookies y almacenamiento</a> · <a href="/">Volver al inicio</a></p>
+  </main>
+</footer>
+</body>
+</html>

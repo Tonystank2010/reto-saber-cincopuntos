@@ -24,7 +24,11 @@ const banco = fs.readFileSync(path.join(RAIZ, 'public/juego/banco-rs68.js'), 'ut
 check('banco externo con BANK y GENPRO', banco.includes('const BANK=[') && banco.includes('const GENPRO=['));
 check('banco sincronizado en demo-html', banco === fs.readFileSync(path.join(RAIZ, 'demo-html/banco-rs68.js'), 'utf8'));
 check('banco sincronizado en desktop', banco === fs.readFileSync(path.join(RAIZ, 'desktop/app/banco-rs68.js'), 'utf8'));
-check('el juego carga el banco externo antes del codigo', html.includes('<script src="banco-rs68.js"></script>'));
+check('el juego carga el banco externo exactamente una vez antes del codigo', 
+  html.includes('<script src="banco-rs68.js"></script>') && 
+  (html.match(/<script src="banco-rs68.js"><\/script>/g)||[]).length === 1 &&
+  (copia.match(/<script src="banco-rs68.js"><\/script>/g)||[]).length === 1 &&
+  (desktop.match(/<script src="banco-rs68.js"><\/script>/g)||[]).length === 1);
 check('la descarga v25 re-inlinea el banco', (html.match(/<script>[\s\S]*?<\/script>/g) || []).some(b => b.includes('banco-rs68.js') && b.includes('re-inlinea') === false && b.includes("replace(tag")));
 
 const sw = fs.readFileSync(path.join(RAIZ, 'public/sw.js'), 'utf8');
@@ -37,12 +41,21 @@ const claves = ((g && g.headers) || []).map(h => h.key);
 check('vercel.json: cabeceras de seguridad globales',
   ['Strict-Transport-Security', 'X-Content-Type-Options', 'Referrer-Policy', 'X-Frame-Options', 'Permissions-Policy'].every(k => claves.includes(k)));
 
+const existe = r => fs.existsSync(path.join(RAIZ, r));
+const legal = ['public/legal/terminos.html','public/legal/privacidad.html','public/legal/cookies.html'].map(existe);
+check('v72: documentos legales publicados (terminos, privacidad, cookies) con Ley 1581',
+  legal.every(Boolean) &&
+  fs.readFileSync(path.join(RAIZ, 'public/legal/privacidad.html'), 'utf8').includes('1581') &&
+  html.includes('/legal/privacidad.html') && html.includes('Acepto los') &&
+  sw.includes("'/legal/terminos.html'") && sw.includes("'/legal/cookies.html'"));
+
 const schema = fs.readFileSync(path.join(RAIZ, 'supabase/schema.sql'), 'utf8');
 check('schema.sql: cupo, RLS, derecho al olvido, tareas, auditoria, guardian de puntos y push',
   schema.includes('rs_cupo_usuarios') && schema.includes('progreso_delete_propio') &&
   schema.includes('public.tareas') && schema.includes('public.auditoria') && schema.includes('rs_guardia_puntos') &&
   schema.includes('public.push_suscripciones') && schema.includes('public.duelos') &&
   schema.includes('pg_cron') && schema.includes('rs_push_racha'));
+
 
 const funcion = fs.readFileSync(path.join(RAIZ, 'supabase/functions/enviar-push/index.ts'), 'utf8');
 check('edge function de push con VAPID, CORS, filtro de rol y limpieza de caducadas',
