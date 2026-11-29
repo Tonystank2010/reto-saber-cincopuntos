@@ -210,7 +210,7 @@ main .card .row>button:not(.chip):not(.opt):not(.dot):not(.g):not([disabled]):ac
 nav{box-shadow:0 -4px 16px rgba(15,18,35,.06)}
 </style>
 </head><body><div class="app" id="app"></div><div id="live" class="sr" aria-live="polite"></div><noscript>Activa JavaScript para usar la app.</noscript>
-<script src="banco-rs68.js"></script><script>
+<script src="banco-rs68.js"></script><script src="banco-rs68.js"></script><script>
 
 let DB={users:{},cur:null},mem=false;
 try{const x=JSON.parse(localStorage.getItem(K));if(x&&x.users)DB=x}catch(e){}
@@ -256,7 +256,7 @@ function vEnd(L){const u=U();return`<div class="card"><h2>${L.end.st?'¡Recupera
 function revUp(u,id,ok){const x=u.rev.find(y=>y.q.id===id);if(!x)return;
  if(ok){x.box++;if(x.box>3)u.rev=u.rev.filter(y=>y!==x);else x.due=Date.now()+[0,1,3,7][x.box]*864e5}else{x.box=0;x.due=Date.now()}}
 const mk=(kind,qs,m)=>Object.assign({kind,qs:qs.map(sh),q0:Date.now(),cf:null,i:0,sel:null,chk:0,ok:0,bad:[],hist:[],end:null,t0:(kind==='les'||kind==='diag'||kind==='vid')?Date.now():0,to:0,dead:0},m);
-function fin(){const u=U(),L=S.L;touch(u);let xp=0,st=0;
+function fin(){const u=U(),L=S.L;if(L.kind==='les')touch(u);let xp=0,st=0;
  if(L.kind==='diag'){const d={};L.hist.forEach(h=>{d[h.a]=d[h.a]||{ok:0,tot:0};d[h.a].tot++;d[h.a].ok+=h.ok});ST(u).diag=d}
  else{if(L.kind==='les'){st=L.dead?0:L.ok===5?3:L.ok===4?2:L.ok>=3?1:0;xp=L.ok*10+(L.ok===5?10:0);if(st)u.done[L.k]=Math.max(u.done[L.k]||0,st);
   L.bad.forEach(b=>{if(!u.rev.some(x=>x.q.id===b.q.id))u.rev.push({q:b.q,pk:b.pick,cf:b.cf,box:0,due:Date.now()})})}else xp=L.ok*5;u.xp+=xp;u.wxp+=xp}
@@ -438,7 +438,7 @@ function canPlay(u){if(!u.reto)return 1;if(u.v<=0&&Date.now()>=u.vt+864e5){u.v=5
 function answer(sel,to){const L=S.L,q=L.qs[L.i],u=U(),ok=sel===q.respuesta;L.chk=1;L.sel=sel;L.to=to;u.tot++;est(q,ok);say(ok?'Respuesta correcta.':sel==='?'?'Marcaste no lo sé.':sel===null?'Se acabó el tiempo.':'Respuesta incorrecta.');
  if(ok){L.ok++;u.ok++;fcn(q,1)}else{L.bad.push({q,pick:sel,cf:L.cf});fcn(q,0);if(L.kind==='les'&&sel!=='?'){u.v=Math.max(0,u.v-1);if(!u.v){if(!u.vt)u.vt=Date.now();L.dead=1}}}
  if(L.kind==='diag')L.hist.push({a:q.area,ok:ok?1:0});if(L.kind==='rev')revUp(u,q.id,ok);save()}
-function fin(){const u=U(),L=S.L;touch(u);let xp=0,st=0;
+function fin(){const u=U(),L=S.L;if(L.kind==='les')touch(u);let xp=0,st=0;
  if(L.kind==='diag'){const d={};L.hist.forEach(h=>{d[h.a]=d[h.a]||{ok:0,tot:0};d[h.a].tot++;d[h.a].ok+=h.ok});ST(u).diag=d;ST(u).dg=null;ST(u).hist.push({t:Date.now(),s:sc(d)})}
  else if(L.kind==='vid'){st=L.ok>=3?1:0;if(st){u.v=Math.min(5,u.v+1);u.vr++}}else if(L.kind==='cu'){st=L.ok>=2?1:0;if(st){u.cuf=u.cuf||{};const kk=L.c|0;if((u.cuf[kk]|0)<L.e+1)u.cuf[kk]=L.e+1}xp=L.ok*10;u.xp+=xp;u.wxp+=xp}
  else{if(L.kind==='les'){st=L.dead?0:L.ok===5?3:L.ok===4?2:L.ok>=3?1:0;xp=L.ok*10+(L.ok===5?10:0);if(st)u.done[L.k]=Math.max(u.done[L.k]||0,st)}else xp=L.ok*5;u.xp+=xp;u.wxp+=xp}
@@ -533,7 +533,7 @@ function aplicaBanco(d,persist){const a=d.saber11||[],b=d.saberPro||[],m=a.filte
  if(persist){try{localStorage.setItem('retosaber.bank',JSON.stringify(d))}catch(e){S.bm+=' Aviso: no cabe en el almacenamiento del navegador; se perderá al cerrar.'}}return''}
 function bancoCard(){return`<div class="card"><b>Banco de preguntas</b><p class="mu">En el juego: ${BANK.length} de Saber 11 y ${XQ.length} de Saber Pro y TyT. ${S.cus?'Estás usando un banco cargado por ti.':'Estás usando el banco incluido.'}</p><div class="row"><button class="g" data-a="ib">Cargar banco (.json)</button>${S.cus?'<button class="g" data-a="rb">Volver al incluido</button>':''}</div><input id="fb" type="file" accept=".json,application/json" hidden>${S.bm?`<p class="${S.bm.startsWith('Cargadas')?'mu':'err'}">${esc(S.bm)}</p>`:''}<p class="mu">El archivo se genera con exportar_json.py a partir de la base de datos. Se guarda en este navegador.</p></div>`}
 function ds(u){if(u.rs&&u.rs.w===wk())return`<p class="mu">✅ Completaste el desafío de esta semana (${u.rs.ok} de 5).</p>`;return`<div class="card" data-rs59="ds">📅 <b>Desafío de la semana</b> <span class="mu">(opcional)</span><p class="mu">5 preguntas mezcladas, sin tiempo ni vidas. Si aciertas 3 o más, ganas 50 monedas.</p><button class="g" data-a="ds">Hacer el desafío</button></div>`}
-function finDs(){const u=U(),L=S.L;touch(u);const xp=L.ok>=3?50:10;u.xp+=xp;u.wxp+=xp;u.rs={w:wk(),ok:L.ok};L.bad.forEach(b=>{if(!u.rev.some(x=>x.q.id===b.q.id))u.rev.push({q:b.q,pk:b.pick,cf:b.cf,box:0,due:Date.now()})});L.end={xp,st:L.ok>=3?1:0};save()}
+function finDs(){const u=U(),L=S.L;const xp=L.ok>=3?50:10;u.xp+=xp;u.wxp+=xp;u.rs={w:wk(),ok:L.ok};L.bad.forEach(b=>{if(!u.rev.some(x=>x.q.id===b.q.id))u.rev.push({q:b.q,pk:b.pick,cf:b.cf,box:0,due:Date.now()})});L.end={xp,st:L.ok>=3?1:0};save()}
 function dsEnd(L){return`<div class="card"><h2>Desafío de la semana completado</h2><p>Aciertos: ${L.ok} de ${L.qs.length}. +${L.end.xp} monedas<br><span class="mu">Es opcional y no afecta tus vidas.</span></p><button data-a="home">Continuar</button></div>`}
 function banner(u){vidas(u);let h='';
  if(u.v<=0)h+=`<div class="card">💔 <b>Te quedaste sin vidas</b><p>${u.vr<3?`Haz una evaluación de 5 preguntas (3 aciertos para aprobar) y recupera 1 vida. Recuperadas: ${u.vr} de 3.`:'Ya recuperaste 3 vidas con evaluaciones.'} Si no la haces, todas tus vidas vuelven en ${tleft(u)}.</p>${u.vr<3?'<button data-a="vid">Evaluación para recuperar una vida</button>':''}</div>`;else if(u.vt&&u.v<5)h+=`<p class="mu">❤️ Tus vidas se completan en ${tleft(u)}.</p>`;
@@ -612,7 +612,7 @@ Object.assign(A,{
  onx:()=>{S.ob=(S.ob||0)+1;if(S.ob>2){U().onb=1;S.ob=0;save()}render()},onk:()=>{U().onb=1;S.ob=0;save();render()},
  sim:()=>{S.L=mk('sim',AR.flatMap(a=>draw(a,null,8)),{ans:{},tt:Date.now(),dur:2400000});render()},
  ss:v=>{S.L.ans[S.L.i]=v;render()},sn:()=>{S.L.i++;S.L.tr=0;render()},sb:()=>{S.L.i--;S.L.tr=0;render()},
- sx:()=>{const L=S.L;if(!L||L.end)return;const u=U(),d={};let ok=0,sin=0;L.qs.forEach((q,i)=>{const a=L.ans[i];if(a!==undefined)est(q,a===q.respuesta);d[q.area]=d[q.area]||{ok:0,tot:0};d[q.area].tot++;if(a===undefined)sin++;else if(a===q.respuesta){d[q.area].ok++;ok++}else if(!u.rev.some(x=>x.q.id===q.id))u.rev.push({q,pk:a,box:0,due:Date.now()})});touch(u);const xp=ok*2;u.xp+=xp;u.wxp+=xp;u.tot+=L.qs.length-sin;u.ok+=ok;(u.sim=u.sim||[]).push({t:Date.now(),ex:S.exam,s:sc(d),ok,tot:L.qs.length});L.end=1;Object.assign(L,{res:d,ok,sin,xp});save();render()},
+ sx:()=>{const L=S.L;if(!L||L.end)return;const u=U(),d={};let ok=0,sin=0;L.qs.forEach((q,i)=>{const a=L.ans[i];if(a!==undefined)est(q,a===q.respuesta);d[q.area]=d[q.area]||{ok:0,tot:0};d[q.area].tot++;if(a===undefined)sin++;else if(a===q.respuesta){d[q.area].ok++;ok++}else if(!u.rev.some(x=>x.q.id===q.id))u.rev.push({q,pk:a,box:0,due:Date.now()})});const xp=ok*2;u.xp+=xp;u.wxp+=xp;u.tot+=L.qs.length-sin;u.ok+=ok;(u.sim=u.sim||[]).push({t:Date.now(),ex:S.exam,s:sc(d),ok,tot:L.qs.length});L.end=1;Object.assign(L,{res:d,ok,sin,xp});save();render()},
  rpt:v=>{const q=S.L.qs[S.L.i];(DB.rep=DB.rep||[]).push({id:q.id,motivo:v,t:Date.now(),examen:S.exam,area:q.area,nivel:q.nivel,enunciado:String(q.enunciado).slice(0,140)});S.rpd=q.id;save();render()},
  vs:()=>{const p=+document.getElementById('rp').value,m=+document.getElementById('rm').value;if(!(m>0)||!(p>=0)||p>m){S.vm='Revisa los números: el puntaje debe estar entre 0 y el máximo.';render();return}U().real={ex:S.exam,p,m,t:Date.now()};S.vm='';save();render()},
  xd:()=>{const val=Object.values(DB.users).filter(x=>x.real).map(x=>({examen:x.real.ex,real_pct:Math.round(x.real.p/x.real.m*100),estimado_pct:pct(x,x.real.ex)}));bajar('datos-piloto.json',{generado:new Date().toISOString(),nota:'Datos anónimos del piloto, sin nombre ni correo',estadisticas:Object.entries(DB.est||{}).map(([id,v])=>({id,intentos:v[0],aciertos:v[1]})),reportes:DB.rep||[],validacion:val})},
@@ -694,8 +694,8 @@ function endNew(L){const u=U();let t;
  else if(L.kind==='flash')t=`<h2>Ronda de tarjetas terminada</h2><p>Sabías ${L.ok} · Repasar luego ${L.rp}<br>+${L.xp} monedas<br><span class="mu">Acumulado: ${u.flk.n} tarjetas, ${u.flk.ok} que sabías.</span></p>`;
  else t=`<h2>Contrarreloj terminada</h2><p>Aciertos: ${L.ok} de ${L.tot} · Mejor racha: ${L.mrs}<br>+${L.xp} monedas<br><span class="mu">Tu mejor marca: ${u.con.best} aciertos en ${u.con.n} intento(s).</span></p>`;
  return`<div class="card">${t}<button data-a="home">Continuar</button></div>`}
-function finDuel(L){const u=U();touch(u);const w=L.su>L.bs?'w':L.su<L.bs?'l':'e',xp={w:30,e:15,l:5}[w];u.xp+=xp;u.wxp+=xp;u.duel=isO(u.duel)?u.duel:{w:0,n:0};u.duel.n++;if(w==='w')u.duel.w++;pushRev(L.bad);L.end={xp,st:w==='w'?1:0};L.res=w;ses('Duelo',L.su,L.qs.length,xp);misAdd('duelo',1)}
-function finCon(){const L=S.L;if(!L||L.end)return;const u=U();touch(u);const xp=L.ok*5+Math.min(50,L.mrs*10);u.xp+=xp;u.wxp+=xp;u.con=isO(u.con)?u.con:{best:0,n:0};u.con.n++;u.con.best=Math.max(u.con.best,L.ok);pushRev(L.bad);L.end=1;L.xp=xp;ses('Contrarreloj',L.ok,L.tot,xp);misAdd('con',1);render()}
+function finDuel(L){const u=U();const w=L.su>L.bs?'w':L.su<L.bs?'l':'e',xp={w:30,e:15,l:5}[w];u.xp+=xp;u.wxp+=xp;u.duel=isO(u.duel)?u.duel:{w:0,n:0};u.duel.n++;if(w==='w')u.duel.w++;pushRev(L.bad);L.end={xp,st:w==='w'?1:0};L.res=w;ses('Duelo',L.su,L.qs.length,xp);misAdd('duelo',1)}
+function finCon(){const L=S.L;if(!L||L.end)return;const u=U();const xp=L.ok*5+Math.min(50,L.mrs*10);u.xp+=xp;u.wxp+=xp;u.con=isO(u.con)?u.con:{best:0,n:0};u.con.n++;u.con.best=Math.max(u.con.best,L.ok);pushRev(L.bad);L.end=1;L.xp=xp;ses('Contrarreloj',L.ok,L.tot,xp);misAdd('con',1);render()}
 setInterval(()=>{const L=S.L;if(!L||L.kind!=='con'||L.end)return;const left=L.dur-(Date.now()-L.t);if(left<=0){finCon();return}const b=document.getElementById('cbar'),t=document.getElementById('cts');if(b)b.style.width=(left/L.dur*100)+'%';if(t)t.textContent=Math.ceil(left/1000)+' s'},250);
 /* envolturas */
 const _lesson=lesson;lesson=function(){const L=S.L;if(L){if(L.kind==='flash'&&!L.end)return flashView(L);if(L.kind==='con'&&!L.end)return conView(L);if(L.end&&['duel','flash','con'].includes(L.kind))return endNew(L)}
@@ -767,7 +767,7 @@ Object.assign(A,{
  frv:()=>{S.L.rv=1;render()},
  fk:v=>{const L=S.L,u=U(),q=L.qs[L.i];u.flk=isO(u.flk)?u.flk:{n:0,ok:0};u.flk.n++;
   if(v==='s'){L.ok++;L.xp+=2;u.xp+=2;u.wxp+=2;u.flk.ok++;u.rev=u.rev.filter(x=>x.q.id!==q.id)}else{L.rp++;if(!u.rev.some(x=>x.q.id===q.id))u.rev.push({q,pk:null,box:0,due:Date.now()})}
-  misAdd('tar',1);L.rv=0;L.i++;if(L.i>=L.qs.length){touch(u);L.end=1;ses('Tarjetas',L.ok,L.qs.length,L.xp)}save();render()},
+  misAdd('tar',1);L.rv=0;L.i++;if(L.i>=L.qs.length){L.end=1;ses('Tarjetas',L.ok,L.qs.length,L.xp)}save();render()},
  con:()=>{S.L=mk('con',shuf(AR.flatMap(a=>sinAudio(a,6))),{t:Date.now(),dur:90000,ok:0,rs:0,mrs:0,tot:0});render()},
  cq:v=>{const L=S.L;if(!L||L.end||L.kind!=='con')return;const q=L.qs[L.i],ok=v===q.respuesta;L.tot++;if(ok){L.ok++;L.rs++;L.mrs=Math.max(L.mrs,L.rs);misAdd('ac',1)}else{L.rs=0;L.bad.push({q,pick:v})}rec(q,ok);L.i++;if(L.i>=L.qs.length)finCon();else render()},
  ssz:v=>{S.ssz=+v;render()},
@@ -5036,15 +5036,29 @@ function extrasInyectar(){
 }
 
 /* ============ (a) DUELO EN VIVO ============ */
-var dv={ch:null,codigo:'',host:false,rival:'',activo:false,msg:'',qs:[],miScore:null,rivalScore:null,listo:false,pfin:null};
+var dv={ch:null,codigo:'',host:false,rival:'',activo:false,msg:'',qs:[],miScore:null,rivalScore:null,listo:false,pfin:null,misResp:null};
 var abc='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function codigoNuevo(){var s='';for(var i=0;i<5;i++)s+=abc[Math.floor(Math.random()*abc.length)];return s}
+/* v70: persistencia del duelo (sobrevive a un refresco de la pagina) */
+function dueloLSset(cod,host){try{localStorage.setItem('retosaber.duelo',JSON.stringify({codigo:cod,host:!!host,t:Date.now()}))}catch(e){}}
+function dueloLSclear(){try{localStorage.removeItem('retosaber.duelo')}catch(e){}}
+function dueloLSget(){try{return JSON.parse(localStorage.getItem('retosaber.duelo')||'null')}catch(e){return null}}
+function dueloGuardar(col,mapa,extra){try{
+  var uid=miSesion();if(!uid||!cliente()||!dv.codigo)return;
+  var pa=extra||{};pa[col]=mapa||{};pa.actualizado=new Date().toISOString();
+  cliente().from('duelos').update(pa).eq('codigo',dv.codigo).then(function(){},function(){});
+}catch(e){}}
+function dueloMarcarFin(){try{
+  dueloLSclear();
+  var uid=miSesion();if(uid&&cliente()&&dv.codigo)cliente().from('duelos').update({estado:'fin',actualizado:new Date().toISOString()}).eq('codigo',dv.codigo).then(function(){},function(){});
+}catch(e){}}
 function enviar(p){try{if(dv.ch)dv.ch.send({type:'broadcast',event:'rs63',payload:p})}catch(e){}}
 function cerrarSala(){
   try{if(dv.ch&&cliente()&&cliente().removeChannel)cliente().removeChannel(dv.ch)}catch(e){}
   try{if(dv.ch&&dv.ch.unsubscribe)dv.ch.unsubscribe()}catch(e){}
+  dueloLSclear();
   dv.ch=null;dv.codigo='';dv.host=false;dv.rival='';dv.activo=false;dv.msg='';
-  dv.qs=[];dv.miScore=null;dv.rivalScore=null;dv.listo=false;
+  dv.qs=[];dv.miScore=null;dv.rivalScore=null;dv.listo=false;dv.misResp=null;
   if(dv.pfin){clearTimeout(dv.pfin);dv.pfin=null}
 }
 function abrirSala(codigo,comoHost){
@@ -5052,6 +5066,11 @@ function abrirSala(codigo,comoHost){
     var c=cliente();if(!c||!miSesion())return;
     cerrarSala();
     dv.codigo=String(codigo||'').toUpperCase().slice(0,6);dv.host=!!comoHost;dv.activo=true;
+    dv.misResp={};dueloLSset(dv.codigo,dv.host);
+    try{var uid70=miSesion();if(uid70&&cliente()){
+      if(dv.host)cliente().from('duelos').upsert({codigo:dv.codigo,anfitrion:uid70,estado:'sala',respuestas_a:{},respuestas_r:{},actualizado:new Date().toISOString()},{onConflict:'codigo'}).then(function(){},function(){});
+      else cliente().from('duelos').update({rival:uid70,actualizado:new Date().toISOString()}).eq('codigo',dv.codigo).then(function(){},function(){});
+    }}catch(e){}
     dv.msg=comoHost?'Sala creada. Comparte el c\u00f3digo: '+dv.codigo:'Conectando a la sala '+dv.codigo+'...';
     var ch=c.channel('rs63:'+dv.codigo);
     ch.on('broadcast',{event:'rs63'},function(msg){recibir(msg&&msg.payload)});
@@ -5076,7 +5095,7 @@ function abrirSala(codigo,comoHost){
 function arrancarDuelo(qs,nom){
   try{
     if(typeof S==='undefined'||S.L)return;
-    dv.qs=qs;dv.rival=nom||'Rival';dv.miScore=null;dv.rivalScore=null;dv.listo=false;
+    dv.qs=qs;dv.rival=nom||'Rival';dv.miScore=null;dv.rivalScore=null;dv.listo=false;dv.misResp={};
     S.L=mk('duel',qs,{bn:dv.rival,bp:0,bs:0,su:0,bl:[],vivo:1});
     dv.pfin=setTimeout(function(){
       try{
@@ -5094,6 +5113,7 @@ function recibir(p){
       if(dv.rival){enviar({t:'full'});return}
       dv.rival=p.n||'Rival';dv.msg='';
       var qs=AR.flatMap(function(a){return sinAudio63(a,2)});
+      try{var uid71=miSesion();if(uid71&&cliente())cliente().from('duelos').update({estado:'juego',preguntas:qs,respuestas_a:{},respuestas_r:{},actualizado:new Date().toISOString()}).eq('codigo',dv.codigo).then(function(){},function(){})}catch(e){}
       enviar({t:'start',n:miNombre(),cnt:qs.length});
       for(var i=0;i<qs.length;i++)enviar({t:'q',i:i,q:JSON.stringify(qs[i])});
       enviar({t:'go'});
@@ -5145,17 +5165,54 @@ function reconciliar(){
     render();
   }catch(e){}
 }
-window.RS63={prog:function(i,ok){enviar({t:'prog',i:i,s:ok?1:0})},sala:function(){return dv}};
+window.RS63={prog:function(i,ok){
+  enviar({t:'prog',i:i,s:ok?1:0});
+  try{if(!dv.activo||!dv.misResp)return;dv.misResp[i]=ok?1:0;dueloGuardar(dv.host?'respuestas_a':'respuestas_r',dv.misResp)}catch(e){}
+},sala:function(){return dv}};
 setInterval(function(){
   try{
     var L=S.L;
     if(L&&L.kind==='duel'&&L.vivo&&L.end&&L.end63!==false&&!dv.listo){
       dv.listo=true;dv.miScore=L.su|0;
       enviar({t:'score',su:dv.miScore});
+      dueloMarcarFin();
       reconciliar();
     }
   }catch(e){}
 },600);
+/* v70: recuperacion del duelo tras un refresco */
+function dueloRecuperar(){
+  try{
+    if(typeof S==='undefined'||!S||S.L||dv.activo||S.dueloRec)return;
+    var c=cliente(),uid=miSesion();if(!c||!uid)return;
+    var ls=dueloLSget();if(!ls||!ls.codigo)return;
+    c.from('duelos').select('*').eq('codigo',ls.codigo).maybeSingle().then(function(r){
+      try{
+        var row=r&&r.data;
+        if(!row||row.estado!=='juego')return;
+        if(row.anfitrion!==uid&&row.rival!==uid)return;
+        var act=row.actualizado?new Date(row.actualizado).getTime():0;
+        if(!act||Date.now()-act>6*3600000)return;
+        if(typeof S==='undefined'||!S||S.L||dv.activo||S.dueloRec)return;
+        S.dueloRec={codigo:row.codigo,row:row};
+        if(typeof render==='function')try{render()}catch(e){}
+      }catch(e){}
+    },function(){});
+  }catch(e){}
+}
+setTimeout(dueloRecuperar,2500);
+function dueloRecCard(){
+  try{
+    var r=S.dueloRec;if(!r)return '';
+    return '<div class="card" data-rs63recduel="1"><b>Duelo en curso</b><p class="mu">Ten\u00edas un duelo activo (sala <b>'+esc0(r.codigo)+'</b>). Puedes continuar donde lo dejaste.</p><div class="row"><button data-a="rs63dcont">Continuar duelo</button><button class="g" data-a="rs63daband">Abandonar</button></div></div>';
+  }catch(e){return ''}
+}
+function dueloRecuperarInyectar(){
+  try{
+    if(typeof S==='undefined'||!S||S.view!=='app'||(S.tab!=='camino'&&S.tab!=='liga')||S.L||!S.dueloRec){quitar('data-rs63recduel');return}
+    montar('data-rs63recduel',dueloRecCard(),function(main){return main.children[1]||null});
+  }catch(e){}
+}
 function dueloCard(){
   var c=cliente(),uid=miSesion();
   var h='<div class="card" data-rs63duel="1"><b>\ud83e\udd8a Duelo en vivo</b>';
@@ -5175,7 +5232,37 @@ function dueloInyectar(){
 try{Object.assign(A,{
   rs63dc:function(){abrirSala(codigoNuevo(),true)},
   rs63du:function(){var e=document.getElementById('rs63sala');var v=e?String(e.value||'').trim().toUpperCase():'';if(v.length<4){dv.msg='Escribe el c\u00f3digo de la sala (4-6 letras).';repintar();return}abrirSala(v,false)},
-  rs63dsalir:function(){cerrarSala();repintar()}
+  rs63dsalir:function(){cerrarSala();repintar()},
+  rs63dcont:function(){try{
+    var r=(typeof S!=='undefined')&&S.dueloRec;if(!r)return;
+    var c=cliente(),uid=miSesion();if(!c||!uid)return;
+    var row=r.row,host=row.anfitrion===uid;
+    var mis=host?(row.respuestas_a||{}):(row.respuestas_r||{});
+    var del=host?(row.respuestas_r||{}):(row.respuestas_a||{});
+    var qs=row.preguntas||[];
+    if(!qs.length){S.dueloRec=null;repintar();return}
+    var rivalUid=host?row.rival:row.anfitrion;
+    cerrarSala();
+    dv.codigo=String(row.codigo||'').toUpperCase().slice(0,6);dv.host=host;dv.activo=true;dv.rival='Rival';dv.msg='';dv.misResp=mis;dv.qs=qs;
+    dueloLSset(dv.codigo,host);
+    var ch=c.channel('rs63:'+dv.codigo);
+    ch.on('broadcast',{event:'rs63'},function(msg){recibir(msg&&msg.payload)});
+    ch.subscribe(function(st){try{if(st==='SUBSCRIBED'){if(!dv.host)enviar({t:'join',n:miNombre()});repintar()}}catch(e){}});
+    dv.ch=ch;
+    var su=0,nm=0;Object.keys(mis).forEach(function(k){if(mis[k])su++;nm++});
+    var bl=[],bs=0;for(var i=0;i<qs.length;i++){bl[i]=del[i]===1;if(del[i]===1)bs++}
+    S.L=mk('duel',qs,{bn:'Rival',bp:0,bs:bs,su:su,bl:bl,vivo:1});
+    S.L.i=Math.min(nm,qs.length-1);
+    S.dueloRec=null;
+    try{if(c&&rivalUid)c.from('perfiles').select('nombre').eq('id',rivalUid).maybeSingle().then(function(rr){try{var nn=rr&&rr.data&&rr.data.nombre;if(nn){dv.rival=nn;if(S.L&&S.L.kind==='duel')S.L.bn=nn;repintar()}}catch(e){}},function(){})}catch(e){}
+    render();
+  }catch(e){}},
+  rs63daband:function(){try{
+    var r=(typeof S!=='undefined')&&S.dueloRec;S.dueloRec=null;dueloLSclear();
+    var uid=miSesion();
+    if(r&&uid&&cliente())cliente().from('duelos').update({estado:'fin',actualizado:new Date().toISOString()}).eq('codigo',r.codigo).then(function(){},function(){});
+    repintar();
+  }catch(e){}}
 })}catch(e){}
 try{
   if(typeof A!=='undefined'&&A.home&&!window.__rs63home){
@@ -5354,6 +5441,7 @@ try{
 /* ============ enganche al render ============ */
 function inyectar(){
   try{dueloInyectar()}catch(e){}
+  try{dueloRecuperarInyectar()}catch(e){}
   try{tareasInyectar()}catch(e){}
   try{tareasProfeInyectar()}catch(e){}
   try{csvInyectar()}catch(e){}
