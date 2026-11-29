@@ -453,3 +453,35 @@ create trigger rs_guardia_puntos_upd
 --   update public.perfiles set puntos = puntos + 99999 where id = auth.uid();
 --     -> como estudiante queda limitado a +500 (guardian de puntos, paso 13)
 -- =====================================================================
+
+-- ---------------------------------------------------------------------
+-- 13) SUSCRIPCIONES PUSH (v68): endpoints de notificaciones por usuario.
+--     El cliente guarda su suscripcion (endpoint + claves Web Push) y la
+--     Edge Function supabase/functions/enviar-push usa la clave PRIVADA
+--     VAPID guardada como secreto para enviarle avisos al navegador.
+--     Nota: las politicas de borrado no exigen rs_baneado porque el
+--     derecho al olvido (derecho a desuscribirse) pesa mas.
+-- ---------------------------------------------------------------------
+create table if not exists public.push_suscripciones (
+  usuario  uuid references auth.users (id) on delete cascade,
+  endpoint text primary key,
+  claves   jsonb,
+  creado   timestamptz not null default now()
+);
+alter table public.push_suscripciones enable row level security;
+
+drop policy if exists push_select_propio on public.push_suscripciones;
+drop policy if exists push_insert_propio on public.push_suscripciones;
+drop policy if exists push_delete_propio on public.push_suscripciones;
+
+create policy push_select_propio on public.push_suscripciones
+  for select to authenticated
+  using (usuario = auth.uid() and not public.rs_baneado(auth.uid()));
+
+create policy push_insert_propio on public.push_suscripciones
+  for insert to authenticated
+  with check (usuario = auth.uid() and not public.rs_baneado(auth.uid()));
+
+create policy push_delete_propio on public.push_suscripciones
+  for delete to authenticated
+  using (usuario = auth.uid());
