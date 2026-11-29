@@ -65,8 +65,12 @@ create trigger on_auth_user_created
 
 -- ---------------------------------------------------------------------
 -- 3) PERFIL AUTOMATICO AL REGISTRARSE
---    Toma nombre/grado/rol de los metadatos del registro si existen
---    (signup con options: { data: { nombre, grado, rol } }).
+--    Toma nombre/grado de los metadatos del registro si existen
+--    (signup con options: { data: { nombre, grado } }).
+--    v78: el rol SIEMPRE arranca como 'estudiante'. La API de registro es
+--    publica: confiar en los metadatos permitia auto-promoverse a profesor
+--    o admin con data: { rol: 'admin' }. Los roles los otorga un admin
+--    despues del registro (update ... set rol = ... o Panel de Supervision).
 -- ---------------------------------------------------------------------
 create or replace function public.handle_new_user()
 returns trigger
@@ -80,11 +84,7 @@ begin
     new.id,
     new.email,
     coalesce(new.raw_user_meta_data->>'nombre', split_part(new.email, '@', 1)),
-    case
-      when new.raw_user_meta_data->>'rol' in ('estudiante','profesor','admin')
-        then new.raw_user_meta_data->>'rol'
-      else 'estudiante'
-    end,
+    'estudiante',
     nullif(new.raw_user_meta_data->>'grado', '')
   )
   on conflict (id) do nothing;
