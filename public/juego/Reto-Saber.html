@@ -410,14 +410,14 @@ function fb(q,sel,to){if(sel===q.respuesta)return`<div class="fb ok"><b>¡Correc
  return`<div class="fb no"><b>${to?'⏱️ Se acabó el tiempo.':'Tu error:'}</b> ${p?`elegiste «${esc(p.texto)}». ${esc(p.why||'Esa opción no responde a lo que se pregunta.')}`:''}<br><b>Correcta: ${c.id}. ${esc(c.texto)}</b><br>${esc(q.explicacion)}</div>`}
 function lesson(){const L=S.L,q=L.qs[L.i],u=U();
  if(L.intro)return introView(L);if(L.kind==='sim')return simView(L);if(L.blk)return blk();if(L.end&&L.kind==='cu')return cuEnd(L);if(L.end&&L.kind==='vid')return vEnd(L);if(L.end&&L.kind==='ds')return dsEnd(L);if(L.end){const t=L.kind==='diag'?`<h2>Examen listo</h2>${diagRes(ST(u).diag,ST(u).hist)}`:`<h2>${L.kind==='rev'?'Repaso terminado':L.dead?'Te quedaste sin vidas':L.ok>=3?'¡Lección superada!':'Sigue practicando'}</h2><p>Aciertos: ${L.ok} de ${L.qs.length}${L.kind==='les'?' · '+'★'.repeat(L.end.st)+'☆'.repeat(3-L.end.st):''}<br>+${L.end.xp} monedas${L.dead?'<br>Puedes recuperar vidas con una evaluación o esperar 24 horas.':''}</p>`;
-  return`<div class="card">${t}<button data-a="home">Continuar</button></div>`}
+  return`<div class="card">${t}<button data-a="home">Continuar</button></div>${L.kind==='les'?plan(u):''}`}
  const o=q.opciones.map(p=>{let c=L.sel===p.id?'sel':'';if(L.chk)c=p.id===q.respuesta?'ok':L.sel===p.id?'no':'';return`<button class="opt ${c}" data-a="pick" data-v="${p.id}"><b>${p.id}.</b> ${esc(p.texto)}</button>`}).join('');
  const tm=L.t0&&!L.chk?`<div class="bar tm"><i id="tm" style="width:100%"></i></div><span id="ts" class="mu">${TL()} s</span>`:'';
  return`<div class="top"><button class="g" data-a="home" aria-label="Salir">✕</button><div class="bar" style="flex:1"><i style="width:${(L.i+(L.chk?1:0))/L.qs.length*100}%"></i></div>${L.kind==='les'?`<b>❤️ ${u.v}</b>`:''}</div><div class="card"><p class="mu">${L.kind==='diag'?'Examen de conocimientos básicos · ':''}${esc(q.area)} · ${esc(q.competencia)} · ${L.i+1}/${L.qs.length}</p>${tm}<p>${esc(q.enunciado)}</p>${q.graf?barras(q.graf):''}${q.audio?audioUi(q):''}${q.audio?'':leer()}${o}${L.chk?fb(q,L.sel,L.to)+extra(q,L)+rep(q):cfUi(L)+idk(L,q)}<button data-a="go" ${L.sel||L.chk?'':'disabled'}>${L.chk?(L.dead||L.i>=L.qs.length-1?'Terminar':'Continuar'):'Comprobar'}</button><p class="mu">${esc(q.marcaContenido)}</p><p class="mu">Atajos: teclas 1 a 4 para responder, Enter para continuar.</p></div>`}
 function tiendaTab(u){const mon=Math.max(0,(u.xp|0)-(u.gasto|0)),it=(DB.pref&&DB.pref.avit)||{},I=n=>{try{return(window.RS35&&RS35.ico(n))||''}catch(e){return''}};
  const fila=(k,n,d,p,extra)=>{const ll=k.indexOf('c:')===0?'c'+k.slice(2):(k.indexOf('a:')===0?({7:'m',8:'d',9:'s',10:'f',11:'b',12:'t'})[+k.slice(2)]:null);
-  const own=ll?!it[ll]:false,due=own?'<span class="rs42ok">Comprado</span>':`<button class="rs42pr" data-a="rs42buy" data-v="${k}" ${mon<p?'disabled':''} aria-label="Comprar ${esc(n)}: ${p} monedas">${p} monedas</button>`;
-  const ic=extra?`<span class="rs42sw" style="--sw:${extra}"></span>`:`<span class="rs42ic">${I({pr:'fuego',vi:'corazon',x2:'estrella','a:7':'ojo','a:8':'estrella','a:9':'vueltiao','a:10':'bufanda','a:11':'mochila','a:12':'corbata'}[k]||'estrella')}</span>`;
+  const own=ll?!!it[ll]:false,due=own?'<span class="rs42ok">Comprado</span>':`<button class="rs42pr" data-a="rs42buy" data-v="${k}" ${mon<p?'disabled':''} aria-label="Comprar ${esc(n)}: ${p} monedas">${p} monedas</button>`;
+  const ic=extra?`<span class="rs42sw" style="--sw:${extra}"></span>`:`<span class="rs42ic">${I({pr:'fuego',vi:'corazon',x2:'estrella','a:7':'ojo','a:8':'estrella','a:9':'vueltiao','a:10':'bufanda','a:11':'mochila','a:12':'corbata','a:13':'gema','a:14':'llave'}[k]||'estrella')}</span>`;
   return`<div class="rs42it">${ic}<span class="rs42tx"><b>${esc(n)}</b><span>${esc(d)}</span></span>${due}</div>`};
  const secs=[
   ['Ayudas para jugar',[
@@ -430,14 +430,20 @@ function tiendaTab(u){const mon=Math.max(0,(u.xp|0)-(u.gasto|0)),it=(DB.pref&&DB
    ['c:#e879f9','Lila neón','Color premium para tu avatar.',150,'#e879f9'],
    ['c:#fbbf24','Ámbar sol','Color premium para tu avatar.',160,'#fbbf24'],
    ['c:#34d399','Menta fresca','Color premium para tu avatar.',160,'#34d399'],
-   ['c:#f472b6','Rosa chicle','Color premium para tu avatar.',160,'#f472b6']]],
+   ['c:#f472b6','Rosa chicle','Color premium para tu avatar.',160,'#f472b6'],
+   ['c:#a78bfa','Violeta pastel','Color premium para tu avatar.',150,'#a78bfa'],
+   ['c:#f97316','Naranja atardecer','Color premium para tu avatar.',170,'#f97316'],
+   ['c:#14b8a6','Turquesa caribe','Color premium para tu avatar.',170,'#14b8a6'],
+   ['c:#e11d48','Carmesi real','Color premium para tu avatar.',180,'#e11d48']]],
   ['Artículos de avatar',[
    ['a:7','Bigote','Artículo premium para tu avatar.',300],
    ['a:8','Diadema de estrella','Artículo premium para tu avatar.',280],
    ['a:9','Sombrero vueltiao','Identidad colombiana para tu avatar.',700],
    ['a:10','Bufanda sabia','Para las noches de estudio.',600],
    ['a:11','Mochila escolar','Tu maleta de estudio.',450],
-   ['a:12','Corbata de honor','Para los días grandes.',500]]]];
+   ['a:12','Corbata de honor','Para los días grandes.',500],
+   ['a:13','Gema del saber','Gema que flota junto a tu avatar.',800],
+   ['a:14','Llave maestra','Llave dorada que flota junto a tu avatar.',900]]]];
  return`<div class="card rs55shop"><b>🛍️ Tienda de monedas</b><p class="mu">Cambia tus monedas por ayudas, colores y artículos para el avatar. Tienes <b>${mon}</b> monedas: cada punto de XP que ganas te da una moneda.</p></div>`+
   secs.map(s=>`<div class="card"><b>${s[0]}</b>${s[1].map(x=>fila(x[0],x[1],x[2],x[3],x[4])).join('')}</div>`).join('')}
 function render0(){const app=document.getElementById('app'),u=U();
@@ -485,7 +491,7 @@ function blk(){const L=S.L;return`<div class="card"><h2>Bloque ${(L.i+1)/10} de 
 function cuEnd(L){const ok=L.ok>=2;return`<div class="card"><h2>${ok?'¡Etapa superada!':'Sigue practicando'}</h2><p>Aciertos: ${L.ok} de ${L.qs.length}${ok?'':'. Necesitas 2 de '+L.qs.length+' para avanzar.'}</p>${L.e>=2?'<label>Tu diario de lectura (privado: nadie lo evalúa ni lo ve)<textarea id="dr" rows="3"></textarea></label>':''}${L.e===3?'<p><b>Resumen con rúbrica</b></p><textarea id="rs" rows="3" placeholder="Resume el cuento en 2 o 3 frases"></textarea>'+['Dice la idea central','Incluye ideas de apoyo','Usa evidencia del texto','Se entiende con claridad'].map(x=>`<label><input type="checkbox" class="rb"> ${x}</label>`).join(''):''}<br><button data-a="svd">Continuar</button></div>`}
 function banner(u){let h='';vidas(u);if(u.v<=0)h+=`<div class="card">💔 <b>Te quedaste sin vidas</b><p>${u.vr<3?`Haz una evaluación de 5 preguntas (3 aciertos para aprobar) y recupera 1 vida. Recuperadas: ${u.vr} de 3.`:'Ya recuperaste 3 vidas con evaluaciones.'} Si no la haces, todas tus vidas vuelven en ${tleft(u)}.</p>${u.vr<3?'<button data-a="vid">Evaluación para recuperar una vida</button>':''}</div>`;else if(u.vt&&u.v<5)h+=`<p class="mu">❤️ Tus vidas se completan en ${tleft(u)}.</p>`;if(ST(u).dg)h+=`<div class="card">⏸️ <b>Examen en pausa</b><p>Vas por la pregunta ${ST(u).dg.i+1} de ${ST(u).dg.qs.length}.</p><button data-a="dgr">Continuar</button></div>`;
  if(ST(u).diag&&!ST(u).dg){const c=sc(ST(u).diag),w=AR.slice().sort((a,b)=>c[a]-c[b])[0],x=ST(u).diag[w];h+=`<div class="card">🧭 <b>Tu siguiente paso (sugerido)</b><p>Tu área con más oportunidad es ${esc(w)} (${c[w]}/100). Te llevo a la etapa sugerida de ese área en el camino. Puedes elegir otra ruta.</p><button class="g" data-a="sug" data-v="${esc(w+'|'+rec(x.ok/x.tot))}">Ir allí</button></div>`}return h}
-const camino=u=>camino0(u)+banner(u)+plan(u);
+const camino=u=>camino0(u)+banner(u);
 const pctabs=()=>{const t=(S.ptab||'prog');return `<div class="row rs41pc" style="margin-bottom:6px">${[['perso','Personalización'],['prog','Progreso'],['ajus','Ajustes']].map(x=>`<button class="chip${t===x[0]?' on':''}" data-a="ptab" data-v="${x[0]}" aria-pressed="${t===x[0]}">${x[1]}</button>`).join('')}</div>`};
 const perfil=u=>{if(!S.ptab)S.ptab='prog';const seg={perso:acc(),prog:perfil0(u)+dominioCard(u)+metaCard(u)+evo(u)+ins(u)+histCard(u)+marcCard(u)+(window.calCard?window.calCard(u):''),ajus:fichaCard()+vozCard()+pilotoCard(u)+panelCard(u)+copiaCard()+`<div class="card"><b>Privacidad y términos</b><p class="mu">Resumen de tus derechos y los documentos completos de la plataforma (versión 1, v72): términos, tratamiento de datos y cookies.</p><div class="row"><button class="g" data-a="pol">Ver privacidad y términos</button><button class="g" data-a="rs61nube">Borrar mis datos de la nube</button></div></div>`+bancoCard()+`<div class="card"><b>Tiempo por pregunta</b><p class="mu">Cada pregunta de las lecciones y evaluaciones tiene 45 s; si se agota, cuenta como fallada y pierdes una vida. En el Repaso y en Cuentos no hay límite. Si necesitas más tiempo por accesibilidad, puedes duplicarlo.</p><button class="${u.reto?'':'g'}" data-a="reto">${u.reto?'Volver a 45 s':'Ampliar a 90 s'}</button><p class="mu">📓 Diario de lectura: ${u.diario.length} entrada(s), solo visibles para ti.</p></div>`}[S.ptab]||'';return pctabs()+seg};
 A.ptab=v=>{S.ptab=v;S.L=null;S.R=null;stopTTS();render()};
@@ -2637,7 +2643,7 @@ const NOMF={punto:'Punto',chiguiro:'Chigüiro',zorro:'Zorro',robot:'Robot',tucan
 const NOMC=['Automático','Miel','Coral rojo','Violeta','Azul cielo','Esmeralda','Rosa fucsia','Turquesa','Naranja','Gris pizarra','Celeste','Lima','Orquídea'];
 const NOMO=['Normales','Brillo de estrellas','Guiño','Felices (∧)'];
 const NOMB=['Sonrisa','Asombro (o)','Lengua fuera','Seria'];
-const NOMA=['Ninguno','Gorra','Gafas','Moño lateral','Corona','Lentes de sol','Auriculares' ,'Bigote','Diadema de estrella','Sombrero vueltiao','Bufanda sabia','Mochila escolar','Corbata de honor'];const PREMC=['#f5c542','#22d3ee','#e879f9','#fbbf24','#34d399','#f472b6'];const PREMN=['Oro real','Cian hielo','Lila neon','Ambar sol','Menta fresca','Rosa chicle'];
+const NOMA=['Ninguno','Gorra','Gafas','Moño lateral','Corona','Lentes de sol','Auriculares' ,'Bigote','Diadema de estrella','Sombrero vueltiao','Bufanda sabia','Mochila escolar','Corbata de honor','Gema del saber','Llave maestra'];const PREMC=['#f5c542','#22d3ee','#e879f9','#fbbf24','#34d399','#f472b6','#a78bfa','#f97316','#14b8a6','#e11d48'];const PREMN=['Oro real','Cian hielo','Lila neon','Ambar sol','Menta fresca','Rosa chicle','Violeta pastel','Naranja atardecer','Turquesa caribe','Carmesi real'];
 
 
 function cfg(){
@@ -2777,6 +2783,21 @@ function accesorio(tipo,f,colBase){
       +`<rect x="${xb-2}" y="${ty2+16}" width="6" height="5" rx="1.5" style="fill:#fdba74"/>`
       +`<path d="M${xb-3} ${ty2+8.5}q0-2.5 3-2.5t3 2.5" style="fill:none;stroke:#b45309;stroke-width:1.8"/>`;
   }
+  if(tipo===13){ /* gema del saber: gema flotante con brillo, a la izquierda */
+    const gy=ty-2;
+    return`<path d="M${x0-16} ${gy}l5.5-7 5.5 7-5.5 8z" style="fill:#38bdf8;stroke:rgba(0,0,0,.22);stroke-width:1.2"/>`
+      +`<path d="M${x0-16} ${gy}h11" style="stroke:rgba(255,255,255,.45);stroke-width:1.4;stroke-linecap:round"/>`
+      +`<path d="M${x0-22} ${gy-6}v4M${x0-24} ${gy-4}h4" style="stroke:rgba(255,255,255,.55);stroke-width:1.2;stroke-linecap:round"/>`;
+  }
+  if(tipo===14){ /* llave maestra: llave dorada flotante, a la derecha */
+    const kx=x0+cw+10,ky=ty+2;
+    return`<g style="stroke:#fbbf24;stroke-width:3;stroke-linecap:round;fill:none">`
+      +`<circle cx="${kx}" cy="${ky-3}" r="4.6"/>`
+      +`<path d="M${kx+3.2} ${ky+0.2}l9 9"/>`
+      +`<path d="M${kx+8.4} ${ky+5.6}l3.4-3.4"/>`
+      +`<path d="M${kx+11.6} ${ky+8.8}l3.4-3.4"/></g>`
+      +`<circle cx="${kx}" cy="${ky-3}" r="1.6" style="fill:rgba(255,255,255,.55)"/>`;
+  }
   if(tipo===12){ /* corbata de honor: nudo azul + pica con brillo */
     const y=Math.max(62,g.ey+15);
     return`<rect x="47" y="${y-2}" width="6" height="5" rx="1.5" style="fill:#1d4ed8"/>`
@@ -2911,7 +2932,7 @@ function tilesDe(k,actual){
   else if(k==='c'){return tilesColor(actual)}
   else if(k==='o'){vals=[0,1,2,3];nombres=NOMO}
   else if(k==='b'){vals=[0,1,2,3];nombres=NOMB}
-  else{vals=[0,1,2,3,4,5,6,7,8,9,10,11,12];nombres=NOMA}
+  else{vals=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14];nombres=NOMA}
   return vals.map(function(v,i){
     var valor=String(v);
     var on=valor===String(actual)?' on':'';
@@ -2934,7 +2955,9 @@ function esPremium(k,v){
   if(k==='a'&&+v===10)return'f';
   if(k==='a'&&+v===11)return'b';
   if(k==='a'&&+v===12)return't';
-  if(k==='c'&&(v==='#f5c542'||v==='#22d3ee'||v==='#e879f9'))return'c'+v;
+  if(k==='a'&&+v===13)return'g';
+  if(k==='a'&&+v===14)return'l';
+  if(k==='c'&&PREMC.indexOf(String(v))>=0)return'c'+v;
   return null;
 }
 function tengo(llave){
@@ -3477,9 +3500,9 @@ function I(n){try{return(window.RS35&&RS35.ico(n))||''}catch(e){return''}}
 function pool(){if(!DB.pref)DB.pref={};if(!DB.pref.avit)DB.pref.avit={};return DB.pref.avit}
 function tengo(llave){return !!(DB.pref&&DB.pref.avit&&DB.pref.avit[llave])}
 
-var PRECIO={'pr':120,'vi':100,'x2':250,'a:7':300,'a:8':280,'a:9':700,'a:10':600,'a:11':450,'a:12':500,'c:#f5c542':150,'c:#22d3ee':150,'c:#e879f9':150,'c:#fbbf24':160,'c:#34d399':160,'c:#f472b6':160};
+var PRECIO={'pr':120,'vi':100,'x2':250,'a:7':300,'a:8':280,'a:9':700,'a:10':600,'a:11':450,'a:12':500,'a:13':800,'a:14':900,'c:#f5c542':150,'c:#22d3ee':150,'c:#e879f9':150,'c:#fbbf24':160,'c:#34d399':160,'c:#f472b6':160,'c:#a78bfa':150,'c:#f97316':170,'c:#14b8a6':170,'c:#e11d48':180};
 var DOW=['L','Ma','Mi','J','V','S','D'];/* dow() 0 = lunes */
-var NCOLOR={'#f5c542':'Oro real','#22d3ee':'Cian hielo','#e879f9':'Lila neon','#fbbf24':'Ambar sol','#34d399':'Menta fresca','#f472b6':'Rosa chicle'};
+var NCOLOR={'#f5c542':'Oro real','#22d3ee':'Cian hielo','#e879f9':'Lila neon','#fbbf24':'Ambar sol','#34d399':'Menta fresca','#f472b6':'Rosa chicle','#a78bfa':'Violeta pastel','#f97316':'Naranja atardecer','#14b8a6':'Turquesa caribe','#e11d48':'Carmesi real'};
 
 /* catalogo de la tienda, segun el usuario actual */
 function items(u){
@@ -3497,6 +3520,8 @@ function items(u){
   lista.push({k:'a:10',ico:'bufanda',n:'Bufanda sabia',d:'Articulo de avatar premium: para las noches de estudio.',p:PRECIO['a:10'],on:!tengo('f')});
   lista.push({k:'a:11',ico:'mochila',n:'Mochila escolar',d:'Articulo de avatar premium: tu maleta de estudio.',p:PRECIO['a:11'],on:!tengo('b')});
   lista.push({k:'a:12',ico:'corbata',n:'Corbata de honor',d:'Articulo de avatar premium: para dias grandes.',p:PRECIO['a:12'],on:!tengo('t')});
+  lista.push({k:'a:13',ico:'gema',n:'Gema del saber',d:'Articulo de avatar premium: gema que flota junto a tu avatar.',p:PRECIO['a:13'],on:!tengo('g')});
+  lista.push({k:'a:14',ico:'llave',n:'Llave maestra',d:'Articulo de avatar premium: llave dorada que flota junto a tu avatar.',p:PRECIO['a:14'],on:!tengo('l')});
   return lista;
 }
 
@@ -3575,6 +3600,8 @@ function comprar(k){
   else if(k==='a:10'){pool().f=1;say('Bufanda sabia comprada. Ponla en Perfil, Personalizar.')}
   else if(k==='a:11'){pool().b=1;say('Mochila escolar comprada. Ponla en Perfil, Personalizar.')}
   else if(k==='a:12'){pool().t=1;say('Corbata de honor comprada. Ponla en Perfil, Personalizar.')}
+  else if(k==='a:13'){pool().g=1;say('Gema del saber comprada. Ponla en Perfil, Personalizar.')}
+  else if(k==='a:14'){pool().l=1;say('Llave maestra comprada. Ponla en Perfil, Personalizar.')}
   else if(k.indexOf('c:')===0){pool()['c'+k.slice(2)]=1;say('Color premium comprado. Usalo en Perfil, Personalizar.')}
   save();S.rs42=null;S.tab='tienda';render();
 }

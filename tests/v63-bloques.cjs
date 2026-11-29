@@ -73,12 +73,22 @@ check('v77: mapa de retos estilo circuito y camino tipo seccion con banner verde
   html.includes('rs77lg') && html.includes('data-rs77lg') &&
   !html.includes('rs55area') && !html.includes('rs67hd') && !html.includes('rs67ht'));
 
+check('v78: plan al final de la leccion y tienda ampliada y corregida',
+  html.includes('const camino=u=>camino0(u)+banner(u);') &&
+  html.includes("L.kind==='les'?plan(u):''") &&
+  html.includes('own=ll?!!it[ll]:false') && !html.includes('own=ll?!it[ll]') &&
+  html.includes("'a:13'") && html.includes("'a:14'") &&
+  html.includes('Gema del saber') && html.includes('Llave maestra') &&
+  html.includes('Violeta pastel') && html.includes('Carmesi real'));
+
 const schema = fs.readFileSync(path.join(RAIZ, 'supabase/schema.sql'), 'utf8');
 check('schema.sql: cupo, RLS, derecho al olvido, tareas, auditoria, guardian de puntos y push',
   schema.includes('rs_cupo_usuarios') && schema.includes('progreso_delete_propio') &&
   schema.includes('public.tareas') && schema.includes('public.auditoria') && schema.includes('rs_guardia_puntos') &&
   schema.includes('public.push_suscripciones') && schema.includes('public.duelos') &&
   schema.includes('pg_cron') && schema.includes('rs_push_racha'));
+check('v78: el registro nunca auto-promueve roles (siempre estudiante)',
+  !schema.includes("raw_user_meta_data->>'rol'") && schema.includes("    'estudiante',"));
 
 
 check('v74: autoborrado completo en la nube (push y duelos) y purga automatica programada',
