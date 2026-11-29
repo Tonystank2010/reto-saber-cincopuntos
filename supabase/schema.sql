@@ -304,8 +304,32 @@ create trigger rs_guardia_perfiles_trg
 --    desde el Panel de Supervision sin permisos adicionales.
 -- ---------------------------------------------------------------------
 
+-- ---------------------------------------------------------------------
+-- 9) DERECHO AL OLVIDO (v62): cada usuario puede borrar su propia fila de
+--    progreso y su perfil (boton "Borrar mis datos de la nube" en Ajustes).
+--    Baneados no pueden (les aplica el bloqueo general).
+-- ---------------------------------------------------------------------
+drop policy if exists progreso_delete_propio on public.progreso;
+create policy progreso_delete_propio on public.progreso
+  for delete to authenticated
+  using (user_id = auth.uid() and not public.rs_baneado(auth.uid()));
+
+drop policy if exists perfiles_delete_propio on public.perfiles;
+create policy perfiles_delete_propio on public.perfiles
+  for delete to authenticated
+  using (id = auth.uid() and not public.rs_baneado(auth.uid()));
+
+-- ---------------------------------------------------------------------
+-- 10) LIMPIEZA UNICA PARA PROYECTOS EXISTENTES (v62): versiones anteriores
+--     de la app subian la contraseña recordada en texto plano dentro de
+--     progreso.datos->'rec'. Este comando la elimina de todas las filas.
+--     Ejecutar una sola vez despues de desplegar la app v62.
+-- ---------------------------------------------------------------------
+update public.progreso set datos = datos - 'rec' where datos ? 'rec';
+
 -- =====================================================================
 -- FIN. Verificacion rapida en el SQL Editor:
 --   select * from public.perfiles;
 --   insert into auth.users(...)  -> debe fallar con "CUPO LLENO" al llegar a 50
+--   select count(*) from public.progreso where datos ? 'rec';  -> 0 tras el paso 10
 -- =====================================================================

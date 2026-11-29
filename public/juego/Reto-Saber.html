@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://ifvfqjveresbgrupfqae.supabase.co; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' data: blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#4f46e5"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Reto Saber"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%2796%27%20fill%3D%27%234f46e5%27/%3E%3Ctext%20x%3D%27256%27%20y%3D%27330%27%20font-family%3D%27Arial%2Csans-serif%27%20font-size%3D%27230%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27white%27%3ERS%3C/text%3E%3C/svg%3E"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%2796%27%20fill%3D%27%234f46e5%27/%3E%3Ctext%20x%3D%27256%27%20y%3D%27330%27%20font-family%3D%27Arial%2Csans-serif%27%20font-size%3D%27230%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27white%27%3ERS%3C/text%3E%3C/svg%3E"><link rel="manifest" href="/manifest.json"><title>Reto Saber · Cinco Puntos</title>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://ifvfqjveresbgrupfqae.supabase.co; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' data: blob:; manifest-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; "><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#4f46e5"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Reto Saber"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%2796%27%20fill%3D%27%234f46e5%27/%3E%3Ctext%20x%3D%27256%27%20y%3D%27330%27%20font-family%3D%27Arial%2Csans-serif%27%20font-size%3D%27230%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27white%27%3ERS%3C/text%3E%3C/svg%3E"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%2796%27%20fill%3D%27%234f46e5%27/%3E%3Ctext%20x%3D%27256%27%20y%3D%27330%27%20font-family%3D%27Arial%2Csans-serif%27%20font-size%3D%27230%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27white%27%3ERS%3C/text%3E%3C/svg%3E"><link rel="manifest" href="/manifest.json"><title>Reto Saber · Cinco Puntos</title>
 <style>
 :root{--bg:#f6f7fb;--cd:#fff;--tx:#1f2430;--mu:#6b7280;--br:#e3e6ee;--ac:#4f46e5;--ok:#16a34a;--no:#dc2626;--go:#f59e0b}
 @media(prefers-color-scheme:dark){:root{--bg:#12141b;--cd:#1c1f29;--tx:#eef0f6;--mu:#9aa1b2;--br:#2c3040;--ac:#818cf8;--ac-tx:#141a2e}}
@@ -219,7 +219,7 @@ function auth(){const t=`<div class="row"><button class="chip ${S.at==='in'?'on'
  const F=S.f||{},em=`<label>Correo electrónico<input id="em" type="email" autocomplete="email" value="${esc(F.em||'')}"></label><br><br>`,pw=`<label>Contraseña<input id="pw" type="password" autocomplete="${S.at==='in'?'current':'new'}-password"></label><br><br>`;
  const b=S.at==='in'?em+pw+'<button data-a="in">Entrar</button><p class="mu">No hay recuperación de contraseña en la app.</p>'
  :`<label>Nombre de usuario (el que quieras)<input id="nm" maxlength="24" autocomplete="nickname" value="${esc(F.nm||'')}"></label><br><br>${em}${pw}<label>Grado o nivel (opcional)<select id="gr"><option value="">Prefiero no decirlo</option><option>9.º</option><option>10.º</option><option>11.º</option><option>Universitario</option><option>Técnico o tecnólogo</option></select></label><br><br><label style="display:flex;gap:8px;align-items:flex-start;font-weight:500"><input id="cn" type="checkbox" style="width:auto;min-height:0;margin-top:4px"> Tengo 18 años o más, o cuento con la autorización de mi acudiente. Entiendo que mis datos (usuario, correo, grado y progreso) se guardan solo en este dispositivo y que puedo borrarlos desde Perfil.</label><br><button data-a="new">Crear cuenta y jugar</button>`;
- return`<main><h1>Reto Saber</h1>${t}<div class="card">${b}${S.err?`<p class="err">${esc(S.err)}</p>`:''}</div><div class="card mu">⚠️ Usa un correo y una contraseña de prueba. Todo se guarda solo en este navegador y dispositivo; la contraseña se guarda cifrada con un hash; además queda guardada en este dispositivo para no volver a escribirla (nunca sale del dispositivo); no hay verificación de correo ni copia en la nube.</div>${note}</main>`}
+ return`<main><h1>Reto Saber</h1>${t}<div class="card">${b}${S.err?`<p class="err">${esc(S.err)}</p>`:''}</div><div class="card mu">⚠️ La contraseña se guarda cifrada con un hash y, si eliges recordarlas, cifrada además con una clave de este dispositivo. Si activas la nube (Supabase), tu correo y tu progreso se guardan también en tu propia base de datos de Supabase y puedes borrarlos desde Perfil › Ajustes. No hay verificación de correo ni recuperación de contraseña.</div>${note}</main>`}
 const POR_ETAPA=26,ETAPAS=['Despegue','Fundamentos','Práctica','Constancia','Avance','Reto','Nivel fuerte','Maestría','Élite','Cima','Dominio'],NETAPAS=ETAPAS.length;
 const leccDe=a=>Math.ceil(((window.RS10K&&RS10K.cuota&&RS10K.cuota[a])||1429)/5);
 const preExam=()=>S.exam==='Saber 11'?'':S.exam+'|';
@@ -345,7 +345,7 @@ function banner(u){let h='';vidas(u);if(u.v<=0)h+=`<div class="card">💔 <b>Te 
  if(ST(u).diag&&!ST(u).dg){const c=sc(ST(u).diag),w=AR.slice().sort((a,b)=>c[a]-c[b])[0],x=ST(u).diag[w];h+=`<div class="card">🧭 <b>Tu siguiente paso (sugerido)</b><p>Tu área con más oportunidad es ${esc(w)} (${c[w]}/100). Te llevo a la etapa sugerida de ese área en el camino. Puedes elegir otra ruta.</p><button class="g" data-a="sug" data-v="${esc(w+'|'+rec(x.ok/x.tot))}">Ir allí</button></div>`}return h}
 const camino=u=>camino0(u)+banner(u)+plan(u)+ds(u);
 const pctabs=()=>{const t=(S.ptab||'prog');return `<div class="row rs41pc" style="margin-bottom:6px">${[['perso','Personalización'],['prog','Progreso'],['ajus','Ajustes']].map(x=>`<button class="chip${t===x[0]?' on':''}" data-a="ptab" data-v="${x[0]}" aria-pressed="${t===x[0]}">${x[1]}</button>`).join('')}</div>`};
-const perfil=u=>{if(!S.ptab)S.ptab='prog';const seg={perso:acc(),prog:perfil0(u)+dominioCard(u)+metaCard(u)+evo(u)+ins(u)+histCard(u)+marcCard(u),ajus:fichaCard()+vozCard()+pilotoCard(u)+panelCard(u)+copiaCard()+`<div class="card"><b>Privacidad y términos</b><p class="mu">Cómo tratamos tus datos, tus derechos y los límites de la app.</p><button class="g" data-a="pol">Ver privacidad y términos</button></div>`+bancoCard()+`<div class="card"><b>Tiempo por pregunta</b><p class="mu">Cada pregunta de las lecciones y evaluaciones tiene 45 s; si se agota, cuenta como fallada y pierdes una vida. En el Repaso y en Cuentos no hay límite. Si necesitas más tiempo por accesibilidad, puedes duplicarlo.</p><button class="${u.reto?'':'g'}" data-a="reto">${u.reto?'Volver a 45 s':'Ampliar a 90 s'}</button><p class="mu">📓 Diario de lectura: ${u.diario.length} entrada(s), solo visibles para ti.</p></div>`}[S.ptab]||'';return pctabs()+seg};
+const perfil=u=>{if(!S.ptab)S.ptab='prog';const seg={perso:acc(),prog:perfil0(u)+dominioCard(u)+metaCard(u)+evo(u)+ins(u)+histCard(u)+marcCard(u),ajus:fichaCard()+vozCard()+pilotoCard(u)+panelCard(u)+copiaCard()+`<div class="card"><b>Privacidad y términos</b><p class="mu">Cómo tratamos tus datos, tus derechos y los límites de la app.</p><div class="row"><button class="g" data-a="pol">Ver privacidad y términos</button><button class="g" data-a="rs61nube">Borrar mis datos de la nube</button></div></div>`+bancoCard()+`<div class="card"><b>Tiempo por pregunta</b><p class="mu">Cada pregunta de las lecciones y evaluaciones tiene 45 s; si se agota, cuenta como fallada y pierdes una vida. En el Repaso y en Cuentos no hay límite. Si necesitas más tiempo por accesibilidad, puedes duplicarlo.</p><button class="${u.reto?'':'g'}" data-a="reto">${u.reto?'Volver a 45 s':'Ampliar a 90 s'}</button><p class="mu">📓 Diario de lectura: ${u.diario.length} entrada(s), solo visibles para ti.</p></div>`}[S.ptab]||'';return pctabs()+seg};
 A.ptab=v=>{S.ptab=v;S.L=null;S.R=null;stopTTS();render()};
 function cuentos(u){const cf=u.cuf||{};const L=(window.RS54&&RS54.DATOS&&RS54.DATOS.length)?RS54.DATOS:[];const sup=L.map((_,i)=>Math.min((cf[i]|0),4));const tot=sup.reduce((a,b)=>a+b,0);const mx=Math.max(1,L.length*4);return`<div class="card"><b>📖 Cuentos · Lectura crítica</b><p class="mu">${L.length} cuentos con 4 etapas alineadas con el material oficial de Lectura Crítica del Icfes: cada etapa entrena una competencia (información explícita, palabras en contexto, inferencias y reflexión) y reduce las ayudas hasta leer sin asistencia. Están escritos en inglés y solo aparecen en el área de Lectura Crítica: después de cada 5 lecciones aparece el siguiente cuento.</p><div class="mu">Madurez lectora: ${Math.round(tot/mx*100)} % (sube al superar etapas con buena comprensión)</div><div class="bar"><i style="width:${Math.min(100,Math.round(tot/mx*100))}%"></i></div>${L.map((o,i)=>{const e=sup[i],nv=Math.min(e,3);return`<div class="rs54st"><div class="rs54inf"><b>${esc(o.t)}</b><span class="mu">Cuento ${i+1} de ${L.length} · etapa ${Math.min(e+1,4)} de 4 · ${ET[nv].n}${o&&o.q&&o.q.length?'':' (en preparación)'}</span></div><div class="bar"><i style="width:${Math.round(e/4*100)}%"></i></div><div class="row">${ET.map((x,j)=>`<button class="opt" data-a="ro" data-v="${j}|${i}" ${j>e?'disabled':''}>${j>e?'🔒':j<e?'✓':'▶'} Etapa ${j+1} · ${x.n}</button>`).join('')}</div></div>`}).join('')}${L.length?'':'<p class="mu">Cargando los cuentos…</p>'}</div>`}
 function reader(u){const R=S.R,a=ET[R.e],c=(window.RS54&&RS54.DATOS&&RS54.DATOS[R.c|0])||CU,en=(c.en&&c.en.length)?c.en:c.s;return`<div class="top"><button class="g" data-a="home" aria-label="Salir">✕</button><b>Etapa ${R.e+1} · ${a.n}</b></div><div class="card"><h3>${esc(c.t)}</h3><p class="mu">Cuento en inglés: práctica de lectura crítica en inglés.</p><p id="st">${en.map((x,i)=>`<span class="${R.t.res&&R.i===i?'hl':''}">${esc(x)}</span>`).join(' ')}</p><div class="row"><label><input type="checkbox" data-a="tg" data-v="nar" ${R.t.nar?'checked':''}> Narración</label><label><input type="checkbox" data-a="tg" data-v="res" ${R.t.res?'checked':''}> Resaltado</label></div>${R.t.nar?'<div class="row"><button class="g" data-a="sp">▶ Escuchar</button><select id="vel"><option value="1">Velocidad normal</option><option value=".8">Pausada</option><option value="1.2">Rápida</option></select></div>':''}<p class="mu">Esta etapa entrena: <b>${esc(a.tema)}</b> · competencia oficial de Lectura Crítica. ${a.pis===1?'Tendrás pistas durante las preguntas.':a.pis===2?'Las pistas aparecen al terminar cada pregunta.':'Sin pistas en esta etapa.'}</p><button data-a="rq">Ir a las preguntas</button></div>`}
@@ -541,7 +541,7 @@ function impCuenta(d){if(!d||d.reto_saber!=='cuenta'||!d.cuenta)return'El archiv
  ['xp','streak','last','liga','wk','wxp','ok','tot','v','vt','vr'].forEach(k=>{if(!Number.isFinite(n[k]))n[k]=0});n.v=Math.max(0,Math.min(5,n.v));
  ['done','x','bd','fc'].forEach(k=>{if(!n[k]||typeof n[k]!=='object')n[k]={}});if(!n.cu||typeof n.cu!=='object')n.cu={e:0};if(!Array.isArray(n.hist))n.hist=[];if(!Array.isArray(n.diario))n.diario=[];
  DB.users[em]=n;DB.cur=em;S.view='app';S.tab='perfil';save();return'Cuenta cargada: '+n.name+'.'}
-function polView(){document.getElementById('app').innerHTML=`<main><button class="g" data-a="polx">← Volver</button><h1>Privacidad y términos</h1><div class="card"><p class="mu">Borrador en lenguaje claro. Debe ser revisado por una persona con conocimiento legal antes de abrir el juego a usuarios reales. Responsable del tratamiento y contacto: por definir por el equipo.</p><h3>Qué datos guarda la app</h3><p>Tu nombre de usuario, correo, grado, contraseña (guardada cifrada con un hash), puntajes, respuestas falladas, vidas y metas. Todo se guarda solo en este navegador y este dispositivo; no se envía a ningún servidor.</p><h3>Para qué se usan</h3><p>Para mostrarte tu progreso, repasar tus errores y recomendarte qué estudiar. No se usan para publicidad ni se venden.</p><h3>Datos anónimos del piloto</h3><p>Si participas en un piloto, el equipo puede exportar estadísticas por pregunta y reportes sin nombre ni correo, para mejorar las preguntas.</p><h3>Menores de 18 años</h3><p>Necesitas la autorización de tu acudiente. Pedimos solo los datos necesarios: no pedimos documento de identidad, dirección ni fotos.</p><h3>Tus derechos</h3><p>Puedes conocer, corregir y borrar tus datos. Desde Perfil puedes descargar tu copia o eliminar tu cuenta, y se borra todo lo guardado de ella en este dispositivo.</p><h3>Límites de la app</h3><p>No hay verificación de correo ni recuperación de contraseña. Si borras los datos del navegador, pierdes tu progreso, salvo que hayas descargado tu copia. Las preguntas son de práctica, originales y sin revisión completa; no son oficiales ni están afiliadas al ICFES.</p></div></main>`}
+function polView(){document.getElementById('app').innerHTML=`<main><button class="g" data-a="polx">← Volver</button><h1>Privacidad y términos</h1><div class="card"><p class="mu">Borrador en lenguaje claro. Debe ser revisado por una persona con conocimiento legal antes de abrir el juego a usuarios reales. Responsable del tratamiento y contacto: por definir por el equipo.</p><h3>Qué datos guarda la app</h3><p>Tu nombre de usuario, correo, grado, contraseña (guardada cifrada con un hash y nunca en texto plano), puntajes, respuestas falladas, vidas y metas. Se guardan en este navegador y dispositivo. Si activas la nube, tu correo y tu progreso se guardan además en tu propia base de datos de Supabase, y puedes borrarlos desde Perfil › Ajustes («Borrar mis datos de la nube»). Las contraseñas recordadas se cifran con una clave que solo existe en tu dispositivo.</p><h3>Para qué se usan</h3><p>Para mostrarte tu progreso, repasar tus errores y recomendarte qué estudiar. No se usan para publicidad ni se venden.</p><h3>Datos anónimos del piloto</h3><p>Si participas en un piloto, el equipo puede exportar estadísticas por pregunta y reportes sin nombre ni correo, para mejorar las preguntas.</p><h3>Menores de 18 años</h3><p>Necesitas la autorización de tu acudiente. Pedimos solo los datos necesarios: no pedimos documento de identidad, dirección ni fotos.</p><h3>Tus derechos</h3><p>Puedes conocer, corregir y borrar tus datos. Desde Perfil puedes descargar tu copia o eliminar tu cuenta, y se borra todo lo guardado de ella en este dispositivo.</p><h3>Límites de la app</h3><p>No hay verificación de correo ni recuperación de contraseña. Si borras los datos del navegador, pierdes tu progreso, salvo que hayas descargado tu copia. Las preguntas son de práctica, originales y sin revisión completa; no son oficiales ni están afiliadas al ICFES.</p></div></main>`}
 function render(){const u=U();if(S.pol){polView();return}if(S.view==='app'&&u){if(!u.onb&&u.tot>0){u.onb=1;save()}if(!u.onb){onbView();return}}render0()}
 function ap(){const p=DB.pref||{};document.documentElement.setAttribute('data-th',p.th||'');if(p.fondo)document.documentElement.setAttribute('data-fondo',String(p.fondo).slice(0,16));document.body.style.fontSize=[16,18,21][p.fs||0]+'px';document.body.classList.toggle('lf',!!p.lf)}
 function acc(){const p=DB.pref||{};return`<div class="card"><b>Personalización</b><div class="row" style="margin:8px 0"><button class="g" data-a="fs" data-v="-1" aria-label="Disminuir tamaño de letra">A−</button><button class="g" data-a="fs" data-v="1" aria-label="Aumentar tamaño de letra">A+</button></div><div class="row">${[['','Automático'],['light','Claro'],['dark','Oscuro']].map(t=>`<button class="chip ${(p.th||'')===t[0]?'on':''}" data-a="th" data-v="${t[0]}">${t[1]}</button>`).join('')}</div><div class="row" style="margin-top:8px"><button class="chip ${p.lf?'on':''}" data-a="lf">${p.lf?'✓ ':''}Lectura fácil (más espacio)</button></div><p class="mu">Se guarda en este dispositivo. Puedes navegar con la tecla Tab. Los aciertos y los errores se marcan también con ✔ y ✖, no solo con color.</p></div>`}
@@ -1264,15 +1264,47 @@ try{window.RS22={generar: codigo, decodificar:decodifica, aplicar:(t,sc)=>aplica
 <div data-v22-wrap-fin aria-hidden="true"></div>
 <DIVV23><div data-v23-wrap aria-hidden="true"></div>
 <script>
+/* ---- v61: seguridad de datos ----
+   1) La contraseña recordada (v23) se guarda CIFRADA con una clave AES-GCM no
+      exportable que vive en IndexedDB de este dispositivo; ya no viaja en texto
+      plano ni en localStorage ni a la nube (subir() la excluye del blob).
+   2) Botón «Borrar mis datos de la nube» en Ajustes (borra progreso + perfil).
+   Si IndexedDB o WebCrypto no están disponibles, la contraseña simplemente no
+   se recuerda; la app funciona normal pidiéndola. */
+(function(){
+'use strict';
+let claveCache=null,pwCache=null;
+const b64=u=>{let s='';u.forEach(x=>s+=String.fromCharCode(x));return btoa(s)};
+const ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function idb(){return new Promise((res,rej)=>{try{const rq=indexedDB.open('retosaber',1);rq.onupgradeneeded=()=>{try{rq.result.createObjectStore('claves')}catch(e){}};rq.onsuccess=()=>res(rq.result);rq.onerror=()=>rej(rq.error||new Error('idb'));rq.onblocked=()=>rej(new Error('idb'))}catch(e){rej(e)}})}
+async function clave(){if(claveCache)return claveCache;const db=await idb();
+ const leido=await new Promise((res,rej)=>{const tx=db.transaction('claves','readonly');const rq=tx.objectStore('claves').get('pw');rq.onsuccess=()=>res(rq.result);rq.onerror=()=>rej(rq.error)});
+ if(leido){claveCache=leido;return claveCache}
+ const k=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+ await new Promise((res,rej)=>{const tx=db.transaction('claves','readwrite');tx.objectStore('claves').put(k,'pw');tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});
+ claveCache=k;return k}
+async function cifrar(pw){try{if(!window.crypto||!crypto.subtle||!window.indexedDB)return null;const k=await clave();const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(String(pw))));return'v1.'+b64(iv)+'.'+b64(ct)}catch(e){return null}}
+async function desbloquear(){try{if(pwCache)return pwCache;if(typeof DB==='undefined'||!DB||!DB.rec||!DB.rec.ep)return null;const p=String(DB.rec.ep).split('.');if(p.length!==3||p[0]!=='v1')return null;const k=await clave();const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(p[1])},k,ub64(p[2]));pwCache=new TextDecoder().decode(pt);return pwCache}catch(e){return null}}
+(async()=>{try{if(typeof DB!=='undefined'&&DB&&DB.rec&&typeof DB.rec.pw==='string'&&DB.rec.pw){const ep=await cifrar(DB.rec.pw);if(ep)DB.rec.ep=ep;delete DB.rec.pw;pwCache=null;try{if(typeof save==='function')save()}catch(e){}}}catch(e){}})();
+try{Object.assign(A,{rs61nube:async()=>{try{const c=(window.RS27&&RS27.cliente)?RS27.cliente():null;const se=(window.RS27&&RS27.sesion)?RS27.sesion():null;if(!c||!se||!se.user){alert('No hay sesión de nube activa en este dispositivo.');return}
+ if(!confirm('¿Borrar tus datos de la nube (progreso y perfil)? El progreso local de este dispositivo se conserva.'))return;
+ await c.from('progreso').delete().eq('user_id',se.user.id);await c.from('perfiles').delete().eq('id',se.user.id);
+ try{window.RS27.salir&&RS27.salir()}catch(e){}
+ alert('Datos borrados de la nube. La cuenta de acceso (correo) se elimina desde Supabase Authentication por un administrador.')}catch(e){alert('No se pudo borrar ahora. Intenta de nuevo.')}}})}catch(e){}
+window.RS61={cifrar:cifrar,desbloquear:desbloquear};
+})();
+</script>
+<script>
 /* ---- v23: recordar contraseña en el dispositivo + sesión en otro dispositivo ----
-   1) Al crear cuenta o entrar, guarda la contraseña solo en ESTE dispositivo (DB.rec).
-      Nunca viaja: ni en el código de traspaso (v22), ni en la copia por archivo, ni en el puente.
+   1) Al crear cuenta o entrar, guarda la contraseña cifrada en ESTE dispositivo (DB.rec,
+      con la clave AES-GCM no exportable de v61 que vive en IndexedDB).
+      Nunca viaja: ni en el código de traspaso (v22), ni en la copia por archivo, ni en el puente, ni a la nube.
    2) En la pantalla de entrar muestra «Entrar como <nombre>» para no volver a escribirla.
    3) Tras aplicar un código de traspaso en otro dispositivo, la cuenta llega con su
       hash y sal: el mismo correo + la misma contraseña entran en ese dispositivo. */
 (function(){
 'use strict';
-const guardar=(em,pw)=>{try{if(em&&pw&&pw.length>=6)DB.rec={em:String(em).trim().toLowerCase(),pw:String(pw)};save()}catch(e){}};
+const guardar=async(em,pw)=>{try{if(em&&pw&&pw.length>=6){const ep=(window.RS61&&RS61.cifrar)?await RS61.cifrar(String(pw)):null;if(!ep)return;DB.rec={em:String(em).trim().toLowerCase(),ep:ep};save()}}catch(e){}};
 const olvidar=()=>{try{delete DB.rec;save()}catch(e){}};
 const pwActual=()=>{const el=document.getElementById('pw');return el?(el.value||''):''};
 /* 1 · guardar al crear cuenta */
@@ -1285,7 +1317,7 @@ try{const IN0=A.in;A.in=async function(){const em0=(document.getElementById('em'
 /* 3 · acciones del usuario */
 try{Object.assign(A,{
  'rcl':async()=>{const r=DB.rec;if(!r)return;const em=document.getElementById('em'),pw=document.getElementById('pw');S.at='in';
-  if(em)em.value=r.em;if(pw)pw.value=r.pw;await A.in()},
+  const cl=(window.RS61&&RS61.desbloquear)?await RS61.desbloquear():null;if(em)em.value=r.em;if(!cl)return;if(pw)pw.value=cl;await A.in()},
  'rol':()=>{olvidar();S.err='';render()},
  'rco':()=>{S.v23o=S.v23o?0:1;render()},
  'rap':()=>{const el=document.getElementById('v23t');const t=el?el.value:'';if(!t)return;
@@ -1475,8 +1507,9 @@ function fusionar(rem){
 function subir(){
   if(!sb||!uid)return;
   var db=leerLocal();if(!db)return;
+  var copia=Object.assign({},db);try{delete copia.rec}catch(e){}
   var nomb=(db.users&&db.cur&&db.users[db.cur]&&db.users[db.cur].name)||null;
-  sb.from('progreso').upsert({user_id:uid,datos:db,updated_at:new Date().toISOString()})
+  sb.from('progreso').upsert({user_id:uid,datos:copia,updated_at:new Date().toISOString()})
     .then(function(){pendiente=false})
     .catch(function(e){console.warn('[v27] no se pudo guardar en la nube:',(e&&e.message)||e)});
   var usu=db.users&&db.cur?db.users[db.cur]:null;
@@ -1532,10 +1565,11 @@ function autoSesion(){
     if(!sb||uid||arrancado||intentosAuto>2)return;
     intentosAuto++;
     var rec=(typeof DB!=='undefined'&&DB.rec)?DB.rec:null;
-    if(!rec||!rec.em||!rec.pw)return;
-    cloudAuth('in',rec.em,rec.pw).then(function(r){
+    if(!rec||!rec.em)return;
+    var promesa=(window.RS61&&RS61.desbloquear)?RS61.desbloquear():Promise.resolve(null);
+    promesa.then(function(cl){if(!cl)return;cloudAuth('in',rec.em,cl).then(function(r){
       if(r&&r.data&&r.data.session){uid=r.data.session.user.id;pendiente=true;iniciarSincronizacion();}
-    });
+    })}).catch(function(){});
   }catch(e){}
 }
 
@@ -1659,9 +1693,9 @@ function arrancar(){
 
 if(cfg.url&&cfg.clave){
   var s=document.createElement('script');
-  s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
+  s.src='/vendor/supabase.js';
   s.onload=arrancar;
-  s.onerror=function(){/* sin red: el juego sigue funcionando local */};
+  s.onerror=function(){var c=document.createElement('script');c.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js';c.onload=arrancar;c.onerror=function(){};document.head.appendChild(c)};
   document.head.appendChild(s);
 }
 })();
@@ -1937,7 +1971,7 @@ try{
         if(act===null||u.ph!==act){alert('La contraseña actual no es correcta.');return}
         u.salt=Math.random().toString(36).slice(2);
         u.ph=await phNueva(b,u.salt);u.phv=u.ph.slice(0,3)==='p2.'?2:0;
-        if(DB.rec&&DB.rec.em===DB.cur)DB.rec.pw=b;
+        if(DB.rec&&DB.rec.em===DB.cur){const ep=(window.RS61&&RS61.cifrar)?await RS61.cifrar(b):null;if(ep)DB.rec.ep=ep;else{try{delete DB.rec.ep}catch(e){}}}
         save();
         var nube=(window.RS27&&window.RS27.estado)?window.RS27.estado():null;
         var msg='Contraseña actualizada en este dispositivo.';
