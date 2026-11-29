@@ -67,6 +67,12 @@ check('v76: simulacro oficial por bloques (cronometro por prueba, guardado y rea
   html.includes('qConOrden') && html.includes("A.sx=function()") &&
   html.includes('data-a="simb"') && html.includes('data-a="simbx"'));
 
+check('v77: mapa de retos estilo circuito y camino tipo seccion con banner verde y EMPEZAR',
+  html.includes('rs77mapa') && html.includes('rs77hub') && html.includes('rs77red') &&
+  html.includes('Mapa de retos') && html.includes('rs77ban') && html.includes('rs77emp') &&
+  html.includes('rs77lg') && html.includes('data-rs77lg') &&
+  !html.includes('rs55area') && !html.includes('rs67hd') && !html.includes('rs67ht'));
+
 const schema = fs.readFileSync(path.join(RAIZ, 'supabase/schema.sql'), 'utf8');
 check('schema.sql: cupo, RLS, derecho al olvido, tareas, auditoria, guardian de puntos y push',
   schema.includes('rs_cupo_usuarios') && schema.includes('progreso_delete_propio') &&

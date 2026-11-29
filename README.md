@@ -860,3 +860,12 @@ Hasta ahora el push exist\u00eda pero nadie lo disparaba. La v71 lo pone a funci
 - Abandonar un bloque en curso o empezar de nuevo son acciones explicitas del usuario.
 - Los datos del simulacro viven solo en el dispositivo (localStorage, como el resto del progreso local); no se envian a la nube.
 - Verificacion: v63-bloques (ampliada con check de v76), v21-unicidad, contraste AA, build y E2E Playwright 2/2.
+## v77 - Mapa de retos estilo circuito y camino tipo seccion
+
+- Rediseño de la pantalla de areas (Camino sin area elegida): nuevo "Mapa de retos" estilo cerebro/circuito. Un nodo central (icono de diana) conectado con lineas luminosas a 5 nodos circulares con iconos SVG propios (Lectura Critica: libro, Matematicas: calculadora, Sociales y Ciudadanas: personas, Ciencias Naturales: matraz, Ingles: texto ABC), cada uno con su porcentaje completado y etapa actual. Para otros examenes se usa una rejilla generica de hasta 8 areas.
+- El selector de areas por chips se conserva encima del mapa; los nodos del mapa y los chips usan la misma accion y muestran el mismo dato, sin cambios de logica ni de datos.
+- Rediseño del camino de lecciones (dentro de un area): encabezado nuevo tipo seccion con banner verde (degradado, boton de volver, texto "ETAPA N - SECCION M", titulo de la etapa y descripcion), conservando intacto el anillo de progreso SVG que ya existia.
+- El nodo actual muestra una etiqueta verde "EMPEZAR" encima del punto, al estilo de la referencia de diseño; el punto actual resalta con un anillo verde suave.
+- Limpieza de CSS huerfano: se retiraron las reglas de clases que ya no se usan (rs55area, rs67hd, rs67ht) del bloque de temas y del CSS del encabezado.
+- Sin cambios de logica de progreso, XP, ligas ni datos; el flujo del E2E (entrar a area, completar leccion 1, anillo con porcentaje, un solo nodo habilitado) se conserva.
+- Verificacion: v63-bloques (ampliada con check de v77), v21-unicidad, contraste AA, build y E2E Playwright 2/2.

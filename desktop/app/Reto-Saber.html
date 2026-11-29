@@ -164,13 +164,10 @@ main .card .row>button:not(.chip):not(.opt):not(.dot):not(.g):not([disabled]):ac
 .node.rs67h::after{content:'';position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(45deg);width:11px;height:11px;background:var(--ac);z-index:3}
 @keyframes rs67fl{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){.node.rs67h::before{animation:none}}
-.rs67hd{display:flex;align-items:center;gap:12px;margin-bottom:6px}
 .rs67rg{width:64px;height:64px;flex:0 0 auto}
 .rs67rgb{fill:none;stroke:var(--br);stroke-width:7}
 .rs67rgf{fill:none;stroke:var(--ac);stroke-width:7;stroke-linecap:round;transform:rotate(-90deg);transform-origin:center}
 .rs67rg text{fill:var(--tx);font-size:15px;font-weight:800}
-.rs67ht{display:flex;flex-direction:column;gap:2px;min-width:0}
-.rs67ht b{font-size:19px;letter-spacing:-.01em}
 .rs67f .chip{font-weight:700;padding:8px 16px}
 .rs64et{border-radius:18px;padding:14px 16px;box-shadow:0 3px 0 var(--br)}
 .rs64num{border-radius:50%;width:48px;height:48px;font-size:19px}
@@ -181,7 +178,6 @@ main .card .row>button:not(.chip):not(.opt):not(.dot):not(.g):not([disabled]):ac
   .dot{width:84px;height:84px;font-size:28px}
   .cnx{max-width:300px;height:60px}
   .rs67rg{width:76px;height:76px}
-  .rs67ht b{font-size:22px}
   .rs64et{padding:16px 18px}
   .rs64tt b{font-size:16px}
 }
@@ -208,6 +204,28 @@ main .card .row>button:not(.chip):not(.opt):not(.dot):not(.g):not([disabled]):ac
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 .card{box-shadow:0 1px 2px rgba(15,18,35,.06)}
 nav{box-shadow:0 -4px 16px rgba(15,18,35,.06)}
+
+/* v77: mapa de retos estilo circuito y camino tipo seccion */
+.rs77mapa{position:relative;height:400px;margin:4px 0 2px}
+.rs77mapa>svg.rs77red{position:absolute;inset:0;width:100%;height:100%}
+.rs77red line{stroke:rgba(96,165,250,.30);stroke-width:2.5}
+.rs77red{filter:drop-shadow(0 0 6px rgba(96,165,250,.45))}
+.rs77hub{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--cd);border:3px solid var(--ac);box-shadow:0 0 22px rgba(96,165,250,.55);pointer-events:none}
+.rs77hub svg{width:30px;height:30px;color:var(--ac)}
+.rs77n{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;width:124px}
+.rs77n button{width:72px;height:72px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;background:var(--cd);border:3px solid var(--ac);box-shadow:0 5px 0 rgba(0,0,0,.22),0 0 16px rgba(96,165,250,.35)}
+.rs77n button svg{width:32px;height:32px;color:var(--ac)}
+.rs77n b{font-size:12.5px;text-align:center;line-height:1.25}
+.rs77n small{color:var(--mu);font-size:11px}
+.rs77ban{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#15803d,#22c55e);color:#fff;border-radius:18px;padding:12px 14px;margin:12px 0 4px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.rs77bk{background:rgba(255,255,255,.18);border:0;color:#fff;min-width:44px;min-height:44px;padding:0;border-radius:12px}
+.rs77bt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.rs77et{font-size:11px;font-weight:800;letter-spacing:1.2px;opacity:.95}
+.rs77bt b{font-size:17px}
+.rs77mu{color:rgba(255,255,255,.88);font-size:13.5px}
+.rs77emp{background:#22c55e;color:#fff;font-size:11.5px;font-weight:800;letter-spacing:1.2px;border-radius:999px;padding:4px 14px;box-shadow:0 3px 0 #15803d;margin-top:2px}
+.dot.hoy{box-shadow:0 5px 0 rgba(0,0,0,.18),0 0 0 5px rgba(34,197,94,.32)}
+.rs77lg .row{margin-top:10px}
 </style>
 </head><body><div class="app" id="app"></div><div id="live" class="sr" aria-live="polite"></div><noscript>Activa JavaScript para usar la app.</noscript>
 <script src="banco-rs68.js"></script><script>
@@ -319,11 +337,23 @@ function camino0(u){const ex=CAT.examenes.map(e=>`<button class="chip ${e.id===S
  const areas=CAT.areas.filter(a=>a.examen===S.exam);
  const as=areas.map(a=>{const tt=leccDe(a.id),h=leccHechas(u,a.id);return`<button class="chip ${a.id===S.area?'on':''}" data-a="area" data-v="${esc(a.id)}">${a.id}${h?` · ${Math.round(h/tt*100)}%`:''}</button>`}).join('');
  const dg=ST(u).diag?'':`<div class="card">📋 <b>Examen de conocimientos básicos</b><p>5 bloques, uno por área (45 s por pregunta); puedes pausar entre bloques. Estima tu nivel por área y sugiere por dónde empezar. Si no sabes una respuesta, marca «No lo sé». No gasta vidas.</p><button data-a="diag">Empezar el examen</button></div>`;
- let b;
+ let b,lg77='';
  if(!S.area){
-  b=`<b>Tu camino · ${esc(S.exam)}</b><p class="mu">Cada área es un solo camino por etapas: todas las preguntas del área aparecen a lo largo de las lecciones, sin módulos de dificultad. El camino se alarga lo necesario para usarlas todas.</p>`+
-   areas.map(a=>{const tt=leccDe(a.id),h=leccHechas(u,a.id),e=etapaDe(u,a.id);
-    return`<button class="opt rs55area" data-a="area" data-v="${esc(a.id)}"><b>${esc(a.id)}</b><span class="mu">Etapa ${e+1} de ${NETAPAS} · ${ETAPAS[e]} · ${h} de ${tt} lecciones</span><div class="bar"><i style="width:${Math.min(100,Math.round(h/tt*100))}%"></i></div></button>`}).join('');
+  const P77={'Lectura Crítica':[50,84],'Matemáticas':[16,40],'Sociales y Ciudadanas':[50,44],'Ciencias Naturales':[84,40],'Inglés':[50,8]};
+  const POS77=[[50,8],[16,40],[84,40],[28,74],[72,74],[50,44],[10,60],[90,60]];
+  const IC77={
+   'hub':'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
+   'Lectura Crítica':'<path d="M12 5c-2-1.4-4.8-2-8-2v15c3.2 0 6 .6 8 2 2-1.4 4.8-2 8-2V3c-3.2 0-6 .6-8 2"/><path d="M12 5v15"/>',
+   'Matemáticas':'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h.01M12 11h.01M15 11h.01M9 14h.01M12 14h.01M15 14h.01M9 17h6"/>',
+   'Sociales y Ciudadanas':'<circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><circle cx="16.5" cy="9" r="2.4"/><path d="M15.5 14.6a5 5 0 0 1 5 5.4"/>',
+   'Ciencias Naturales':'<path d="M10 2v6l-5.4 9.8A2 2 0 0 0 6.4 21h11.2a2 2 0 0 0 1.8-3.2L14 8V2"/><path d="M8.5 2h7M7.2 15h9.6"/>',
+   'Inglés':'<text x="12" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" stroke="none" font-family="inherit">ABC</text>'};
+  const ico77=id=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC77[id]||IC77.hub}</svg>`;
+  const ns77=areas.map((a,i)=>{const tt=leccDe(a.id),h=leccHechas(u,a.id),e=etapaDe(u,a.id),p=P77[a.id]||POS77[i%POS77.length];
+   return{x:p[0],y:p[1],h:`<div class="rs77n" style="left:${p[0]}%;top:${p[1]}%"><button data-a="area" data-v="${esc(a.id)}" aria-label="${esc(a.id)}: etapa ${e+1} de ${NETAPAS}, ${h} de ${tt} lecciones">${ico77(a.id)}</button><b>${esc(a.id)}</b><small>${Math.min(100,Math.round(h/tt*100))}% · etapa ${e+1}</small></div>`}});
+  const ln77=ns77.map(n=>`<line x1="50" y1="44" x2="${n.x}" y2="${n.y}"/>`).join('');
+  b=`<b>Mapa de retos · ${esc(S.exam)}</b><p class="mu">Elige un punto del mapa: cada área es un camino por etapas que usa todas las preguntas del área.</p>`+
+   `<div class="rs77mapa"><svg class="rs77red" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${ln77}</svg><div class="rs77hub" aria-hidden="true">${ico77('hub')}</div>${ns77.map(n=>n.h).join('')}</div>`;
  }
  else{
   const tt=leccDe(S.area),h=leccHechas(u,S.area),ea=etapaDe(u,S.area);
@@ -337,7 +367,7 @@ function camino0(u){const ex=CAT.examenes.map(e=>`<button class="chip ${e.id===S
   const xDe=base=>Math.round(Math.sin(base*.9)*64);
   const items=[];
   const nodo=(gi,base)=>{const k=K(gi),lk=gi>0&&!u.done[K(gi-1)],st=u.done[k]||0,hoy=gi===pend;
-   items.push({x:xDe(base),lk:lk,h:`<div class="node${hoy?' rs67h':''}" style="--x:${xDe(base)}px"><button class="dot ${lk?'lk':''}${hoy?' hoy':''}" ${lk?'disabled':''} data-a="les" data-v="${esc(S.area+'|'+e+'|'+gi)}" aria-label="Lección ${gi+1}${lk?' (bloqueada: supera la anterior)':hoy?' (tu siguiente lección)':''}">${lk?'🔒':st?'✓':gi+1}</button><span>${'★'.repeat(st)}${'☆'.repeat(3-st)}</span></div>`});
+   items.push({x:xDe(base),lk:lk,h:`<div class="node${hoy?' rs67h':''}" style="--x:${xDe(base)}px"><button class="dot ${lk?'lk':''}${hoy?' hoy':''}" ${lk?'disabled':''} data-a="les" data-v="${esc(S.area+'|'+e+'|'+gi)}" aria-label="Lección ${gi+1}${lk?' (bloqueada: supera la anterior)':hoy?' (tu siguiente lección)':''}">${lk?'🔒':st?'✓':gi+1}</button>${hoy?'<span class="rs77emp">EMPEZAR</span>':''}<span>${'★'.repeat(st)}${'☆'.repeat(3-st)}</span></div>`});
    if(S.area==='Lectura Crítica'&&(gi+1)%5===0){const ci=(Math.floor((gi+1)/5)-1)%NC,cf=(u.cuf&&(u.cuf[ci]|0))||0,ce=Math.min(cf,3);
     items.push({x:xDe(base+.5),lk:false,h:`<div class="node" style="--x:${xDe(base+.5)}px"><button class="dot cun ${cf>=4?'ok':''}" data-a="ro" data-v="${ce}|${ci}" aria-label="Cuento ${ci+1} de ${NC}: lectura critica, etapa ${ce+1} de 4${cf>=4?' (completo)':''}">${cf>=4?'✅':'📖'}</button><span>Cuento ${ci+1}</span></div>`})}};
   const secs=[];
@@ -358,13 +388,15 @@ function camino0(u){const ex=CAT.examenes.map(e=>`<button class="chip ${e.id===S
     (j===e?(()=>{items.length=0;for(let gi=des;gi<has;gi++)nodo(gi,gi);return`<div class="path">${items.map((it,q)=>(q?cnx(items[q-1],it):'')+it.h).join('')}</div>`})():''));
   }
   const pct=Math.round(h/tt*100),AR_=2*Math.PI*26,of_=(AR_*(1-h/tt)).toFixed(1);
-  b=`<div class="rs67hd"><button class="g" data-a="back" aria-label="Volver a las áreas">←</button>`+
-   `<svg class="rs67rg" viewBox="0 0 64 64" role="img" aria-label="${pct} por ciento del área completado"><circle class="rs67rgb" cx="32" cy="32" r="26"/><circle class="rs67rgf" cx="32" cy="32" r="26" stroke-dasharray="${AR_.toFixed(1)}" stroke-dashoffset="${of_}"/><text x="32" y="37" text-anchor="middle">${pct}%</text></svg>`+
-   `<div class="rs67ht"><b>${esc(S.area)}</b><span class="mu">${h} de ${tt} lecciones superadas · Etapa ${e+1}: ${ETAPAS[e]}${S.area==='Lectura Crítica'?' · con cuentos en inglés':''}</span></div></div>`+
-   `<p class="mu" style="margin:2px 0 6px">Sigue la ruta serpenteante: cada nodo es una lección y el camino usa todas las preguntas del área, sin módulos de dificultad.</p>`+
+  const filas77=Object.values(DB.users).filter(x=>x.liga===u.liga&&x.wk===wk()).map(x=>x.wxp|0).sort((a,b)=>b-a);
+  const puesto77=filas77.indexOf(u.wxp|0)+1;
+  lg77=`<div class="card rs77lg" data-rs77lg><b>División ${LG[u.liga]}</b><span class="mu">Esta semana vas en el puesto ${puesto77} de ${filas77.length}. Los 3 primeros suben y los 3 últimos bajan al cerrar la semana.</span><div class="row"><button data-a="tab" data-v="liga">Ver ligas</button></div></div>`;
+  b=`<div class="rs77ban"><button class="rs77bk" data-a="back" aria-label="Volver a las áreas">←</button>`+
+   `<div class="rs77bt"><span class="rs77et">ETAPA ${e+1} · SECCIÓN 1</span><b>${esc(ETAPAS[e])}</b><span class="rs77mu">${esc(S.area)} · ${h} de ${tt} lecciones superadas${S.area==='Lectura Crítica'?' · con cuentos en inglés':''}</span></div>`+
+   `<svg class="rs67rg" viewBox="0 0 64 64" role="img" aria-label="${pct} por ciento del área completado"><circle class="rs67rgb" cx="32" cy="32" r="26"/><circle class="rs67rgf" cx="32" cy="32" r="26" stroke-dasharray="${AR_.toFixed(1)}" stroke-dashoffset="${of_}"/><text x="32" y="37" text-anchor="middle">${pct}%</text></svg></div>`+
    secs.join('');
  }
- return`${dg}<div class="row sc rs67f">${ex}</div><div class="row sc rs67f" style="margin-top:8px">${as}</div><div class="card" data-rs59="mapa">${b}</div>`}
+ return`${dg}<div class="row sc rs67f">${ex}</div><div class="row sc rs67f" style="margin-top:8px">${as}</div><div class="card" data-rs59="mapa">${b}</div>${lg77}`}
 
 function repaso0(u){const d=u.rev.filter(x=>x.due<=Date.now()).length;
  return`<div class="card"><b>Repaso</b><p>${u.rev.length?`Tienes <b>${u.rev.length}</b> pregunta(s) para repasar, <b>${d}</b> lista(s) hoy. Aquí no hay tiempo límite ni se gastan vidas, y te explico cada error.`:'No tienes errores por repasar. Las preguntas que falles aparecerán aquí.'}</p><button data-a="rev" ${u.rev.length?'':'disabled'}>${d||!u.rev.length?'Repasar ahora':'Adelantar repaso'}</button></div>`}
@@ -4552,8 +4584,6 @@ var FONDOS=[
  ['puntos','Puntos']
 ];
 var CSS=[
- '.rs55area{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;width:100%}',
- '.rs55area .bar{width:100%}',
  '.rs55ets{gap:6px}',
  '.node{position:relative;z-index:1}',
  '.node::after{content:"";position:absolute;top:38px;left:calc(100% + 3px);width:12px;border-top:3px dashed var(--br);pointer-events:none}',
