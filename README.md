@@ -612,12 +612,38 @@ Corrige los hallazgos del análisis de seguridad (H1, M1, M2, M3, M4, L1, L2) si
 - **Verificación de correo**: activar en el dashboard (Authentication › Providers › Email › «Confirm email») para que las cuentas sin verificar no consuman cupos.
 
 **Calidad blindada (CI):**
-- Nuevo workflow `.github/workflows/ci.yml`: en cada push/PR ejecuta el banco de 10.003 preguntas, la verificación de invariantes (`tests/v63-bloques.cjs`: 35 bloques compilables, copias sincronizadas, SW versionado, cabeceras, schema) y el contraste WCAG AA (`tools/contraste.cjs`), y el build.
+- Nuevo workflow `.github/workflows/ci.yml`: en cada push/PR ejecuta el banco de 10.003 preguntas, la verificación de invariantes (`tests/v63-bloques.cjs`: 33 bloques compilables, copias sincronizadas, SW versionado, cabeceras, schema) y el contraste WCAG AA (`tools/contraste.cjs`), y el build.
 
 **Accesibilidad — contraste WCAG AA verificado:**
 - `tools/contraste.cjs` mide los pares reales de la interfaz (texto principal/secundario sobre fondo, tarjeta y tarjeta secundaria de los 8 temas × 12 paletas). Correcciones aplicadas: texto secundario (`--mu`) oscurecido en los 7 temas claros (quedaba en 3.7–4.5) y **texto de botón adaptativo** (`--ac-tx`) en modo oscuro (los acentos claros `acD` con texto blanco quedaban en ~2).
 - Sobre `src/` (variante React): no está desplegada; se conserva como laboratorio de migración y el despliegue sigue siendo el HTML único de `public/`.
 
-**PWA:** caché subida a `rscp-v44`.
+**PWA:** caché subida a `rscp-v45`.
 
 **Verificación:** batería v63 (API completa, simulacro oficial 254 preguntas/5 áreas/270 min, descarga de datos sin credenciales, sala sin nube no arranca, cola offline, metadatos de registro, auditoría cableada, duelo en vivo sin fingir al rival, schema con tareas/auditoría/guardián) + seguridad v62 (8/8) + regresión (14/14) + v21 (10.003 preguntas) + v63-bloques + contraste AA + build. Todo en verde.
+
+## Archivo de versiones anteriores (convención permanente)
+
+Las versiones históricas, demos y prototipos del proyecto viven en el repositorio privado **`Tonystank2010/reto-saber-prototipos`** (carpetas: `historial/`, `demo-actual/`, `modulos/`, `escritorio/`, `pwa-temprana/`, `react-lab/`, `piloto/`, `marketing/`).
+
+**Convención obligatoria a partir de v63:** cada cambio al proyecto que introduzca una versión nueva debe archivar antes en ese repositorio la versión que queda reemplazada, en `versiones/vN-Reto-Saber.html`, en el mismo PR (o inmediatamente después). El `LEEME.md` del archivo documenta el procedimiento completo.
+
+
+## v64 — Camino tipo secciones, desafío en misiones y ajustes de uso
+
+**Camino rediseñado (estilo secciones por etapa):**
+- Cada etapa del área es ahora una **sección-banner interactiva** (como en la referencia tipo Duolingo): número de etapa, nombre, área, lecciones hechas y barra de avance.
+- **Zona de estado con color**: etapa terminada = banda verde con «¡COMPLETADO!» y botón «Repasar»; etapa actual = banda del color de acento con «EN CURSO», botón «Continuar» (te lleva a tu siguiente lección) y la **bandera 🏁 con el área que se está estudiando**; etapas futuras = atenuadas con «BLOQUEADA».
+- El banner completo es **clicable** (abre/cierra las lecciones de esa etapa) y también responde a Enter/Espacio con el teclado; se abre una etapa a la vez, con las lecciones y cuentos en el mapa de nodos de siempre.
+- Ya no hay fila de chips de etapas: la navegación es la propia pila de secciones.
+
+**Correcciones y ajustes pedidos:**
+- **Bug de colapso arreglado**: al plegar una sección del camino, el botón plegar/desplegar quedaba oculto por el propio CSS y era imposible volver a abrir sin refrescar. Ahora el botón sigue visible (y el encabezado indica el estado con ▸/▾).
+- **Desafío de la semana también en Misiones del día**: la ventana de 🎯 (botón de la barra superior) muestra ahora el bloque del desafío de la semana además de las misiones de hoy (sigue disponible en el Camino).
+- **Icono de Duelos cambiado**: ⚔️ parecía un botón de cerrar (dos espadas en X); ahora es 🥊 en el botón de Duelo, en Duelo en vivo y en las insignias.
+- **Plan nocturno eliminado** (módulos v44 y v48): no aportaba y ocupaba mucho espacio. El «Mi plan de hoy» (meta semanal y fecha del examen) se conserva. El juego queda con 33 bloques de script.
+- **Renombrado**: «Evaluación de admisión» pasa a «**Examen de conocimientos básicos**» en todos los textos (camino, perfil, encabezado de preguntas, Saber Pro y sugerencias del plan).
+
+**PWA:** caché subida a `rscp-v45`.
+
+**Verificación:** batería de humo v64 (banners de etapa con estados y bandera, clic de banner cambia de etapa, desafío dentro de Misiones, CSS de re-expansión, sin Plan nocturno, renombrado, guante de duelo) + seguridad v62 (8/8) + regresión (14/14) + v63 (11/11) + v63-bloques (33 bloques, copias sincronizadas) + v21 (10.003 preguntas) + contraste AA + build. Todo en verde.
