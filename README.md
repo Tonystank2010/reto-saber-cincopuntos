@@ -549,3 +549,27 @@ La regla visual del juego es estricta: **ni un solo emoji en pantalla**, tampoco
 - Caché PWA subida a **`rscp-v42`** (network-first en navegaciones se mantiene).
 
 **Verificación:** arnés de pruebas: recarga normal restaura tema y color; blob corrupto restaura el tema desde el espejo; el espejo ya no pisa un bloque válido (sin ping-pong); fusión de nube con preferencia local ganante, espejo sincronizado y segunda fusión sin cambios (sin recarga); 33 bloques sin errores; test v21 de 10.003 preguntas OK; batería v59 en verde.
+
+### v62 — Seguridad de datos (OWASP Top 10): contraseña cifrada, fuera de la nube y derecho al olvido
+
+Corrige los hallazgos del análisis de seguridad (H1, M1, M2, M3, M4, L1, L2) sin cambiar funcionalidad:
+
+**H1 — La contraseña recordada nunca viaja ni se guarda en claro:**
+- Si activas «Recordar contraseña», la clave se guarda en el dispositivo **cifrada con AES-GCM 256** sobre una clave **no exportable** que vive en IndexedDB de ese navegador (sobre `retosaber` > `claves`). El blob de `localStorage` ya no contiene `rec.pw` en texto plano: solo el sobre `v1.iv.cifrado`.
+- Si el navegador no ofrece IndexedDB o WebCrypto, la función «recordar» se desactiva con elegancia (nunca se escribe texto plano como respaldo).
+- **Migración automática**: al abrir la app, cualquier `rec.pw` antiguo en texto plano se elimina del blob y se sustituye por el sobre cifrado (o se borra si el cifrado no está disponible); la sesión activa se conserva.
+- La nube deja de recibir la contraseña: `subir()` (v27) envía el estado **sin `rec`**, así la copia en Supabase ya no contiene credenciales.
+- El cambio de contraseña (Perfil) re-cifra el recordatorio en el momento.
+
+**M3/M4 — Derecho al olvido y textos honestos:**
+- Nuevo botón **«Borrar mis datos de la nube»** en Perfil > Ajustes (junto a «Ver privacidad y términos»): elimina tu fila de `progreso` y `perfiles` en Supabase y cierra la sesión.
+- `supabase/schema.sql`: nuevas políticas RLS **`progreso_delete_propio`** y **`perfiles_delete_propio`** (cada usuario puede borrar su propia fila, baneados excluidos) y una **purga one-time** (sección 10) que limpia `rec` de las copias ya guardadas en `progreso.datos`.
+- Los textos de privacidad y la advertencia de la pantalla de entrada describen ahora lo que realmente se guarda en la nube (correo + progreso) y cómo borrarlo.
+
+**M1/M2 — Cabeceras de seguridad (Vercel):** `vercel.json` añade cabeceras globales `/(.*)`: HSTS (1 año, includeSubDomains), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: SAMEORIGIN` y `Permissions-Policy` (cámara, micro, geolocalización y pagos desactivados). La meta-CSP deja de declarar `frame-ancestors` (ignorado dentro de `<meta>`; lo gobierna la cabecera real).
+
+**L2 — supabase-js autoalojado:** la biblioteca ya no depende del CDN: se sirve desde `/vendor/supabase.js` (copia local de `@supabase/supabase-js@2.119.2`); el CDN queda solo como respaldo **con versión fija**.
+
+**L1 — Service Worker más limpio (`rscp-v43`):** las navegaciones se guardan en caché bajo su **URL real** (ya no todo cuelga de `/`) y el respaldo sin red busca primero la URL pedida y luego la portada. El precache incluye `/vendor/supabase.js`.
+
+**Verificación:** arnés de seguridad (registro con «recordar» activo no deja texto plano en el blob; `rec.pw` legado se elimina al cargar conservando sesión y tema; «Entrar como…» no explota sin contraseña; `subir()` excluye `rec` de la carga a la nube) + regresión completa (sesión y tema claros sobreviven a la recarga; privacidad/copia solo en Ajustes; cuentos solo en Lectura Crítica en inglés; misiones del día en la barra; sw `rscp-v43` con vendor; cabeceras globales; políticas delete propio y purga) + test v21 (10.003 preguntas únicas) + `npm run build` OK.

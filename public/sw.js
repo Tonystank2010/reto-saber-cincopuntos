@@ -2,8 +2,8 @@
 // Requiere HTTPS (Vercel lo provee) y se actualiza al cambiar el cache name.
 // skipWaiting + clients.claim: la versión nueva toma el control al recargar una sola vez.
 // Las navegaciones son network-first: el usuario siempre recibe la versión nueva si hay internet.
-const V = 'rscp-v42'
-const ARCH = ['/', '/juego/Reto-Saber.html', '/manifest.json', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png']
+const V = 'rscp-v43'
+const ARCH = ['/', '/juego/Reto-Saber.html', '/manifest.json', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png', '/vendor/supabase.js']
 self.addEventListener('install', e => e.waitUntil(
   caches.open(V).then(c => c.addAll(ARCH)).then(() => self.skipWaiting())
 ))
@@ -16,9 +16,9 @@ self.addEventListener('fetch', e => {
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(res => {
       const copia = res.clone()
-      caches.open(V).then(c => c.put('/', copia)).catch(() => {})
+      caches.open(V).then(c => c.put(req, copia)).catch(() => {})
       return res
-    }).catch(() => caches.match('/').then(x => x || caches.match(req))))
+    }).catch(() => caches.match(req).then(x => x || caches.match('/'))))
     return
   }
   e.respondWith(caches.match(req).then(x => x || fetch(req).then(res => {
