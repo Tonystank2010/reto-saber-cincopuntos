@@ -5574,6 +5574,7 @@ function inyectar(){
   try{tareasProfeInyectar()}catch(e){}
   try{estadProfeInyectar()}catch(e){}
   try{csvInyectar()}catch(e){}
+  try{cajaInyectar()}catch(e){}
   try{extrasInyectar()}catch(e){}
   try{simofInyectar()}catch(e){}
 }
@@ -5585,6 +5586,49 @@ try{
   }
 }catch(e){}
 setInterval(function(){try{if(typeof S!=='undefined'&&S&&S.view==='app'&&typeof render==='function'&&(S.tab==='liga'||S.tab==='camino'||S.tab==='perfil')&&!S.L)inyectar()}catch(e){}},4000);
+/* ============ (i) CAJA DE HERRAMIENTAS ICFES (v75) ============ */
+var CAJA=[
+  {n:'PreIcfes (practica en linea, simulador oficial del Icfes)',u:'https://demoplexi.icfes.gov.co/preIcfes',d:'Responde preguntas de los modulos del examen en el simulador oficial. Requiere internet.'},
+  {n:'Caja de herramientas Saber TyT',u:'https://www.icfes.gov.co/evaluaciones-icfes/examen-saber-tyt/caja-de-herramientas-saber-tyt/',d:'Cuadernillos de practica, ejemplos de preguntas explicadas, marcos de referencia e infografias.'},
+  {n:'Caja de herramientas Saber Pro',u:'https://www.icfes.gov.co/caja-de-herramientas-saber-pro/',d:'Los mismos materiales oficiales para el examen Saber Pro.'},
+  {n:'Guia de orientacion Saber TyT, modulos genericos (PDF)',u:'https://www.icfes.gov.co/wp-content/uploads/2025/01/02-Diciembre_Guia-de-Orientacion-Modulos-Genericos-Saber-TyT-2025-1.pdf',d:'Estructura, competencias, afirmaciones y evidencias de cada modulo.'},
+  {n:'Cuadernillo de Razonamiento Cuantitativo (Saber Pro, PDF)',u:'https://www.icfes.gov.co/wp-content/uploads/2024/12/02_02_Cuadernillo_de_preguntas_razonamiento_cuantitativo_saber_pro_2018.pdf',d:'25 preguntas usadas en aplicaciones anteriores, con respuestas.'},
+  {n:'Cuadernillo de Comunicacion Escrita (Saber Pro, PDF)',u:'https://www.icfes.gov.co/wp-content/uploads/2025/01/04_02_Cuadernillo_de_preguntas_comunicacion_escrita_Saber_Pro_2018.pdf',d:'Preguntas de practica del modulo de texto argumentativo.'}
+];
+var MODULOS_TYT=[
+  ['Lectura Critica','Comprender, interpretar y evaluar textos continuos y discontinuos de hasta 500 palabras.'],
+  ['Comunicacion Escrita','Escribir un texto argumentativo a partir de 3 documentos de apoyo.'],
+  ['Razonamiento Cuantitativo','Interpretar, representar y resolver situaciones con datos, formas y variaciones.'],
+  ['Competencias Ciudadanas','Convivir, participar democraticamente y valorar el pluralismo.'],
+  ['Ingles','Leer y usar el ingles segun los niveles A1 a B2 del marco internacional.']
+];
+function cajaHtml(){
+  var enl=function(l){return '<a href="'+l.u+'" target="_blank" rel="noopener noreferrer">'+esc0(l.n)+'</a>'};
+  var filas=CAJA.map(function(l,i){
+    return '<div style="margin:8px 0">'+enl(l)+'<p class="mu" style="margin:2px 0 0">'+esc0(l.d)+'</p></div>';
+  }).join('');
+  var mods=MODULOS_TYT.map(function(m){
+    return '<div style="margin:6px 0"><b>'+esc0(m[0])+'</b><p class="mu" style="margin:2px 0 0">'+esc0(m[1])+'</p></div>';
+  }).join('');
+  return '<section class="card" data-rs75caja="1">'
+    +'<b>Caja de herramientas Icfes</b>'
+    +'<p class="mu">Materiales oficiales y gratuitos del Icfes para familiarizarte con los examenes Saber 11, Saber TyT y Saber Pro. Los enlaces se abren en una pestana nueva; los documentos se descargan para practicar sin internet.</p>'
+    +'<div style="margin:10px 0 4px"><b>1. Practica</b></div>'+filas
+    +'<div style="margin:10px 0 4px"><b>2. Explora</b><p class="mu" style="margin:4px 0">El examen Saber TyT y el Saber Pro evaluan 5 modulos genericos en todos los evaluados, ademas de modulos especificos segun el programa:</p>'+mods+'</div>'
+    +'<div style="margin:10px 0 4px"><b>3. Conoce tus resultados</b><p class="mu" style="margin:4px 0">Los resultados se reportan en puntajes de 0 a 300 por modulo y en niveles de desempeno. En cada caja oficial hay documentos para saber la importancia de los resultados y entender tu reporte de resultados.</p></div>'
+    +'<p class="mu" style="margin-top:8px">Reto Saber no esta afiliado al Icfes; estos materiales pertenecen a sus autores.</p>'
+    +'</section>';
+}
+function cajaInyectar(){
+  try{
+    if(typeof S==='undefined'||!S||S.view!=='app'||S.tab!=='perfil'||S.L||S.R){quitar('data-rs75caja');return}
+    if(S.ptab!=='ajus'){quitar('data-rs75caja');return}
+    montar('data-rs75caja',cajaHtml(),function(main){
+      return main.querySelector('[data-rs63rec]')||main.querySelector('[data-a="pol"]')||main.querySelector('.rs41pc')||null;
+    });
+  }catch(e){}
+}
+
 window.RS63UI={duelo:dv,tareas:ts,inyectar:inyectar};
 })();
 </script>

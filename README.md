@@ -825,6 +825,7 @@ Hasta ahora el push exist\u00eda pero nadie lo disparaba. La v71 lo pone a funci
 - Nueva metrica "tareas vistas": cuando un estudiante ve sus tareas en el camino, la app marca cada tarea vista en su perfil (`tarv`) y la sincroniza a la nube, para que el profesor sepa cuantas de sus tareas llegaron y se vieron.
 - Verificacion: v63-bloques (ampliada con check de v73), v21-unicidad, contraste AA, build y E2E Playwright 2/2.
 
+
 ## v74 - Retencion y limpieza de datos (minimizacion, Ley 1581 de 2012)
 
 - Derecho al olvido completo: el autoborrado de la nube (Ajustes, modulo rs61nube) ahora borra tambien las suscripciones push del usuario (`push_suscripciones`) y sus duelos (`duelos` donde sea anfitrion o rival), ademas del progreso y el perfil que ya borraba. Los textos de confirmacion y aviso se actualizaron para decir exactamente que se borra.
@@ -839,3 +840,13 @@ Hasta ahora el push exist\u00eda pero nadie lo disparaba. La v71 lo pone a funci
 3. Recordatorio de la v71 (si no se hizo): ejecutar la seccion 15, redesplegar la funcion (`supabase functions deploy enviar-push`) y guardar la clave service_role en el Vault (`select vault.create_secret('CLAVE','rs_service_role');`).
 
 **Verificacion:** v63-bloques (ampliada con check de v74: borrado de push y duelos en el cliente, `rs_purgar`, plazos de 30 y 180 dias y job `rs-purga`), v21-unicidad, contraste AA, build y E2E.
+
+## v75 - Caja de herramientas Icfes integrada en la app
+
+- Nueva tarjeta "Caja de herramientas Icfes" en Perfil, pestana Ajustes (visible para todos los usuarios), con el contenido oficial de las cajas de herramientas del examen Saber TyT y Saber Pro, organizado igual que el Icfes:
+  - 1. Practica: simulador oficial PreIcfes (en linea), cajas oficiales de Saber TyT y Saber Pro (cuadernillos de practica de 25 preguntas con respuestas, ejemplos de preguntas explicadas, marcos de referencia e infografias), guia de orientacion de modulos genericos de Saber TyT y cuadernillos oficiales de Razonamiento Cuantitativo y Comunicacion Escrita (PDF descargables para practicar sin internet).
+  - 2. Explora: que evalua cada uno de los 5 modulos genericos (Lectura Critica, Comunicacion Escrita, Razonamiento Cuantitativo, Competencias Ciudadanas e Ingles).
+  - 3. Conoce tus resultados: como leer los puntajes y los niveles de desempeno.
+- Los enlaces apuntan solo a dominios oficiales (icfes.gov.co y demoplexi.icfes.gov.co) y se abren con target _blank y rel noopener noreferrer.
+- Nota de no afiliacion: Reto Saber no pertenece al Icfes; los materiales son de sus autores.
+- Verificacion: v63-bloques (ampliada con check de v75), v21-unicidad, contraste AA, build y E2E Playwright 2/2.
