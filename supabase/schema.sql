@@ -34,6 +34,12 @@ create table if not exists public.progreso (
   updated_at timestamptz not null default now()
 );
 
+-- Reparacion para proyectos existentes creados con un schema anterior sin
+-- la columna email: se agrega si falta y se rellena desde auth.users.
+alter table public.perfiles add column if not exists email text;
+update public.perfiles p set email = u.email
+  from auth.users u where p.id = u.id and p.email is null;
+
 -- ---------------------------------------------------------------------
 -- 2) CUPO MAXIMO DE USUARIOS (protege el plan Free)
 --    Trigger BEFORE INSERT sobre auth.users: cuenta los registrados y
