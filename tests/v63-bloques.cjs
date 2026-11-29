@@ -54,6 +54,13 @@ check('v72: documentos legales publicados (terminos, privacidad, cookies) con Le
   html.includes('/legal/privacidad.html') && html.includes('Acepto los') &&
   sw.includes("'/legal/terminos.html'") && sw.includes("'/legal/cookies.html'"));
 
+check('v75: caja de herramientas Icfes (PreIcfes, cajas TyT y Pro, enlaces seguros)',
+  html.includes('data-rs75caja') && html.includes('cajaInyectar') &&
+  html.includes('https://demoplexi.icfes.gov.co/preIcfes') &&
+  html.includes('https://www.icfes.gov.co/evaluaciones-icfes/examen-saber-tyt/caja-de-herramientas-saber-tyt/') &&
+  html.includes('https://www.icfes.gov.co/caja-de-herramientas-saber-pro/') &&
+  html.includes('rel="noopener noreferrer"'));
+
 const schema = fs.readFileSync(path.join(RAIZ, 'supabase/schema.sql'), 'utf8');
 check('schema.sql: cupo, RLS, derecho al olvido, tareas, auditoria, guardian de puntos y push',
   schema.includes('rs_cupo_usuarios') && schema.includes('progreso_delete_propio') &&
