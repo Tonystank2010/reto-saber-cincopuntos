@@ -1,0 +1,38 @@
+/* v63: invariantes del juego — sintaxis de los bloques de script del HTML
+   canónico y comprobaciones básicas de despliegue. */
+const fs = require('fs'), vm = require('vm'), path = require('path');
+const RAIZ = path.join(__dirname, '..');
+let fallos = 0;
+const check = (nombre, ok) => { console.log((ok ? '\u2713' : '\u2717') + ' ' + nombre); if (!ok) fallos++; };
+
+const html = fs.readFileSync(path.join(RAIZ, 'public/juego/Reto-Saber.html'), 'utf8');
+const bloques = html.match(/<script>[\s\S]*?<\/script>/g) || [];
+check('el juego tiene 35 bloques de script', bloques.length === 35);
+bloques.forEach((b, i) => {
+  try { new vm.Script(b.replace(/^<script>/, '').replace(/<\/script>$/, ''), { filename: 'b' + i }); }
+  catch (e) { fallos++; console.log('\u2717 bloque ' + i + ': ' + e.message); }
+});
+console.log('\u2713 ' + bloques.length + ' bloques compilables');
+
+const copia = fs.readFileSync(path.join(RAIZ, 'demo-html/Reto-Saber.html'), 'utf8');
+check('demo-html sincronizado con el juego', copia === html);
+const desktop = fs.readFileSync(path.join(RAIZ, 'desktop/app/Reto-Saber.html'), 'utf8');
+check('desktop sincronizado con el juego', desktop === html);
+
+const sw = fs.readFileSync(path.join(RAIZ, 'public/sw.js'), 'utf8');
+const m = sw.match(/V\s*=\s*'(rscp-v\d+)'/);
+check('sw.js tiene CACHE_NAME versionado (' + (m ? m[1] : '?') + ')', !!m);
+
+const vj = JSON.parse(fs.readFileSync(path.join(RAIZ, 'vercel.json'), 'utf8'));
+const g = (vj.headers || []).find(h => h.source === '/(.*)');
+const claves = ((g && g.headers) || []).map(h => h.key);
+check('vercel.json: cabeceras de seguridad globales',
+  ['Strict-Transport-Security', 'X-Content-Type-Options', 'Referrer-Policy', 'X-Frame-Options', 'Permissions-Policy'].every(k => claves.includes(k)));
+
+const schema = fs.readFileSync(path.join(RAIZ, 'supabase/schema.sql'), 'utf8');
+check('schema.sql: cupo, RLS, derecho al olvido, tareas, auditoria y guardian de puntos',
+  schema.includes('rs_cupo_usuarios') && schema.includes('progreso_delete_propio') &&
+  schema.includes('public.tareas') && schema.includes('public.auditoria') && schema.includes('rs_guardia_puntos'));
+
+if (fallos) { console.log('FALLOS: ' + fallos); process.exit(1); }
+console.log('v63-bloques OK');

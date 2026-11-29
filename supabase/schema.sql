@@ -268,7 +268,11 @@ begin
   end if;
 
   if new.rol is distinct from old.rol then cambio := 'rol'; end if;
-  if new.grado is distinct from old.grado then cambio := coalesce(nullif(cambio,'')||', ','')||'grado'; end if;
+  -- v63: el estudiante puede COMPLETAR su grado si esta vacio (no cambiarlo despues)
+  if new.grado is distinct from old.grado
+     and not (old.grado is null and new.grado is not null and new.grado <> '' and mi_rol = 'estudiante') then
+    cambio := coalesce(nullif(cambio,'')||', ','')||'grado';
+  end if;
   if new.baneado is distinct from old.baneado then cambio := coalesce(nullif(cambio,'')||', ','')||'baneado'; end if;
 
   if cambio = '' then
@@ -327,9 +331,125 @@ create policy perfiles_delete_propio on public.perfiles
 -- ---------------------------------------------------------------------
 update public.progreso set datos = datos - 'rec' where datos ? 'rec';
 
+-- ---------------------------------------------------------------------
+-- 11) TAREAS DEL PROFESOR (v63): el profesor asigna trabajo a su grado y
+--     el estudiante lo ve en el camino. Baneados fuera.
+-- ---------------------------------------------------------------------
+create table if not exists public.tareas (
+  id       uuid primary key default gen_random_uuid(),
+  profesor uuid references auth.users (id) on delete cascade,
+  grado    text not null,
+  titulo   text not null,
+  detalle  text,
+  creada   timestamptz not null default now()
+);
+alter table public.tareas enable row level security;
+
+drop policy if exists tareas_select on public.tareas;
+drop policy if exists tareas_insert_profesor on public.tareas;
+drop policy if exists tareas_delete_propio on public.tareas;
+
+create policy tareas_select on public.tareas
+  for select to authenticated
+  using (
+    not public.rs_baneado(auth.uid())
+    and (
+      public.rs_es_admin()
+      or (public.rs_mi_rol() = 'profesor' and grado = public.rs_mi_grado())
+      or (public.rs_mi_rol() = 'estudiante' and grado = public.rs_mi_grado())
+    )
+  );
+
+create policy tareas_insert_profesor on public.tareas
+  for insert to authenticated
+  with check (
+    not public.rs_baneado(auth.uid())
+    and (
+      public.rs_es_admin()
+      or (public.rs_mi_rol() = 'profesor' and grado = public.rs_mi_grado())
+    )
+  );
+
+create policy tareas_delete_propio on public.tareas
+  for delete to authenticated
+  using (
+    not public.rs_baneado(auth.uid())
+    and (profesor = auth.uid() or public.rs_es_admin())
+  );
+
+-- ---------------------------------------------------------------------
+-- 12) AUDITORIA (v63): registro minimo de acciones sensibles (baneos y
+--     borrado de datos en la nube). El cliente inserta; solo admin lee.
+-- ---------------------------------------------------------------------
+create table if not exists public.auditoria (
+  id       bigint generated always as identity primary key,
+  actor    uuid references auth.users (id) on delete set null,
+  accion   text not null,
+  detalle  text,
+  creado   timestamptz not null default now()
+);
+alter table public.auditoria enable row level security;
+
+drop policy if exists auditoria_insert on public.auditoria;
+drop policy if exists auditoria_select_admin on public.auditoria;
+
+create policy auditoria_insert on public.auditoria
+  for insert to authenticated
+  with check (actor = auth.uid() and not public.rs_baneado(auth.uid()));
+
+create policy auditoria_select_admin on public.auditoria
+  for select to authenticated
+  using (public.rs_es_admin());
+
+-- ---------------------------------------------------------------------
+-- 13) GUARDIAN DE PUNTOS (v63): limita la inflacion de puntos desde el
+--     cliente. Un estudiante no puede ganar mas de +500 monedas por
+--     actualizacion (una sesion activa gana ~100-250 al dia). El admin
+--     no esta limitado. Complemento server-side de la v62.
+-- ---------------------------------------------------------------------
+create or replace function public.rs_guardia_puntos()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if new.puntos is null then
+    return new;
+  end if;
+  if public.rs_mi_rol() <> 'admin' then
+    if tg_op = 'INSERT' and new.puntos > 500 then
+      new.puntos := 500;
+    elsif tg_op = 'UPDATE' and old.puntos is not null and new.puntos > old.puntos
+          and new.puntos - old.puntos > 500 then
+      new.puntos := old.puntos + 500;
+    end if;
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists rs_guardia_puntos_ins on public.perfiles;
+create trigger rs_guardia_puntos_ins
+  before insert on public.perfiles
+  for each row execute function public.rs_guardia_puntos();
+
+drop trigger if exists rs_guardia_puntos_upd on public.perfiles;
+create trigger rs_guardia_puntos_upd
+  before update on public.perfiles
+  for each row execute function public.rs_guardia_puntos();
+
+-- NOTA v63 - Verificacion de correo: activala gratis en el dashboard de
+-- Supabase (Authentication > Providers > Email > "Confirm email"). Con ella,
+-- las cuentas sin verificar no consumen cupos de verdad.
+
 -- =====================================================================
 -- FIN. Verificacion rapida en el SQL Editor:
 --   select * from public.perfiles;
 --   insert into auth.users(...)  -> debe fallar con "CUPO LLENO" al llegar a 50
 --   select count(*) from public.progreso where datos ? 'rec';  -> 0 tras el paso 10
+--   select count(*) from public.tareas;      -> 0 (tabla nueva)
+--   select count(*) from public.auditoria;   -> 0 (tabla nueva)
+--   update public.perfiles set puntos = puntos + 99999 where id = auth.uid();
+--     -> como estudiante queda limitado a +500 (guardian de puntos, paso 13)
 -- =====================================================================

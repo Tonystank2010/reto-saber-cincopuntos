@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Banco de preguntas (10.003 únicas, rotación sin repetición)
+        run: node tests/v21-unicidad.cjs
+
+      - name: Bloques de script del juego (sintaxis) e invariantes
+        run: node tests/v63-bloques.cjs
+
+      - name: Contraste WCAG AA de temas y paletas
+        run: node tools/contraste.cjs
+
+      - name: Build
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
