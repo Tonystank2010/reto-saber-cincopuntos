@@ -485,3 +485,32 @@ create policy push_insert_propio on public.push_suscripciones
 create policy push_delete_propio on public.push_suscripciones
   for delete to authenticated
   using (usuario = auth.uid());
+
+-- ---------------------------------------------------------------------
+-- 14) DUELOS PERSISTENTES (v70): guarda el estado de la sala de duelo
+--     en vivo para que sobreviva a un refresco de la pagina. Los
+--     participantes (anfitrion y rival) pueden leer/escribir la fila de
+--     SU duelo; nadie mas la ve. El canal Realtime sigue siendo el medio
+--     de comunicacion en vivo; esta tabla es solo respaldo. Las respuestas
+--     se guardan en columnas separadas (respuestas_a = anfitrion,
+--     respuestas_r = rival) para que ambos puedan escribir sin pisarse.
+-- ---------------------------------------------------------------------
+create table if not exists public.duelos (
+  codigo      text primary key,
+  anfitrion   uuid not null references auth.users (id) on delete cascade,
+  rival       uuid references auth.users (id) on delete cascade,
+  estado      text not null default 'sala' check (estado in ('sala','juego','fin')),
+  preguntas   jsonb,
+  respuestas_a jsonb not null default '{}'::jsonb,
+  respuestas_r jsonb not null default '{}'::jsonb,
+  creado      timestamptz not null default now(),
+  actualizado timestamptz not null default now()
+);
+alter table public.duelos enable row level security;
+
+drop policy if exists duelos_participantes on public.duelos;
+
+create policy duelos_participantes on public.duelos
+  for all to authenticated
+  using (auth.uid() = anfitrion or auth.uid() = rival)
+  with check (auth.uid() = anfitrion or auth.uid() = rival);

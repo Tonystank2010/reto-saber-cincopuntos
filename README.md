@@ -761,3 +761,19 @@ Las versiones históricas, demos y prototipos del proyecto viven en el repositor
 - La tarjeta \u00abMi plan de hoy\u00bb sale de la pesta\u00f1a Camino y vive en la ventana de Misiones del d\u00eda (junto a las misiones y el Desaf\u00edo de la semana).
 
 **Verificaci\u00f3n:** bater\u00eda v68 (19, con N15 actualizada a la tarjeta minimalista) + v67 (15) + v66 (17) + v63-bloques + v21 + contraste AA + build + E2E Playwright 2/2 (con nueva aserci\u00f3n: en m\u00f3vil el asistente no aparece). Todo en verde.
+
+## v70 \u2014 Racha solo con lecciones y duelos que sobreviven al refresco
+
+**La racha ya no sube al entrar ni con otras actividades:**
+- Antes, terminar cualquier actividad (evaluaci\u00f3n, repaso, cuento, duelo, contrarreloj, simulacro o tarjetas) sub\u00eda la racha, y el contador pod\u00eda parecer que crec\u00eda solo al entrar a la app. Ahora la racha se activa \u00fanicamente al terminar una lecci\u00f3n.
+- Las dem\u00e1s actividades siguen dando XP, misiones y calendario; solo cambi\u00f3 lo que enciende la racha.
+
+**Duelo en vivo que sobrevive al refresco:**
+- Nueva tabla `duelos` en Supabase (secci\u00f3n 14 del schema, con RLS: solo el anfitri\u00f3n y el rival ven y editan su fila). Las respuestas de cada jugador se guardan en columnas separadas (`respuestas_a` y `respuestas_r`) para que ninguno pise las del otro.
+- Al crear o unirse a una sala, el duelo se registra en la nube y en el dispositivo; cada respuesta se guarda al momento; al terminar, la sala queda marcada como finalizada.
+- Si refrescas la p\u00e1gina (o se cierra el navegador) en medio de un duelo, al volver aparece una tarjeta \u00abDuelo en curso\u00bb en Camino o Ligas con los botones Continuar duelo y Abandonar. Continuar reconstruye la partida exacta: mismas preguntas, tus aciertos, el marcador del rival y el turno donde ibas. Abandonar cierra la sala limpiamente.
+- La recuperaci\u00f3n solo aplica si el duelo sigue activo y tiene menos de 6 horas.
+
+**Pasos manuales (una sola vez):** ejecutar la secci\u00f3n 14 de `supabase/schema.sql` en el SQL Editor del dashboard.
+
+**Verificaci\u00f3n:** bater\u00eda v68 (19) + v67 (15) + v66 (17) + v63-bloques (ahora exige la tabla `duelos` en el schema) + v21 (10.003 preguntas) + contraste AA + build + E2E Playwright 2/2. Todo en verde.

@@ -41,7 +41,7 @@ const schema = fs.readFileSync(path.join(RAIZ, 'supabase/schema.sql'), 'utf8');
 check('schema.sql: cupo, RLS, derecho al olvido, tareas, auditoria, guardian de puntos y push',
   schema.includes('rs_cupo_usuarios') && schema.includes('progreso_delete_propio') &&
   schema.includes('public.tareas') && schema.includes('public.auditoria') && schema.includes('rs_guardia_puntos') &&
-  schema.includes('public.push_suscripciones'));
+  schema.includes('public.push_suscripciones') && schema.includes('public.duelos'));
 
 const funcion = fs.readFileSync(path.join(RAIZ, 'supabase/functions/enviar-push/index.ts'), 'utf8');
 check('edge function de push con VAPID y limpieza de caducadas',
