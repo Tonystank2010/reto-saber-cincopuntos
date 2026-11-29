@@ -62,6 +62,13 @@ check('schema.sql: cupo, RLS, derecho al olvido, tareas, auditoria, guardian de 
   schema.includes('pg_cron') && schema.includes('rs_push_racha'));
 
 
+check('v74: autoborrado completo en la nube (push y duelos) y purga automatica programada',
+  html.includes("c.from('push_suscripciones').delete().eq('usuario',se.user.id)") &&
+  html.includes("c.from('duelos').delete().or('anfitrion.eq.'+se.user.id+',rival.eq.'+se.user.id)") &&
+  schema.includes('rs_purgar') && schema.includes("estado = 'fin'") &&
+  schema.includes("interval '30 days'") && schema.includes("interval '180 days'") &&
+  schema.includes("'rs-purga'"));
+
 const funcion = fs.readFileSync(path.join(RAIZ, 'supabase/functions/enviar-push/index.ts'), 'utf8');
 check('edge function de push con VAPID, CORS, filtro de rol y limpieza de caducadas',
   funcion.includes('web-push') && funcion.includes('VAPID_PRIVADA') && funcion.includes('push_suscripciones') &&

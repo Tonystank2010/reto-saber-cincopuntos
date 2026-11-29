@@ -1427,8 +1427,10 @@ async function cifrar(pw){try{if(!window.crypto||!crypto.subtle||!window.indexed
 async function desbloquear(){try{if(pwCache)return pwCache;if(typeof DB==='undefined'||!DB||!DB.rec||!DB.rec.ep)return null;const p=String(DB.rec.ep).split('.');if(p.length!==3||p[0]!=='v1')return null;const k=await clave();const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(p[1])},k,ub64(p[2]));pwCache=new TextDecoder().decode(pt);return pwCache}catch(e){return null}}
 (async()=>{try{if(typeof DB!=='undefined'&&DB&&DB.rec&&typeof DB.rec.pw==='string'&&DB.rec.pw){const ep=await cifrar(DB.rec.pw);if(ep)DB.rec.ep=ep;delete DB.rec.pw;pwCache=null;try{if(typeof save==='function')save()}catch(e){}}}catch(e){}})();
 try{Object.assign(A,{rs61nube:async()=>{try{const c=(window.RS27&&RS27.cliente)?RS27.cliente():null;const se=(window.RS27&&RS27.sesion)?RS27.sesion():null;if(!c||!se||!se.user){alert('No hay sesión de nube activa en este dispositivo.');return}
- if(!confirm('¿Borrar tus datos de la nube (progreso y perfil)? El progreso local de este dispositivo se conserva.'))return;
+ if(!confirm('¿Borrar tus datos de la nube (progreso, perfil, suscripciones push y duelos)? El progreso local de este dispositivo se conserva.'))return;
  await c.from('progreso').delete().eq('user_id',se.user.id);await c.from('perfiles').delete().eq('id',se.user.id);
+ try{await c.from('push_suscripciones').delete().eq('usuario',se.user.id)}catch(e){}
+ try{await c.from('duelos').delete().or('anfitrion.eq.'+se.user.id+',rival.eq.'+se.user.id)}catch(e){}
  try{window.RS27.salir&&RS27.salir()}catch(e){}
  alert('Datos borrados de la nube. La cuenta de acceso (correo) se elimina desde Supabase Authentication por un administrador.')}catch(e){alert('No se pudo borrar ahora. Intenta de nuevo.')}}})}catch(e){}
 window.RS61={cifrar:cifrar,desbloquear:desbloquear};
