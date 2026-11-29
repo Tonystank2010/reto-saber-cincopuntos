@@ -24,7 +24,11 @@ const banco = fs.readFileSync(path.join(RAIZ, 'public/juego/banco-rs68.js'), 'ut
 check('banco externo con BANK y GENPRO', banco.includes('const BANK=[') && banco.includes('const GENPRO=['));
 check('banco sincronizado en demo-html', banco === fs.readFileSync(path.join(RAIZ, 'demo-html/banco-rs68.js'), 'utf8'));
 check('banco sincronizado en desktop', banco === fs.readFileSync(path.join(RAIZ, 'desktop/app/banco-rs68.js'), 'utf8'));
-check('el juego carga el banco externo antes del codigo', html.includes('<script src="banco-rs68.js"></script>'));
+check('el juego carga el banco externo exactamente una vez antes del codigo', 
+  html.includes('<script src="banco-rs68.js"></script>') && 
+  (html.match(/<script src="banco-rs68.js"><\/script>/g)||[]).length === 1 &&
+  (copia.match(/<script src="banco-rs68.js"><\/script>/g)||[]).length === 1 &&
+  (desktop.match(/<script src="banco-rs68.js"><\/script>/g)||[]).length === 1);
 check('la descarga v25 re-inlinea el banco', (html.match(/<script>[\s\S]*?<\/script>/g) || []).some(b => b.includes('banco-rs68.js') && b.includes('re-inlinea') === false && b.includes("replace(tag")));
 
 const sw = fs.readFileSync(path.join(RAIZ, 'public/sw.js'), 'utf8');
