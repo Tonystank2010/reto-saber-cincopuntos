@@ -45,9 +45,11 @@ check('schema.sql: cupo, RLS, derecho al olvido, tareas, auditoria, guardian de 
   schema.includes('pg_cron') && schema.includes('rs_push_racha'));
 
 const funcion = fs.readFileSync(path.join(RAIZ, 'supabase/functions/enviar-push/index.ts'), 'utf8');
-check('edge function de push con VAPID y limpieza de caducadas',
+check('edge function de push con VAPID, CORS, filtro de rol y limpieza de caducadas',
   funcion.includes('web-push') && funcion.includes('VAPID_PRIVADA') && funcion.includes('push_suscripciones') &&
-  funcion.includes("'racha'") && funcion.includes("'tarea'") && funcion.includes('auth.getUser'));
+  funcion.includes("'racha'") && funcion.includes("'tarea'") && funcion.includes('auth.getUser') &&
+  funcion.includes("req.method === 'OPTIONS'") && funcion.includes('Access-Control-Allow-Origin') &&
+  funcion.includes(".eq('rol', 'estudiante')"));
 
 if (fallos) { console.log('FALLOS: ' + fallos); process.exit(1); }
 console.log('v63-bloques OK');

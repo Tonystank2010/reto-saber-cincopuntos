@@ -33,6 +33,24 @@ const SUPA_URL = Deno.env.get('SUPABASE_URL')!
 const SUPA_SERVICE_ROLE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
 const LIMITE = 500 // techo de envios por invocacion (seguridad)
 
+// CORS (v71.1): solo el navegador del profesor llama a esta funcion (modo tarea).
+// Lista de origenes permitidos; peticiones de otros origenes se rechazan.
+const ORIGENES = [
+  'https://reto-saber-cincopuntos.vercel.app',
+  'http://localhost:4173',
+  'http://127.0.0.1:4173'
+]
+
+function cors(req: Request): Record<string, string> {
+  const origen = req.headers.get('Origin') || ''
+  const cab: Record<string, string> = {
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'authorization, content-type, apikey, x-client-info'
+  }
+  if (origen && ORIGENES.includes(origen)) cab['Access-Control-Allow-Origin'] = origen
+  return cab
+}
+
 webpush.setVapidDetails(VAPID_ASUNTO, VAPID_PUBLICA, VAPID_PRIVADA)
 
 const admin = createClient(SUPA_URL, SUPA_SERVICE_ROLE)
@@ -86,11 +104,19 @@ async function enviarATodos(
 }
 
 Deno.serve(async req => {
-  if (req.method !== 'POST') return new Response('Solo POST', { status: 405 })
+  const cab = cors(req)
+  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cab })
+  if (req.method !== 'POST') return new Response('Solo POST', { status: 405, headers: cab })
   const body = await req.json().catch(() => ({}))
   const tipo = String(body.tipo || '')
   const auth = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '')
-  if (!auth) return new Response('Falta Authorization', { status: 401 })
+  if (!auth) return new Response('Falta Authorization', { status: 401, headers: cab })
+
+  // El navegador solo puede llamar desde un origen permitido (modo tarea).
+  const origen = req.headers.get('Origin') || ''
+  if (origen && !ORIGENES.includes(origen)) {
+    return new Response('Origen no permitido', { status: 403, headers: cab })
+  }
 
   // --- Modo confiable: SERVICE_ROLE (cron diario o envio directo) ---
   if (auth === SUPA_SERVICE_ROLE) {
@@ -104,9 +130,9 @@ Deno.serve(async req => {
         .filter('datos->>streak', 'gte', '1')
         .filter('datos->>last', 'eq', ayer)
         .or('datos->>pr.is.null,datos->>pr.eq.0')
-      if (error) return new Response('Error leyendo progreso: ' + error.message, { status: 500 })
+      if (error) return new Response('Error leyendo progreso: ' + error.message, { status: 500, headers: cab })
       const ids = (prog || []).map((p: { id: string }) => p.id)
-      if (!ids.length) return Response.json({ tipo: 'racha', usuarios: 0, enviados: 0 })
+      if (!ids.length) return Response.json({ tipo: 'racha', usuarios: 0, enviados: 0 }, { headers: cab })
 
       // Solo quienes tengan suscripcion push activa
       const { data: subs } = await admin
@@ -114,44 +140,46 @@ Deno.serve(async req => {
         .select('usuario')
         .in('usuario', ids)
       const uids = [...new Set((subs || []).map((s: { usuario: string }) => s.usuario))]
-      if (!uids.length) return Response.json({ tipo: 'racha', usuarios: 0, enviados: 0 })
+      if (!uids.length) return Response.json({ tipo: 'racha', usuarios: 0, enviados: 0 }, { headers: cab })
 
       const res = await enviarATodos(
         uids,
         'Tu racha esta en peligro',
         'Ayer estudiaste, pero hoy aun no completas ninguna leccion. Juega ahora para conservar tu racha.'
       )
-      return Response.json({ tipo: 'racha', ...res })
+      return Response.json({ tipo: 'racha', ...res }, { headers: cab })
     }
     if (body.usuario && body.titulo) {
       const r = await enviarAUsuario(String(body.usuario), String(body.titulo), String(body.cuerpo || ''), body.url)
-      return Response.json(r)
+      return Response.json(r, { headers: cab })
     }
-    return new Response('Faltan usuario o titulo', { status: 400 })
+    return new Response('Faltan usuario o titulo', { status: 400, headers: cab })
   }
 
   // --- Modo usuario autenticado: por ahora solo 'tarea' (profesor) ---
   const { data: gu, error: eGu } = await admin.auth.getUser(auth)
   const uid = gu?.user?.id
-  if (eGu || !uid) return new Response('Sesion no valida', { status: 401 })
-  if (tipo !== 'tarea') return new Response('Tipo no permitido para usuarios', { status: 403 })
+  if (eGu || !uid) return new Response('Sesion no valida', { status: 401, headers: cab })
+  if (tipo !== 'tarea') return new Response('Tipo no permitido para usuarios', { status: 403, headers: cab })
 
   const { data: per } = await admin
     .from('perfiles')
     .select('rol,grado')
     .eq('id', uid)
     .maybeSingle()
-  if (!per || per.rol !== 'profesor') return new Response('Solo un profesor puede avisar tareas', { status: 403 })
+  if (!per || per.rol !== 'profesor') return new Response('Solo un profesor puede avisar tareas', { status: 403, headers: cab })
   const grado = String(per.grado || '')
-  if (!grado) return new Response('El profesor no tiene grado asignado', { status: 400 })
+  if (!grado) return new Response('El profesor no tiene grado asignado', { status: 400, headers: cab })
 
   const titulo = String(body.titulo || 'Nueva tarea').slice(0, 120)
+  // Solo estudiantes del grado (v71.1: excluye profesores y admins del mismo grado)
   const { data: est } = await admin
     .from('perfiles')
     .select('id')
     .eq('grado', grado)
+    .eq('rol', 'estudiante')
   const uids = (est || []).map((e: { id: string }) => e.id).filter((i: string) => i !== uid)
-  if (!uids.length) return Response.json({ tipo: 'tarea', usuarios: 0, enviados: 0 })
+  if (!uids.length) return Response.json({ tipo: 'tarea', usuarios: 0, enviados: 0 }, { headers: cab })
 
   const res = await enviarATodos(
     uids,
@@ -159,5 +187,5 @@ Deno.serve(async req => {
     titulo,
     '/juego/Reto-Saber.html'
   )
-  return Response.json({ tipo: 'tarea', ...res })
+  return Response.json({ tipo: 'tarea', ...res }, { headers: cab })
 })
