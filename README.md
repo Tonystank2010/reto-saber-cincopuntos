@@ -621,3 +621,9 @@ Corrige los hallazgos del análisis de seguridad (H1, M1, M2, M3, M4, L1, L2) si
 **PWA:** caché subida a `rscp-v44`.
 
 **Verificación:** batería v63 (API completa, simulacro oficial 254 preguntas/5 áreas/270 min, descarga de datos sin credenciales, sala sin nube no arranca, cola offline, metadatos de registro, auditoría cableada, duelo en vivo sin fingir al rival, schema con tareas/auditoría/guardián) + seguridad v62 (8/8) + regresión (14/14) + v21 (10.003 preguntas) + v63-bloques + contraste AA + build. Todo en verde.
+
+## Archivo de versiones anteriores (convención permanente)
+
+Las versiones históricas, demos y prototipos del proyecto viven en el repositorio privado **`Tonystank2010/reto-saber-prototipos`** (carpetas: `historial/`, `demo-actual/`, `modulos/`, `escritorio/`, `pwa-temprana/`, `react-lab/`, `piloto/`, `marketing/`).
+
+**Convención obligatoria a partir de v63:** cada cambio al proyecto que introduzca una versión nueva debe archivar antes en ese repositorio la versión que queda reemplazada, en `versiones/vN-Reto-Saber.html`, en el mismo PR (o inmediatamente después). El `LEEME.md` del archivo documenta el procedimiento completo.
