@@ -647,3 +647,29 @@ Las versiones históricas, demos y prototipos del proyecto viven en el repositor
 **PWA:** caché subida a `rscp-v45`.
 
 **Verificación:** batería de humo v64 (banners de etapa con estados y bandera, clic de banner cambia de etapa, desafío dentro de Misiones, CSS de re-expansión, sin Plan nocturno, renombrado, guante de duelo) + seguridad v62 (8/8) + regresión (14/14) + v63 (11/11) + v63-bloques (33 bloques, copias sincronizadas) + v21 (10.003 preguntas) + contraste AA + build. Todo en verde.
+
+## v65 — Cero emojis, azul profundo y mapa vertical
+
+**Cero emojis en toda la interfaz (en ningún momento):**
+- Todos los emojis pasan por el sistema de iconos SVG (RS35) y se renderizan como vector, nunca como carácter. Cobertura verificada al 100 % sobre el archivo completo: no queda ningún emoji sin su icono.
+- Iconos nuevos: bandera de etapa, guante de duelo, señal de prohibido (Baneado) y bolsa de tienda.
+- **Icono de Duelos cambiado de nuevo**: ya no son espadas cruzadas ni guante; ahora es un **rayo** (sólido), distinto de cualquier icono anterior y sin recordar un botón de cerrar.
+
+**Popup de Misiones más amplio:**
+- La ventana de Misiones del día pasa de 380 px a **560 px** (640 px en escritorio), con más padding y filas de artículos más cómodas. Sigue incluyendo las misiones del día y el desafío de la semana.
+- **Misiones del día y Desafío de la semana ya no aparecen en la pestaña Camino**: viven únicamente en su ventana (botón de la barra superior), para aligerar la navegación.
+
+**Azul profundo como color primario:**
+- El morado índigo se reemplaza por **azul profundo** en toda la interfaz: acento claro `#1d4ed8`, acento oscuro accesible, gradientes de botones, sombras de acento, selección de opciones, chips activos, tema del navegador (theme-color), icono de la app y ficha imprimible.
+- La paleta "Indigo" sigue disponible como opción de personalización en Perfil. El contraste WCAG AA se mantiene verificado.
+
+**Mapa de niveles vertical y luminoso:**
+- El mapa vuelve a ser **vertical y serpenteante** (nodos en zigzag sobre un eje central), con una **línea luminosa** que conecta las lecciones de la etapa, como en la referencia.
+- La lección actual (**nodo "hoy"**) tiene un **anillo de brillo pulsante** en azul; los nodos bloqueados siguen atenuados.
+
+**Pulido tipo Duolingo (escritorio y móvil):**
+- Botones primarios con **relieve 3D** que se hunden al tocar (efecto táctil característico), tarjetas más amplias en escritorio y acento azul consistente en ambos temas.
+
+**PWA:** caché subida a `rscp-v46`.
+
+**Verificación:** batería de humo v65 (14 comprobaciones: sin morado primario, azul en temas, meta theme-color, mapa vertical con línea luminosa y glow, popup ampliado, desafío fuera del camino, iconos en MAP, rayo de duelo, título con SVG, capa de pulido, sw, popup completo y camino limpio) + humo v64 (12) + seguridad v62 (8/8) + regresión (14/14) + v63 (11/11) + v63-bloques (33 bloques, copias sincronizadas) + v21 (10.003 preguntas) + contraste AA + build. Todo en verde.
