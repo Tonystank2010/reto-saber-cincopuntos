@@ -777,3 +777,18 @@ Las versiones históricas, demos y prototipos del proyecto viven en el repositor
 **Pasos manuales (una sola vez):** ejecutar la secci\u00f3n 14 de `supabase/schema.sql` en el SQL Editor del dashboard.
 
 **Verificaci\u00f3n:** bater\u00eda v68 (19) + v67 (15) + v66 (17) + v63-bloques (ahora exige la tabla `duelos` en el schema) + v21 (10.003 preguntas) + contraste AA + build + E2E Playwright 2/2. Todo en verde.
+
+## v72 - Documentos legales de la plataforma (Ley 1581 de 2012)
+
+**Analisis previo de datos y seguridad (OWASP Top 10) y nuevas paginas legales:**
+- Tres documentos completos publicados en el sitio, con el estilo de la landing:
+  - `/legal/terminos.html`: terminos y condiciones (cuenta, menores de edad y autorizacion del acudiente, uso aceptable, roles, notificaciones, propiedad intelectual, disponibilidad, limitacion de responsabilidad, suspension, ley aplicable).
+  - `/legal/privacidad.html`: tratamiento de datos personales conforme a la Ley 1581 de 2012, el Decreto 1377 de 2013 y la Ley 1988 de 2019: inventario de datos tratados y donde viven, finalidades, menores con proteccion reforzada (arts. 7 y 26), consentimiento, encargados (Supabase, Vercel) y transferencia internacional (art. 26), retencion, derechos y derecho al olvido, seguridad y control de cambios.
+  - `/legal/cookies.html`: aviso de cookies y almacenamiento local (sin cookies de seguimiento; inventario de localStorage, IndexedDB cifrado y cache del service worker).
+- La landing enlaza los tres documentos en su pie (copia byte-identica en `public/index.html`).
+- Dentro de la app: la pantalla "Privacidad y terminos" ya no es un borrador; ahora muestra un resumen fiel (datos tratados, menores, derechos, marco legal) y enlaces a los tres documentos completos. El formulario de registro enlaza los terminos y la politica dentro del texto de consentimiento, que ahora menciona tambien la nube.
+- Correccion heredada de v68: el tag `<script src="banco-rs68.js"></script>` estaba duplicado en el HTML y el navegador descargaba el banco (734 KB) dos veces; ahora se carga una sola vez en el juego y las dos copias.
+- El service worker precarga las tres paginas legales para lectura offline (version rscp-v51).
+- Pendiente documentado para el responsable: completar el correo de contacto del responsable del tratamiento en la politica (hoy queda marcado "por definir") y revision juridica humana antes de abrir a usuarios reales.
+
+**Verificacion:** v63-bloques (ampliada con check de documentos legales), v21-unicidad, contraste AA, build y E2E.
