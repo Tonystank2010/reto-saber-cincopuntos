@@ -778,6 +778,30 @@ Las versiones históricas, demos y prototipos del proyecto viven en el repositor
 
 **Verificaci\u00f3n:** bater\u00eda v68 (19) + v67 (15) + v66 (17) + v63-bloques (ahora exige la tabla `duelos` en el schema) + v21 (10.003 preguntas) + contraste AA + build + E2E Playwright 2/2. Todo en verde.
 
+## v71 \u2014 Notificaciones autom\u00e1ticas (racha en peligro y nueva tarea)
+
+Hasta ahora el push exist\u00eda pero nadie lo disparaba. La v71 lo pone a funcionar solo:
+
+**Aviso diario de racha en peligro:**
+- Nuevo job programado en Supabase (`pg_cron` + `pg_net`, secci\u00f3n 15 del schema): todos los d\u00edas a las 7 p.m. hora de Colombia llama a la Edge Function `enviar-push` con `{"tipo":"racha"}`.
+- La funci\u00f3n calcula sola a qui\u00e9nes avisar: usuarios con racha de 1 o m\u00e1s, cuya \u00faltima actividad fue ayer (hoy no han completado ninguna lecci\u00f3n) y que no tienen protector de racha. El mensaje: \u00abTu racha est\u00e1 en peligro\u00bb.
+- Con protector de racha activo no se avisa (no est\u00e1n en peligro real).
+
+**Aviso de nueva tarea del profesor:**
+- Cuando un profesor asigna una tarea a su grado, el navegador del profesor llama a la misma funci\u00f3n con `{"tipo":"tarea","titulo":"..."}` usando su propia sesi\u00f3n.
+- La funci\u00f3n verifica el JWT del que llama, comprueba en `perfiles` que su rol sea profesor, toma SU grado (no acepta grados del exterior) y avisa a todos los estudiantes de ese grado con push activado: \u00abNueva tarea de tu profesor\u00bb.
+
+**Seguridad:**
+- El modo directo de la v68 (enviar a un usuario cualquiera) sigue reservado a SERVICE_ROLE; los usuarios autenticados solo pueden pedir el tipo `tarea` y la funci\u00f3n decide destinatarios y contenido.
+- La clave SERVICE_ROLE del cron se guarda en el Vault de Supabase, nunca en c\u00f3digo del cliente. Techo de 500 env\u00edos por invocaci\u00f3n.
+
+**Pasos manuales (una sola vez), en este orden:**
+1. Ejecutar la secci\u00f3n 15 de `supabase/schema.sql` en el SQL Editor (crea extensiones, funci\u00f3n `rs_push_racha` y el job `rs-racha-diaria`).
+2. Redesplegar la funci\u00f3n actualizada: `supabase functions deploy enviar-push` (o desde el dashboard).
+3. Guardar la clave service_role en el Vault: `select vault.create_secret('TU_CLAVE_SERVICE_ROLE','rs_service_role');`
+4. Probar a mano: `select public.rs_push_racha();` y revisar `select jobname, active from cron.job;`
+
+**Verificaci\u00f3n:** bater\u00eda v68 (19) + v67 (15) + v66 (17) + v63-bloques (ahora exige cron y tipos en la funci\u00f3n) + v21 + contraste AA + build + E2E Playwright 2/2. Todo en verde.
 ## v72 - Documentos legales de la plataforma (Ley 1581 de 2012)
 
 **Analisis previo de datos y seguridad (OWASP Top 10) y nuevas paginas legales:**
