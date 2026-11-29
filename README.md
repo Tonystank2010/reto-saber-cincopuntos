@@ -816,3 +816,11 @@ Hasta ahora el push exist\u00eda pero nadie lo disparaba. La v71 lo pone a funci
 - Pendiente documentado para el responsable: completar el correo de contacto del responsable del tratamiento en la politica (hoy queda marcado "por definir") y revision juridica humana antes de abrir a usuarios reales.
 
 **Verificacion:** v63-bloques (ampliada con check de documentos legales), v21-unicidad, contraste AA, build y E2E.
+
+## v73 - Panel de estadisticas del grado para el profesor
+
+- Nueva tarjeta "Estadisticas del grado" en Perfil (visible solo para rol profesor o admin, con grado asignado), junto a las tareas del profesor.
+- Por cada estudiante del grado muestra: lecciones completadas (contador de claves de leccion superadas), racha, XP, mejor area y area por reforzar (porcentaje de aciertos por area, calculado con el mapa id de pregunta -> area del banco externo), tareas vistas y fecha de ultima sincronizacion.
+- Los datos salen de `perfiles` (nombres del grado) y `progreso` (objeto de progreso del estudiante); las politicas RLS existentes ya permiten al profesor leer el progreso de los estudiantes de su grado y nunca ve correos.
+- Nueva metrica "tareas vistas": cuando un estudiante ve sus tareas en el camino, la app marca cada tarea vista en su perfil (`tarv`) y la sincroniza a la nube, para que el profesor sepa cuantas de sus tareas llegaron y se vieron.
+- Verificacion: v63-bloques (ampliada con check de v73), v21-unicidad, contraste AA, build y E2E Playwright 2/2.

@@ -41,6 +41,11 @@ const claves = ((g && g.headers) || []).map(h => h.key);
 check('vercel.json: cabeceras de seguridad globales',
   ['Strict-Transport-Security', 'X-Content-Type-Options', 'Referrer-Policy', 'X-Frame-Options', 'Permissions-Policy'].every(k => claves.includes(k)));
 
+check('v73: panel de estadisticas del profesor (tarjeta, metricas y tareas vistas)',
+  html.includes('ESTADISTICAS DEL GRADO PARA EL PROFESOR') && html.includes('estadProfeInyectar') &&
+  html.includes('tarv') && html.includes('data-rs73eg') &&
+  html.includes('u.tarv') && html.includes("RS27.subir"));
+
 const existe = r => fs.existsSync(path.join(RAIZ, r));
 const legal = ['public/legal/terminos.html','public/legal/privacidad.html','public/legal/cookies.html'].map(existe);
 check('v72: documentos legales publicados (terminos, privacidad, cookies) con Ley 1581',
