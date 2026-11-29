@@ -877,3 +877,15 @@ Hasta ahora el push exist\u00eda pero nadie lo disparaba. La v71 lo pone a funci
 - Tienda ampliada con precios acordes a la economia real (una leccion superada da entre 40 y 60 monedas): 4 colores premium nuevos (Violeta pastel 150, Naranja atardecer 170, Turquesa caribe 170, Carmesi real 180) y 2 articulos de avatar nuevos con SVG propios (Gema del saber 800 y Llave maestra 900), que flotan a los lados de la mascota. Escala completa: ayudas 100-250, colores 150-180, articulos 280-900.
 - Roles protegidos en el registro: el trigger handle_new_user ya no confia en el rol de los metadatos del signup; toda cuenta nueva arranca como estudiante. Antes, cualquiera que se registrara por API con data:{rol:'admin'} se auto-promovia. Los roles los otorga un administrador despues del registro. El Panel de Supervision y las Tareas de profesor ya estaban restringidos por rol leido de la nube, con respaldo RLS (nadie se auto-asigna rol, grado ni baneo).
 - Verificacion: v63-bloques (ampliada con 2 checks de v78), v21-unicidad, contraste AA, build y E2E Playwright 2/2.
+## v79 - Roles y planes: segmentacion por niveles en la base de datos
+
+- Dos ejes nuevos en `perfiles`, ambos gestionados en la nube (seccion 17 del schema.sql):
+  - `rol`: estudiante | profesor | admin | desarrollador. El rol `desarrollador` es el acceso total del dueno del proyecto, con tope duro de 3 cuentas simultaneas (trigger `rs_tope_desarrollador`) y solo se concede por SQL directo; nada en la app lo asigna.
+  - `plan`: gratis | pro | premium | premium_plus. Lo concede admin o desarrollador (mas adelante, el pago automatico lo hara una Edge Function con service_role). El guardia de perfiles protege ahora tambien la columna `plan`: nadie puede subirse el plan solo.
+- El acceso total (RLS) se centraliza en `rs_es_admin()`, que ahora acepta admin y desarrollador: ver perfiles de todos, auditoria, borrar cuentas, etc.
+- Interfaz por rol (aparecen mas cosas segun el rol, leido de la nube):
+  - Todos: nueva tarjeta "Mi plan" en Perfil, Ajustes, con el plan actual y que incluye cada nivel (gratis / pro / premium / premium_plus).
+  - Profesor/admin/desarrollador: Panel de Supervision y Tareas de profesor (ya existentes, ahora tambien para desarrollador) y el panel muestra "Rol y Plan".
+  - Solo desarrollador: tarjeta "Herramientas de desarrollo" con version de la app, conteo del banco de preguntas cargado, estado de la nube y boton para recargar el banco. La gestion del banco (cargar y reemplazar preguntas) queda reservada para este rol.
+- Tienda por plan: pro incluye todos los colores premium; premium y premium_plus incluyen ademas los articulos de avatar. Los articulos cubiertos muestran "Incluido en tu plan" y se activan sin gastar monedas (tambien se desbloquean solos en Personalizacion). Las ayudas (protector, vidas, x2) siguen comprandose con monedas en todos los planes.
+- Verificacion: v63-bloques (ampliada con 2 checks de v79), v21-unicidad, contraste AA, build y E2E Playwright 2/2.

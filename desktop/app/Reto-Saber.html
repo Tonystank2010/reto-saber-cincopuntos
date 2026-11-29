@@ -415,8 +415,10 @@ function lesson(){const L=S.L,q=L.qs[L.i],u=U();
  const tm=L.t0&&!L.chk?`<div class="bar tm"><i id="tm" style="width:100%"></i></div><span id="ts" class="mu">${TL()} s</span>`:'';
  return`<div class="top"><button class="g" data-a="home" aria-label="Salir">✕</button><div class="bar" style="flex:1"><i style="width:${(L.i+(L.chk?1:0))/L.qs.length*100}%"></i></div>${L.kind==='les'?`<b>❤️ ${u.v}</b>`:''}</div><div class="card"><p class="mu">${L.kind==='diag'?'Examen de conocimientos básicos · ':''}${esc(q.area)} · ${esc(q.competencia)} · ${L.i+1}/${L.qs.length}</p>${tm}<p>${esc(q.enunciado)}</p>${q.graf?barras(q.graf):''}${q.audio?audioUi(q):''}${q.audio?'':leer()}${o}${L.chk?fb(q,L.sel,L.to)+extra(q,L)+rep(q):cfUi(L)+idk(L,q)}<button data-a="go" ${L.sel||L.chk?'':'disabled'}>${L.chk?(L.dead||L.i>=L.qs.length-1?'Terminar':'Continuar'):'Comprobar'}</button><p class="mu">${esc(q.marcaContenido)}</p><p class="mu">Atajos: teclas 1 a 4 para responder, Enter para continuar.</p></div>`}
 function tiendaTab(u){const mon=Math.max(0,(u.xp|0)-(u.gasto|0)),it=(DB.pref&&DB.pref.avit)||{},I=n=>{try{return(window.RS35&&RS35.ico(n))||''}catch(e){return''}};
- const fila=(k,n,d,p,extra)=>{const ll=k.indexOf('c:')===0?'c'+k.slice(2):(k.indexOf('a:')===0?({7:'m',8:'d',9:'s',10:'f',11:'b',12:'t'})[+k.slice(2)]:null);
-  const own=ll?!!it[ll]:false,due=own?'<span class="rs42ok">Comprado</span>':`<button class="rs42pr" data-a="rs42buy" data-v="${k}" ${mon<p?'disabled':''} aria-label="Comprar ${esc(n)}: ${p} monedas">${p} monedas</button>`;
+ const fila=(k,n,d,p,extra)=>{const ll=k.indexOf('c:')===0?'c'+k.slice(2):(k.indexOf('a:')===0?({7:'m',8:'d',9:'s',10:'f',11:'b',12:'t',13:'g',14:'l'})[+k.slice(2)]:null);
+  const pl79=(()=>{try{return (window.RS79&&window.RS79.plan)||'gratis'}catch(e){return'gratis'}})();
+  const incl=(k.indexOf('c:')===0)?(pl79==='pro'||pl79==='premium'||pl79==='premium_plus'):(k.indexOf('a:')===0)?(pl79==='premium'||pl79==='premium_plus'):false;
+  const own=ll?!!it[ll]:false,due=own?'<span class="rs42ok">Comprado</span>':incl?'<span class="rs42ok">Incluido en tu plan</span>':`<button class="rs42pr" data-a="rs42buy" data-v="${k}" ${mon<p?'disabled':''} aria-label="Comprar ${esc(n)}: ${p} monedas">${p} monedas</button>`;
   const ic=extra?`<span class="rs42sw" style="--sw:${extra}"></span>`:`<span class="rs42ic">${I({pr:'fuego',vi:'corazon',x2:'estrella','a:7':'ojo','a:8':'estrella','a:9':'vueltiao','a:10':'bufanda','a:11':'mochila','a:12':'corbata','a:13':'gema','a:14':'llave'}[k]||'estrella')}</span>`;
   return`<div class="rs42it">${ic}<span class="rs42tx"><b>${esc(n)}</b><span>${esc(d)}</span></span>${due}</div>`};
  const secs=[
@@ -2943,7 +2945,7 @@ function tilesDe(k,actual){
     }
     var c2=Object.assign({},cfg());c2[k]=(k==='f')?v:v;
     if(k==='a'){var pl=esPremium('a',v);
-      if(pl&&!tengo(pl))return`<button class="rs40t lb" data-a="rs40buy" data-v="a:${valor}" title="${nm} · articulo de la tienda" aria-label="${nm} (compralo en la tienda)"><span class="rs40mv" aria-hidden="true">${avatarSVG(c2,'neutro')}</span><span class="rs40lb" aria-hidden="true">${ic40('candado')}</span></button>`;
+      if(pl&&!tengo(pl)&&!planA79())return`<button class="rs40t lb" data-a="rs40buy" data-v="a:${valor}" title="${nm} · articulo de la tienda" aria-label="${nm} (compralo en la tienda)"><span class="rs40mv" aria-hidden="true">${avatarSVG(c2,'neutro')}</span><span class="rs40lb" aria-hidden="true">${ic40('candado')}</span></button>`;
     }
     return`<button class="rs40t${on}" data-a="rs37v" data-v="${k}:${valor}" title="${nm}" aria-label="${nombreCat(k)}: ${nm}" aria-pressed="${on?'true':'false'}"><span class="rs40mv" aria-hidden="true">${avatarSVG(c2,'neutro')}</span></button>`;
   }).join('');
@@ -2963,6 +2965,8 @@ function esPremium(k,v){
 function tengo(llave){
   try{var it=DB.pref&&DB.pref.avit;return !!(it&&it[llave])}catch(e){return false}
 }
+function planC79(){try{var p=(window.RS79&&window.RS79.plan)||'gratis';return p==='pro'||p==='premium'||p==='premium_plus'}catch(e){return false}}
+function planA79(){try{var p=(window.RS79&&window.RS79.plan)||'gratis';return p==='premium'||p==='premium_plus'}catch(e){return false}}
 function tilesColor(actual){
   var out=COLORES.map(function(v,i){
     var valor=String(v),on=valor===String(actual)?' on':'';
@@ -2971,7 +2975,7 @@ function tilesColor(actual){
   });
   PREMC.forEach(function(v,i){
     var on=v===String(actual)?' on':'',ll=esPremium('c',v);
-    if(tengo(ll)){
+    if(tengo(ll)||planC79()){
       out.push(`<button class="rs40sw${on}" data-a="rs37v" data-v="c:${v}" title="${PREMN[i]}" aria-label="Color ${PREMN[i]}" aria-pressed="${on?'true':'false'}" style="--sw:${v}"></button>`);
     }else{
       out.push(`<button class="rs40sw lb" data-a="rs40buy" title="${PREMN[i]} · de la tienda" aria-label="Color ${PREMN[i]}, compralo en la tienda" style="--sw:${v}"><span class="rs40lk" aria-hidden="true">${ic40('candado')}</span></button>`);
@@ -3589,8 +3593,10 @@ function comprar(k){
   if(!k){S.rs42=null;S.tab='tienda';render();return}
   var p=PRECIO[k];
   if(p==null)return;
-  if(monedas(u)<p){S.rs42=null;S.tab='tienda';say('Te faltan monedas para ese articulo.');render();return}
-  u.gasto=(u.gasto|0)+p;
+  var pl79='gratis';try{pl79=(window.RS79&&window.RS79.plan)||'gratis'}catch(e){}
+  var gratuito=(k.indexOf('c:')===0&&(pl79==='pro'||pl79==='premium'||pl79==='premium_plus'))||(k.indexOf('a:')===0&&(pl79==='premium'||pl79==='premium_plus'));
+  if(!gratuito&&monedas(u)<p){S.rs42=null;S.tab='tienda';say('Te faltan monedas para ese articulo.');render();return}
+  if(!gratuito)u.gasto=(u.gasto|0)+p;
   if(k==='pr'){u.pr=Math.min(3,(u.pr|0)+1);say('Protector de racha listo. Se usa solo cuando lo necesitas.')}
   else if(k==='vi'){u.v=5;u.vt=0;u.vr=0;say('Corazones recuperados.')}
   else if(k==='x2'){u.x2=(u.x2|0)+1;say('Listo: tu proxima leccion superada da el doble de monedas.')}
@@ -4810,6 +4816,7 @@ try{var app56=document.getElementById('app');if(app56&&app56.textContent.indexOf
 (function(){
 'use strict';
 if(typeof window==='undefined')return;
+window.RS79=window.RS79||{rol:'',plan:'gratis'};
 
 /* ---------- (a) secciones plegables ---------- */
 try{
@@ -4879,7 +4886,7 @@ function miSesion(){try{return (window.RS27&&RS27.sesion&&RS27.sesion())||null}c
 function repintarSup(){
   try{
     if(typeof S==='undefined'||!S||S.view!=='app'||S.tab!=='perfil'||S.L||S.R)return;
-    if(sup59.rol!=='profesor'&&sup59.rol!=='admin')return;
+    if(sup59.rol!=='profesor'&&sup59.rol!=='admin'&&sup59.rol!=='desarrollador')return;
     var main=document.querySelector('main');if(!main)return;
     var html=panelHtml();
     var old=main.querySelector('[data-rs59sup]');
@@ -4893,7 +4900,7 @@ function repintarSup(){
 function panelHtml(){
   var filas=sup59.filas;
   var h='<section class="card" data-rs59sup="1"><b>🛡 Panel de Supervisi\u00f3n</b>';
-  h+='<p class="mu">Rol: '+sup59.rol+(sup59.grado?' \u00b7 grado '+sup59.grado:'')+'. Progreso del grupo y control de acceso.</p>';
+  h+='<p class="mu">Rol: '+sup59.rol+' \u00b7 Plan: '+(sup59.plan||'gratis')+(sup59.grado?' \u00b7 grado '+sup59.grado:'')+'. Progreso del grupo y control de acceso.</p>';
   if(filas==null)h+='<p class="mu">La nube no esta disponible ahora. Toca Actualizar para reintentar.</p>';
   else if(!filas.length)h+='<p class="mu">Todavia no hay estudiantes registrados'+(sup59.rol==='profesor'&&sup59.grado?' en tu grado':'')+'.</p>';
   else{
@@ -4913,7 +4920,7 @@ function panelHtml(){
 }
 function traerSup(forzar){
   try{
-    if(sup59.rol!=='profesor'&&sup59.rol!=='admin')return;
+    if(sup59.rol!=='profesor'&&sup59.rol!=='admin'&&sup59.rol!=='desarrollador')return;
     if(sup59.ocupado)return;
     if(sup59.filas&&!forzar&&Date.now()-sup59.cuando<60000){repintarSup();return}
     var c=cliente();if(!c)return;
@@ -4931,9 +4938,10 @@ function traerSup(forzar){
 function miPerfil(){
   try{
     var c=cliente(),uid=miSesion();if(!c||!uid)return;
-    c.from('perfiles').select('rol,grado,baneado').eq('id',uid).maybeSingle().then(function(r){
+    c.from('perfiles').select('rol,grado,baneado,plan').eq('id',uid).maybeSingle().then(function(r){
       if(r&&r.data){
-        sup59.rol=r.data.rol||'';sup59.grado=r.data.grado||'';
+        sup59.rol=r.data.rol||'';sup59.grado=r.data.grado||'';sup59.plan=r.data.plan||'gratis';
+        window.RS79.rol=sup59.rol;window.RS79.plan=sup59.plan;
         if(r.data.baneado)return;
         traerSup(true);repintarSup();
       }
@@ -5344,7 +5352,7 @@ function traerGrado(forzar){
     ts.cuando=Date.now();
     if(r&&r.data){
       ts.grado=r.data.grado;ts.rol=r.data.rol||'estudiante';
-      if((r.data.grado==null||r.data.grado==='')&&r.data.rol!=='profesor'&&r.data.rol!=='admin'){
+      if((r.data.grado==null||r.data.grado==='')&&r.data.rol!=='profesor'&&r.data.rol!=='admin'&&r.data.rol!=='desarrollador'){
         var u=U();
         if(u&&u.grado)c.from('perfiles').update({grado:u.grado}).eq('id',uid).then(function(){ts.grado=u.grado;repintar()}).catch(function(){});
       }
@@ -5446,7 +5454,7 @@ function tareasProfeHtml(){
 function tareasProfeInyectar(){
   try{
     if(typeof S==='undefined'||!S||S.view!=='app'||S.tab!=='perfil'||S.L||S.R){quitar('data-rs63tp');return}
-    if(ts.rol!=='profesor'&&ts.rol!=='admin'){quitar('data-rs63tp');return}
+    if(ts.rol!=='profesor'&&ts.rol!=='admin'&&ts.rol!=='desarrollador'){quitar('data-rs63tp');return}
     traerGrado().then(function(){traerTareas()});
     montar('data-rs63tp',tareasProfeHtml(),function(main){return main.querySelector('[data-rs59sup]')||main.querySelector('.rs41pc')||null});
   }catch(e){}
@@ -5456,7 +5464,7 @@ try{Object.assign(A,{
     try{
       var c=cliente(),uid=miSesion();
       if(!c||!uid)return;
-      if(ts.rol!=='profesor'&&ts.rol!=='admin')return;
+      if(ts.rol!=='profesor'&&ts.rol!=='admin'&&ts.rol!=='desarrollador')return;
       var tt=document.getElementById('rs63tt'),td=document.getElementById('rs63td');
       var titulo=tt?String(tt.value||'').trim():'',detalle=td?String(td.value||'').trim():'';
       if(!titulo||!ts.grado){try{say('Escribe un t\u00edtulo para la tarea')}catch(e){}return}
@@ -5540,7 +5548,7 @@ function traerEstadisticas(forzar){
   try{
     var c=cliente(),uid=miSesion();
     if(!c||!uid)return;
-    if(ts.rol!=='profesor'&&ts.rol!=='admin')return;
+    if(ts.rol!=='profesor'&&ts.rol!=='admin'&&ts.rol!=='desarrollador')return;
     if(!ts.grado)return;
     if(eg.filas&&!forzar&&Date.now()-eg.cuando<120000)return;
     eg.cuando=Date.now();
@@ -5566,7 +5574,7 @@ function traerEstadisticas(forzar){
 }
 function estadProfeHtml(){
   var h='<section class="card" data-rs73eg="1"><b>Estadisticas del grado'+(ts.grado?' ('+esc0(ts.grado)+')':'')+'</b>';
-  if(ts.rol!=='profesor'&&ts.rol!=='admin')return '';
+  if(ts.rol!=='profesor'&&ts.rol!=='admin'&&ts.rol!=='desarrollador')return '';
   if(ts.grado==null||ts.grado==='')return h+'<p class="mu">Tu perfil no tiene grado asignado: un administrador debe ponertelo en la nube.</p></section>';
   if(eg.filas==null)h+='<p class="mu">Cargando estadisticas...</p>';
   else if(!eg.filas.length)h+='<p class="mu">Todavia no hay estudiantes con nube en tu grado.</p>';
@@ -5596,7 +5604,7 @@ function estadProfeHtml(){
 function estadProfeInyectar(){
   try{
     if(typeof S==='undefined'||!S||S.view!=='app'||S.tab!=='perfil'||S.L||S.R){quitar('data-rs73eg');return}
-    if(ts.rol!=='profesor'&&ts.rol!=='admin'){quitar('data-rs73eg');return}
+    if(ts.rol!=='profesor'&&ts.rol!=='admin'&&ts.rol!=='desarrollador'){quitar('data-rs73eg');return}
     traerGrado().then(function(){traerEstadisticas()});
     montar('data-rs73eg',estadProfeHtml(),function(main){return main.querySelector('[data-rs63tp]')||main.querySelector('[data-rs59sup]')||main.querySelector('.rs41pc')||null});
   }catch(e){}
@@ -5634,6 +5642,7 @@ function inyectar(){
   try{simbInyectar()}catch(e){}
   try{sbAuto()}catch(e){}
   try{cajaInyectar()}catch(e){}
+  try{planInyectar()}catch(e){}
   try{extrasInyectar()}catch(e){}
   try{simofInyectar()}catch(e){}
 }
@@ -5790,6 +5799,51 @@ function simbInyectar(){
     });
   }catch(e){}
 }
+
+/* ---------- (k) PLAN Y HERRAMIENTAS DE DESARROLLO (v79) ---------- */
+function plan79(){try{return (window.RS79&&window.RS79.plan)||'gratis'}catch(e){return'gratis'}}
+function rol79(){try{return (window.RS79&&window.RS79.rol)||''}catch(e){return''}}
+function planHtml(){
+  var p=plan79(),r=rol79();
+  var filas79=[
+    ['gratis','Acceso basico: camino, lecciones, repaso, ligas y tienda con monedas.'],
+    ['pro','Incluye todos los colores premium de la tienda.'],
+    ['premium','Todo lo de pro, mas los articulos de avatar premium.'],
+    ['premium_plus','Todo lo anterior y las novedades que lleguen con el tiempo.']];
+  var h='<section class="card" data-rs79pl="1"><b>Mi plan</b><p class="mu">Plan actual: <b>'+esc0(p)+'</b>'+(r?' \u00b7 Rol: '+esc0(r):'')+'</p><ul style="margin:8px 0;padding-left:20px">';
+  filas79.forEach(function(f){h+='<li'+(f[0]===p?'':' class="mu"')+'><b>'+esc0(f[0])+'</b>: '+esc0(f[1])+'</li>'});
+  h+='</ul><p class="mu">Los planes de pago se activan proximamente; tu progreso y tus monedas no dependen del plan.</p></section>';
+  return h;
+}
+function devHtml(){
+  var ban=0,gen=0;
+  try{ban=(typeof BANK!=='undefined'&&BANK)?BANK.length:0}catch(e){}
+  try{gen=(typeof GENPRO!=='undefined'&&GENPRO)?GENPRO.length:0}catch(e){}
+  var nu='sin configurar';try{nu=(window.RS_NUBE&&window.RS_NUBE.url)?'conectado':'sin configurar'}catch(e){}
+  return '<section class="card" data-rs79dev="1"><b>Herramientas de desarrollo</b>'
+    +'<p class="mu">Version v79 \u00b7 Visible solo con rol desarrollador.</p>'
+    +'<p>Banco de preguntas cargado: <b>'+ban+'</b> oficiales y <b>'+gen+'</b> generadas.</p>'
+    +'<p class="mu">Nube: '+esc0(nu)+'</p>'
+    +'<div class="row"><button data-a="rs79banco">Recargar banco de preguntas</button></div>'
+    +'<p class="mu">La gestion del banco (cargar y reemplazar preguntas) vivira aqui, reservada para este rol.</p></section>';
+}
+function planInyectar(){
+  try{
+    if(typeof S==='undefined'||!S||S.view!=='app'||S.tab!=='perfil'||S.L||S.R){quitar('data-rs79pl');quitar('data-rs79dev');return}
+    montar('data-rs79pl',planHtml(),function(main){return main.querySelector('[data-rs75caja]')||main.querySelector('[data-rs63rec]')||main.querySelector('[data-a="pol"]')||main.querySelector('.rs41pc')});
+    if(rol79()==='desarrollador'){
+      montar('data-rs79dev',devHtml(),function(main){return main.querySelector('[data-rs79pl]')});
+    }else quitar('data-rs79dev');
+  }catch(e){}
+}
+try{
+  Object.assign(A,{
+    rs79banco:function(){
+      try{localStorage.removeItem('retosaber.bank')}catch(e){}
+      location.reload();
+    }
+  });
+}catch(e){}
 
 window.RS63UI={duelo:dv,tareas:ts,inyectar:inyectar};
 })();

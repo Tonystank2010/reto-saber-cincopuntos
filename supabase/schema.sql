@@ -121,12 +121,12 @@ as $$
   select (select grado from public.perfiles where id = auth.uid());
 $$;
 
--- el usuario actual es admin (y no esta baneado)
+-- el usuario actual tiene acceso total: admin o desarrollador (v79), sin baneo
 create or replace function public.rs_es_admin()
 returns boolean
 language sql stable security definer set search_path = public
 as $$
-  select not public.rs_baneado(auth.uid()) and public.rs_mi_rol() = 'admin';
+  select not public.rs_baneado(auth.uid()) and public.rs_mi_rol() in ('admin','desarrollador');
 $$;
 
 -- el usuario actual es profesor activo del grado indicado
@@ -268,6 +268,8 @@ begin
   end if;
 
   if new.rol is distinct from old.rol then cambio := 'rol'; end if;
+  -- v79: el plan es columna protegida; lo concede admin/desarrollador (o luego, el pago)
+  if new.plan is distinct from old.plan then cambio := coalesce(nullif(cambio,'')||', ','')||'plan'; end if;
   -- v63: el estudiante puede COMPLETAR su grado si esta vacio (no cambiarlo despues)
   if new.grado is distinct from old.grado
      and not (old.grado is null and new.grado is not null and new.grado <> '' and mi_rol = 'estudiante') then
@@ -615,7 +617,80 @@ end $$;
 select cron.schedule('rs-purga', '30 5 * * *', $$ select public.rs_purgar(); $$);
 
 -- ---------------------------------------------------------------------
+-- 17) ROLES Y PLANES (v79): dos ejes en perfiles
+--     rol:  estudiante | profesor | admin | desarrollador
+--     plan: gratis | pro | premium | premium_plus
+--     - Toda cuenta nueva arranca con rol='estudiante' y plan='gratis'
+--       (seccion 3).
+--     - 'desarrollador' es el acceso total del dueno del proyecto: maximo
+--       3 cuentas simultaneas y SOLO se concede por SQL directo; nada en
+--       la app lo asigna.
+--     - El plan lo concede admin o desarrollador por SQL o Panel (mas
+--       adelante, el pago automatico lo hara una Edge Function con
+--       service_role). El guardia (seccion 7) bloquea que alguien suba
+--       su propio plan.
+-- ---------------------------------------------------------------------
+
+alter table public.perfiles
+  add column if not exists plan
+  text not null default 'gratis'
+  check (plan in ('gratis','pro','premium','premium_plus'));
+
+-- ampliar la restriccion de rol para incluir 'desarrollador'
+do $$
+declare c text;
+begin
+  select conname into c from pg_constraint
+    where conrelid = 'public.perfiles'::regclass and contype = 'c'
+      and pg_get_constraintdef(oid) like '%estudiante%';
+  if c is not null then
+    execute 'alter table public.perfiles drop constraint ' || c;
+  end if;
+end $$;
+alter table public.perfiles drop constraint if exists perfiles_rol_check;
+alter table public.perfiles add constraint perfiles_rol_check
+  check (rol in ('estudiante','profesor','admin','desarrollador'));
+
+create or replace function public.rs_mi_plan()
+returns text
+language sql stable security definer set search_path = public
+as $$
+  select coalesce((select plan from public.perfiles where id = auth.uid()), 'gratis');
+$$;
+
+-- tope duro: nunca mas de 3 cuentas con rol desarrollador
+create or replace function public.rs_tope_desarrollador()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare n int;
+begin
+  if new.rol = 'desarrollador' and (tg_op = 'INSERT' or old.rol is distinct from 'desarrollador') then
+    select count(*) into n from public.perfiles
+      where rol = 'desarrollador' and id is distinct from new.id;
+    if n >= 3 then
+      raise exception 'Ya existen 3 cuentas desarrollador. Retira una antes de conceder otra.';
+    end if;
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists rs_tope_desarrollador_trg on public.perfiles;
+create trigger rs_tope_desarrollador_trg
+  before insert or update on public.perfiles
+  for each row execute function public.rs_tope_desarrollador();
+
+-- ---------------------------------------------------------------------
 -- FIN. Verificacion rapida en el SQL Editor:
+--   select public.rs_purgar();          -> no debe fallar
+--   select * from cron.job;             -> debe listar rs-racha-diaria y rs-purga
+--   select public.rs_mi_plan();         -> 'gratis' (o tu plan)
+--   select count(*) from public.perfiles where rol='desarrollador';  -> maximo 3
+--   select count(*) from public.duelos where estado='fin' and actualizado < now() - interval '30 days';  -> 0 tras la purga
+--   select count(*) from public.auditoria where creado < now() - interval '180 days';                    -> 0 tras la purga
+-- ---------------------------------------------------------------------
 --   select public.rs_purgar();          -> no debe fallar
 --   select * from cron.job;             -> debe listar rs-racha-diaria y rs-purga
 --   select count(*) from public.duelos where estado='fin' and actualizado < now() - interval '30 days';  -> 0 tras la purga

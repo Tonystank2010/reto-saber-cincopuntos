@@ -90,6 +90,20 @@ check('schema.sql: cupo, RLS, derecho al olvido, tareas, auditoria, guardian de 
 check('v78: el registro nunca auto-promueve roles (siempre estudiante)',
   !schema.includes("raw_user_meta_data->>'rol'") && schema.includes("    'estudiante',"));
 
+check('v79: plan y rol en la app (tarjeta Mi plan, herramientas de desarrollo y tienda por plan)',
+  html.includes("window.RS79=window.RS79||{rol:'',plan:'gratis'}") &&
+  html.includes('data-rs79pl') && html.includes('planHtml') && html.includes('planInyectar') &&
+  html.includes('data-rs79dev') && html.includes('Herramientas de desarrollo') && html.includes('rs79banco') &&
+  html.includes('Incluido en tu plan') && html.includes("rol79()==='desarrollador'") &&
+  html.includes("sup59.rol!=='desarrollador'") && html.includes("ts.rol!=='desarrollador'"));
+
+check('v79: roles y planes en la base de datos (columna plan, desarrollador con tope de 3)',
+  schema.includes("plan in ('gratis','pro','premium','premium_plus')") &&
+  schema.includes("rol in ('estudiante','profesor','admin','desarrollador')") &&
+  schema.includes('rs_mi_plan') && schema.includes('rs_tope_desarrollador') &&
+  schema.includes("public.rs_mi_rol() in ('admin','desarrollador')") &&
+  schema.includes("new.plan is distinct from old.plan"));
+
 
 check('v74: autoborrado completo en la nube (push y duelos) y purga automatica programada',
   html.includes("c.from('push_suscripciones').delete().eq('usuario',se.user.id)") &&
