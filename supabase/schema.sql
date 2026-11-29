@@ -514,3 +514,65 @@ create policy duelos_participantes on public.duelos
   for all to authenticated
   using (auth.uid() = anfitrion or auth.uid() = rival)
   with check (auth.uid() = anfitrion or auth.uid() = rival);
+
+-- ---------------------------------------------------------------------
+-- 15) NOTIFICACIONES AUTOMATICAS (v71): aviso diario de racha en peligro.
+--     Un job programado (pg_cron) llama a la Edge Function enviar-push a
+--     las 19:00 hora de Colombia (00:00 UTC); la funcion calcula a quien
+--     avisar: racha de 1 o mas, ultima actividad AYER (hoy aun nada) y
+--     sin protector de racha.
+--
+--     Pasos manuales (una sola vez, en este orden):
+--     1. Habilita las extensiones (este archivo ya lo intenta):
+--          create extension if not exists pg_cron;
+--          create extension if not exists pg_net;
+--        (si tu proyecto no las ofrece, activa pg_cron y pg_net en
+--         Database > Extensions del dashboard).
+--     2. Redespliega la funcion: supabase functions deploy enviar-push
+--     3. Guarda la clave SERVICE_ROLE en el vault (NUNCA en codigo del
+--        cliente). Dashboard > Settings > API > service_role key:
+--          select vault.create_secret('PEGAR_AQUI_LA_SERVICE_ROLE_KEY','rs_service_role');
+--     4. Verifica que el job quedo programado:
+--          select jobname, schedule, active from cron.job;
+--        y prueba a mano:
+--          select public.rs_push_racha();
+-- ---------------------------------------------------------------------
+create extension if not exists pg_cron;
+create extension if not exists pg_net;
+
+create or replace function public.rs_push_racha()
+returns void
+language plpgsql
+security definer
+set search_path = public, vault, extensions
+as $$
+declare
+  v_key text;
+begin
+  select decrypted_secret into v_key
+    from vault.decrypted_secrets
+   where name = 'rs_service_role'
+   limit 1;
+  if v_key is null then
+    return; -- sin secreto configurado, no hace nada (no falla el cron)
+  end if;
+  perform net.http_post(
+    url := 'https://ifvfqjveresbgrupfqae.supabase.co/functions/v1/enviar-push',
+    headers := jsonb_build_object(
+      'Content-Type', 'application/json',
+      'Authorization', 'Bearer ' || v_key
+    ),
+    body := jsonb_build_object('tipo', 'racha')
+  );
+end;
+$$;
+
+-- reprograma sin duplicar (borra el job anterior si existia)
+do $$
+declare v_id bigint;
+begin
+  for v_id in select jobid from cron.job where jobname = 'rs-racha-diaria' loop
+    perform cron.unschedule(v_id);
+  end loop;
+end $$;
+select cron.schedule('rs-racha-diaria', '0 0 * * *', $$ select public.rs_push_racha(); $$);

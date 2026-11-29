@@ -54,12 +54,16 @@ const schema = fs.readFileSync(path.join(RAIZ, 'supabase/schema.sql'), 'utf8');
 check('schema.sql: cupo, RLS, derecho al olvido, tareas, auditoria, guardian de puntos y push',
   schema.includes('rs_cupo_usuarios') && schema.includes('progreso_delete_propio') &&
   schema.includes('public.tareas') && schema.includes('public.auditoria') && schema.includes('rs_guardia_puntos') &&
-  schema.includes('public.push_suscripciones') && schema.includes('public.duelos'));
+  schema.includes('public.push_suscripciones') && schema.includes('public.duelos') &&
+  schema.includes('pg_cron') && schema.includes('rs_push_racha'));
 
 
 const funcion = fs.readFileSync(path.join(RAIZ, 'supabase/functions/enviar-push/index.ts'), 'utf8');
-check('edge function de push con VAPID y limpieza de caducadas',
-  funcion.includes('web-push') && funcion.includes('VAPID_PRIVADA') && funcion.includes('push_suscripciones'));
+check('edge function de push con VAPID, CORS, filtro de rol y limpieza de caducadas',
+  funcion.includes('web-push') && funcion.includes('VAPID_PRIVADA') && funcion.includes('push_suscripciones') &&
+  funcion.includes("'racha'") && funcion.includes("'tarea'") && funcion.includes('auth.getUser') &&
+  funcion.includes("req.method === 'OPTIONS'") && funcion.includes('Access-Control-Allow-Origin') &&
+  funcion.includes(".eq('rol', 'estudiante')"));
 
 if (fallos) { console.log('FALLOS: ' + fallos); process.exit(1); }
 console.log('v63-bloques OK');

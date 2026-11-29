@@ -210,7 +210,7 @@ main .card .row>button:not(.chip):not(.opt):not(.dot):not(.g):not([disabled]):ac
 nav{box-shadow:0 -4px 16px rgba(15,18,35,.06)}
 </style>
 </head><body><div class="app" id="app"></div><div id="live" class="sr" aria-live="polite"></div><noscript>Activa JavaScript para usar la app.</noscript>
-<script src="banco-rs68.js"></script><script>
+<script src="banco-rs68.js"></script><script src="banco-rs68.js"></script><script>
 
 let DB={users:{},cur:null},mem=false;
 try{const x=JSON.parse(localStorage.getItem(K));if(x&&x.users)DB=x}catch(e){}
@@ -5321,6 +5321,26 @@ function traerTareas(forzar){
   }catch(e){}
 }
 function fechaCorta(iso){try{return new Date(iso).toLocaleDateString('es-CO',{day:'numeric',month:'short'})}catch(e){return ''}}
+/* v71: aviso push al asignar tarea (lo dispara el navegador del profesor,
+   la Edge Function verifica su JWT y que su rol sea profesor) */
+function avisoTarea(titulo){
+  try{
+    var c=cliente();if(!c)return Promise.resolve();
+    var cfg=window.RS_NUBE||{};
+    if(!cfg.url)return Promise.resolve();
+    return c.auth.getSession().then(function(gs){
+      try{
+        var tok=gs&&gs.data&&gs.data.session&&gs.data.session.access_token;
+        if(!tok)return;
+        return fetch(cfg.url+'/functions/v1/enviar-push',{
+          method:'POST',
+          headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},
+          body:JSON.stringify({tipo:'tarea',titulo:String(titulo||'Nueva tarea').slice(0,120)})
+        }).then(function(){},function(){});
+      }catch(e){return undefined}
+    });
+  }catch(e){return Promise.resolve()}
+}
 function tareasCard(){
   var c=cliente(),uid=miSesion();
   if(!c||!uid)return '';
@@ -5386,6 +5406,7 @@ try{Object.assign(A,{
           if(r&&r.error){try{say('No se pudo asignar: '+(r.error.message||'error'))}catch(e){}return}
           if(tt)tt.value='';if(td)td.value='';
           ts.propias=null;traerTareas(true);
+          avisoTarea(titulo);
         }).catch(function(){});
     }catch(e){}
   },
