@@ -29,9 +29,11 @@ test('registro, mapa serpenteante y leccion completa con atajos de teclado', asy
   // y evita que el overlay vuelva a bloquear los clics del mapa
   const saltar = page.locator('button[data-a="rs52skip"]')
   try { await saltar.waitFor({ state: 'visible', timeout: 5000 }); await saltar.click() } catch {}
-  // saltar tambien el asistente de configuracion (Mi examen / Paso 1 de 3)
+  // el asistente de configuracion (Mi examen / Paso 1 de 3) ya solo aparece
+  // en escritorio: en movil (este viewport) no debe existir
   const omitir = page.locator('button[data-a="onk"]')
-  try { await omitir.first().waitFor({ state: 'visible', timeout: 5000 }); await omitir.first().click() } catch {}
+  try { await omitir.first().waitFor({ state: 'visible', timeout: 1500 }); await omitir.first().click() } catch {}
+  await expect(omitir).toHaveCount(0)
   await page.waitForSelector('nav')
 
   // camino: entrar al area y verificar el mapa didactico
