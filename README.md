@@ -850,3 +850,13 @@ Hasta ahora el push exist\u00eda pero nadie lo disparaba. La v71 lo pone a funci
 - Los enlaces apuntan solo a dominios oficiales (icfes.gov.co y demoplexi.icfes.gov.co) y se abren con target _blank y rel noopener noreferrer.
 - Nota de no afiliacion: Reto Saber no pertenece al Icfes; los materiales son de sus autores.
 - Verificacion: v63-bloques (ampliada con check de v75), v21-unicidad, contraste AA, build y E2E Playwright 2/2.
+## v76 - Simulacro oficial por bloques (cronometrado y reanudable)
+
+- Nueva tarjeta "Simulacro oficial por bloques" en el Camino (solo con el examen Saber 11 seleccionado): permite rendir el examen prueba por prueba, como el Saber real, en lugar de las 254 preguntas seguidas.
+- Los 5 bloques usan la estructura oficial del cuadernillo estandar (Lectura Critica 41, Matematicas 50, Sociales y Ciudadanas 50, Ciencias Naturales 58, Ingles 55; 254 preguntas calificables en dos sesiones de 4 horas y 30 minutos). La guia del Icfes no fija tiempo por prueba, asi que cada bloque usa un tiempo recomendado proporcional a sus preguntas (75, 90, 90, 100 y 95 minutos); la tarjeta lo explica al usuario.
+- Cronometro por bloque con el mecanismo existente del simulacro (cuenta atras visible, envio automatico al agotarse el tiempo).
+- Guardado automatico del bloque en curso (preguntas, respuestas, posicion y hora de inicio) en `localStorage` (`retosaber.simb`); al cerrar y volver se puede retomar donde iba y el cronometro sigue corriendo, como en el examen real. Al reanudar se reconstruyen las preguntas con el orden de opciones guardado (`qConOrden`), sin rebarajar, para que las respuestas guardadas conserven su sentido.
+- Al terminar cada bloque se registra su resultado (aciertos/totales) y se muestra el avance por prueba en la tarjeta; al completar los 5 bloques se muestra el resultado total y se puede empezar de nuevo.
+- Abandonar un bloque en curso o empezar de nuevo son acciones explicitas del usuario.
+- Los datos del simulacro viven solo en el dispositivo (localStorage, como el resto del progreso local); no se envian a la nube.
+- Verificacion: v63-bloques (ampliada con check de v76), v21-unicidad, contraste AA, build y E2E Playwright 2/2.

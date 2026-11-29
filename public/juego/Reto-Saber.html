@@ -5574,6 +5574,8 @@ function inyectar(){
   try{tareasProfeInyectar()}catch(e){}
   try{estadProfeInyectar()}catch(e){}
   try{csvInyectar()}catch(e){}
+  try{simbInyectar()}catch(e){}
+  try{sbAuto()}catch(e){}
   try{cajaInyectar()}catch(e){}
   try{extrasInyectar()}catch(e){}
   try{simofInyectar()}catch(e){}
@@ -5625,6 +5627,109 @@ function cajaInyectar(){
     if(S.ptab!=='ajus'){quitar('data-rs75caja');return}
     montar('data-rs75caja',cajaHtml(),function(main){
       return main.querySelector('[data-rs63rec]')||main.querySelector('[data-a="pol"]')||main.querySelector('.rs41pc')||null;
+    });
+  }catch(e){}
+}
+
+/* ============ (j) SIMULACRO OFICIAL POR BLOQUES (v76) ============ */
+var SIMB=[['Lectura Cr\u00edtica',41,75],['Matem\u00e1ticas',50,90],['Sociales y Ciudadanas',50,90],['Ciencias Naturales',58,100],['Ingl\u00e9s',55,95]];
+var SBK='retosaber.simb';
+var _idq76=null;
+function idq76(){try{if(_idq76)return _idq76;_idq76={};[BANK,XQ,GENPRO].forEach(function(L){(L||[]).forEach(function(q){if(q&&q.id&&!_idq76[q.id])_idq76[q.id]=q})});return _idq76}catch(e){return _idq76||(_idq76={})}}
+function sbCargar(){try{return JSON.parse(localStorage.getItem(SBK))||null}catch(e){return null}}
+function sbGuardar(st){try{localStorage.setItem(SBK,JSON.stringify(st))}catch(e){}}
+function qConOrden(q,ord){
+  var copia=Object.assign({},q);
+  copia.opciones=(ord||'').split('').map(function(ch,i){
+    var o=(q.opciones||[]).filter(function(x){return x.id===ch})[0]||q.opciones[i];
+    return Object.assign({},o,{id:'ABCD'[i]});
+  });
+  var p=(ord||'').indexOf(q.respuesta);
+  var c=(q.opciones||[]).findIndex(function(x){return x.id===q.respuesta});
+  copia.respuesta=p>=0?'ABCD'[p]:(c>=0?'ABCD'[c]:q.respuesta);
+  return copia;
+}
+function sbAuto(){
+  try{
+    if(typeof S==='undefined'||!S||!S.L||S.L.kind!=='sim'||!S.L.blk76||S.L.end)return;
+    var st=sbCargar()||{hecho:{},act:null};
+    st.act={area:S.L.blk76.a,i:S.L.i|0,ans:S.L.ans,ids:S.L.qs.map(function(q){return q.id}),ord:(st.act&&st.act.area===S.L.blk76.a&&st.act.ord)?st.act.ord:[],tt:S.L.tt,dur:S.L.dur};
+    sbGuardar(st);
+  }catch(e){}
+}
+var simb=()=>{try{
+  var st=sbCargar()||{hecho:{},act:null};
+  if(st.act){simbr();return}
+  var pend=SIMB.filter(function(b){return !st.hecho[b[0]]});
+  if(!pend.length)return;
+  var b=pend[0];
+  var qs=sinAudio63(b[0],b[1]);
+  if(!qs.length){try{say('No hay preguntas disponibles')}catch(e){}return}
+  var ord=qs.map(function(q){return (q.opciones||[]).map(function(o){return o.id}).join('')});
+  S.L=mk('sim',qs,{ans:{},tt:Date.now(),dur:b[2]*60000,oficial:1,blk76:{a:b[0],min:b[2]}});
+  st.act={area:b[0],i:0,ans:{},ids:qs.map(function(q){return q.id}),ord:ord,tt:Date.now(),dur:b[2]*60000};
+  sbGuardar(st);
+  render();
+}catch(e){}};
+var simbr=()=>{try{
+  var st=sbCargar();if(!st||!st.act)return;
+  var act=st.act,mapa=idq76(),qs=[];
+  (act.ids||[]).forEach(function(id,k){var q=mapa[id];if(q)qs.push(qConOrden(q,(act.ord||[])[k]))});
+  if(!qs.length){st.act=null;sbGuardar(st);return}
+  S.L=Object.assign({kind:'sim',qs:qs,q0:Date.now(),cf:null,i:act.i|0,sel:null,chk:0,ok:0,bad:[],hist:[],end:null,t0:0,to:0,dead:0},
+    {ans:act.ans||{},tt:act.tt||Date.now(),dur:act.dur||60*60000,oficial:1,blk76:{a:act.area,min:Math.round((act.dur||3600000)/60000)}});
+  render();
+}catch(e){}};
+var simbx=()=>{try{
+  var st=sbCargar();if(st){st.act=null;sbGuardar(st)}
+  if(S.L&&S.L.blk76&&!S.L.end){S.L=null;render()}
+  render();
+}catch(e){}};
+var simbn=()=>{try{
+  localStorage.removeItem(SBK);
+  if(S.L&&S.L.blk76&&!S.L.end){S.L=null}
+  render();
+}catch(e){}};
+try{Object.assign(A,{simb:simb,simbr:simbr,simbx:simbx,simbn:simbn})}catch(e){}
+try{
+  var sx0=A.sx;
+  A.sx=function(){
+    var L=(typeof S!=='undefined'&&S&&S.L&&S.L.kind==='sim'&&S.L.blk76)?S.L:null;
+    var r=sx0.apply(this,arguments);
+    if(L){try{
+      var st=sbCargar()||{hecho:{},act:null};
+      st.hecho=st.hecho||{};
+      st.hecho[L.blk76.a]={ok:L.ok|0,tot:L.qs.length,cuando:Date.now()};
+      st.act=null;sbGuardar(st);
+    }catch(e){}}
+    return r;
+  };
+}catch(e){}
+function simbHtml(){
+  var st=sbCargar()||{hecho:{},act:null};
+  var filas=SIMB.map(function(b){
+    var h=st.hecho[b[0]];
+    var es=h?('<b>'+((h.ok|0))+'/'+h.tot+'</b> aciertos'):((st.act&&st.act.area===b[0])?'en curso':'pendiente');
+    return '<div class="lg" style="justify-content:space-between"><span>'+esc0(b[0])+' \u00b7 '+b[1]+' preguntas \u00b7 '+b[2]+' min</span><span>'+es+'</span></div>';
+  }).join('');
+  var pend=SIMB.filter(function(b){return !st.hecho[b[0]]});
+  var bot='';
+  if(st.act){bot='<div class="row"><button class="g" data-a="simb">Retomar '+esc0(st.act.area)+'</button><button data-a="simbx">Abandonar este bloque</button></div>'}
+  else if(pend.length){bot='<div class="row"><button class="g" data-a="simb">'+(pend.length<SIMB.length?'Continuar con ':'Empezar por ')+esc0(pend[0][0])+'</button></div>'}
+  else{
+    var tot=0,ok=0;SIMB.forEach(function(b){var h=st.hecho[b[0]];if(h){tot+=h.tot|0;ok+=h.ok|0}});
+    bot='<p>Resultado total: <b>'+ok+' de '+tot+'</b> ('+(tot?Math.round(ok/tot*100):0)+' % de aciertos).</p><div class="row"><button class="g" data-a="simbn">Empezar de nuevo</button></div>';
+  }
+  return '<section class="card" data-rs76sm="1"><b>Simulacro oficial por bloques</b>'
+    +'<p class="mu">Rinde el examen como el Saber real: un bloque por prueba, cada uno con su cronometro, guardado automatico y reanudable (el cronometro sigue corriendo mientras no estes en el bloque, como en el examen). Las cinco pruebas del Saber 11 son 254 preguntas repartidas en dos sesiones de 4 horas y 30 minutos; el Icfes no fija tiempo por prueba, asi que cada bloque usa un tiempo recomendado proporcional a sus preguntas.</p>'
+    +filas+bot+'</section>';
+}
+function simbInyectar(){
+  try{
+    if(typeof S==='undefined'||!S||S.view!=='app'||S.tab!=='camino'||S.L||S.R||S.exam!=='Saber 11'){quitar('data-rs76sm');return}
+    montar('data-rs76sm',simbHtml(),function(main){
+      var chip=main.querySelector('[data-rs63sim]')||main.querySelector('[data-a="simc"]');
+      return chip&&chip.closest?chip.closest('.card'):null;
     });
   }catch(e){}
 }

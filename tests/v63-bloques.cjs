@@ -61,6 +61,12 @@ check('v75: caja de herramientas Icfes (PreIcfes, cajas TyT y Pro, enlaces segur
   html.includes('https://www.icfes.gov.co/caja-de-herramientas-saber-pro/') &&
   html.includes('rel="noopener noreferrer"'));
 
+check('v76: simulacro oficial por bloques (cronometro por prueba, guardado y reanudable)',
+  html.includes('data-rs76sm') && html.includes('simbInyectar') &&
+  html.includes('retosaber.simb') && html.includes('blk76') &&
+  html.includes('qConOrden') && html.includes("A.sx=function()") &&
+  html.includes('data-a="simb"') && html.includes('data-a="simbx"'));
+
 const schema = fs.readFileSync(path.join(RAIZ, 'supabase/schema.sql'), 'utf8');
 check('schema.sql: cupo, RLS, derecho al olvido, tareas, auditoria, guardian de puntos y push',
   schema.includes('rs_cupo_usuarios') && schema.includes('progreso_delete_propio') &&
