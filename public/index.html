@@ -2,9 +2,156 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Reto Saber · Cinco Puntos</title>
-<script>location.replace('/demo/Reto-Saber-Demo.html'+location.search+location.hash)</script>
-<meta http-equiv="refresh" content="0;url=/demo/Reto-Saber-Demo.html">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reto Saber · Cinco Puntos — Practica gratis para el Saber 11 y Saber Pro/TyT</title>
+<meta name="description" content="Practica gratis para el Saber 11 y el Saber Pro/TyT de Colombia: 10.003 preguntas de practica, 7 areas, simulacros, ligas, duelos y modo offline. Sin instalar nada.">
+<meta name="theme-color" content="#1d4ed8">
+<meta property="og:title" content="Reto Saber · Cinco Puntos">
+<meta property="og:description" content="Prepárate para el Saber 11 y Saber Pro/TyT jugando: banco rotativo de 10.003 preguntas, ligas semanales, duelos en vivo y modo offline.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.json">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Reto Saber · Cinco Puntos","applicationCategory":"EducationalApplication","operatingSystem":"Web","description":"PWA para practicar los exámenes Saber 11 y Saber Pro/TyT de Colombia: 10.003 preguntas de práctica, simulacros, ligas y duelos.","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"COP"}}
+</script>
+<style>
+:root{--azul:#1d4ed8;--azul2:#2563eb;--tinta:#0f172a;--gris:#64748b;--fondo:#f6f7fb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--tinta);background:var(--fondo);line-height:1.6;-webkit-font-smoothing:antialiased}
+main{max-width:980px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(135deg,#1d4ed8 0%,#2563eb 100%);color:#fff;padding:64px 0 72px}
+header .marca{display:flex;align-items:center;gap:12px;font-weight:800;font-size:15px;letter-spacing:.5px;margin-bottom:40px}
+header .marca svg{width:30px;height:30px}
+h1{font-size:clamp(30px,5.5vw,50px);line-height:1.12;letter-spacing:-.02em;max-width:760px}
+.hero p{margin:18px 0 30px;font-size:clamp(16px,2.2vw,19px);max-width:640px;color:rgba(255,255,255,.92)}
+.cta{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--azul);font-weight:800;font-size:17px;padding:15px 30px;border-radius:999px;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .08s ease,box-shadow .08s ease}
+.cta:hover{transform:translateY(-1px)}
+.cta:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.cta.sec{background:rgba(255,255,255,.14);color:#fff;box-shadow:none;border:2px solid rgba(255,255,255,.5)}
+.cta.sec:active{transform:translateY(1px)}
+.hero .fila{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:56px 0}
+h2{font-size:clamp(22px,3.4vw,30px);letter-spacing:-.01em;margin-bottom:8px}
+.intro{color:var(--gris);max-width:640px;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.tarjeta{background:#fff;border-radius:18px;padding:22px;box-shadow:0 1px 2px rgba(15,18,35,.06),0 6px 18px rgba(15,23,42,.06)}
+.tarjeta .ic{width:44px;height:44px;border-radius:12px;background:rgba(29,78,216,.1);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.tarjeta .ic svg{width:24px;height:24px;stroke:var(--azul);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tarjeta b{display:block;margin-bottom:6px;font-size:16px}
+.tarjeta p{font-size:14px;color:var(--gris)}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.areas span{background:#fff;border:2px solid #e3e6ee;border-radius:999px;padding:10px 16px;text-align:center;font-weight:700;font-size:14px}
+.areas span.on{border-color:var(--azul);color:var(--azul);background:rgba(29,78,216,.06)}
+.pasos{counter-reset:p;list-style:none;display:grid;gap:14px;max-width:640px}
+.pasos li{background:#fff;border-radius:16px;padding:18px 20px 18px 64px;position:relative;box-shadow:0 1px 2px rgba(15,18,35,.05)}
+.pasos li::before{counter-increment:p;content:counter(p);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--azul);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+footer{border-top:1px solid #e3e6ee;padding:32px 0 48px;color:var(--gris);font-size:14px}
+footer a{color:var(--azul)}
+@media(min-width:768px){section{padding:72px 0}}
+</style>
 </head>
-<body><p>Abrir el juego: <a href="/demo/Reto-Saber-Demo.html">Reto Saber · Cinco Puntos</a></p></body>
+<body>
+<header>
+  <main>
+    <div class="marca">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 4 2 10l10 6 10-6z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+      RETO SABER · CINCO PUNTOS
+    </div>
+    <h1>Prepárate para el Saber 11 y el Saber Pro jugando</h1>
+    <p>Un camino de lecciones por etapas, un banco rotativo de 10.003 preguntas de práctica, simulacros, ligas semanales y duelos en vivo. Gratis, sin instalar nada y con modo offline.</p>
+    <div class="fila">
+      <a class="cta" href="/juego/Reto-Saber.html">Empezar ahora</a>
+      <a class="cta sec" href="#como">Conocer cómo funciona</a>
+    </div>
+    <p id="instalar" style="display:none;margin-top:20px"><button id="bInstalar" class="cta" style="font-size:15px;padding:12px 24px">Instalar la app en tu dispositivo</button></p>
+  </main>
+</header>
+
+<section id="que">
+  <main>
+    <h2>Todo lo que necesitas para los cinco puntos</h2>
+    <p class="intro">Cobertura de las siete áreas de los exámenes de Estado de Colombia, con explicación de cada error y repetición espaciada.</p>
+    <div class="grid">
+      <div class="tarjeta">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h13"/></svg></div>
+        <b>Banco rotativo</b>
+        <p>10.003 preguntas de práctica en 7 áreas: el camino usa todas, sin repetirte.</p>
+      </div>
+      <div class="tarjeta">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+        <b>Camino por etapas</b>
+        <p>Un mapa serpenteante con progreso visible: cada nodo es una lección superada.</p>
+      </div>
+      <div class="tarjeta">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M17 4H7v6a5 5 0 0 0 10 0V4z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4-4 4M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4 4 4"/></svg></div>
+        <b>Ligas y duelos</b>
+        <p>Compite cada semana en tu liga o reta en vivo a tus compañeros por Supabase.</p>
+      </div>
+      <div class="tarjeta">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 0 1 7 7c0 2.4-1.2 4.1-2.6 5.4-.8.7-1.4 1.6-1.4 2.6h-6c0-1-.6-1.9-1.4-2.6C6.2 14.1 5 12.4 5 10a7 7 0 0 1 7-7z"/><path d="M9.5 21h5"/></svg></div>
+        <b>Simulacros y examen inicial</b>
+        <p>Un examen de conocimientos básicos ubica tu nivel y un simulacro oficial cronometrado te mide.</p>
+      </div>
+      <div class="tarjeta">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 2 4 3 4 3v14s4-1 8 1c4-2 8-1 8-1V3s-4-1-8-1z"/><path d="M12 3v15"/></svg></div>
+        <b>Lectura crítica con cuentos</b>
+        <p>Cuentos en inglés dentro del camino de Lectura Crítica, con progreso por lectura.</p>
+      </div>
+      <div class="tarjeta">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <b>Privacidad primero</b>
+        <p>Tu progreso vive en tu dispositivo; la nube es opcional (tu propia base de Supabase) y puedes borrar todo cuando quieras.</p>
+      </div>
+    </div>
+  </main>
+</section>
+
+<section id="areas" style="background:#fff">
+  <main>
+    <h2>Las siete áreas</h2>
+    <p class="intro">Matemáticas, Lectura Crítica, Sociales y Ciudadanas, Ciencias Naturales, Inglés, Razonamiento Cuantitativo y Comunicación Escrita (Saber Pro/TyT).</p>
+    <div class="areas">
+      <span class="on">Matemáticas</span>
+      <span class="on">Lectura Crítica</span>
+      <span class="on">Sociales y Ciudadanas</span>
+      <span class="on">Ciencias Naturales</span>
+      <span class="on">Inglés</span>
+      <span class="on">Razonamiento Cuantitativo</span>
+      <span class="on">Comunicación Escrita</span>
+    </div>
+  </main>
+</section>
+
+<section id="como">
+  <main>
+    <h2>Cómo funciona</h2>
+    <p class="intro">En menos de un minuto estás practicando.</p>
+    <ol class="pasos">
+      <li>Abre la app y crea tu cuenta (solo en tu dispositivo o en tu propia nube).</li>
+      <li>Presenta el examen de conocimientos básicos para ubicar tu nivel por área.</li>
+      <li>Sigue el camino: lecciones cortas, monedas, vidas y etapas que se completan.</li>
+      <li>Repasa tus errores con repetición espaciada y compite en la liga semanal.</li>
+    </ol>
+    <p style="margin-top:32px"><a class="cta" href="/juego/Reto-Saber.html" style="background:var(--azul);color:#fff">Jugar ahora</a></p>
+  </main>
+</section>
+
+<footer>
+  <main>
+    <p><b>Reto Saber · Cinco Puntos</b> — proyecto educativo independiente de práctica para los exámenes Saber 11 y Saber Pro/TyT de Colombia. Preguntas de práctica originales, no oficiales; no afiliado al Icfes.</p>
+    <p style="margin-top:8px"><a href="/juego/Reto-Saber.html">Abrir la app</a> · <a href="/manifest.json">Instalar como aplicación (PWA)</a></p>
+  </main>
+</footer>
+
+<script>
+(function(){
+ if(!('serviceWorker' in navigator))return;
+ navigator.serviceWorker.register('/sw.js').catch(function(){});
+ var d=null,btn=document.getElementById('bInstalar'),fila=document.getElementById('instalar');
+ if(!btn||!fila)return;
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();d=e;fila.style.display='block'});
+ btn.addEventListener('click',function(){if(!d)return;d.prompt();d.userChoice.then(function(){d=null;fila.style.display='none'})});
+})();
+</script>
+</body>
 </html>
