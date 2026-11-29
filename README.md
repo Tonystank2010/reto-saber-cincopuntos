@@ -673,3 +673,31 @@ Las versiones históricas, demos y prototipos del proyecto viven en el repositor
 **PWA:** caché subida a `rscp-v46`.
 
 **Verificación:** batería de humo v65 (14 comprobaciones: sin morado primario, azul en temas, meta theme-color, mapa vertical con línea luminosa y glow, popup ampliado, desafío fuera del camino, iconos en MAP, rayo de duelo, título con SVG, capa de pulido, sw, popup completo y camino limpio) + humo v64 (12) + seguridad v62 (8/8) + regresión (14/14) + v63 (11/11) + v63-bloques (33 bloques, copias sincronizadas) + v21 (10.003 preguntas) + contraste AA + build. Todo en verde.
+
+## v66 — Atajos de teclado, calendario de estudio y atajos PWA
+
+**Nota sobre este PR:** además de las novedades de v66, este PR **restaura la v65 en main**: el PR #39 se fusionó antes de que llegara el commit de v65, así que esos cambios (cero emojis con iconos SVG al 100 %, azul profundo, popup de Misiones ampliado, mapa vertical) estaban solo en la rama y no en main. Aquí vuelven a main junto con v66.
+
+**Atajos de teclado en las lecciones:**
+- Teclas **1 a 4** para elegir la opción correspondiente y **Enter** (o Espacio) para continuar/corregir.
+- Los atajos solo actúan dentro de la lección activa (nunca mientras se escribe en un campo de texto y nunca tras responder).
+- Pista visible al pie de la lección: "Atajos: teclas 1 a 4 para responder, Enter para continuar".
+
+**Calendario de estudio:**
+- Nueva tarjeta en Perfil con el **calendario del mes**: los días con actividad de estudio se marcan en azul, y hoy tiene un anillo de acento.
+- Navegación entre meses: se puede ver el pasado, pero no el futuro (el botón de mes siguiente se desactiva al llegar al mes actual).
+
+**Atajos de PWA (enlaces directos):**
+- `/?ir=repaso` abre directamente la sesión de repaso; `/?ir=simulacro` abre el simulacro.
+- Definidos como **shortcuts del manifest**: al mantener pulsado el icono de la app en el teléfono aparecen las dos rutas rápidas.
+- El enlace se procesa con `history.replaceState` (limpia la URL tras usarlo, sin recargas).
+
+**Pulido de navegación (escritorio):**
+- La pestaña activa del menú lateral tiene ahora un fondo de acento suave con esquinas redondeadas (consistente con el estilo Duolingo de v65).
+- Los chips no seleccionados destacan su borde en azul al pasar el cursor.
+
+**Manifest:** `theme_color` corregido al azul profundo `#1d4ed8` (había quedado con el morado anterior).
+
+**PWA:** caché subida a `rscp-v47`.
+
+**Verificación:** batería v66 (17 comprobaciones: v65 intacto, cobertura de emojis al 100 % re-verificada sobre el archivo completo, atajos cableados, calendario con navegación y bloqueo de futuro, manifest azul con 2 shortcuts, enlace ?ir= procesado, capa CSS v66, sw v47, popup completo y camino limpio, app viva al terminar) + v63-bloques (33 bloques, copias sincronizadas, sw rscp-v47) + v21 (10.003 preguntas) + contraste AA (8 temas × 12 paletas) + build. Todo en verde.
