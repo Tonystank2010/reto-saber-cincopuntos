@@ -744,3 +744,20 @@ Las versiones históricas, demos y prototipos del proyecto viven en el repositor
 - Nuevo job `e2e` en CI (instala Chromium, compila y corre las pruebas) junto al job `test`.
 
 **Verificaci\u00f3n:** bater\u00eda v68 (19 comprobaciones, incluida la app viva con el banco externo y el push) + v67 (15) + v66 (17) + v63-bloques (34 bloques, banco sincronizado en las tres copias, schema con `push_suscripciones`, edge function con VAPID) + v21 (10.003 preguntas) + contraste AA + build (dist con banco y landing) + **E2E 2/2 en Chromium**. Todo en verde.
+
+## v69 \u2014 Ajustes de la interfaz tras la v68
+
+**Tarjeta de notificaciones minimalista:**
+- La tarjeta del Perfil se reduce a lo esencial: t\u00edtulo \u00abPermitir notificaciones\u00bb y un bot\u00f3n (Permitir o Desactivar seg\u00fan el estado). Fuera el p\u00e1rrafo largo, la l\u00ednea de estado y el aviso t\u00e9cnico de VAPID.
+- El bot\u00f3n ya nunca se muestra deshabilitado; si algo no est\u00e1 disponible (clave, navegador o service worker), el aviso se muestra corto y claro al pulsar.
+
+**La presentaci\u00f3n (asistente de 3 pasos) solo en computador y solo la primera vez:**
+- El asistente de bienvenida (Mi examen, Tareas de tu profesor, \u00bfQu\u00e9 vas a evaluar?) ahora solo aparece en pantallas de 768 px o m\u00e1s (computador) y solo mientras el usuario no lo haya completado ni omitido. En celular se entra directo al juego.
+
+**Examen de conocimientos b\u00e1sicos sin menci\u00f3n de examen:**
+- El texto \u00abExamen de conocimientos b\u00e1sicos\u00bb ya no muestra detr\u00e1s el examen activo (Saber 11 / Saber Pro); queda solo el nombre del examen b\u00e1sico.
+
+**Mi plan de hoy, solo en Misiones del d\u00eda:**
+- La tarjeta \u00abMi plan de hoy\u00bb sale de la pesta\u00f1a Camino y vive en la ventana de Misiones del d\u00eda (junto a las misiones y el Desaf\u00edo de la semana).
+
+**Verificaci\u00f3n:** bater\u00eda v68 (19, con N15 actualizada a la tarjeta minimalista) + v67 (15) + v66 (17) + v63-bloques + v21 + contraste AA + build + E2E Playwright 2/2 (con nueva aserci\u00f3n: en m\u00f3vil el asistente no aparece). Todo en verde.
