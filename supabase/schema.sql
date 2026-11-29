@@ -576,3 +576,48 @@ begin
   end loop;
 end $$;
 select cron.schedule('rs-racha-diaria', '0 0 * * *', $$ select public.rs_push_racha(); $$);
+
+-- ---------------------------------------------------------------------
+-- 16) RETENCION Y LIMPIEZA (v74): purga automatica de datos antiguos.
+--     Minimizacion de datos (Ley 1581 de 2012, art. 4 lit. e): no se
+--     conservan datos mas tiempo del necesario.
+--       - duelos terminados (estado = 'fin') con mas de 30 dias desde su
+--         ultima actualizacion: ya no sirven para reanudar nada.
+--       - auditoria con mas de 180 dias (6 meses): periodo de retencion
+--         declarado en la politica de privacidad.
+--     La funcion es SECURITY DEFINER para poder borrar aunque las
+--     politicas RLS de los usuarios no autoricen al rol del cron. Se
+--     ejecuta a diario y es idempotente (reprogramar no duplica jobs).
+-- ---------------------------------------------------------------------
+create or replace function public.rs_purgar()
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  delete from public.duelos
+   where estado = 'fin'
+     and actualizado < now() - interval '30 days';
+  delete from public.auditoria
+   where creado < now() - interval '180 days';
+end;
+$$;
+
+-- reprograma sin duplicar (borra el job anterior si existia)
+do $$
+declare v_id bigint;
+begin
+  for v_id in select jobid from cron.job where jobname = 'rs-purga' loop
+    perform cron.unschedule(v_id);
+  end loop;
+end $$;
+select cron.schedule('rs-purga', '30 5 * * *', $$ select public.rs_purgar(); $$);
+
+-- ---------------------------------------------------------------------
+-- FIN. Verificacion rapida en el SQL Editor:
+--   select public.rs_purgar();          -> no debe fallar
+--   select * from cron.job;             -> debe listar rs-racha-diaria y rs-purga
+--   select count(*) from public.duelos where estado='fin' and actualizado < now() - interval '30 days';  -> 0 tras la purga
+--   select count(*) from public.auditoria where creado < now() - interval '180 days';                    -> 0 tras la purga
+-- ---------------------------------------------------------------------
