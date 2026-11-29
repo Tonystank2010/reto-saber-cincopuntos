@@ -5,3 +5,5 @@ dist/
 *.db
 desktop/node_modules/
 desktop/dist/
+test-results/
+playwright-report/

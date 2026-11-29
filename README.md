@@ -721,3 +721,26 @@ Las versiones históricas, demos y prototipos del proyecto viven en el repositor
 **PWA:** caché subida a `rscp-v48`.
 
 **Verificación:** batería v67 (15 comprobaciones: conectores curvos con doble trazo, sin línea recta, burbuja EMPEZAR, conectores apagados hacia bloqueados, anillo en cabecera, chips/banners pulidos, nodos grandes en escritorio, sw v48, v65 y v66 intactos, cobertura de emojis al 100 %, render real del mapa serpenteante en el arnés, desbloqueo de conectores con el progreso y app viva) + batería v66 (17, con los dos criterios superados por v67 actualizados) + v63-bloques (33 bloques, copias sincronizadas, sw rscp-v48) + v21 (10.003 preguntas) + contraste AA + build. Todo en verde.
+
+## v68 \u2014 Carga ligera, landing p\u00fablica, push real y pruebas E2E
+
+**Aligerar la carga (HTML de 1,29 MB a 558 KB):**
+- El banco de preguntas (585 oficiales de Saber 11 + 510 de Saber Pro, 722 KB) sale del HTML a un archivo externo `banco-rs68.js`, servido con `Cache-Control: public, max-age=31536000, immutable` en Vercel: se descarga una vez y se queda en cach\u00e9 para siempre; el HTML se actualiza sin re-descargar el banco.
+- El archivo se carga justo antes del c\u00f3digo del juego, as\u00ed que `BANK` y `GENPRO` siguen estando disponibles de forma transparente.
+- **La descarga de v25 sigue produciendo un solo archivo offline**: ahora, adem\u00e1s del HTML, descarga `banco-rs68.js` y lo re-inserta inline antes de guardar.
+
+**Landing p\u00fablica con SEO:**
+- Nueva p\u00e1gina de entrada en la ra\u00edz (`/` sirve `landing.html`): explica qu\u00e9 es Reto Saber, las 7 \u00e1reas, c\u00f3mo funciona y enlaza al juego. Meta description, Open Graph y datos estructurados (JSON-LD WebApplication). Iconos SVG inline (cero emojis) y bot\u00f3n de instalar con `beforeinstallprompt`.
+
+**Push real (notificaciones del navegador):**
+- Nueva tabla `push_suscripciones` en Supabase con RLS (secci\u00f3n 13 del schema: guardar, leer y borrar solo lo propio).
+- Nueva tarjeta en Perfil para activar/desactivar las notificaciones (m\u00f3dulo `RS68`, bloque v68): pide permiso, suscribe con `pushManager` y guarda la suscripci\u00f3n en la nube si hay sesi\u00f3n.
+- Edge Function `enviar-push` lista para desplegar con `web-push`: lee las suscripciones del usuario con SERVICE_ROLE, env\u00eda con TTL de un d\u00eda y limpia las caducadas (404/410). Para activarla: `npx web-push generate-vapid-keys`, `supabase secrets set VAPID_PUBLICA ... VAPID_PRIVADA ... VAPID_ASUNTO ...`, `supabase functions deploy enviar-push` y poner la clave p\u00fablica en `VAPID_PUB` del bloque v68. Sin configurar, la tarjeta lo explica y queda inerte.
+- El service worker (`rscp-v49`) cachea la landing y el banco, y ya muestra notificaciones push y responde al clic en ellas.
+
+**Pruebas E2E con Playwright (navegador de verdad):**
+- Dos pruebas en Chromium m\u00f3vil (420\u00d7860, es-CO) contra un servidor est\u00e1tico que imita las reescrituras de Vercel: (1) la landing carga y enlaza al juego; (2) registro completo, tutorial y asistente saltados, mapa serpenteante con conectores y anillo, y una lecci\u00f3n entera respondida con los atajos de teclado.
+- El nuevo flujo E2E destap\u00f3 y corrigi\u00f3 un **error antiguo de progreso**: la lecci\u00f3n guardaba su avance con la clave `Area|etapa|lecci\u00f3n`, pero el mapa lo buscaba con `Area|L|lecci\u00f3n`, as\u00ed que las lecciones superadas nunca se registraban. Ahora ambas usan la misma clave y completar una lecci\u00f3n desbloquea la siguiente.
+- Nuevo job `e2e` en CI (instala Chromium, compila y corre las pruebas) junto al job `test`.
+
+**Verificaci\u00f3n:** bater\u00eda v68 (19 comprobaciones, incluida la app viva con el banco externo y el push) + v67 (15) + v66 (17) + v63-bloques (34 bloques, banco sincronizado en las tres copias, schema con `push_suscripciones`, edge function con VAPID) + v21 (10.003 preguntas) + contraste AA + build (dist con banco y landing) + **E2E 2/2 en Chromium**. Todo en verde.

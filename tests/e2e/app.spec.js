@@ -1,0 +1,84 @@
+// v68: pruebas E2E del flujo real (navegador Chromium de verdad, sin stubs).
+// Sirve dist/ (npm run build) con vite preview y recorre:
+//   1) landing publica en la raiz
+//   2) registro, mapa serpenteante y leccion completa con atajos de teclado
+import { test, expect } from '@playwright/test'
+
+test('la landing publica carga en la raiz y enlaza al juego', async ({ page }) => {
+  await page.goto('/')
+  await expect(page).toHaveTitle(/Reto Saber/)
+  await expect(page.locator('h1')).toContainText('Saber')
+  const cta = page.locator('a.cta', { hasText: 'Empezar ahora' })
+  await expect(cta).toHaveAttribute('href', '/juego/Reto-Saber.html')
+  await expect(page.locator('.areas span.on')).toHaveCount(7)
+})
+
+test('registro, mapa serpenteante y leccion completa con atajos de teclado', async ({ page }) => {
+  await page.goto('/juego/Reto-Saber.html')
+
+  // registro local (sin nube): cambiar a la pestana Crear cuenta y registrar
+  await page.click('button:has-text("Crear cuenta")')
+  await page.fill('#nm', 'E2E')
+  await page.fill('#em', 'e2e@reto.test')
+  await page.fill('#pw', 'Clave123')
+  await page.check('#cn')
+  await page.click('button[data-a="new"]')
+  await page.waitForFunction(() => { try { return S.view === 'app' } catch (e) { return false } }, null, { timeout: 15000 })
+
+  // saltar el tutorial interactivo (v52) con su boton Saltar: marca tuto=1
+  // y evita que el overlay vuelva a bloquear los clics del mapa
+  const saltar = page.locator('button[data-a="rs52skip"]')
+  try { await saltar.waitFor({ state: 'visible', timeout: 5000 }); await saltar.click() } catch {}
+  // saltar tambien el asistente de configuracion (Mi examen / Paso 1 de 3)
+  const omitir = page.locator('button[data-a="onk"]')
+  try { await omitir.first().waitFor({ state: 'visible', timeout: 5000 }); await omitir.first().click() } catch {}
+  await page.waitForSelector('nav')
+
+  // camino: entrar al area y verificar el mapa didactico
+  await page.click('button[data-a="area"]:not([data-v=""])')
+  await page.waitForSelector('.path')
+  expect(await page.locator('.cnx').count()).toBeGreaterThan(0)
+  await expect(page.locator('.rs67rg')).toBeVisible()
+  await expect(page.locator('.rs67rg text')).toContainText('%')
+  await expect(page.locator('.node.rs67h')).toHaveCount(1)
+  await expect(page.locator('.node.rs67h .dot')).not.toBeDisabled()
+
+  // entrar a la leccion de hoy: pantalla previa "Antes de empezar" y luego
+  // responderla entera con el teclado (1-4 y Enter)
+  await page.click('.node.rs67h .dot')
+  const ini = page.locator('button[data-a="ini"]')
+  try { await ini.first().waitFor({ state: 'visible', timeout: 5000 }); await ini.first().click() } catch {}
+  for (let i = 0; i < 24; i++) {
+    const go = page.locator('button[data-a="go"]')
+    try { await go.first().waitFor({ state: 'visible', timeout: 8000 }) } catch {}
+    if ((await go.count()) === 0) break
+    const etiqueta = (await go.first().textContent()) || ''
+    if (etiqueta.includes('Comprobar')) {
+      // responder la opcion correcta (la leccion exige 3 de 5 aciertos);
+      // respuesta es una letra (A-D) y los atajos son las teclas 1 a 4
+      const resp = await page.evaluate(() => S.L.qs[S.L.i].respuesta)
+      await page.keyboard.press(String(resp.charCodeAt(0) - 64))
+      await page.waitForTimeout(120)
+      await expect(page.locator('button.opt.sel')).toHaveCount(1)
+    }
+    await go.first().click()
+    await page.waitForTimeout(200)
+  }
+  // pantalla final: continuar para volver al camino
+  const fin = page.locator('button[data-a="home"]')
+  if ((await fin.count()) > 0) await fin.first().click()
+
+  // al terminar, la vista vuelve al camino: la leccion 1 queda superada
+  // (el check se pinta como SVG en runtime) y la 2 pasa a ser la de hoy
+  await page.waitForSelector('.path', { timeout: 8000 })
+  const progreso = await page.evaluate(() => {
+    const u = U()
+    return Object.keys(u.done || {}).filter(k => k.indexOf('|L|0', k.length - 5) !== -1).length
+  })
+  expect(progreso).toBe(1)
+  const primera = page.locator('.dot').first()
+  await expect(primera).toBeEnabled()
+  await expect(primera).not.toHaveClass(/lk/)
+  await expect(primera).not.toHaveClass(/hoy/)
+  await expect(page.locator('.node.rs67h .dot')).toHaveAttribute('data-v', /\|0\|1$/)
+})

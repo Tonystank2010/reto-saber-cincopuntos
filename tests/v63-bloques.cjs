@@ -7,7 +7,7 @@ const check = (nombre, ok) => { console.log((ok ? '\u2713' : '\u2717') + ' ' + n
 
 const html = fs.readFileSync(path.join(RAIZ, 'public/juego/Reto-Saber.html'), 'utf8');
 const bloques = html.match(/<script>[\s\S]*?<\/script>/g) || [];
-check('el juego tiene 33 bloques de script', bloques.length === 33);
+check('el juego tiene 34 bloques de script (33 + modulo push v68)', bloques.length === 34);
 bloques.forEach((b, i) => {
   try { new vm.Script(b.replace(/^<script>/, '').replace(/<\/script>$/, ''), { filename: 'b' + i }); }
   catch (e) { fallos++; console.log('\u2717 bloque ' + i + ': ' + e.message); }
@@ -18,6 +18,14 @@ const copia = fs.readFileSync(path.join(RAIZ, 'demo-html/Reto-Saber.html'), 'utf
 check('demo-html sincronizado con el juego', copia === html);
 const desktop = fs.readFileSync(path.join(RAIZ, 'desktop/app/Reto-Saber.html'), 'utf8');
 check('desktop sincronizado con el juego', desktop === html);
+
+// v68: el banco externo debe existir y estar sincronizado en las 3 copias
+const banco = fs.readFileSync(path.join(RAIZ, 'public/juego/banco-rs68.js'), 'utf8');
+check('banco externo con BANK y GENPRO', banco.includes('const BANK=[') && banco.includes('const GENPRO=['));
+check('banco sincronizado en demo-html', banco === fs.readFileSync(path.join(RAIZ, 'demo-html/banco-rs68.js'), 'utf8'));
+check('banco sincronizado en desktop', banco === fs.readFileSync(path.join(RAIZ, 'desktop/app/banco-rs68.js'), 'utf8'));
+check('el juego carga el banco externo antes del codigo', html.includes('<script src="banco-rs68.js"></script>'));
+check('la descarga v25 re-inlinea el banco', (html.match(/<script>[\s\S]*?<\/script>/g) || []).some(b => b.includes('banco-rs68.js') && b.includes('re-inlinea') === false && b.includes("replace(tag")));
 
 const sw = fs.readFileSync(path.join(RAIZ, 'public/sw.js'), 'utf8');
 const m = sw.match(/V\s*=\s*'(rscp-v\d+)'/);
@@ -30,9 +38,14 @@ check('vercel.json: cabeceras de seguridad globales',
   ['Strict-Transport-Security', 'X-Content-Type-Options', 'Referrer-Policy', 'X-Frame-Options', 'Permissions-Policy'].every(k => claves.includes(k)));
 
 const schema = fs.readFileSync(path.join(RAIZ, 'supabase/schema.sql'), 'utf8');
-check('schema.sql: cupo, RLS, derecho al olvido, tareas, auditoria y guardian de puntos',
+check('schema.sql: cupo, RLS, derecho al olvido, tareas, auditoria, guardian de puntos y push',
   schema.includes('rs_cupo_usuarios') && schema.includes('progreso_delete_propio') &&
-  schema.includes('public.tareas') && schema.includes('public.auditoria') && schema.includes('rs_guardia_puntos'));
+  schema.includes('public.tareas') && schema.includes('public.auditoria') && schema.includes('rs_guardia_puntos') &&
+  schema.includes('public.push_suscripciones'));
+
+const funcion = fs.readFileSync(path.join(RAIZ, 'supabase/functions/enviar-push/index.ts'), 'utf8');
+check('edge function de push con VAPID y limpieza de caducadas',
+  funcion.includes('web-push') && funcion.includes('VAPID_PRIVADA') && funcion.includes('push_suscripciones'));
 
 if (fallos) { console.log('FALLOS: ' + fallos); process.exit(1); }
 console.log('v63-bloques OK');

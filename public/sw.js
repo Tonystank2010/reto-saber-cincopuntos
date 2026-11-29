@@ -2,8 +2,8 @@
 // Requiere HTTPS (Vercel lo provee) y se actualiza al cambiar el cache name.
 // skipWaiting + clients.claim: la versión nueva toma el control al recargar una sola vez.
 // Las navegaciones son network-first: el usuario siempre recibe la versión nueva si hay internet.
-const V = 'rscp-v48'
-const ARCH = ['/', '/juego/Reto-Saber.html', '/manifest.json', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png', '/vendor/supabase.js']
+const V = 'rscp-v49'
+const ARCH = ['/', '/landing.html', '/juego/Reto-Saber.html', '/juego/banco-rs68.js', '/manifest.json', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png', '/vendor/supabase.js']
 self.addEventListener('install', e => e.waitUntil(
   caches.open(V).then(c => c.addAll(ARCH)).then(() => self.skipWaiting())
 ))
@@ -28,4 +28,26 @@ self.addEventListener('fetch', e => {
     }
     return res
   })))
+})
+
+self.addEventListener('push', e => {
+  let datos = {}
+  try { datos = e.data ? e.data.json() : {} } catch (_) { datos = { cuerpo: e.data && e.data.text() } }
+  const titulo = datos.titulo || 'Reto Saber · Cinco Puntos'
+  const opciones = {
+    body: datos.cuerpo || 'Tienes novedades en tu camino.',
+    icon: '/icon-192.png',
+    badge: '/icon-192.png',
+    tag: datos.etiqueta || 'reto-saber',
+    data: { url: datos.url || '/juego/Reto-Saber.html' }
+  }
+  e.waitUntil(self.registration.showNotification(titulo, opciones))
+})
+self.addEventListener('notificationclick', e => {
+  e.notification.close()
+  const destino = (e.notification.data && e.notification.data.url) || '/juego/Reto-Saber.html'
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(lista => {
+    for (const c of lista) { if (c.url.indexOf(self.location.origin) === 0) { c.navigate(destino); return c.focus() } }
+    return self.clients.openWindow(destino)
+  }))
 })
