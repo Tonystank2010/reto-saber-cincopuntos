@@ -573,3 +573,51 @@ Corrige los hallazgos del análisis de seguridad (H1, M1, M2, M3, M4, L1, L2) si
 **L1 — Service Worker más limpio (`rscp-v43`):** las navegaciones se guardan en caché bajo su **URL real** (ya no todo cuelga de `/`) y el respaldo sin red busca primero la URL pedida y luego la portada. El precache incluye `/vendor/supabase.js`.
 
 **Verificación:** arnés de seguridad (registro con «recordar» activo no deja texto plano en el blob; `rec.pw` legado se elimina al cargar conservando sesión y tema; «Entrar como…» no explota sin contraseña; `subir()` excluye `rec` de la carga a la nube) + regresión completa (sesión y tema claros sobreviven a la recarga; privacidad/copia solo en Ajustes; cuentos solo en Lectura Crítica en inglés; misiones del día en la barra; sw `rscp-v43` con vendor; cabeceras globales; políticas delete propio y purga) + test v21 (10.003 preguntas únicas) + `npm run build` OK.
+
+### v63 — Mejora continua: duelo en vivo, tareas del profesor, simulacro oficial y calidad blindada
+
+**Nota previa:** el repaso espaciado ya existía (cajas 0/1/3/7 días con `revUp`), igual que el diagnóstico por área/competencia y el simulacro a medida; v63 no los duplica, los complementa.
+
+**Duelo en vivo (nuevo, Supabase Realtime):**
+- En la pestaña Liga aparece «Duelo en vivo»: crea una sala y comparte el código de 5 letras, o únete al de un compañero. 10 preguntas (2 por área) en tiempo real: cada acierto del rival se refleja en vivo («tu rival acertó/falló») y al terminar ambos ven el mismo resultado, con ajuste de monedas y estadísticas de duelos si el resultado provisional cambió.
+- Las preguntas las genera el anfitrión y viajan por mensajes de broadcast (una por pregunta); sin nube o sin sesión, la tarjeta lo explica y no se rompe.
+
+**Tareas del profesor (nuevo, tabla `public.tareas`):**
+- El profesor/admin asigna tareas a su grado desde el Panel de Supervisión (título + detalle), las ve listadas con fecha y puede eliminarlas.
+- El estudiante ve «Tareas de tu profesor» en la parte superior del Camino (últimas 10 de su grado, refresco cada 5 min).
+- RLS dedicada: profesores solo asignan/leen/eliminan en su grado; estudiantes solo leen las de su grado; admin todo; baneados fuera.
+
+**Simulacro oficial completo (nuevo):**
+- Botón «🎓 Simulacro oficial completo» en el Camino: formato Saber 11 real — Lectura Crítica 41, Matemáticas 50, Sociales y Ciudadanas 50, Ciencias Naturales 58, Inglés 55 (254 preguntas, 4 h 30 min), con el motor de simulacro existente (respuestas revisadas al final).
+
+**Panel de Supervisión:**
+- Nuevo botón «Exportar CSV»: descarga el grupo (estudiante, grado, monedas, estado) listo para Excel/Sheets.
+
+**Portabilidad de datos (nuevo):**
+- Botón «Descargar mis datos (JSON)» en Perfil › Ajustes › Privacidad: descarga todo tu estado (sin credenciales) en un archivo legible.
+
+**Recordatorios de racha (nuevo, local):**
+- Tarjeta «Recordatorios» en Ajustes: con tu permiso, un aviso local entre 5 y 10 p.m. cuando tu racha está en peligro y no has completado las misiones del día. Sin servidores y como máximo una vez al día.
+
+**Sincronización sin miedo (nuevo):**
+- Si la subida a la nube falla (sin red), queda marcada como pendiente y se reintenta automáticamente al recuperar la conexión o al abrir la app; nada se pierde en silencio.
+
+**Registro con nombre y grado en la nube (corrección):**
+- El registro vanilla ahora envía `nombre` y `grado` como metadatos de Supabase, así `public.perfiles` nace completo y las funciones por grado (profesor, panel, tareas) funcionan desde la primera cuenta. El guardián del schema permite al estudiante completar su grado una única vez si nació vacío.
+
+**Seguridad (continuación de v62):**
+- **Guardián de puntos** (`rs_guardia_puntos`, schema sección 13): un estudiante no puede inflar `puntos` más de +500 por actualización desde el cliente; el admin no está limitado.
+- **Tabla `public.auditoria`** (sección 12): registro de baneos/desbaneos y del borrado de datos en la nube; inserta cada quien lo suyo, lectura solo para admin.
+- **Edge Function opcional** `supabase/functions/puntos-validar/`: validación server-side completa de puntos para quien quiera cerrar el círculo (incluye instrucciones de despliegue).
+- **Verificación de correo**: activar en el dashboard (Authentication › Providers › Email › «Confirm email») para que las cuentas sin verificar no consuman cupos.
+
+**Calidad blindada (CI):**
+- Nuevo workflow `.github/workflows/ci.yml`: en cada push/PR ejecuta el banco de 10.003 preguntas, la verificación de invariantes (`tests/v63-bloques.cjs`: 35 bloques compilables, copias sincronizadas, SW versionado, cabeceras, schema) y el contraste WCAG AA (`tools/contraste.cjs`), y el build.
+
+**Accesibilidad — contraste WCAG AA verificado:**
+- `tools/contraste.cjs` mide los pares reales de la interfaz (texto principal/secundario sobre fondo, tarjeta y tarjeta secundaria de los 8 temas × 12 paletas). Correcciones aplicadas: texto secundario (`--mu`) oscurecido en los 7 temas claros (quedaba en 3.7–4.5) y **texto de botón adaptativo** (`--ac-tx`) en modo oscuro (los acentos claros `acD` con texto blanco quedaban en ~2).
+- Sobre `src/` (variante React): no está desplegada; se conserva como laboratorio de migración y el despliegue sigue siendo el HTML único de `public/`.
+
+**PWA:** caché subida a `rscp-v44`.
+
+**Verificación:** batería v63 (API completa, simulacro oficial 254 preguntas/5 áreas/270 min, descarga de datos sin credenciales, sala sin nube no arranca, cola offline, metadatos de registro, auditoría cableada, duelo en vivo sin fingir al rival, schema con tareas/auditoría/guardián) + seguridad v62 (8/8) + regresión (14/14) + v21 (10.003 preguntas) + v63-bloques + contraste AA + build. Todo en verde.
