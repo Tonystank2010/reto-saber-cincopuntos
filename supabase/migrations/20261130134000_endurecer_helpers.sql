@@ -101,8 +101,16 @@ declare
   mi_plan  text := (select plan from public.perfiles where id = auth.uid());
   baneo    boolean := privado.rs_baneado(auth.uid());
   cambio   text := '';
+  jwt_role text := nullif(auth.role(), '');
 begin
-  if current_user in ('postgres', 'service_role', 'supabase_admin') then
+  -- v90.1: distingue el rol JWT del cliente del dueño efectivo de la
+  -- funcion SECURITY DEFINER. Dentro de la funcion, current_user SIEMPRE
+  -- es 'postgres', de modo que la comparacion anterior con ese nombre
+  -- dejaba pasar cualquier cambio de plan/rol/grado/baneo de cualquier
+  -- cliente. Logica identica a la version que corre en produccion
+  -- (hotfix 2026-11-30).
+  if jwt_role = 'service_role'
+     or (jwt_role is null and session_user in ('postgres', 'service_role', 'supabase_admin')) then
     return new;
   end if;
 
@@ -388,4 +396,19 @@ alter default privileges in schema privado
 --         where n.nspname = 'public'
 --           and pg_get_functiondef(p.oid) ~ 'public\.rs_(mi_rol|mi_grado|baneado|es_admin|profesor_de)\(';
 --        -> 0 filas
+--   7. La guardia decide por auth.role(), nunca por current_user (issue #89,
+--      punto 1):
+--        select prosrc like '%auth.role()%' and prosrc not like '%current_user in%'
+--          from pg_proc where oid = 'public.rs_guardia_perfiles'::regproc;
+--        -> true
+--      Prueba funcional (con sesion real, en transaccion con rollback):
+--        begin;
+--          select set_config('request.jwt.claims',
+--            json_build_object('sub', (select id from public.perfiles
+--                               where plan = 'basico' limit 1),
+--                              'role', 'authenticated')::text, true);
+--          set local role authenticated;
+--          update public.perfiles set plan = 'desarrollador' where id = auth.uid();
+--            -> ERROR: No tienes permiso para modificar plan en perfiles.
+--        rollback;
 -- =====================================================================

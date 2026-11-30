@@ -301,10 +301,17 @@ declare
   mi_plan  text := (select plan from public.perfiles where id = auth.uid());
   baneo    boolean := public.rs_baneado(auth.uid());
   cambio   text := '';
+  jwt_role text := nullif(auth.role(), '');
 begin
-  -- v79.1: postgres (SQL Editor) y service_role (Edge Functions) administran
-  -- perfiles sin JWT; el publico (anon/authenticated) sigue bloqueado.
-  if current_user in ('postgres', 'service_role', 'supabase_admin') then
+  -- v90.1: distingue el rol JWT del cliente del dueño efectivo de la
+  -- funcion SECURITY DEFINER. Dentro de la funcion, current_user SIEMPRE
+  -- es 'postgres', asi que la comparacion anterior con ese nombre dejaba
+  -- pasar cualquier cambio de plan/rol/grado/baneo de cualquier cliente.
+  -- Logica identica al hotfix de produccion:
+  --   - service_role viaja en el JWT (Edge Functions).
+  --   - postgres/supabase_admin llegan por sesion SQL sin JWT.
+  if jwt_role = 'service_role'
+     or (jwt_role is null and session_user in ('postgres', 'service_role', 'supabase_admin')) then
     return new;
   end if;
 
@@ -604,4 +611,19 @@ grant execute on function public.rs_profesor_de(text) to authenticated;
 --             has_function_privilege('authenticated', 'public.rs_mi_rol()', 'execute');
 --        -> false, true   (repetir con rs_baneado, rs_mi_grado, rs_es_admin,
 --           rs_profesor_de)
+-- 6. La guardia decide por auth.role(), nunca por current_user (issue #89,
+--    punto 1; current_user dentro de SECURITY DEFINER es siempre 'postgres'):
+--      select prosrc like '%auth.role()%' and prosrc not like '%current_user in%'
+--        from pg_proc where oid = 'public.rs_guardia_perfiles'::regproc;
+--        -> true
+--    Prueba funcional (con sesion real, en transaccion con rollback):
+--      begin;
+--        select set_config('request.jwt.claims',
+--          json_build_object('sub', (select id from public.perfiles
+--                             where plan = 'basico' limit 1),
+--                            'role', 'authenticated')::text, true);
+--        set local role authenticated;
+--        update public.perfiles set plan = 'desarrollador' where id = auth.uid();
+--          -> ERROR: No tienes permiso para modificar plan en perfiles.
+--      rollback;
 -- =====================================================================
