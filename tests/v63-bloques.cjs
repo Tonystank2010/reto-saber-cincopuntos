@@ -189,6 +189,14 @@ check('v86: puntos via rpc rs_registrar_puntos (M6): idempotencia por returning,
   html.includes('RSXP.vaciar(sb)') &&
   !html.includes('puntos:(usu&&usu.xp|0)||0'));
 
+check('v86.1: cola de puntos sin carreras (issue #89 punto 2): un solo envio en curso y la operacion confirmada se elimina por su id, no a ciegas',
+  html.includes('window.RSXP={q:[],uidFn:null,ocupado:false') &&
+  html.includes('vaciar(c){if(this.ocupado)return') &&
+  html.includes('this.ocupado=true;') &&
+  html.includes("this.q=this.q.filter(x=>x.op!==op.op)") &&
+  !/\bq\.shift\(\)/.test(html) &&
+  !html.includes('q.shift();this.guardar'));
+
 check('v84: puntuacion server-side atomica e idempotente como migracion revisable (no aplicada), con RLS de operaciones',
   migracion84.includes('create table if not exists public.rs_ops_puntos') &&
   migracion84.includes('enable row level security') &&
