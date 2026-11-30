@@ -20,6 +20,9 @@ jobs:
       - name: Bloques de script del juego (sintaxis) e invariantes
         run: node tests/v63-bloques.cjs
 
+      - name: Rutas del sitio estático bajo GitHub Pages
+        run: node tests/github-pages-paths.cjs
+
       - name: Contraste WCAG AA de temas y paletas
         run: node tools/contraste.cjs
 

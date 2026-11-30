@@ -9,8 +9,8 @@
 <meta property="og:title" content="Reto Saber · Cinco Puntos">
 <meta property="og:description" content="Prepárate para el Saber 11 y Saber Pro/TyT jugando: banco rotativo de 10.003 preguntas, ligas semanales, duelos en vivo y modo offline.">
 <meta property="og:type" content="website">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Reto Saber · Cinco Puntos","applicationCategory":"EducationalApplication","operatingSystem":"Web","description":"PWA para practicar los exámenes Saber 11 y Saber Pro/TyT de Colombia: 10.003 preguntas de práctica, simulacros, ligas y duelos.","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"COP"}}
 </script>
@@ -60,7 +60,7 @@ footer a{color:var(--azul)}
     <h1>Prepárate para el Saber 11 y el Saber Pro jugando</h1>
     <p>Un camino de lecciones por etapas, un banco rotativo de 10.003 preguntas de práctica, simulacros, ligas semanales y duelos en vivo. Gratis, sin instalar nada y con modo offline.</p>
     <div class="fila">
-      <a class="cta" href="/juego/Reto-Saber.html">Empezar ahora</a>
+      <a class="cta" href="juego/Reto-Saber.html">Empezar ahora</a>
       <a class="cta sec" href="#como">Conocer cómo funciona</a>
     </div>
     <p id="instalar" style="display:none;margin-top:20px"><button id="bInstalar" class="cta" style="font-size:15px;padding:12px 24px">Instalar la app en tu dispositivo</button></p>
@@ -132,22 +132,22 @@ footer a{color:var(--azul)}
       <li>Sigue el camino: lecciones cortas, monedas, vidas y etapas que se completan.</li>
       <li>Repasa tus errores con repetición espaciada y compite en la liga semanal.</li>
     </ol>
-    <p style="margin-top:32px"><a class="cta" href="/juego/Reto-Saber.html" style="background:var(--azul);color:#fff">Jugar ahora</a></p>
+    <p style="margin-top:32px"><a class="cta" href="juego/Reto-Saber.html" style="background:var(--azul);color:#fff">Jugar ahora</a></p>
   </main>
 </section>
 
 <footer>
   <main>
     <p><b>Reto Saber · Cinco Puntos</b> — proyecto educativo independiente de práctica para los exámenes Saber 11 y Saber Pro/TyT de Colombia. Preguntas de práctica originales, no oficiales; no afiliado al Icfes.</p>
-    <p style="margin-top:8px"><a href="/juego/Reto-Saber.html">Abrir la app</a> · <a href="/manifest.json">Instalar como aplicación (PWA)</a></p>
-    <p style="margin-top:8px"><a href="/legal/terminos.html">Términos y condiciones</a> · <a href="/legal/privacidad.html">Tratamiento de datos personales (privacidad)</a> · <a href="/legal/cookies.html">Cookies y almacenamiento</a></p>
+    <p style="margin-top:8px"><a href="juego/Reto-Saber.html">Abrir la app</a> · <a href="manifest.json">Instalar como aplicación (PWA)</a></p>
+    <p style="margin-top:8px"><a href="legal/terminos.html">Términos y condiciones</a> · <a href="legal/privacidad.html">Tratamiento de datos personales (privacidad)</a> · <a href="legal/cookies.html">Cookies y almacenamiento</a></p>
   </main>
 </footer>
 
 <script>
 (function(){
  if(!('serviceWorker' in navigator))return;
- navigator.serviceWorker.register('/sw.js').catch(function(){});
+ navigator.serviceWorker.register('sw.js').catch(function(){});
  var d=null,btn=document.getElementById('bInstalar'),fila=document.getElementById('instalar');
  if(!btn||!fila)return;
  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();d=e;fila.style.display='block'});
