@@ -117,6 +117,9 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   *Hecho:* `supabase db reset` en una base local vacía reconstruye el esquema esperado y la secuencia
   incremental se prueba en una base temporal. Se documenta el diff/historial sin datos sensibles;
   esto no afirma que producción se haya reproducido. Actualizar `supabase/README.md`.
+  *Estado de entrega:* migración baseline `supabase/migrations/20261130130000_base_produccion.sql`
+  y actualización de `supabase/README.md` entregadas en PR #71 (fusionado en main). Pendiente:
+  evidencia de ejecución (`supabase db reset` local) y aplicación en producción por el dueño.
 - [ ] **M2. Vista de ligas segura.** Depende de M1 y de la decisión humana H4. Elegir explícitamente
   una vista `security_invoker = on` sobre una política de lectura mínima, o una función
   `SECURITY DEFINER` en esquema privado no expuesto por PostgREST; fijar `search_path`, aplicar
@@ -140,6 +143,11 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   *Hecho:* pruebas locales/temporales validan funciones, permisos y jobs simulados o controlados; el
   dueño verifica cualquier capacidad remota. No dar por existentes ni creados jobs por las
   afirmaciones del diagnóstico.
+  *Estado de entrega:* migraciones `20261130131000_seccion15_push_racha.sql`,
+  `20261130132000_seccion16_purga.sql` y `20261130133000_seccion17_tope_desarrollador.sql`
+  entregadas en PR #72 (fusionado en main); el tope desarrollador lee el correo autorizado del Vault
+  (`rs_correo_autorizado`), no del SQL del repo. Pendiente: aplicarlas con el dueño y verificar
+  cron/Vault con evidencia sanitizada.
 - [ ] **M4. Validar el endurecimiento de funciones helper.** La migración del repo ya las mueve a un
   esquema privado; verificar en entorno local/temporal que no está expuesto por PostgREST, fija
   `search_path`, concede solo los grants necesarios, revoca ejecución de `public`/`anon` y recrea
@@ -148,6 +156,9 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   debe consultar IDs arbitrarios a petición del cliente. Ejecutar T3 antes/después.
   *Hecho:* T3 demuestra permisos de roles antes/después, incluyendo acceso propio y denegación de
   otros usuarios, sin usar ni mostrar sus IDs/datos; el linter no informa exposición no autorizada.
+  *Estado de entrega:* migración `20261130134000_endurecer_helpers.sql` entregada en PR #75
+  (fusionado en main). Pendiente: ejecutar T3 antes/después en entorno temporal y aplicación por
+  el dueño.
 - [ ] **M5. Rendimiento de RLS.** Depende de M1 y de una captura de permisos T3 previa. Usar el
   linter vigente para identificar políticas que se beneficien de `(select auth.uid())`, combinar
   políticas permisivas redundantes por acción cuando preserve permisos y crear solo los índices de
@@ -155,6 +166,8 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   *Hecho:* el linter de rendimiento queda sin `auth_rls_initplan`, `multiple_permissive_policies`
   ni `unindexed_foreign_keys`; T3 verifica antes/después que los permisos no se ampliaron ni
   cambiaron accidentalmente.
+  *Estado de entrega:* migración `20261130135000_rendimiento_rls.sql` entregada en PR #78
+  (fusionado en main). Pendiente: captura del linter antes/después con el dueño y aplicación.
 
 ### Fase 2 · Backend y despliegue (Mistral)
 
@@ -207,6 +220,9 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   roles/permisos de anon y authenticated, y comprobar que no aparecen IDs ni datos ajenos en salida.
   T3 es gate para cerrar esas tareas; si no se puede ejecutar, dejarlas abiertas y documentar el
   bloqueo. Solo el dueño ejecuta cualquier verificación que requiera acceso remoto.
+  *Estado de entrega:* `supabase/tests/rls.sql` (13 pruebas pgTAP transaccionales con rollback y
+  fixtures sintéticos @rs-test.local) entregado en PR #77 (fusionado en main). Pendiente: ejecutarlo
+  contra Supabase local o temporal; sigue siendo gate para cerrar M2, M4, M5 y M6.
 
 ### Grafo de dependencias y cierre
 No ejecutar migraciones concurrentemente sobre una misma base. Las ramas aisladas pueden preparar
