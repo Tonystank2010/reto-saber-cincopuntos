@@ -1,5 +1,6 @@
 // v68: pruebas E2E del flujo real (navegador Chromium de verdad, sin stubs).
-// Sirve dist/ (npm run build) con vite preview y recorre:
+// Sirve public/ (el mismo artefacto que publica Vercel) con tools/servidor-e2e.cjs
+// imitando las reescrituras de vercel.json, y recorre:
 //   1) landing publica en la raiz
 //   2) registro, mapa serpenteante y leccion completa con atajos de teclado
 import { test, expect } from '@playwright/test'

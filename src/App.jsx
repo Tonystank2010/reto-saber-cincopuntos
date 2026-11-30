@@ -12,6 +12,9 @@ export default function App() {
     supa.auth.getSession().then(({ data }) => {
       setUser(data.session ? data.session.user : null)
       setCargando(false)
+    }).catch(() => {
+      setUser(null)
+      setCargando(false)
     })
     const { data } = supa.auth.onAuthStateChange((_e, session) =>
       setUser(session ? session.user : null)

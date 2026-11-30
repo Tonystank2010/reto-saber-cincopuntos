@@ -13,6 +13,8 @@ export default function Login({ supa }) {
         ? await supa.auth.signUp({ email, password: pass })
         : await supa.auth.signInWithPassword({ email, password: pass })
       if (r.error) setError(r.error.message)
+    } catch (_) {
+      setError('No se pudo conectar. Revisa tu conexion e intenta de nuevo.')
     } finally { setOcupado(false) }
   }
 
