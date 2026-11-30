@@ -139,17 +139,30 @@ as $$
   select (select grado from public.perfiles where id = auth.uid());
 $$;
 
--- el usuario actual tiene acceso total: plan desarrollador con el correo autorizado (v83), sin baneo
+-- el usuario actual tiene acceso total: plan desarrollador con el correo
+-- autorizado (v83), sin baneo. Diferencia consciente con schema.sql (regla 3
+-- del plan y revision de supervision): el correo NO va escrito en el SQL; se
+-- lee del Vault (rs_correo_autorizado, alta manual). Fallo seguro: sin el
+-- secreto, nadie administra (devuelve false para todos).
 create or replace function public.rs_es_admin()
 returns boolean
-language plpgsql stable security definer set search_path = public
+language plpgsql stable security definer set search_path = public, vault
 as $$
+declare
+  v_correo text;
 begin
+  select lower(decrypted_secret) into v_correo
+    from vault.decrypted_secrets
+   where name = 'rs_correo_autorizado'
+   limit 1;
+  if v_correo is null or v_correo = '' then
+    return false;
+  end if;
   return not public.rs_baneado(auth.uid())
     and (select plan from public.perfiles where id = auth.uid()) = 'desarrollador'
     and exists (
       select 1 from auth.users u
-      where u.id = auth.uid() and lower(u.email) = 'chechoospinataborda@gmail.com'
+      where u.id = auth.uid() and lower(u.email) = v_correo
     );
 end;
 $$;
@@ -538,6 +551,23 @@ create policy duelos_participantes on public.duelos
   using (auth.uid() = anfitrion or auth.uid() = rival)
   with check (auth.uid() = anfitrion or auth.uid() = rival);
 
+-- ---------------------------------------------------------------------
+-- PERMISOS DE LAS HELPERS (revision de supervision): por defecto Postgres
+-- concede EXECUTE a PUBLIC sobre toda funcion nueva; se revoca a anon y
+-- public y se concede solo a authenticated (las politicas RLS se ejecutan
+-- con los privilegios de quien consulta y las necesitan).
+-- ---------------------------------------------------------------------
+revoke execute on function public.rs_baneado(uuid) from public, anon;
+grant execute on function public.rs_baneado(uuid) to authenticated;
+revoke execute on function public.rs_mi_rol() from public, anon;
+grant execute on function public.rs_mi_rol() to authenticated;
+revoke execute on function public.rs_mi_grado() from public, anon;
+grant execute on function public.rs_mi_grado() to authenticated;
+revoke execute on function public.rs_es_admin() from public, anon;
+grant execute on function public.rs_es_admin() to authenticated;
+revoke execute on function public.rs_profesor_de(text) from public, anon;
+grant execute on function public.rs_profesor_de(text) to authenticated;
+
 -- =====================================================================
 -- VERIFICACION (regla 2 del plan): comparar contra produccion.
 --
@@ -568,4 +598,10 @@ create policy duelos_participantes on public.duelos
 --    extensiones pg_cron/pg_net, rs_push_racha + job rs-racha-diaria,
 --    rs_purgar + job rs-purga, rs_mi_plan, rs_tope_desarrollador,
 --    rs_ops_puntos / rs_registrar_puntos (v84).
+-- 5. Permisos de las helpers (revision de supervision): anon NO debe poder
+--    ejecutarlas por REST; authenticated SI (las politicas lo requieren).
+--      select has_function_privilege('anon', 'public.rs_mi_rol()', 'execute'),
+--             has_function_privilege('authenticated', 'public.rs_mi_rol()', 'execute');
+--        -> false, true   (repetir con rs_baneado, rs_mi_grado, rs_es_admin,
+--           rs_profesor_de)
 -- =====================================================================
