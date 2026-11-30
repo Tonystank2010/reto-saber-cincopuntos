@@ -14,7 +14,7 @@ nav button{flex:1;background:none;color:var(--mu);border-radius:0;font-size:var(
 nav button.on{color:var(--ac)}nav span{font-size:var(--f5)}
 @media(min-width:768px){.app{padding:0 0 0 96px}nav{top:0;right:auto;width:96px;flex-direction:column;justify-content:flex-start;border:0;border-right:1px solid var(--br);padding-top:16px}nav button{flex:0;padding:14px 4px}main{max-width:760px;padding:28px}}
 .card{background:var(--cd);border:1px solid var(--br);border-radius:var(--r5);padding:16px;margin:12px 0}
-.top{display:flex;align-items:center;gap:10px;justify-content:space-between}.top b{font-size:var(--f4);overflow-wrap:anywhere}
+.top{display:flex;align-items:center;gap:10px;justify-content:space-between}.top b{font-size:var(--f4);overflow-wrap:break-word;flex:1 1 auto;min-width:0;line-height:1.2}
 .row{display:flex;gap:8px;flex-wrap:wrap}.chip{background:var(--cd);color:var(--tx);border:2px solid var(--br);border-radius:var(--rP);padding:6px 14px;min-height:44px}
 .chip.on{border-color:var(--ac);color:var(--ac)}.sc{overflow-x:auto;flex-wrap:nowrap}.sc .chip{white-space:nowrap}
 .path{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0}
@@ -1632,7 +1632,8 @@ var estilo=document.createElement('style');
 estilo.id='v26-resp';
 estilo.textContent=[
 '@media(max-width:767px){',
-'nav button{font-size:var(--f2)!important;padding:9px 2px;min-width:0}',
+'nav button{font-size:11px!important;padding:8px 2px;min-width:0;overflow-wrap:normal;hyphens:none;letter-spacing:-.01em;line-height:1.2;text-align:center}',
+'nav button span{font-size:22px;line-height:1}',
 'button{min-height:46px}',
 '.card{padding:14px;margin:10px 0}',
 'h1{font-size:var(--f5);line-height:1.25}',
@@ -1640,7 +1641,11 @@ estilo.textContent=[
 '.dif{flex-wrap:wrap}',
 'select,textarea,input[type=text],input[type=password],input[type=email]{width:100%}',
 'main p{overflow-wrap:anywhere}',
-'#t22q,#t22v,#v23t{font-size:var(--f2)!important}}'
+'#t22q,#t22v,#v23t{font-size:var(--f2)!important}',
+'.rs64st{white-space:normal}',
+'',
+'@media(max-width:359px){',
+'nav button{font-size:10px!important;padding:8px 1px}}'
 ].join('\n');
 document.head.appendChild(estilo);
 })();
@@ -3257,9 +3262,9 @@ function css(){
     /* el editor de mascota solo vive en la pestaña Personalizar */
     'body[data-rsptab]:not([data-rsptab="perso"]) [data-v40]{display:none!important}',
     /* el texto siempre cabe dentro de botones, chips, filas y tarjetas */
-    'button{min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}',
+    'button{min-width:0;max-width:100%;overflow-wrap:break-word;white-space:normal;text-align:center}',
     '.chip{max-width:100%;min-width:0}',
-    '.lg span{min-width:0;flex:1 1 auto}',
+    '.lg span{min-width:0;flex:1 1 auto;overflow-wrap:break-word;hyphens:none}',
     '.lg .g{flex:0 0 auto;margin-left:8px;min-height:34px;padding:4px 10px;font-size:13px}',
     '.rs40nom,.rs40ttl{max-width:100%;overflow-wrap:anywhere}',
     '.rs39brand{max-width:100%;overflow:hidden}',
