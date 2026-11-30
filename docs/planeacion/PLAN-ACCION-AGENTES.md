@@ -185,6 +185,12 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   *Estado de entrega:* migración `20261130137000_puntos_servidor.sql` + juego v86 (cola `RSXP` con
   un op por evento de XP, sin totales propuestos por el cliente) + retirada de `puntos-validar`,
   entregados en PR #87 (incluye corrección de la idempotencia invertida de la propuesta v84).
+  v86.1 (issue #89, punto 2, PR #92): la cola `RSXP.vaciar` serializa los envíos (bandera
+  `ocupado`) y elimina cada operación por su id al confirmar el servidor, no a ciegas.
+  *Limitación documentada:* `rs_registrar_puntos` solo garantiza suma atómica e idempotente
+  POR OPERACIÓN (un `op` repetido no suma dos veces); NO impide inflar puntos con muchas
+  llamadas legítimas (delta 1-500 repetidas hasta el tope de 1.000.000). No describirla como
+  "puntuación confiable" o "anti-trampa"; solo como anti-duplicado.
   Pendiente: T3 antes/después, aplicar la migración y desplegar el juego (orden en el PR).
 - [ ] **M7. Edge Function `enviar-push`.** Depende de M3 para validar el flujo de cron/Vault.
   GLM Flash. Comparar el código del repo con la versión

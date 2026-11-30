@@ -271,16 +271,21 @@ const phNueva=async(p,s)=>window.crypto&&crypto.subtle?await H2(p,s):await H(p,s
 const mkU=(name,email,grado)=>({name,email,grado:grado||'',salt:'',ph:'',phv:0,xp:0,streak:0,last:0,done:{},rev:[],liga:0,wk:wk(),wxp:0,ok:0,tot:0,v:5,vt:0,diag:null,reto:0,vr:0,hist:[],dg:null,cu:{e:0},cuf:{},cun:0,tuto:0,diario:[]});
 /* v86 (M6): los puntos los registra el servidor con rpc rs_registrar_puntos.
    Cada suma de XP encola una operacion con id unico; subir() la confirma y si
-   falla se reintenta con el mismo id: la base no lo cuenta dos veces. */
+   falla se reintenta con el mismo id: la base no lo cuenta dos veces.
+   v86.1 (issue #89, punto 2): un solo envio en curso (ocupado) y la operacion
+   confirmada se quita de la cola POR SU id; nunca shift() a ciegas ni colas
+   paralelas con copias distintas. Nota: esto hace la suma atomica e
+   idempotente por operacion; NO impide inflar puntos con muchas llamadas. */
 function rs86uuid(){if(self.crypto&&crypto.randomUUID)return crypto.randomUUID();var h='0123456789abcdef',s='',i;for(i=0;i<36;i++)s+=(i===8||i===13||i===18||i===23)?'-':(i===14?'4':h[Math.random()*16|0]);return s}
-window.RSXP={q:[],uidFn:null,
+window.RSXP={q:[],uidFn:null,ocupado:false,
  cargar(){try{const v=JSON.parse(localStorage.getItem('retosaber.xpq')||'[]');if(Array.isArray(v))this.q=v.filter(x=>x&&x.op&&x.u&&x.d>0)}catch(e){}return this.q},
  guardar(){try{localStorage.setItem('retosaber.xpq',JSON.stringify(this.q))}catch(e){}},
  add(n){const uid=this.uidFn&&this.uidFn();if(!uid)return;this.cargar();this.q.push({op:rs86uuid(),u:uid,d:n|0});if(this.q.length>400)this.q.splice(0,this.q.length-400);this.guardar()},
- vaciar(c){const uid=this.uidFn&&this.uidFn();if(!c||!uid)return;const q=this.cargar();if(!q.length||q[0].u!==uid)return;
-  c.rpc('rs_registrar_puntos',{p_op:q[0].op,p_delta:Math.min(500,Math.max(1,q[0].d))})
-   .then(()=>{q.shift();this.guardar();this.vaciar(c)})
-   .catch(e=>console.warn('[v86] puntos pendientes:',(e&&e.message)||e))}
+ vaciar(c){if(this.ocupado)return;const uid=this.uidFn&&this.uidFn();if(!c||!uid)return;const op=this.cargar()[0];if(!op||op.u!==uid)return;
+  this.ocupado=true;
+  c.rpc('rs_registrar_puntos',{p_op:op.op,p_delta:Math.min(500,Math.max(1,op.d))})
+   .then(()=>{this.ocupado=false;this.cargar();this.q=this.q.filter(x=>x.op!==op.op);this.guardar();this.vaciar(c)})
+   .catch(e=>{this.ocupado=false;console.warn('[v86] puntos pendientes:',(e&&e.message)||e)})}
 };
 function xpAdd(u,n){u.xp+=n;u.wxp+=n;RSXP.add(n)}
 /* Matemáticas: preguntas generadas con números nuevos cada vez */
