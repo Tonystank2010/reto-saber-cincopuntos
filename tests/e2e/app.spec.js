@@ -15,7 +15,7 @@ test('la landing publica carga en la raiz y enlaza al juego', async ({ page }) =
   await expect(page.locator('.areas span.on')).toHaveCount(7)
 })
 
-test('registro, mapa serpenteante y leccion completa con atajos de teclado', async ({ page }) => {
+test('registro, leccion completa y XP local persiste tras recargar', async ({ page }) => {
   await page.goto('/juego/Reto-Saber.html')
 
   // registro local (sin nube): cambiar a la pestana Crear cuenta y registrar
@@ -89,4 +89,18 @@ test('registro, mapa serpenteante y leccion completa con atajos de teclado', asy
   await expect(primera).not.toHaveClass(/lk/)
   await expect(primera).not.toHaveClass(/hoy/)
   await expect(page.locator('.node.rs67h .dot')).toHaveAttribute('data-v', /\|0\|1$/)
+
+  const xpGuardado = await page.evaluate(() => {
+    const db = JSON.parse(localStorage.getItem(K))
+    return db.users[db.cur].xp
+  })
+  expect(xpGuardado).toBeGreaterThan(0)
+
+  await page.reload()
+  await page.waitForFunction(() => { try { return S.view === 'app' && U() } catch (e) { return false } }, null, { timeout: 15000 })
+  const xpTrasRecargar = await page.evaluate(() => {
+    const db = JSON.parse(localStorage.getItem(K))
+    return db.users[db.cur].xp
+  })
+  expect(xpTrasRecargar).toBe(xpGuardado)
 })
