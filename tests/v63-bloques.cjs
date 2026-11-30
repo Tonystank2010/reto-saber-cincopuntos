@@ -197,6 +197,14 @@ check('v86.1: cola de puntos sin carreras (issue #89 punto 2): un solo envio en 
   !/\bq\.shift\(\)/.test(html) &&
   !html.includes('q.shift();this.guardar'));
 
+check('v86.2: la cola de puntos solo quita la operacion si el servidor la confirmo o la rechazo definitivamente (supabase-js resuelve con {error}, no rechaza)',
+  html.includes('Promise.resolve(c.rpc(\'rs_registrar_puntos\'') &&
+  html.includes('.then(r=>{const e=r&&r.error;') &&
+  html.includes('if(!e){cerrar(true);this.vaciar(c);return}') &&
+  html.includes("definitivo(e){return!!e&&e.code==='P0001'") &&
+  html.includes('.find(x=>x.u===uid)') &&
+  !html.includes('.then(()=>{this.ocupado=false;this.cargar();this.q=this.q.filter'));
+
 check('v84: puntuacion server-side atomica e idempotente como migracion revisable (no aplicada), con RLS de operaciones',
   migracion84.includes('create table if not exists public.rs_ops_puntos') &&
   migracion84.includes('enable row level security') &&

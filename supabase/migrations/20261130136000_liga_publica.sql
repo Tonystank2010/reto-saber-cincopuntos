@@ -31,7 +31,10 @@ select
   coalesce(case when (j.usuario->>'ok')   ~ '^-?[0-9]{1,9}$' then (j.usuario->>'ok')::int   else 0 end, 0)  as ok,
   coalesce(case when (j.usuario->>'tot')  ~ '^-?[0-9]{1,9}$' then (j.usuario->>'tot')::int  else 0 end, 0)  as tot
 from public.progreso p
-cross join lateral jsonb_each(p.datos->'users') as j(clave, usuario)
+-- jsonb_each falla si 'users' no es un objeto (lo escribe el cliente): con un
+-- solo usuario que guarde una lista o un texto, la vista se caeria para todos.
+cross join lateral jsonb_each(case when jsonb_typeof(p.datos->'users') = 'object'
+                                   then p.datos->'users' else '{}'::jsonb end) as j(clave, usuario)
 left join public.perfiles pf on pf.id = p.user_id
 where coalesce(pf.baneado, false) = false;
 
@@ -53,6 +56,7 @@ grant select on public.liga_publica to authenticated;
 --     where table_schema='public' and table_name='liga_publica' and privilege_type='SELECT';
 --     -> solo 'authenticated' (anon NO debe aparecer; decision H4)
 --   Conversion segura: una fila con texto no numerico NO rompe la vista.
+--   Tampoco la rompe una fila con users no objeto (lista, texto o null).
 --     select count(*) from liga_publica;  -> consulta completa sin error
 --   Baneados excluidos (coalesce(pf.baneado,false)): los perfiles con
 --     baneado = true no aparecen en la liga.
