@@ -213,8 +213,11 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
 - [ ] **C6. UI de ligas con error de red.** Depende del contrato de M2. Si `liga_publica` falla, mostrar un aviso discreto
   ("Liga sin conexión, mostrando práctica") en lugar de fallar en silencio. Cambio pequeño en el
   bloque `(d) personas reales de la nube` de `Reto-Saber.html`.
-- [ ] **C7. Descripciones de PR.** Redactar la descripción de cada PR de Mistral con: qué cambia,
+- [x] **C7. Descripciones de PR.** Redactar la descripción de cada PR de Mistral con: qué cambia,
   SQL a revisar, pasos manuales y cómo revertir.
+  *Evidencia:* Las descripciones de PR #71, #72, #75, #77 y #78 incluyen alcance, SQL a revisar,
+  pasos manuales y reversión. La descripción de #77 se actualizó para corregir instrucciones inseguras
+  y aclarar que T3 sigue sin validación runtime.
 
 ### Pruebas de base de datos
 - [ ] **T3.** Mistral redacta `supabase/tests/rls.sql` con pgTAP y fixtures sintéticos: estudiante no
