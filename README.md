@@ -21,7 +21,7 @@ demo de un solo archivo a una arquitectura moderna lista para desplegar:
 │   └── historial/              # 7 prototipos congelados (repos históricos)
 ├── base-de-datos/              # generador y herramientas SQLite del banco de preguntas
 │   └── contenido/              # preguntas originales del equipo + plantilla de autoría
-├── supabase/                   # SQL: progreso.sql (usar) y esquema-inicial.sql (propuesta)
+├── supabase/                   # SQL: schema.sql (juego HTML) y progreso.sql/ligas.sql (variante React)
 ├── pwa/                        # copia de apoyo del service worker e icono
 ├── piloto/                     # material del piloto con docentes
 ├── docs/
@@ -30,6 +30,39 @@ demo de un solo archivo a una arquitectura moderna lista para desplegar:
 ├── marketing/                  # textos para redes sociales
 └── .github/workflows/banco.yml # CI: valida el banco y genera con el contenido original
 ```
+
+## Guia operativa (fuente de verdad)
+
+**Aplicacion publicada:** el juego HTML unico `public/juego/Reto-Saber.html` (mas `landing.html`, `sw.js`, manifest, icono y `banco-rs68.js`, todo dentro de `public/`). Vercel lo publica tal cual: `buildCommand: "true"` (sin build) y `outputDirectory: "public"`, con las reescrituras de `vercel.json` (la raiz sirve `landing.html`). La variante **React** (`src/`, compila a `dist/`) es laboratorio interno: CI verifica que compile, pero **no se publica**. Las pruebas E2E sirven `public/` con `tools/servidor-e2e.cjs` imitando las reescrituras de Vercel, o sea que prueban exactamente el artefacto desplegado. No migrar la raiz a `dist/` sin una decision explicita.
+
+**Scripts SQL por variante (no mezclar):**
+
+| Variante | Scripts | Orden |
+|---|---|---|
+| Juego HTML (la publicada) | `supabase/schema.sql` (19 secciones idempotentes) | Una vez; re-ejecutable |
+| Juego HTML (migraciones puntuales) | `supabase/migraciones/*.sql` | Solo si el schema ya estaba aplicado con version anterior |
+| Variante React (laboratorio) | `supabase/progreso.sql`, luego `supabase/ligas.sql`; `esquema-inicial.sql` opcional | En ese orden |
+
+**Variables por entorno (solo nombres, nunca valores en el repo):**
+
+| Donde | Variable | Nota |
+|---|---|---|
+| Juego HTML | `window.RS_NUBE` (bloque b10) | URL + anon key; la anon key es publica por diseno, la proteccion es la RLS |
+| Variante React | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Solo build del laboratorio |
+| Edge Functions | `VAPID_PUBLICA`, `VAPID_PRIVADA`, `VAPID_ASUNTO`, `SUPABASE_SERVICE_ROLE_KEY` | Secretos de Supabase, jamas en el cliente |
+| Cron (seccion 15) | Vault: secreto `rs_service_role` | La lee `rs_push_racha()` |
+
+**Claves y secretos:** la `service_role` solo existe como secreto de servidor (Edge Function o Vault). Si alguna vez aparece en un archivo o en el historial, no usarla: reportar redactado y rotarla de inmediato.
+
+**Service worker y cache:** `public/sw.js` usa cache-first para recursos y network-first para navegaciones; el nombre `CACHE_NAME` (hoy `rscp-v51`) es el mecanismo de invalidacion: se sube el numero al cambiar el sw o para forzar que los dispositivos reciban la version nueva (el usuario recarga una vez). No hay hashing por asset: la version es manual y a proposito.
+
+**Backups y rollback:** backups de Supabase desde el panel (Database > Backups) antes de ejecutar migraciones; rollback de despliegue desde el dashboard de Vercel (Deployments > Promover anterior); copia byte-identica de cada version reemplazada en el repo `reto-saber-prototipos` (`versiones/` + `demo-actual/`).
+
+**Tamanos:** el banco externo `banco-rs68.js` pesa ~734 KB sin comprimir (10.003 preguntas); se sirve con gzip/brotli de Vercel. Si el peso en moviles modestos se vuelve un problema, el siguiente paso es cargarlo por area bajo demanda (pendiente de decision).
+
+**Licencias:** el material oficial del Icfes (`docs/material-oficial/`) tiene la **distribucion bloqueada** hasta confirmar autorizacion (ver su LEEME.md y `docs/investigacion/07-legal/licencias-uso.md`); no se empaqueta en la app desplegada. El banco del juego (10.003 preguntas) es contenido original del equipo. Esta guia no declara aprobacion legal: toda redistribucion o monetizacion requiere revision juridica humana.
+
+**Historial de versiones:** se mantiene en este README (secciones vNN) y se cruza con `versiones/indice.txt` del repo `reto-saber-prototipos` (convencion de archivo). No se mueve a un changelog separado para no romper esa convencion.
 
 ## Modo local vs. modo nube
 
@@ -947,3 +980,13 @@ Hasta ahora el push exist\u00eda pero nadie lo disparaba. La v71 lo pone a funci
 - Nuevo archivo supabase/migraciones/v83-seccion-19.sql: copia exacta de la seccion 19 del schema.sql lista para pegar en el SQL Editor de Supabase (se verifica en los tests que sea identica al schema).
 - Puerta estructural extra: plan79() devuelve basico si no hay sesion de nube activa y esDevMail() exige sesion activa, de modo que ninguna tarjeta de desarrollador pueda verse sin sesion, sin importar el estado que quede en memoria.
 - Verificacion: v63-bloques (check nuevo de v83.3 y check v83 ajustado), v21-unicidad, contraste AA, build y E2E Playwright 2/2.
+## v84 - Diagnostico externo aplicado: guia operativa, React endurecido, CI determinista y puntuacion server-side revisable
+
+- README: nueva guia operativa como fuente de verdad: la app publicada es public/juego/Reto-Saber.html (Vercel: buildCommand true, outputDirectory public); dist/ es la variante React de laboratorio y no se publica; las E2E sirven public/ imitando las reescrituras de Vercel (probar el mismo artefacto que se despliega). Tabla de scripts SQL por variante, variables por entorno (solo nombres), regla de secretos (service_role solo en servidor/Vault), mecanismo de invalidacion del service worker (CACHE_NAME manual), backups/rollback, tamanos del banco y estado de licencias (material oficial bloqueado hasta confirmacion humana; sin declarar aprobacion legal). El historial de versiones sigue en este README por la convencion de archivo con reto-saber-prototipos.
+- supabase/README.md reescrito: que script corresponde a cada variante (schema.sql + migraciones/ para el juego HTML; progreso.sql + ligas.sql para la variante React), sin mezclar conjuntos.
+- Variante React: Login.jsx ahora captura fallos de red de signUp/signInWithPassword con mensaje seguro; App.jsx maneja el rechazo de getSession (nunca queda la pantalla de carga sin salida); el puente iframe (Game.jsx) verifica que el mensaje venga de la ventana del iframe esperado y valida el esquema del payload (rs-export exige objeto plano; datos malformados se descartan sin perder el progreso anterior). El guardado previo a pagehide sigue siendo de mejor esfuerzo, con respaldo en localStorage que ya existia.
+- CI: npm ci en lugar de npm install (lockfile fijado), cache de npm en e2e y eliminado el build duplicado del job e2e (las E2E sirven public/ y no necesitan dist; el build sigue verificandose en el job test y en app.yml).
+- Puntuacion confiable: nueva migracion revisable (NO aplicada) supabase/migraciones/v84-puntos-servidor.sql: tabla rs_ops_puntos con RLS y funcion security definer rs_registrar_puntos(p_op, p_delta) que suma de forma atomica e idempotente (reenviar la misma operacion no suma dos veces), con techo de +500 y tope total de 1.000.000. Queda como propuesta: activarla es una decision de producto que se tomara aparte; nada se despliega a produccion desde aqui.
+- Derechos de contenido: nota de bloqueo de distribucion anadida a docs/material-oficial/LEEME.md (el contenido no se toca ni se mueve; requiere confirmacion humana antes de redistribuirse o monetizarse).
+- Escaneo de secretos en el repo: sin claves reales (solo referencias documentales y placeholders).
+- Verificacion: v63-bloques (check nuevo de v84), v21-unicidad, contraste AA, build (React compila), E2E Playwright 2/2 sobre public/.

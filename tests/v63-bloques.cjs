@@ -172,6 +172,18 @@ check('v83.3: respaldo cliente para planes viejos (gratis/premium_plus) mientras
   migracion83.includes("update public.perfiles set plan = 'basico' where plan = 'gratis' or plan is null or plan = '';") &&
   migracion83.includes("update public.perfiles set plan = 'premium' where plan = 'premium_plus';"));
 
+const migracion84 = fs.readFileSync(path.join(RAIZ, 'supabase/migraciones/v84-puntos-servidor.sql'), 'utf8');
+check('v84: puntuacion server-side atomica e idempotente como migracion revisable (no aplicada), con RLS de operaciones',
+  migracion84.includes('create table if not exists public.rs_ops_puntos') &&
+  migracion84.includes('enable row level security') &&
+  migracion84.includes('rs_registrar_puntos(p_op uuid, p_delta integer)') &&
+  migracion84.includes('security definer') &&
+  migracion84.includes('p_delta > 500') &&
+  migracion84.includes('1000000') &&
+  migracion84.includes('on conflict (op) do nothing') &&
+  migracion84.includes('revoke all on function public.rs_registrar_puntos') &&
+  migracion84.includes('PROPUESTA REVISABLE'));
+
 
 check('v74: autoborrado completo en la nube (push y duelos) y purga automatica programada',
   html.includes("c.from('push_suscripciones').delete().eq('usuario',se.user.id)") &&

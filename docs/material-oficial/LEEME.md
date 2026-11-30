@@ -1,5 +1,14 @@
 # Material oficial · Preguntas del Icfes
 
+> **ESTADO DE DISTRIBUCION: BLOQUEADO (decision pendiente).** La licencia de
+> uso academico sin fines de lucro de los cuadernillos del Icfes no acredita,
+> por si sola, el derecho a redistribuir este contenido en una aplicacion
+> publica o monetizada. Este material vive solo en `docs/` (no se empaqueta en
+> `public/`, ni en la app desplegada, ni en las copias de `demo-html/` y
+> `desktop/`). Requiere confirmacion humana (autorizacion del Icfes o revision
+> juridica) antes de: distribuirlo, incluirlo en el banco del juego o usarlo en
+> una version de pago. Ver `docs/investigacion/07-legal/licencias-uso.md`.
+
 `preguntas-oficiales.json` contiene **137 preguntas oficiales** del Icfes (Saber 11.º)
 normalizadas al esquema de la Tarea 2 (`docs/investigacion/02-estructura-preguntas/`),
 extraídas automáticamente del texto de los PDF que el equipo sube al repositorio

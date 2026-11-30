@@ -47,6 +47,7 @@ export default function Game({ user, supa }) {
 
     const enMensaje = async ev => {
       if (ev.origin !== window.location.origin) return
+      if (!iframe.current || ev.source !== iframe.current.contentWindow) return
       const m = ev.data
       if (!m || m.origen !== 'rs-iframe') return
       if (m.tipo === 'rs-lista') {
@@ -63,6 +64,7 @@ export default function Game({ user, supa }) {
           }
         }
       } else if (m.tipo === 'rs-export') {
+        if (!m.datos || typeof m.datos !== 'object' || Array.isArray(m.datos)) return
         estado.current = m.datos
         await enNube(m.datos)
       }

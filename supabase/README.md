@@ -1,8 +1,24 @@
 # Supabase
 
-- `esquema-inicial.sql` — propuesta de esquema general (núcleo, auditoría, reportes). Opcional.
-- `progreso.sql` — tablas mínimas que la app React usa hoy: `perfiles` y `progreso` con RLS.
-- `ligas.sql` — vista pública `liga_publica` para ligas y duelos con personas reales (v41). Ejecutar después de `progreso.sql`.
-- `schema.sql` — **v59**: esquema completo para el juego (HTML/JS puro). `perfiles` + `progreso` vinculados a `auth.users`, trigger de cupo de 50 usuarios, RLS estricta (baneado bloqueado; estudiante solo su fila y sin tocar rol/grado/baneado; profesor solo estudiantes de su grado; admin total) y trigger guardián de columnas. **Sustituye a `progreso.sql`** si usas la variante sin React: ejecutar en el SQL Editor y luego poner `SUPABASE_URL` y `SUPABASE_ANON_KEY` en el juego.
+Que script ejecutar segun la variante que uses. **No mezclar conjuntos.**
 
-Ejecutar en el SQL Editor en ese orden.
+## Juego HTML (public/juego/Reto-Saber.html) — la app publicada en Vercel
+
+- `schema.sql` — esquema completo y vigente (19 secciones idempotentes): perfiles, progreso, liga_publica, auditoria, tareas, push_suscripciones, duelos, cupo, RLS, guardianes de columnas y puntos, derecho al olvido, purga automatica y planes (basico/educativo/pro/premium/desarrollador). Ejecutar UNA vez en el SQL Editor; es idempotente, se puede re-ejecutar.
+- `migraciones/` — pasos de migracion de secciones concretas, listos para copiar al SQL Editor (por ejemplo `v83-seccion-19.sql`). Cada archivo es copia exacta de la seccion correspondiente del schema y los tests verifican que sigan identicas. Ejecutar solo si el schema completo ya estaba aplicado con la version anterior.
+
+La configuracion de nube del juego vive en `window.RS_NUBE` (bloque b10 del HTML): URL y anon key. La anon key es publica por diseno; la proteccion real es la RLS de cada tabla.
+
+## Variante React (src/) — laboratorio, NO se publica
+
+- `progreso.sql` — tablas minimas que la app React usa hoy: `perfiles` y `progreso` con RLS.
+- `ligas.sql` — vista publica `liga_publica` para ligas y duelos. Ejecutar despues de `progreso.sql`.
+- `esquema-inicial.sql` — propuesta de esquema general (nucleo, auditoria, reportes). Opcional.
+
+La variante React toma `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` del entorno al compilar.
+
+## Reglas permanentes
+
+- Nunca usar la clave `service_role` en el navegador: solo en Edge Functions (`SUPABASE_SERVICE_ROLE_KEY` como secreto de la funcion) o en el Vault de Supabase (secreto `rs_service_role` para el cron).
+- Probar cualquier SQL nuevo en una base desechable antes de tocar produccion.
+- No editar politicas RLS directamente en produccion: cambiarlas aqui, en el schema, y aplicar con la migracion correspondiente.
