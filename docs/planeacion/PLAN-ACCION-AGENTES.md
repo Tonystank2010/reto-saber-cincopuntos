@@ -198,14 +198,18 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
 - [ ] **C2. TAREAS.md y DECISIONES.md.** Depende de evidencia verificable para cada versión/entrega y
   de la confirmación humana de H4/H5. No marcar v27-v85 ni despliegues como "Hecho" por inferencia o
   por este diagnóstico; registrar solo lo comprobado y decisiones expresamente confirmadas.
-- [ ] **C3. Prueba E2E de ligas sin nube.** En `tests/e2e/`, verificar que sin Supabase la pantalla
+- [x] **C3. Prueba E2E de ligas sin nube.** En `tests/e2e/`, verificar que sin Supabase la pantalla
   de ligas carga con bots y no muestra errores en consola.
-- [ ] **C4. Prueba E2E de modo offline.** Cargar el juego, esperar readiness/control del service
+  *Evidencia:* PR #76 (fusionado en `main`) valida la carga con bots sin Supabase y la consola sin errores.
+- [x] **C4. Prueba E2E de modo offline.** Cargar el juego, esperar readiness/control del service
   worker, poner `context.setOffline(true)`, recargar y comprobar que el service worker sirve el juego.
   Volver online, comprobar recuperación de conectividad y estado sin datos perdidos; cubrir también
   el caso de readiness tardía. Si el entorno no puede probarlo, dejar la tarea abierta.
-- [ ] **C5. Prueba E2E de guardado local.** Completar una lección, recargar y verificar que el XP persiste
+  *Evidencia:* PR #80 (fusionado en `main`) valida offline, reconexión, persistencia y readiness tardía;
+  CI pasó tras corregir la prueba.
+- [x] **C5. Prueba E2E de guardado local.** Completar una lección, recargar y verificar que el XP persiste
   en `localStorage`.
+  *Evidencia:* PR #74 (fusionado en `main`) valida que el XP persiste tras recargar.
 - [ ] **C6. UI de ligas con error de red.** Depende del contrato de M2. Si `liga_publica` falla, mostrar un aviso discreto
   ("Liga sin conexión, mostrando práctica") en lugar de fallar en silencio. Cambio pequeño en el
   bloque `(d) personas reales de la nube` de `Reto-Saber.html`.
@@ -223,6 +227,9 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   *Estado de entrega:* `supabase/tests/rls.sql` (13 pruebas pgTAP transaccionales con rollback y
   fixtures sintéticos @rs-test.local) entregado en PR #77 (fusionado en main). Pendiente: ejecutarlo
   contra Supabase local o temporal; sigue siendo gate para cerrar M2, M4, M5 y M6.
+  *Revisión estática posterior:* detectó `CREATE TEMP FUNCTION`, no válido en PostgreSQL, y falta
+  cobertura para `anon`. Hay una corrección local-only en una worktree; aún no se ha ejecutado contra
+  PostgreSQL/Supabase. T3 permanece sin cerrar y sigue siendo gate para M2, M4, M5 y M6.
 
 ### Grafo de dependencias y cierre
 No ejecutar migraciones concurrentemente sobre una misma base. Las ramas aisladas pueden preparar
