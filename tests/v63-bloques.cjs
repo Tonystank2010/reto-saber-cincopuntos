@@ -165,6 +165,8 @@ check('v83.3: respaldo cliente para planes viejos (gratis/premium_plus) mientras
   html.includes('sup59.plan=normalizarPlan79(r.data.plan)') &&
   html.includes("if(sup59.rol!=='estudiante'&&sup59.rol!=='profesor')sup59.rol='estudiante'") &&
   html.includes('return normalizarPlan79((window.RS79&&window.RS79.plan)') &&
+  html.includes("if(!miSesion())return'basico'") &&
+  html.includes('function esDevMail(){try{return !!miSesion()&&sup59.plan===\'desarrollador\'') &&
   migracion83.includes("check (plan in ('basico','educativo','pro','premium','desarrollador'))") &&
   migracion83.includes("check (rol in ('estudiante','profesor'))") &&
   migracion83.includes("update public.perfiles set plan = 'basico' where plan = 'gratis' or plan is null or plan = '';") &&
