@@ -34,7 +34,7 @@ El diagnóstico señaló como presentes, sujeto a verificación:
 
 | Falta | Origen | Efecto hoy |
 |---|---|---|
-| Vista `liga_publica` | `supabase/ligas.sql` (el README dice que está en `schema.sql`, pero no está) | `Reto-Saber.html` línea ~3310 la consulta; las ligas reales fallan en silencio y caen a bots |
+| Vista `liga_publica` | `supabase/ligas.sql` (`supabase/README.md` dice que `schema.sql` la incluye, pero no está) | `Reto-Saber.html` línea ~3310 la consulta; las ligas reales fallan en silencio y caen a bots |
 | `pg_cron`, `pg_net` + `rs_push_racha()` + job `rs-racha-diaria` | `schema.sql` sección 15 | No se envía el aviso diario de racha |
 | `rs_purgar()` + job `rs-purga` | sección 16 | No se cumple la retención de 180 días de la política de privacidad (riesgo legal) |
 | `rs_mi_plan()`, `rs_tope_desarrollador()` + trigger | sección 17 | El cliente usa el respaldo v83.3; no hay tope duro en la base para el plan desarrollador |
@@ -85,7 +85,10 @@ valores de variables de entorno en esta documentación.
    de descripción/resumen de PR, incluso para los de Mistral. El SQL necesita revisión humana
    independiente; un PR aprobado no autoriza ejecución, merge o deploy por un agente.
 6. Si `public/juego/Reto-Saber.html` cambia, correr `node tools/sincronizar-copias.cjs` (copias de
-   `desktop/` y `demo-html/`) y subir `CACHE_NAME` en `public/sw.js`.
+   `desktop/` y `demo-html/`). Subir `CACHE_NAME` en `public/sw.js` solo si cambian assets que el
+   service worker sirve cache-first; las navegaciones ya son network-first, así que el HTML del
+   juego no exige bump. Cualquier cambio en el juego canónico debe además pasar la batería completa
+   de la regla 7 para evitar desincronizar las copias.
 7. Antes de abrir PR: `node tests/v21-unicidad.cjs && node tests/v63-bloques.cjs && node tests/github-pages-paths.cjs && node tools/contraste.cjs && npm run build`.
 
 ## 3. Tareas
@@ -105,24 +108,26 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
 
 ### Fase 1 · Base de datos (Mistral, Large 4) — rama `feat/db-sincronizar`
 
-- [ ] **M1. Definir baseline e historial.** Contrastar `schema.sql`, migraciones existentes, historial
-  real y un diff de esquema actual sanitizado. Diseñar un baseline/snapshot reproducible solo para
-  inicializar una base vacía y migraciones incrementales para instalaciones existentes. No generar
-  una migración que vuelva a crear en producción objetos ya presentes ni marcar su historial como
-  aplicado hasta que el dueño compare y apruebe cada diferencia. La cantidad y contenido del historial
-  mencionados en la sección 1 siguen sin verificar.
-  *Hecho:* `supabase db reset` en una base local vacía recrea el esquema esperado y las migraciones
-  incrementales se prueban en orden sobre una base temporal; el diff/historial se documenta sin datos
-  sensibles. Actualizar `supabase/README.md`. No se da por reproducida producción sin evidencia.
+- [ ] **M1. Validar baseline e historial.** El repo ya contiene una migración baseline para las
+  secciones iniciales y migraciones incrementales; comprobarlo y documentar con precisión su alcance.
+  El baseline sirve solo para crear una base vacía; no reutilizarlo para recrear objetos en una base
+  existente. Contrastar el historial y un diff de esquema real únicamente con evidencia actual,
+  sanitizada y revisada por el dueño. No marcar migraciones como aplicadas ni aplicar cambios a
+  producción sin comparar y aprobar cada diferencia.
+  *Hecho:* `supabase db reset` en una base local vacía reconstruye el esquema esperado y la secuencia
+  incremental se prueba en una base temporal. Se documenta el diff/historial sin datos sensibles;
+  esto no afirma que producción se haya reproducido. Actualizar `supabase/README.md`.
 - [ ] **M2. Vista de ligas segura.** Depende de M1 y de la decisión humana H4. Elegir explícitamente
   una vista `security_invoker = on` sobre una política de lectura mínima, o una función
   `SECURITY DEFINER` en esquema privado no expuesto por PostgREST; fijar `search_path`, aplicar
   grants mínimos y evitar que el objeto omita RLS sin justificación. Exponer únicamente
   `nombre, liga, wk, wxp, xp, ok, tot`, nunca `user_id` ni datos personales, y limitar filas en SQL.
-  Conceder a `anon` solo si H4 lo aprueba. Corregir el README.
+  Conceder a `anon` solo si H4 lo aprueba. `supabase/README.md` debe ubicar la vista en `ligas.sql`;
+  el README principal ya documenta correctamente su ubicación.
   *Hecho:* pruebas T3 con roles anon/autenticado confirman permisos antes/después, límite y campos
   permitidos, sin IDs ni datos de otros usuarios; no hay `security_definer_view` injustificada.
-- [ ] **M3. Secciones 15, 16 y 17.** Depende de M1. Antes de proponer/activar cada pieza, comprobar
+- [ ] **M3. Secciones 15, 16 y 17.** El repo ya contiene migraciones para estas secciones; comprobar
+  su contenido y la secuencia después de M1. Antes de proponer/activar cada pieza, comprobar
   disponibilidad, permisos, esquema y límites del proveedor para `pg_cron`, `pg_net` y Vault; usar
   grants mínimos y no asumir que la extensión puede llamar endpoints o leer secretos. La clave solo
   se obtiene de Vault bajo controles del dueño; documentar el alta manual sin su valor.
@@ -135,12 +140,12 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   *Hecho:* pruebas locales/temporales validan funciones, permisos y jobs simulados o controlados; el
   dueño verifica cualquier capacidad remota. No dar por existentes ni creados jobs por las
   afirmaciones del diagnóstico.
-- [ ] **M4. Endurecer funciones helper.** Depende de M1 y T3 (captura de permisos previos). Mover
-  `rs_baneado`, `rs_es_admin`, `rs_mi_grado`, `rs_mi_rol`, `rs_profesor_de` a un esquema privado no
-  expuesto por PostgREST; fijar `search_path`, conceder solo los grants necesarios y revocar
-  ejecución de `public`/`anon`. Recrear políticas dependientes. Si se requiere RPC, usar un wrapper
-  mínimo que derive identidad de `auth.uid()`; `rs_baneado(p_uid)` no debe consultar IDs arbitrarios
-  a petición del cliente.
+- [ ] **M4. Validar el endurecimiento de funciones helper.** La migración del repo ya las mueve a un
+  esquema privado; verificar en entorno local/temporal que no está expuesto por PostgREST, fija
+  `search_path`, concede solo los grants necesarios, revoca ejecución de `public`/`anon` y recrea
+  correctamente las políticas dependientes. El juego no llama las helpers por RPC según la revisión
+  del código registrada en `main`; por ello no se requiere wrapper público. `rs_baneado(p_uid)` no
+  debe consultar IDs arbitrarios a petición del cliente. Ejecutar T3 antes/después.
   *Hecho:* T3 demuestra permisos de roles antes/después, incluyendo acceso propio y denegación de
   otros usuarios, sin usar ni mostrar sus IDs/datos; el linter no informa exposición no autorizada.
 - [ ] **M5. Rendimiento de RLS.** Depende de M1 y de una captura de permisos T3 previa. Usar el
