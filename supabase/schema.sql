@@ -737,17 +737,9 @@ alter table public.perfiles add constraint perfiles_rol_check
 --     Migracion de datos existentes y nuevas restricciones.
 -- ---------------------------------------------------------------------
 
-update public.perfiles p set plan = 'desarrollador'
-  from auth.users u
-  where u.id = p.id and p.rol = 'desarrollador'
-    and lower(u.email) = 'chechoospinataborda@gmail.com';
-update public.perfiles set plan = 'premium' where plan = 'premium_plus';
-update public.perfiles set plan = 'basico' where plan = 'gratis' or plan is null or plan = '';
-update public.perfiles set plan = 'educativo' where rol = 'profesor' and plan = 'basico';
-update public.perfiles set rol = 'estudiante' where rol is null or rol not in ('estudiante','profesor');
-
-alter table public.perfiles alter column plan set default 'basico';
-
+-- 1) quitar PRIMERO la restriccion vieja de plan (gratis/pro/premium/premium_plus):
+--    los datos todavia tienen los valores viejos y la nueva restriccion los
+--    rechazaria si se creara antes de migrar.
 do $$
 declare c text;
 begin
@@ -758,6 +750,19 @@ begin
     execute 'alter table public.perfiles drop constraint ' || c;
   end if;
 end $$;
+
+-- 2) migracion de datos (sin restriccion de plan activa)
+update public.perfiles p set plan = 'desarrollador'
+  from auth.users u
+  where u.id = p.id and p.rol = 'desarrollador'
+    and lower(u.email) = 'chechoospinataborda@gmail.com';
+update public.perfiles set plan = 'premium' where plan = 'premium_plus';
+update public.perfiles set plan = 'basico' where plan = 'gratis' or plan is null or plan = '';
+update public.perfiles set plan = 'educativo' where rol = 'profesor' and plan = 'basico';
+update public.perfiles set rol = 'estudiante' where rol is null or rol not in ('estudiante','profesor');
+
+-- 3) default nuevo y restriccion nueva de plan (valida los datos ya migrados)
+alter table public.perfiles alter column plan set default 'basico';
 alter table public.perfiles add constraint perfiles_plan_check
   check (plan in ('basico','educativo','pro','premium','desarrollador'));
 
