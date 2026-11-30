@@ -15,9 +15,15 @@ bloques.forEach((b, i) => {
 console.log('\u2713 ' + bloques.length + ' bloques compilables');
 
 const copia = fs.readFileSync(path.join(RAIZ, 'demo-html/Reto-Saber.html'), 'utf8');
-check('demo-html sincronizado con el juego', copia === html);
 const desktop = fs.readFileSync(path.join(RAIZ, 'desktop/app/Reto-Saber.html'), 'utf8');
-check('desktop sincronizado con el juego', desktop === html);
+const juegoPortable = html
+  .replace('<link rel="manifest" href="../manifest.json">', '<link rel="manifest" href="/manifest.json">')
+  .replace("const LEGAL=new URL('../',location.href).href.replace(/\\/$/,'');", "const LEGAL=(location.origin&&location.origin.indexOf('http')===0)?location.origin:'https://reto-saber-cincopuntos.vercel.app';")
+  .replace("const BASE=new URL('../',location.href).href.replace(/\\/$/,'');", "const BASE=(location.origin&&location.origin.indexOf('http')===0)?location.origin:'https://reto-saber-cincopuntos.vercel.app';")
+  .replace("navigator.serviceWorker.register('../sw.js'", "navigator.serviceWorker.register('/sw.js'")
+  .replace("s.src='../vendor/supabase.js';", "s.src='/vendor/supabase.js';");
+check('demo-html sincronizado con el juego (rutas por entorno)', copia === juegoPortable);
+check('desktop sincronizado con el juego (rutas por entorno)', desktop === juegoPortable);
 
 // v68: el banco externo debe existir y estar sincronizado en las 3 copias
 const banco = fs.readFileSync(path.join(RAIZ, 'public/juego/banco-rs68.js'), 'utf8');
@@ -52,7 +58,7 @@ check('v72: documentos legales publicados (terminos, privacidad, cookies) con Le
   legal.every(Boolean) &&
   fs.readFileSync(path.join(RAIZ, 'public/legal/privacidad.html'), 'utf8').includes('1581') &&
   html.includes('/legal/privacidad.html') && html.includes('Acepto los') &&
-  sw.includes("'/legal/terminos.html'") && sw.includes("'/legal/cookies.html'"));
+  sw.includes("'legal/terminos.html'") && sw.includes("'legal/cookies.html'"));
 
 check('v75: caja de herramientas Icfes (PreIcfes, cajas TyT y Pro, enlaces seguros)',
   html.includes('data-rs75caja') && html.includes('cajaInyectar') &&
