@@ -18,7 +18,8 @@
 //      antes de perder la racha.
 //   B) Nueva tarea (desde la app, con el JWT del profesor):
 //        {"tipo":"tarea","titulo":"Repaso de porcentajes"}
-//      La funcion verifica que quien llama sea profesor, toma SU grado y
+//      La funcion verifica que quien llame sea profesor o desarrollador,
+//      toma SU grado y
 //      avisa a todos los estudiantes de ese grado que tengan push activado.
 //   C) Directo (solo con SERVICE_ROLE, retrocompatible con v68):
 //        {"usuario":"<uuid>","titulo":"...","cuerpo":"...","url":"..."}
@@ -167,7 +168,7 @@ Deno.serve(async req => {
     .select('rol,grado')
     .eq('id', uid)
     .maybeSingle()
-  if (!per || per.rol !== 'profesor') return new Response('Solo un profesor puede avisar tareas', { status: 403, headers: cab })
+  if (!per || (per.rol !== 'profesor' && per.rol !== 'desarrollador')) return new Response('Solo un profesor o desarrollador puede avisar tareas', { status: 403, headers: cab })
   const grado = String(per.grado || '')
   if (!grado) return new Response('El profesor no tiene grado asignado', { status: 400, headers: cab })
 

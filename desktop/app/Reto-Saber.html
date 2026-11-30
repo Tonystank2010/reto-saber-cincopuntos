@@ -4822,7 +4822,7 @@ try{var app56=document.getElementById('app');if(app56&&app56.textContent.indexOf
 /* ---- v59: navegacion ligera + panel de supervision (profesor/admin) ----
    a) Boton plegar/desplegar a la derecha de las secciones largas del camino
       (plan de hoy, desafio de la semana y el mapa del camino).
-   b) Panel de Supervision para rol 'profesor' o 'admin': tabla con el grupo
+   b) Panel de Supervision para rol 'profesor' o 'desarrollador': tabla con el grupo
       (nombre, grado, monedas, estado) y boton para banear/desbanear.
    c) Consultas livianas: solo columnas necesarias, limite 200 y cache de 60 s.
       El chequeo de baneo al iniciar sesion o recargar vive en el modulo v27. */
@@ -4899,7 +4899,7 @@ function miSesion(){try{return (window.RS27&&RS27.sesion&&RS27.sesion())||null}c
 function repintarSup(){
   try{
     if(typeof S==='undefined'||!S||S.view!=='app'||S.tab!=='perfil'||S.L||S.R)return;
-    if(sup59.rol!=='profesor'&&sup59.rol!=='admin'&&sup59.rol!=='desarrollador')return;
+    if(sup59.rol!=='profesor'&&sup59.rol!=='desarrollador')return;
     var main=document.querySelector('main');if(!main)return;
     var html=panelHtml();
     var old=main.querySelector('[data-rs59sup]');
@@ -4913,7 +4913,7 @@ function repintarSup(){
 function panelHtml(){
   var filas=sup59.filas;
   var h='<section class="card" data-rs59sup="1"><b>🛡 Panel de Supervisi\u00f3n</b>';
-  h+='<p class="mu">Rol: '+sup59.rol+' \u00b7 Plan: '+(sup59.plan||'gratis')+(sup59.grado?' \u00b7 grado '+sup59.grado:'')+'. Progreso del grupo y control de acceso.</p>';
+  h+='<p class="mu">Plan: '+(sup59.plan||'gratis')+' \u00b7 Nivel de acceso: '+sup59.rol+(sup59.grado?' \u00b7 grado '+sup59.grado:'')+'. Progreso del grupo y control de acceso.</p>';
   if(filas==null)h+='<p class="mu">La nube no esta disponible ahora. Toca Actualizar para reintentar.</p>';
   else if(!filas.length)h+='<p class="mu">Todavia no hay estudiantes registrados'+(sup59.rol==='profesor'&&sup59.grado?' en tu grado':'')+'.</p>';
   else{
@@ -4928,12 +4928,17 @@ function panelHtml(){
     });
     h+='</tbody></table></div>';
   }
+  if(sup59.rol==='desarrollador'){
+    h+='<div class="row" style="margin-top:8px"><input id="rs81grado" placeholder="Grado (ej. 11A)" style="flex:1;min-width:120px;padding:8px;border:2px solid var(--br);border-radius:var(--r1);background:var(--cd);color:var(--tx)">'
+      +'<button class="g" data-a="rs81grupo" data-v="1">Expulsar grupo</button>'
+      +'<button class="g" data-a="rs81grupo" data-v="0">Reincorporar grupo</button></div>';
+  }
   h+='<div class="row" style="margin-top:8px"><button class="g" data-a="rs59supref">Actualizar</button></div>';
   return h+'</section>';
 }
 function traerSup(forzar){
   try{
-    if(sup59.rol!=='profesor'&&sup59.rol!=='admin'&&sup59.rol!=='desarrollador')return;
+    if(sup59.rol!=='profesor'&&sup59.rol!=='desarrollador')return;
     if(sup59.ocupado)return;
     if(sup59.filas&&!forzar&&Date.now()-sup59.cuando<60000){repintarSup();return}
     var c=cliente();if(!c)return;
@@ -4968,7 +4973,13 @@ try{
       var c=cliente();if(!c||!id)return;
       c.from('perfiles').update({baneado:val}).eq('id',id).then(function(){sup59.filas=null;traerSup(true)});
     }catch(e){}},
-    rs59supref:function(){sup59.filas=null;traerSup(true)}
+    rs59supref:function(){sup59.filas=null;traerSup(true)},
+    rs81grupo:function(v){try{
+      var inp=document.getElementById('rs81grado'),g=inp?String(inp.value||'').trim():'';
+      if(!g)return;
+      var c=cliente();if(!c)return;
+      c.from('perfiles').update({baneado:v==='1'}).eq('grado',g).eq('rol','estudiante').then(function(){sup59.filas=null;traerSup(true)});
+    }catch(e){}}
   });
 }catch(e){}
 try{
@@ -5365,7 +5376,7 @@ function traerGrado(forzar){
     ts.cuando=Date.now();
     if(r&&r.data){
       ts.grado=r.data.grado;ts.rol=r.data.rol||'estudiante';
-      if((r.data.grado==null||r.data.grado==='')&&r.data.rol!=='profesor'&&r.data.rol!=='admin'&&r.data.rol!=='desarrollador'){
+      if((r.data.grado==null||r.data.grado==='')&&r.data.rol!=='profesor'&&r.data.rol!=='desarrollador'){
         var u=U();
         if(u&&u.grado)c.from('perfiles').update({grado:u.grado}).eq('id',uid).then(function(){ts.grado=u.grado;repintar()}).catch(function(){});
       }
@@ -5377,7 +5388,7 @@ function traerTareas(forzar){
   try{
     var c=cliente(),uid=miSesion();
     if(!c||!uid)return;
-    var esProfe=(ts.rol==='profesor'||ts.rol==='admin');
+    var esProfe=(ts.rol==='profesor'||ts.rol==='desarrollador');
     if(esProfe){
       if(ts.propias&&!forzar&&Date.now()-ts.pcuando<120000)return;
       ts.pcuando=Date.now();
@@ -5424,7 +5435,7 @@ function avisoTarea(titulo){
 function tareasCard(){
   var c=cliente(),uid=miSesion();
   if(!c||!uid)return '';
-  if(ts.rol==='profesor'||ts.rol==='admin')return '';
+  if(ts.rol==='profesor'||ts.rol==='desarrollador')return '';
   var filas=ts.filas;
   var h='<div class="card" data-rs63tar="1"><b>\ud83d\udccb Tareas de tu profesor</b>';
   if(ts.grado==null)return h+'<p class="mu">Cargando...</p></div>';
@@ -5467,7 +5478,7 @@ function tareasProfeHtml(){
 function tareasProfeInyectar(){
   try{
     if(typeof S==='undefined'||!S||S.view!=='app'||S.tab!=='perfil'||S.L||S.R){quitar('data-rs63tp');return}
-    if(ts.rol!=='profesor'&&ts.rol!=='admin'&&ts.rol!=='desarrollador'){quitar('data-rs63tp');return}
+    if(ts.rol!=='profesor'&&ts.rol!=='desarrollador'){quitar('data-rs63tp');return}
     traerGrado().then(function(){traerTareas()});
     montar('data-rs63tp',tareasProfeHtml(),function(main){return main.querySelector('[data-rs59sup]')||main.querySelector('.rs41pc')||null});
   }catch(e){}
@@ -5477,7 +5488,7 @@ try{Object.assign(A,{
     try{
       var c=cliente(),uid=miSesion();
       if(!c||!uid)return;
-      if(ts.rol!=='profesor'&&ts.rol!=='admin'&&ts.rol!=='desarrollador')return;
+      if(ts.rol!=='profesor'&&ts.rol!=='desarrollador')return;
       var tt=document.getElementById('rs63tt'),td=document.getElementById('rs63td');
       var titulo=tt?String(tt.value||'').trim():'',detalle=td?String(td.value||'').trim():'';
       if(!titulo||!ts.grado){try{say('Escribe un t\u00edtulo para la tarea')}catch(e){}return}
@@ -5527,7 +5538,7 @@ function csvInyectar(){
 }
 
 /* ============ (h) ESTADISTICAS DEL GRADO PARA EL PROFESOR (v73) ============ */
-var eg={filas:null,cuando:0};
+var eg={filas:null,cuando:0,gradoSel:''};
 var mapaAreas=null;
 function areasPorId(){
   if(mapaAreas)return mapaAreas;
@@ -5561,11 +5572,12 @@ function traerEstadisticas(forzar){
   try{
     var c=cliente(),uid=miSesion();
     if(!c||!uid)return;
-    if(ts.rol!=='profesor'&&ts.rol!=='admin'&&ts.rol!=='desarrollador')return;
-    if(!ts.grado)return;
+    if(ts.rol!=='profesor'&&ts.rol!=='desarrollador')return;
+    var g=(ts.rol==='desarrollador')?(eg.gradoSel||''):ts.grado;
+    if(!g)return;
     if(eg.filas&&!forzar&&Date.now()-eg.cuando<120000)return;
     eg.cuando=Date.now();
-    c.from('perfiles').select('id,nombre').eq('grado',ts.grado).eq('rol','estudiante').then(function(rp){
+    c.from('perfiles').select('id,nombre').eq('grado',g).eq('rol','estudiante').then(function(rp){
       var nombres={};
       ((rp&&rp.data)||[]).forEach(function(f){nombres[f.id]=f.nombre});
       if(!Object.keys(nombres).length){eg.filas=[];repintar();return}
@@ -5626,9 +5638,14 @@ function radarCardsHtml(){
   return h+'</div>';
 }
 function estadProfeHtml(){
-  var h='<section class="card" data-rs73eg="1"><b>Estadisticas del grado'+(ts.grado?' ('+esc0(ts.grado)+')':'')+'</b>';
-  if(ts.rol!=='profesor'&&ts.rol!=='admin'&&ts.rol!=='desarrollador')return '';
-  if(ts.grado==null||ts.grado==='')return h+'<p class="mu">Tu perfil no tiene grado asignado: un administrador debe ponertelo en la nube.</p></section>';
+  var gr=(ts.rol==='desarrollador')?(eg.gradoSel||''):ts.grado;
+  var h='<section class="card" data-rs73eg="1"><b>Estadisticas del grado'+(gr?' ('+esc0(gr)+')':'')+'</b>';
+  if(ts.rol!=='profesor'&&ts.rol!=='desarrollador')return '';
+  if(ts.rol==='desarrollador'){
+    h+='<div class="row" style="margin-top:8px"><input id="rs81stats" placeholder="Grado a consultar (ej. 11A)" style="flex:1;min-width:120px;padding:8px;border:2px solid var(--br);border-radius:var(--r1);background:var(--cd);color:var(--tx)">'
+      +'<button class="g" data-a="rs81stats">Ver grupo</button></div>';
+    if(!gr)return h+'<p class="mu">Escribe el grado que quieres consultar: puedes ver cualquier grupo de la base de datos.</p></section>';
+  }else if(ts.grado==null||ts.grado==='')return h+'<p class="mu">Tu perfil no tiene grado asignado: un administrador debe ponertelo en la nube.</p></section>';
   if(eg.filas==null)h+='<p class="mu">Cargando estadisticas...</p>';
   else if(!eg.filas.length)h+='<p class="mu">Todavia no hay estudiantes con nube en tu grado.</p>';
   else{
@@ -5659,7 +5676,7 @@ function estadProfeHtml(){
 function estadProfeInyectar(){
   try{
     if(typeof S==='undefined'||!S||S.view!=='app'||S.tab!=='perfil'||S.L||S.R){quitar('data-rs73eg');return}
-    if(ts.rol!=='profesor'&&ts.rol!=='admin'&&ts.rol!=='desarrollador'){quitar('data-rs73eg');return}
+    if(ts.rol!=='profesor'&&ts.rol!=='desarrollador'){quitar('data-rs73eg');return}
     traerGrado().then(function(){traerEstadisticas()});
     montar('data-rs73eg',estadProfeHtml(),function(main){return main.querySelector('[data-rs63tp]')||main.querySelector('[data-rs59sup]')||main.querySelector('.rs41pc')||null});
   }catch(e){}
@@ -5683,6 +5700,11 @@ try{
     window.__rs63nube=1;
     var n63=A.rs61nube;
     A.rs61nube=function(){try{auditar('borrar_datos_nube','autoborrado desde Ajustes')}catch(e){}return n63.apply(this,arguments)};
+  }
+  if(typeof A!=='undefined'&&A.rs81grupo&&!window.__rs81aud){
+    window.__rs81aud=1;
+    var g81=A.rs81grupo;
+    A.rs81grupo=function(v){try{var inp=document.getElementById('rs81grado');auditar(v==='1'?'expulsion_grupo':'reincorporacion_grupo','grado '+(inp?String(inp.value||'').trim():''))}catch(e){}return g81.apply(this,arguments)};
   }
 }catch(e){}
 
@@ -5865,7 +5887,7 @@ function planHtml(){
     ['pro','Incluye todos los colores premium de la tienda.'],
     ['premium','Todo lo de pro, mas los articulos de avatar premium.'],
     ['premium_plus','Todo lo anterior y las novedades que lleguen con el tiempo.']];
-  var h='<section class="card" data-rs79pl="1"><b>Mi plan</b><p class="mu">Plan actual: <b>'+esc0(p)+'</b>'+(r?' \u00b7 Rol: '+esc0(r):'')+'</p><ul style="margin:8px 0;padding-left:20px">';
+  var h='<section class="card" data-rs79pl="1"><b>Mi plan</b><p class="mu">Plan actual: <b>'+esc0(p)+'</b>'+(r?' \u00b7 Nivel de acceso: '+esc0(r):'')+'</p><ul style="margin:8px 0;padding-left:20px">';
   filas79.forEach(function(f){h+='<li'+(f[0]===p?'':' class="mu"')+'><b>'+esc0(f[0])+'</b>: '+esc0(f[1])+'</li>'});
   h+='</ul><p class="mu">Los planes de pago se activan proximamente; tu progreso y tus monedas no dependen del plan.</p></section>';
   return h;
@@ -5896,6 +5918,14 @@ try{
     rs79banco:function(){
       try{localStorage.removeItem('retosaber.bank')}catch(e){}
       location.reload();
+    },
+    rs81stats:function(){
+      try{
+        var inp=document.getElementById('rs81stats'),g=inp?String(inp.value||'').trim():'';
+        if(!g)return;
+        eg.gradoSel=g;eg.filas=null;eg.cuando=0;
+        traerEstadisticas(true);
+      }catch(e){}
     }
   });
 }catch(e){}

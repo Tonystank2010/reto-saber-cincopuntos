@@ -21,7 +21,7 @@ create table if not exists public.perfiles (
   email    text,
   nombre   text,
   rol      text    not null default 'estudiante'
-           check (rol in ('estudiante','profesor','admin')),
+           check (rol in ('estudiante','profesor','desarrollador')),
   grado    text,
   baneado  boolean not null default false,
   puntos   bigint  not null default 0,
@@ -69,7 +69,7 @@ create trigger on_auth_user_created
 --    (signup con options: { data: { nombre, grado } }).
 --    v78: el rol SIEMPRE arranca como 'estudiante'. La API de registro es
 --    publica: confiar en los metadatos permitia auto-promoverse a profesor
---    o admin con data: { rol: 'admin' }. Los roles los otorga un admin
+--    con data: { rol: 'admin' }. Los roles los otorga el desarrollador
 --    despues del registro (update ... set rol = ... o Panel de Supervision).
 -- ---------------------------------------------------------------------
 create or replace function public.handle_new_user()
@@ -126,7 +126,7 @@ create or replace function public.rs_es_admin()
 returns boolean
 language sql stable security definer set search_path = public
 as $$
-  select not public.rs_baneado(auth.uid()) and public.rs_mi_rol() in ('admin','desarrollador');
+  select not public.rs_baneado(auth.uid()) and public.rs_mi_rol() = 'desarrollador';
 $$;
 
 -- el usuario actual es profesor activo del grado indicado
@@ -152,7 +152,7 @@ drop policy if exists perfiles_insert_admin on public.perfiles;
 drop policy if exists perfiles_delete_admin on public.perfiles;
 
 -- LEER: cada quien su perfil; profesor ve su grado (solo estudiantes);
--- admin ve todo. Un baneado no puede leer (ni el propio: queda fuera).
+-- desarrollador ve todo. Un baneado no puede leer (ni el propio: queda fuera).
 create policy perfiles_select on public.perfiles
   for select to authenticated
   using (
@@ -186,17 +186,17 @@ create policy perfiles_update_profesor on public.perfiles
     and grado = public.rs_mi_grado()
   );
 
--- ACTUALIZAR (admin): todo.
+-- ACTUALIZAR (desarrollador): todo.
 create policy perfiles_update_admin on public.perfiles
   for update to authenticated
   using (public.rs_es_admin())
   with check (public.rs_es_admin());
 
--- INSERT: solo admin crea/edita perfiles a mano (los demas nacen del trigger).
+-- INSERT: solo desarrollador crea/edita perfiles a mano (los demas nacen del trigger).
 create policy perfiles_insert_admin on public.perfiles
   for insert to authenticated with check (public.rs_es_admin());
 
--- DELETE: solo admin.
+-- DELETE: solo desarrollador.
 create policy perfiles_delete_admin on public.perfiles
   for delete to authenticated using (public.rs_es_admin());
 
@@ -250,7 +250,7 @@ create policy progreso_admin_all on public.progreso
 --      - Nadie se auto-asigna rol, grado o baneado (ni quitarse el baneo).
 --      - El estudiante solo puede cambiar nombre y puntos.
 --      - El profesor solo puede cambiar baneado de estudiantes de su grado.
---      - El admin puede todo.
+--      - El desarrollador puede todo.
 -- ---------------------------------------------------------------------
 create or replace function public.rs_guardia_perfiles()
 returns trigger
@@ -287,8 +287,8 @@ begin
     return new;  -- solo nombre/puntos: permitido para uno mismo
   end if;
 
-  if mi_rol = 'admin' then
-    return new;  -- admin controla todo
+  if mi_rol = 'desarrollador' then
+    return new;  -- desarrollador: todos los grupos y usuarios
   end if;
 
   if mi_rol = 'profesor' and cambio = 'baneado' then
@@ -412,7 +412,7 @@ create policy auditoria_select_admin on public.auditoria
 -- ---------------------------------------------------------------------
 -- 13) GUARDIAN DE PUNTOS (v63): limita la inflacion de puntos desde el
 --     cliente. Un estudiante no puede ganar mas de +500 monedas por
---     actualizacion (una sesion activa gana ~100-250 al dia). El admin
+--     actualizacion (una sesion activa gana ~100-250 al dia). El desarrollador
 --     no esta limitado. Complemento server-side de la v62.
 -- ---------------------------------------------------------------------
 create or replace function public.rs_guardia_puntos()
@@ -425,7 +425,7 @@ begin
   if new.puntos is null then
     return new;
   end if;
-  if public.rs_mi_rol() <> 'admin' then
+  if public.rs_mi_rol() <> 'desarrollador' then
     if tg_op = 'INSERT' and new.puntos > 500 then
       new.puntos := 500;
     elsif tg_op = 'UPDATE' and old.puntos is not null and new.puntos > old.puntos
@@ -613,7 +613,7 @@ select cron.schedule('rs-purga', '30 5 * * *', $$ select public.rs_purgar(); $$)
 
 -- ---------------------------------------------------------------------
 -- 17) ROLES Y PLANES (v79): dos ejes en perfiles
---     rol:  estudiante | profesor | admin | desarrollador
+--     rol:  estudiante | profesor | desarrollador (v81; admin eliminado)
 --     plan: gratis | pro | premium | premium_plus
 --     - Toda cuenta nueva arranca con rol='estudiante' y plan='gratis'
 --       (seccion 3).
@@ -644,7 +644,7 @@ begin
 end $$;
 alter table public.perfiles drop constraint if exists perfiles_rol_check;
 alter table public.perfiles add constraint perfiles_rol_check
-  check (rol in ('estudiante','profesor','admin','desarrollador'));
+  check (rol in ('estudiante','profesor','desarrollador'));
 
 create or replace function public.rs_mi_plan()
 returns text
@@ -676,6 +676,33 @@ drop trigger if exists rs_tope_desarrollador_trg on public.perfiles;
 create trigger rs_tope_desarrollador_trg
   before insert or update on public.perfiles
   for each row execute function public.rs_tope_desarrollador();
+
+-- ---------------------------------------------------------------------
+-- 18) SIMPLIFICACION DE ROLES (v81): estudiante | profesor | desarrollador
+--     - El rol 'admin' desaparece: su poder se concentra en 'desarrollador'
+--       (solo el dueno del proyecto, tope 3 de la seccion 17).
+--     - Las cuentas 'admin' existentes bajan a 'estudiante'; el dueno les
+--       concede 'profesor' a mano si corresponde.
+--     - El profesor solo vigila y expulsa (banea) estudiantes de SU grado.
+--     - El desarrollador ve todos los grupos y usuarios, y puede expulsar
+--       grupos completos o personas (panel y estadisticas).
+-- ---------------------------------------------------------------------
+
+update public.perfiles set rol = 'estudiante' where rol = 'admin';
+
+do $$
+declare c text;
+begin
+  select conname into c from pg_constraint
+    where conrelid = 'public.perfiles'::regclass and contype = 'c'
+      and pg_get_constraintdef(oid) like '%estudiante%';
+  if c is not null then
+    execute 'alter table public.perfiles drop constraint ' || c;
+  end if;
+end $$;
+alter table public.perfiles drop constraint if exists perfiles_rol_check;
+alter table public.perfiles add constraint perfiles_rol_check
+  check (rol in ('estudiante','profesor','desarrollador'));
 
 -- ---------------------------------------------------------------------
 -- FIN. Verificacion rapida en el SQL Editor:
