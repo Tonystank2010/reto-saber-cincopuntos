@@ -4,8 +4,9 @@ Que script ejecutar segun la variante que uses. **No mezclar conjuntos.**
 
 ## Juego HTML (public/juego/Reto-Saber.html) — la app publicada en Vercel
 
-- `schema.sql` — esquema completo y vigente (19 secciones idempotentes): perfiles, progreso, liga_publica, auditoria, tareas, push_suscripciones, duelos, cupo, RLS, guardianes de columnas y puntos, derecho al olvido, purga automatica y planes (basico/educativo/pro/premium/desarrollador). Ejecutar UNA vez en el SQL Editor; es idempotente, se puede re-ejecutar.
+- `schema.sql` — esquema completo y vigente (19 secciones idempotentes): perfiles, progreso, auditoria, tareas, push_suscripciones, duelos, cupo, RLS, guardianes de columnas y puntos, derecho al olvido, purga automatica y planes (basico/educativo/pro/premium/desarrollador). Ejecutar UNA vez en el SQL Editor; es idempotente, se puede re-ejecutar. La vista `liga_publica` NO esta aqui: vive en `ligas.sql` y, a la fecha, tampoco esta aplicada en produccion.
 - `migraciones/` — pasos de migracion de secciones concretas, listos para copiar al SQL Editor (por ejemplo `v83-seccion-19.sql`). Cada archivo es copia exacta de la seccion correspondiente del schema y los tests verifican que sigan identicas. Ejecutar solo si el schema completo ya estaba aplicado con la version anterior.
+- `migrations/` — versionado estilo CLI de Supabase (tarea M1 del plan de agentes, `docs/planeacion/PLAN-ACCION-AGENTES.md`): `20261130130000_base_produccion.sql` reproduce el estado real de produccion (secciones 1 a 14 mas columna plan). Toda migracion nueva es un archivo nuevo con timestamp, idempotente y con bloque final `-- VERIFICACION`. Nadie aplica SQL en produccion: la persona dueña revisa, hace backup y aplica.
 
 La configuracion de nube del juego vive en `window.RS_NUBE` (bloque b10 del HTML): URL y anon key. La anon key es publica por diseno; la proteccion real es la RLS de cada tabla.
 
