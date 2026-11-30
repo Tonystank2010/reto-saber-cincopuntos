@@ -90,26 +90,22 @@ check('schema.sql: cupo, RLS, derecho al olvido, tareas, auditoria, guardian de 
 check('v78: el registro nunca auto-promueve roles (siempre estudiante)',
   !schema.includes("raw_user_meta_data->>'rol'") && schema.includes("    'estudiante',"));
 
-check('v79: plan y rol en la app (tarjeta Mi plan, herramientas de desarrollo y tienda por plan)',
-  html.includes("window.RS79=window.RS79||{rol:'',plan:'gratis'}") &&
+check('v79: plan en la app (tarjeta Mi plan, herramientas de desarrollo y tienda por plan)',
+  html.includes("window.RS79=window.RS79||{rol:'',plan:'basico'}") &&
   html.includes('data-rs79pl') && html.includes('planHtml') && html.includes('planInyectar') &&
   html.includes('data-rs79dev') && html.includes('Herramientas de desarrollo') && html.includes('rs79banco') &&
-  html.includes('Incluido en tu plan') && html.includes("rol79()==='desarrollador'") &&
-  html.includes("sup59.rol!=='desarrollador'") && html.includes("ts.rol!=='desarrollador'"));
+  html.includes('Incluido en tu plan') && html.includes('esDev79') && html.includes('esDevMail'));
 
-check('v79: roles y planes en la base de datos (columna plan, desarrollador con tope de 3)',
-  schema.includes("plan in ('gratis','pro','premium','premium_plus')") &&
+check('v79: planes en la base de datos (columna plan y guardia del plan desarrollador)',
+  schema.includes("plan in ('basico','educativo','pro','premium','desarrollador')") &&
   schema.includes('rs_mi_plan') && schema.includes('rs_tope_desarrollador') &&
   schema.includes("new.plan is distinct from old.plan"));
 
-check('v81: roles simplificados, nivel de acceso en la interfaz y control total del desarrollador',
-  !html.includes("'admin'") && !html.includes('Rol: ') &&
-  html.includes('Nivel de acceso: ') && html.includes('rs81grupo') &&
-  html.includes('rs81stats') && html.includes('Expulsar grupo') &&
+check('v81: control de grupos del desarrollador (expulsar y reincorporar con auditoria) y migracion de admin',
+  html.includes('rs81grupo') && html.includes('rs81stats') && html.includes('Expulsar grupo') &&
   html.includes('Reincorporar grupo') && html.includes('rs81grado') &&
-  schema.includes("rol in ('estudiante','profesor','desarrollador')") &&
+  html.includes('__rs81aud') &&
   !schema.includes("('admin','desarrollador')") &&
-  schema.includes("public.rs_mi_rol() = 'desarrollador'") &&
   schema.includes("update public.perfiles set rol = 'estudiante' where rol = 'admin';"));
 
 check('v79.1: el guardian de perfiles deja administrar a postgres y service_role sin JWT',
@@ -139,6 +135,20 @@ check('v82: radar en Dominio de practica, tarjeta de marcadas sin duplicado y de
   html.includes('chechoospinataborda@gmail.com') && html.includes('esDev79') &&
   html.includes('esDevMail') && html.includes('RS79.email') &&
   html.includes('if(esDev79()){') && html.includes('if(esDevMail())'));
+
+check('v83: planes en lugar de roles (basico/educativo/pro/premium/desarrollador) y supervision solo profesor o correo autorizado',
+  !html.includes('Nivel de acceso') && !html.includes("'premium_plus'") && !html.includes("'gratis'") &&
+  !html.includes("'admin'") &&
+  html.includes("{rol:'',plan:'basico'}") &&
+  html.includes("plan79()==='desarrollador'") && html.includes("sup59.plan==='desarrollador'") &&
+  html.includes("sup59.rol!=='profesor'&&!esDevMail()") && html.includes("ts.rol!=='profesor'&&!esDev79()") &&
+  html.includes("p==='premium'||p==='desarrollador'") &&
+  schema.includes("plan in ('basico','educativo','pro','premium','desarrollador')") &&
+  schema.includes("rol in ('estudiante','profesor')") &&
+  schema.includes("public.rs_mi_plan() = 'desarrollador'") === false &&
+  schema.includes("lower(u.email) = 'chechoospinataborda@gmail.com'") &&
+  schema.includes("update public.perfiles set plan = 'basico' where plan = 'gratis' or plan is null or plan = '';") &&
+  schema.includes("update public.perfiles set plan = 'premium' where plan = 'premium_plus';"));
 
 
 check('v74: autoborrado completo en la nube (push y duelos) y purga automatica programada',

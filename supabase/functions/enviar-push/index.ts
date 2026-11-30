@@ -165,10 +165,10 @@ Deno.serve(async req => {
 
   const { data: per } = await admin
     .from('perfiles')
-    .select('rol,grado')
+    .select('rol,plan,grado')
     .eq('id', uid)
     .maybeSingle()
-  if (!per || (per.rol !== 'profesor' && per.rol !== 'desarrollador')) return new Response('Solo un profesor o desarrollador puede avisar tareas', { status: 403, headers: cab })
+  if (!per || (per.rol !== 'profesor' && per.plan !== 'desarrollador')) return new Response('Solo un profesor o desarrollador puede avisar tareas', { status: 403, headers: cab })
   const grado = String(per.grado || '')
   if (!grado) return new Response('El profesor no tiene grado asignado', { status: 400, headers: cab })
 
