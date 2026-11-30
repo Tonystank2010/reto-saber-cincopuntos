@@ -38,12 +38,14 @@ select plan(15);
 -- FIXTURES (5 cuentas + 2 filas de progreso; el trigger handle_new_user
 -- crea los perfiles solos al insertar en auth.users)
 -- ---------------------------------------------------------------------
+-- IDs fijos permiten consultar los fixtures desde aserciones pgTAP dinámicas
+-- sin depender del acceso a la tabla temporal durante su ejecución.
 create temp table _fij on commit drop as
-select gen_random_uuid() as uid, 'est-a@rs-test.local' as email, 'estudiante' as tipo, '9A' as grado
-union all select gen_random_uuid(), 'est-b@rs-test.local', 'estudiante', '9A'
-union all select gen_random_uuid(), 'est-c@rs-test.local', 'estudiante', '10B'
-union all select gen_random_uuid(), 'prof@rs-test.local',  'profesor',   '9A'
-union all select gen_random_uuid(), 'ban@rs-test.local',   'baneado',    '9A';
+select '10000000-0000-4000-8000-000000000001'::uuid as uid, 'est-a@rs-test.local' as email, 'estudiante' as tipo, '9A' as grado
+union all select '10000000-0000-4000-8000-000000000002'::uuid, 'est-b@rs-test.local', 'estudiante', '9A'
+union all select '10000000-0000-4000-8000-000000000003'::uuid, 'est-c@rs-test.local', 'estudiante', '10B'
+union all select '10000000-0000-4000-8000-000000000004'::uuid, 'prof@rs-test.local',  'profesor',   '9A'
+union all select '10000000-0000-4000-8000-000000000005'::uuid, 'ban@rs-test.local',   'baneado',    '9A';
 
 insert into auth.users (id, email, encrypted_password, email_confirmed_at, created_at, updated_at, raw_user_meta_data)
 select uid, email, 'x', now(), now(), now(), jsonb_build_object('nombre', email)
@@ -76,7 +78,12 @@ select collect_tap(
   case
     when has_column_privilege('anon', 'public.perfiles', 'id', 'SELECT') then
       is_empty(
-        'select 1 from public.perfiles p join pg_temp._fij f on f.uid = p.id',
+        'select 1 from public.perfiles where id = any(array[' ||
+        '''10000000-0000-4000-8000-000000000001''::uuid,' ||
+        '''10000000-0000-4000-8000-000000000002''::uuid,' ||
+        '''10000000-0000-4000-8000-000000000003''::uuid,' ||
+        '''10000000-0000-4000-8000-000000000004''::uuid,' ||
+        '''10000000-0000-4000-8000-000000000005''::uuid])',
         'A1 anon con SELECT no ve perfiles sinteticos por RLS')
     else pass('A1 SELECT sobre perfiles denegado a anon por privilegios')
   end
@@ -86,7 +93,9 @@ select collect_tap(
   case
     when has_column_privilege('anon', 'public.progreso', 'user_id', 'SELECT') then
       is_empty(
-        'select 1 from public.progreso pr join pg_temp._fij f on f.uid = pr.user_id',
+        'select 1 from public.progreso where user_id = any(array[' ||
+        '''10000000-0000-4000-8000-000000000001''::uuid,' ||
+        '''10000000-0000-4000-8000-000000000003''::uuid])',
         'A2 anon con SELECT no ve progreso sintetico por RLS')
     else pass('A2 SELECT sobre progreso denegado a anon por privilegios')
   end
