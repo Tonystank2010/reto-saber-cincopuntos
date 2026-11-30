@@ -14,7 +14,9 @@
 --      politica con (select auth.uid()) solo para authenticated, indice de la
 --      FK usuario y sin permisos de anon sobre la tabla.
 --
--- ANTES: Database > Backups (backup manual).
+-- ANTES: en plan Free no hay backups en el panel; este script no modifica datos
+-- (solo reemplaza una funcion y crea tabla y funcion nuevas). Para deshacerlo:
+-- 20261130_guardia_y_puntos_REVERSA.sql
 -- Todo va en una transaccion: si algo falla, no se aplica nada.
 -- =====================================================================
 
