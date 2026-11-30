@@ -4880,13 +4880,17 @@ try{
 var sup59={rol:'',grado:'',filas:null,cuando:0,ocupado:false};
 var RS79DEVMAIL='chechoospinataborda@gmail.com';
 function esDevMail(){try{return sup59.plan==='desarrollador'&&String((window.RS79&&window.RS79.email)||'').trim().toLowerCase()===RS79DEVMAIL}catch(e){return false}}
+function limpiarSup(){try{sup59.rol='';sup59.grado='';sup59.plan='';sup59.filas=null;sup59.cuando=0;window.RS79.rol='';window.RS79.plan='basico';window.RS79.email=''}catch(e){}}
 function cliente(){try{return (window.RS27&&RS27.cliente&&RS27.cliente())||null}catch(e){return null}}
 function miSesion(){try{return (window.RS27&&RS27.sesion&&RS27.sesion())||null}catch(e){return null}}
 function repintarSup(){
   try{
     if(typeof S==='undefined'||!S||S.view!=='app'||S.tab!=='perfil'||S.L||S.R)return;
-    if(sup59.rol!=='profesor'&&!esDevMail())return;
-    var main=document.querySelector('main');if(!main)return;
+    var main=document.querySelector('main');
+    var fuera=function(){try{var v0=main&&main.querySelector('[data-rs59sup]');if(v0)v0.remove()}catch(e){}};
+    if(!miSesion()){limpiarSup();fuera();return}
+    if(sup59.rol!=='profesor'&&!esDevMail()){fuera();return}
+    if(!main)return;
     var html=panelHtml();
     var old=main.querySelector('[data-rs59sup]');
     if(old){if(old._rs59===html)return;var d1=document.createElement('div');d1.innerHTML=html;var n1=d1.firstChild;n1._rs59=html;main.replaceChild(n1,old);return}
@@ -4941,8 +4945,10 @@ function traerSup(forzar){
 }
 function miPerfil(){
   try{
-    var c=cliente(),uid=miSesion();if(!c||!uid)return;
+    var c=cliente(),uid=miSesion();if(!c||!uid){limpiarSup();repintarSup();return}
+    var em0=null;try{em0=DB.cur}catch(e){}
     c.from('perfiles').select('rol,grado,baneado,plan,email').eq('id',uid).maybeSingle().then(function(r){
+      try{if(DB.cur!==em0){limpiarSup();return}}catch(e){}
       if(r&&r.data){
         sup59.rol=r.data.rol||'';sup59.grado=r.data.grado||'';sup59.plan=r.data.plan||'basico';
         window.RS79.rol=sup59.rol;window.RS79.plan=sup59.plan;window.RS79.email=r.data.email||'';
@@ -4979,6 +4985,23 @@ try{
 }catch(e){}
 try{miPerfil()}catch(e){}
 setInterval(function(){try{miPerfil()}catch(e){}},120000);
+try{
+  if(window.RS27&&RS27.salir&&!window.__rs79sal){
+    window.__rs79sal=1;
+    var s79=RS27.salir;
+    RS27.salir=function(){try{limpiarSup();repintarSup()}catch(e){}return s79.apply(this,arguments)};
+  }
+  if(typeof A!=='undefined'&&A.in&&!window.__rs79in){
+    window.__rs79in=1;
+    var i79=A.in;
+    A.in=function(){try{limpiarSup()}catch(e){}return i79.apply(this,arguments)};
+  }
+  if(typeof A!=='undefined'&&A.out&&!window.__rs79out){
+    window.__rs79out=1;
+    var o79=A.out;
+    A.out=function(){try{limpiarSup()}catch(e){}return o79.apply(this,arguments)};
+  }
+}catch(e){}
 window.RS59={supervision:sup59,traer:traerSup,miPerfil:miPerfil};
 })();
 </script>
@@ -5358,9 +5381,11 @@ try{
 var ts={grado:null,rol:'',filas:null,cuando:0,propias:null,pcuando:0,ocupado:false};
 function traerGrado(forzar){
   var c=cliente(),uid=miSesion();
-  if(!c||!uid)return Promise.resolve(null);
+  if(!c||!uid){ts.rol='';ts.grado='';ts.cuando=0;return Promise.resolve(null)}
   if(ts.grado!=null&&!forzar&&Date.now()-ts.cuando<300000)return Promise.resolve(ts.grado);
+  var em0=null;try{em0=DB.cur}catch(e){}
   return c.from('perfiles').select('grado,rol').eq('id',uid).maybeSingle().then(function(r){
+    try{if(DB.cur!==em0){ts.rol='';ts.grado='';return null}}catch(e){}
     ts.cuando=Date.now();
     if(r&&r.data){
       ts.grado=r.data.grado;ts.rol=r.data.rol||'estudiante';
