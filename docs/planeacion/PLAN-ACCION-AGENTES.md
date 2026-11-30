@@ -206,7 +206,9 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   exclusivamente contra Supabase local o una instancia temporal desechable y confirmada, nunca
   producción. No pegar el script en el SQL Editor de un proyecto remoto ni usar credenciales de
   producción. Capturar baseline antes y repetir después de M2, M4, M5 y M6 cuando aplique. Probar
-  roles/permisos de anon y authenticated, y comprobar que no aparecen IDs ni datos ajenos en salida.
+  roles/permisos de anon y authenticated, comprobar que el guard de `plan` distingue el rol JWT del
+  cliente del propietario SECURITY DEFINER y conserva la administración por `service_role`/SQL
+  administrativo, y comprobar que no aparecen IDs ni datos ajenos en salida.
   T3 es gate para cerrar esas tareas; si no se puede ejecutar, dejarlas abiertas y documentar el
   bloqueo. Solo el dueño ejecuta cualquier verificación que requiera acceso remoto.
 

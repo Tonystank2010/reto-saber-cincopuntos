@@ -20,7 +20,7 @@
 --     Para una instancia temporal, confirmar primero que es aislada y usar
 --     su conexion temporal, nunca una variable generica que pueda apuntar a
 --     produccion.
---   - Resultado esperado: 15 pruebas, todas "ok" (0 fallos).
+--   - Resultado esperado: 18 pruebas, todas "ok" (0 fallos).
 --
 -- Nota: usa el correo del Vault rs_correo_autorizado via privado.rs_es_admin()
 -- (M4). Si el secreto no existe, rs_es_admin() devuelve false y las pruebas
@@ -32,7 +32,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('search_path', 'public, extensions', true);
 
-select plan(15);
+select plan(18);
 
 -- ---------------------------------------------------------------------
 -- FIXTURES (5 cuentas + 2 filas de progreso; el trigger handle_new_user
@@ -192,17 +192,45 @@ select set_config(
   json_build_object('sub', (select uid::text from _fij where email = 'est-a@rs-test.local'), 'role', 'authenticated')::text,
   true);
 select set_config('request.jwt.claim.sub', (select uid::text from _fij where email = 'est-a@rs-test.local'), true);
+select set_config('request.jwt.claim.role', 'authenticated', true);
 select set_config('role', 'authenticated', true);
+
+select is(auth.role(), 'authenticated',
+  'T12 el contexto autenticado se identifica por el rol JWT');
 
 select throws_ok(
   format('update public.perfiles set plan = ''pro'' where id = %L', (select uid from _fij where email = 'est-a@rs-test.local')),
   'P0001', NULL,
-  'T12 nadie se sube su propio plan (el guardia de columnas lo rechaza)');
+  'T13 nadie se sube su propio plan (el guardia de columnas lo rechaza)');
+
+select set_config('request.jwt.claims', '{"role":"service_role"}', true);
+select set_config('request.jwt.claim.sub', '', true);
+select set_config('request.jwt.claim.role', 'service_role', true);
+select set_config('role', 'service_role', true);
+select lives_ok(
+  format('update public.perfiles set plan = ''pro'' where id = %L', (select uid from _fij where email = 'est-a@rs-test.local')),
+  'T14 service_role conserva la administracion de planes');
+
+reset role;
+select set_config('request.jwt.claims', '{}', true);
+select set_config('request.jwt.claim.sub', '', true);
+select set_config('request.jwt.claim.role', '', true);
+select lives_ok(
+  format('update public.perfiles set plan = ''premium'' where id = %L', (select uid from _fij where email = 'est-a@rs-test.local')),
+  'T15 la sesion SQL administrativa conserva la administracion de planes');
+
+select set_config(
+  'request.jwt.claims',
+  json_build_object('sub', (select uid::text from _fij where email = 'est-a@rs-test.local'), 'role', 'authenticated')::text,
+  true);
+select set_config('request.jwt.claim.sub', (select uid::text from _fij where email = 'est-a@rs-test.local'), true);
+select set_config('request.jwt.claim.role', 'authenticated', true);
+select set_config('role', 'authenticated', true);
 
 update public.perfiles set puntos = 600 where id = (select uid from _fij where email = 'est-a@rs-test.local');
 select is(
   (select puntos from public.perfiles where id = (select uid from _fij where email = 'est-a@rs-test.local')),
-  500::bigint, 'T13 tope de puntos: pedir +600 queda en +500 (guardia de puntos)');
+  500::bigint, 'T16 tope de puntos: pedir +600 queda en +500 (guardia de puntos)');
 
 -- ---------------------------------------------------------------------
 select * from finish();
