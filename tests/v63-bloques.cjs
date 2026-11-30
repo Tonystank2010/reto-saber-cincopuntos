@@ -175,6 +175,20 @@ check('v83.3: respaldo cliente para planes viejos (gratis/premium_plus) mientras
   migracion83.includes("update public.perfiles set plan = 'premium' where plan = 'premium_plus';"));
 
 const migracion84 = fs.readFileSync(path.join(RAIZ, 'supabase/migraciones/v84-puntos-servidor.sql'), 'utf8');
+const migracion86 = fs.readFileSync(path.join(RAIZ, 'supabase/migrations/20261130137000_puntos_servidor.sql'), 'utf8');
+check('v86: puntos via rpc rs_registrar_puntos (M6): idempotencia por returning, delta 1..500, sin total propuesto por el cliente',
+  migracion86.includes('on conflict (op) do nothing\n  returning op into nueva') &&
+  migracion86.includes("p_delta < 1 or p_delta > 500") &&
+  migracion86.includes('1000000') &&
+  migracion86.includes('enable row level security') &&
+  migracion86.includes('auth.uid() = usuario') &&
+  migracion86.includes('revoke all on function public.rs_registrar_puntos') &&
+  html.includes("rpc('rs_registrar_puntos'") &&
+  html.includes('function xpAdd(u,n){u.xp+=n;u.wxp+=n;RSXP.add(n)}') &&
+  html.includes('RSXP.uidFn=function(){return uid}') &&
+  html.includes('RSXP.vaciar(sb)') &&
+  !html.includes('puntos:(usu&&usu.xp|0)||0'));
+
 check('v84: puntuacion server-side atomica e idempotente como migracion revisable (no aplicada), con RLS de operaciones',
   migracion84.includes('create table if not exists public.rs_ops_puntos') &&
   migracion84.includes('enable row level security') &&
