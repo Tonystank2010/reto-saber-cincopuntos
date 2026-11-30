@@ -28,7 +28,7 @@ Existe en la base:
 
 | Falta | Origen | Efecto hoy |
 |---|---|---|
-| Vista `liga_publica` | `supabase/ligas.sql` (el README dice que está en `schema.sql`, pero no está) | `Reto-Saber.html` línea ~3310 la consulta; las ligas reales fallan en silencio y caen a bots |
+| Vista `liga_publica` | `supabase/ligas.sql` (`supabase/README.md` dice que `schema.sql` la incluye, pero no está) | `Reto-Saber.html` línea ~3310 la consulta; las ligas reales fallan en silencio y caen a bots |
 | `pg_cron`, `pg_net` + `rs_push_racha()` + job `rs-racha-diaria` | `schema.sql` sección 15 | No se envía el aviso diario de racha |
 | `rs_purgar()` + job `rs-purga` | sección 16 | No se cumple la retención de 180 días de la política de privacidad (riesgo legal) |
 | `rs_mi_plan()`, `rs_tope_desarrollador()` + trigger | sección 17 | El cliente usa el respaldo v83.3; no hay tope duro en la base para el plan desarrollador |
@@ -67,7 +67,12 @@ Existe en la base:
 3. Nunca escribir la `service_role` ni claves VAPID en archivos. Solo nombres de variables.
 4. Un PR por tarea. Copilot redacta descripción y resumen de todos los PRs (también los de Mistral).
 5. Si `public/juego/Reto-Saber.html` cambia, correr `node tools/sincronizar-copias.cjs` (copias de
-   `desktop/` y `demo-html/`) y subir `CACHE_NAME` en `public/sw.js`.
+   `desktop/` y `demo-html/`). Subir `CACHE_NAME` en `public/sw.js` solo si cambian assets que el
+   service worker sirve cache-first; las navegaciones ya son network-first, así que el HTML del
+   juego no exige bump.
+6. Antes de abrir PR: `node tests/v21-unicidad.cjs && node tests/v63-bloques.cjs && node tests/github-pages-paths.cjs && node tools/contraste.cjs && npm run build`.
+7. Cualquier cambio en el juego canónico (de cualquier agente) pasa por la regla 5 y la batería
+   completa de la regla 6: el riesgo no es el tamaño del cambio sino desincronizar las copias.
 6. Antes de abrir PR: `node tests/v21-unicidad.cjs && node tests/v63-bloques.cjs && node tests/github-pages-paths.cjs && node tools/contraste.cjs && npm run build`.
 
 ## 3. Tareas
@@ -94,7 +99,8 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   usar una función `security definer` en un esquema no expuesto (o una vista con
   `security_invoker = on` más una política de solo lectura de columnas mínimas) que devuelva
   solo `nombre, liga, wk, wxp, xp, ok, tot`, **sin `user_id`** y con `limit`. Conceder a `anon`
-  solo si H4 lo aprueba. Corregir el README (hoy dice que la vista está en `schema.sql`).
+  solo si H4 lo aprueba. Corregir `supabase/README.md` (hoy dice que `schema.sql` incluye la
+  vista; en realidad vive solo en `ligas.sql`; el README principal ya lo dice bien).
   *Hecho:* `sb.from('liga_publica').select('nombre,liga,wk,wxp,xp,ok,tot')` devuelve filas con sesión
   y el linter no marca `security_definer_view`.
 - [ ] **M3. Secciones 15, 16 y 17 pendientes.** Una migración por sección:
@@ -110,6 +116,9 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   `revoke execute from public, anon`) y recrear las políticas que las usan. Si el juego llama alguna
   por RPC, dejar un wrapper mínimo en `public` que solo responda sobre `auth.uid()`.
   `rs_baneado(p_uid)` no debe aceptar el id de otra persona desde la API.
+  Nota verificada: el juego no llama ninguna helper por RPC (cero llamadas `rpc()` en
+  `Reto-Saber.html`, solo lectura directa de tablas), así que no se necesitan wrappers en `public`;
+  solo recrear las políticas que referencian las funciones movidas.
   *Hecho:* el linter de seguridad no reporta `authenticated_security_definer_function_executable`.
 - [ ] **M5. Rendimiento de RLS.** Reescribir las 17 políticas con `(select auth.uid())`, unificar las
   políticas permisivas duplicadas de `perfiles` y `progreso` (una política por acción con `or`) y
