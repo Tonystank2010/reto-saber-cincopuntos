@@ -314,7 +314,7 @@ const A={
   if(u&&u.ph===await(u.phv===2?H2(pw,u.salt):H(pw,u.salt))){
    if(u.phv!==2&&window.crypto&&crypto.subtle){try{u.salt=Math.random().toString(36).slice(2);u.ph=await H2(pw,u.salt);u.phv=2;save()}catch(e){}}
    DB.cur=em;roll(u);S.view='app';S.tab='camino';S.niv=null;S.L=null;S.err='';S.f=null;save()}else S.err='Correo o contraseña incorrectos.';render()},
- out:()=>{DB.cur=null;S.view='auth';S.at='in';S.L=null;save();render()},
+ out:()=>{try{window.RS27&&RS27.salir&&RS27.salir()}catch(e){}DB.cur=null;S.view='auth';S.at='in';S.L=null;save();render()},
  del:()=>{if(confirm('¿Eliminar esta cuenta y todo su progreso en este dispositivo?')){delete DB.users[DB.cur];A.out()}}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
 /* v66: atajo PWA (?ir=repaso o ?ir=simulacro) cuando ya hay sesion activa */
@@ -4948,17 +4948,26 @@ function miPerfil(){
   try{
     var c=cliente(),uid=miSesion();if(!c||!uid){limpiarSup();repintarSup();return}
     var em0=null;try{em0=DB.cur}catch(e){}
-    c.from('perfiles').select('rol,grado,baneado,plan,email').eq('id',uid).maybeSingle().then(function(r){
-      try{if(DB.cur!==em0){limpiarSup();return}}catch(e){}
-      if(r&&r.data){
-        sup59.rol=r.data.rol||'';sup59.grado=r.data.grado||'';sup59.plan=normalizarPlan79(r.data.plan);if(sup59.rol!=='estudiante'&&sup59.rol!=='profesor')sup59.rol='estudiante';
-        window.RS79.rol=sup59.rol;window.RS79.plan=sup59.plan;window.RS79.email=r.data.email||'';
-        try{c.auth.getUser().then(function(g){var em=(g&&g.data&&g.data.user&&g.data.user.email)||'';if(em&&em.toLowerCase()!==String(window.RS79.email||'').toLowerCase()){window.RS79.email=em;repintarSup()}}).catch(function(){})}catch(e){}
-        if(r.data.baneado)return;
-        traerSup(true);repintarSup();
-        try{window.RS63UI&&RS63UI.inyectar&&RS63UI.inyectar()}catch(e){}
-      }
-    }).catch(function(){});
+    c.auth.getUser().then(function(g){
+      try{if(DB.cur!==em0)return}catch(e){}
+      var em=(g&&g.data&&g.data.user&&g.data.user.email)||'';
+      var ub=null;try{ub=U()}catch(e){}
+      var emp=ub&&ub.email?String(ub.email).trim().toLowerCase():'';
+      var ema=em.trim().toLowerCase();
+      if(!ub||!emp||ema!==emp){try{window.RS27&&RS27.salir&&RS27.salir()}catch(e){}limpiarSup();repintarSup();return}
+      try{ub.nube=uid;save()}catch(e){}
+      window.RS79.email=em;
+      c.from('perfiles').select('rol,grado,baneado,plan,email').eq('id',uid).maybeSingle().then(function(r){
+        try{if(DB.cur!==em0){limpiarSup();return}}catch(e){}
+        if(r&&r.data){
+          sup59.rol=r.data.rol||'';sup59.grado=r.data.grado||'';sup59.plan=normalizarPlan79(r.data.plan);if(sup59.rol!=='estudiante'&&sup59.rol!=='profesor')sup59.rol='estudiante';
+          window.RS79.rol=sup59.rol;window.RS79.plan=sup59.plan;
+          if(r.data.baneado)return;
+          traerSup(true);repintarSup();
+          try{window.RS63UI&&RS63UI.inyectar&&RS63UI.inyectar()}catch(e){}
+        }
+      }).catch(function(){});
+    }).catch(function(){limpiarSup();repintarSup()});
   }catch(e){}
 }
 try{
