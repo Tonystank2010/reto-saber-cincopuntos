@@ -127,6 +127,9 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   el README principal ya documenta correctamente su ubicación.
   *Hecho:* pruebas T3 con roles anon/autenticado confirman permisos antes/después, límite y campos
   permitidos, sin IDs ni datos de otros usuarios; no hay `security_definer_view` injustificada.
+  *Estado de entrega:* migración `20261130136000_liga_publica.sql` y `ligas.sql` actualizado,
+  entregados en PR #85 (decisión H4 aplicada: vista con columnas mínimas, sin `user_id`, lectura
+  solo para `authenticated`). Pendiente: T3 antes/después y aplicación por el dueño.
 - [ ] **M3. Secciones 15, 16 y 17.** El repo ya contiene migraciones para estas secciones; comprobar
   su contenido y la secuencia después de M1. Antes de proponer/activar cada pieza, comprobar
   disponibilidad, permisos, esquema y límites del proveedor para `pg_cron`, `pg_net` y Vault; usar
