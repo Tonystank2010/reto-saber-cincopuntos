@@ -64,7 +64,17 @@ insert into public.progreso (user_id, datos)
 select uid, '{"rs-test":1}'::jsonb from _fij where email in ('est-a@rs-test.local','est-c@rs-test.local');
 
 -- Los roles simulados necesitan leer solo los fixtures temporales, no filas reales.
-grant usage on schema pg_temp to anon, authenticated;
+do $$
+declare
+  temp_schema name;
+begin
+  select nspname into strict temp_schema
+  from pg_namespace
+  where oid = pg_my_temp_schema();
+
+  execute format('grant usage on schema %I to anon, authenticated', temp_schema);
+end
+$$;
 grant select on _fij to anon, authenticated;
 
 -- ---------------------------------------------------------------------
