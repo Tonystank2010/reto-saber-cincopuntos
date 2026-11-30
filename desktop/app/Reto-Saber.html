@@ -53,6 +53,15 @@ nav button.on{color:var(--ac)}nav span{font-size:var(--f5)}
 button,.chip,.opt,.dot,.card,nav button{transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease,border-color .15s ease}
 button:focus-visible,.chip:focus-visible,.opt:focus-visible,a:focus-visible{outline:3px solid var(--acA2);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){button,.chip,.opt,.dot,.card,nav button{transition:none}}
+/* v80.1: radar hexagonal de estadisticas del profesor */
+.rs80grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:12px}
+.rs80hx{background:var(--cd);border:2px solid var(--br);border-radius:var(--r4);padding:12px 10px;text-align:center}
+.rs80hx b{font-size:var(--f3);display:block;margin-bottom:4px;overflow-wrap:anywhere}
+.rs80hx svg{max-width:100%;height:auto}
+.rs80hx .rs80mini{font-size:var(--f2);color:var(--mu);margin-top:6px}
+.rs80data{animation:rs80radar .5s ease .1s both;transform-box:fill-box;transform-origin:center}
+@keyframes rs80radar{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.rs80data{animation:none}}
 </style><style>
 /* ---- v34: diseno ed-tech moderno ----
    Direccion elegida por el usuario: ed-tech moderno, foco leccion y examen,
@@ -5576,6 +5585,46 @@ function traerEstadisticas(forzar){
     }).catch(function(){});
   }catch(e){}
 }
+var RS80ORDEN=['Lectura Crítica','Matemáticas','Sociales y Ciudadanas','Ciencias Naturales','Inglés','Comunicación Escrita','Razonamiento Cuantitativo'];
+var RS80CORTO={'Lectura Crítica':'Lectura','Matemáticas':'Matem.','Sociales y Ciudadanas':'Sociales','Ciencias Naturales':'Ciencias','Inglés':'Inglés','Comunicación Escrita':'Com. Escrita','Razonamiento Cuantitativo':'R. Cuant.'};
+function radarHex(e){
+  var datos=[];
+  RS80ORDEN.forEach(function(n){
+    if(datos.length>=6)return;
+    var f=(e.areas||[]).filter(function(x){return x.a===n})[0];
+    if(f&&f.tot)datos.push({a:n,pct:Math.max(0,Math.min(100,f.pct|0))});
+  });
+  var n=datos.length;
+  if(n<3)return '';
+  var R=50,i;
+  function pt(i,r){var ang=-Math.PI/2+i*2*Math.PI/n;return[r*Math.cos(ang),r*Math.sin(ang)]}
+  function poly(r){var t=[];for(var j=0;j<n;j++){var p=pt(j,r);t.push(p[0].toFixed(1)+','+p[1].toFixed(1))}return t.join(' ')}
+  var grid='';
+  [0.25,0.5,0.75,1].forEach(function(k){grid+='<polygon points="'+poly(R*k)+'" fill="none" stroke="var(--br)" stroke-width="1"/>'});
+  var ejes='';
+  for(i=0;i<n;i++){var p=pt(i,R);ejes+='<line x1="0" y1="0" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="var(--br)" stroke-width="1"/>'}
+  var fp=[],nodos='',labels='';
+  for(i=0;i<n;i++){
+    var q=pt(i,R*datos[i].pct/100);
+    fp.push(q[0].toFixed(1)+','+q[1].toFixed(1));
+    nodos+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="2.6" fill="var(--ac)"><title>'+esc0(datos[i].a)+': '+datos[i].pct+'%</title></circle>';
+    var l=pt(i,R+16);
+    labels+='<text x="'+l[0].toFixed(1)+'" y="'+(l[1]+3).toFixed(1)+'" text-anchor="middle" font-size="9.5" fill="var(--mu)">'+esc0(RS80CORTO[datos[i].a]||datos[i].a)+'</text>';
+  }
+  var forma='<g class="rs80data"><polygon points="'+fp.join(' ')+'" fill="var(--acA2)" stroke="var(--ac)" stroke-width="2" stroke-linejoin="round"/>'+nodos+'</g>';
+  return '<svg viewBox="-74 -68 148 140" role="img" aria-label="Radar de aciertos por área">'+grid+ejes+forma+labels+'</svg>';
+}
+function radarCardsHtml(){
+  var h='<div class="rs80grid">';
+  eg.filas.forEach(function(f){
+    var e=f.est||{lecc:0,racha:0,xp:0,areas:[],tareas:0};
+    var svg=radarHex(e);
+    h+='<div class="rs80hx"><b>'+esc0(f.nombre)+'</b>'
+      +(svg?svg:'<p class="mu" style="font-size:var(--f2)">Aun sin datos suficientes para el radar</p>')
+      +'<div class="rs80mini">Lecciones '+e.lecc+' · Racha '+e.racha+' · XP '+e.xp+'</div></div>';
+  });
+  return h+'</div>';
+}
 function estadProfeHtml(){
   var h='<section class="card" data-rs73eg="1"><b>Estadisticas del grado'+(ts.grado?' ('+esc0(ts.grado)+')':'')+'</b>';
   if(ts.rol!=='profesor'&&ts.rol!=='admin'&&ts.rol!=='desarrollador')return '';
@@ -5583,25 +5632,27 @@ function estadProfeHtml(){
   if(eg.filas==null)h+='<p class="mu">Cargando estadisticas...</p>';
   else if(!eg.filas.length)h+='<p class="mu">Todavia no hay estudiantes con nube en tu grado.</p>';
   else{
-    h+='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13.5px"><thead><tr>'
-      +['Estudiante','Lecciones','Racha','XP','Mejor area','Por reforzar','Tareas vistas','Actualizado'].map(function(t){return'<th style="text-align:left;padding:6px 8px;border-bottom:2px solid #e3e6ee">'+esc0(t)+'</th>'}).join('')
+    h+=radarCardsHtml();
+    h+='<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">Ver tabla detallada</summary>'
+      +'<div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:13.5px"><thead><tr>'
+      +['Estudiante','Lecciones','Racha','XP','Mejor area','Por reforzar','Tareas vistas','Actualizado'].map(function(t){return'<th style="text-align:left;padding:6px 8px;border-bottom:2px solid var(--br)">'+esc0(t)+'</th>'}).join('')
       +'</tr></thead><tbody>';
     eg.filas.forEach(function(f){
       var e=f.est||{lecc:0,racha:0,xp:0,areas:[],tareas:0};
       var mejor=e.areas&&e.areas[0]?e.areas[0].a+' ('+e.areas[0].pct+'%)':'-';
       var debil=e.areas&&e.areas.length>1?e.areas[e.areas.length-1].a+' ('+e.areas[e.areas.length-1].pct+'%)':'-';
       var act=f.actualizado?fechaCorta(f.actualizado):'-';
-      h+='<tr><td style="padding:6px 8px;border-bottom:1px solid #eef0f6"><b>'+esc0(f.nombre)+'</b></td>'
-        +'<td style="padding:6px 8px;border-bottom:1px solid #eef0f6">'+e.lecc+'</td>'
-        +'<td style="padding:6px 8px;border-bottom:1px solid #eef0f6">'+e.racha+'</td>'
-        +'<td style="padding:6px 8px;border-bottom:1px solid #eef0f6">'+e.xp+'</td>'
-        +'<td style="padding:6px 8px;border-bottom:1px solid #eef0f6">'+esc0(mejor)+'</td>'
-        +'<td style="padding:6px 8px;border-bottom:1px solid #eef0f6">'+esc0(debil)+'</td>'
-        +'<td style="padding:6px 8px;border-bottom:1px solid #eef0f6">'+e.tareas+'</td>'
-        +'<td style="padding:6px 8px;border-bottom:1px solid #eef0f6">'+esc0(act)+'</td></tr>';
+      h+='<tr><td style="padding:6px 8px;border-bottom:1px solid var(--br)"><b>'+esc0(f.nombre)+'</b></td>'
+        +'<td style="padding:6px 8px;border-bottom:1px solid var(--br)">'+e.lecc+'</td>'
+        +'<td style="padding:6px 8px;border-bottom:1px solid var(--br)">'+e.racha+'</td>'
+        +'<td style="padding:6px 8px;border-bottom:1px solid var(--br)">'+e.xp+'</td>'
+        +'<td style="padding:6px 8px;border-bottom:1px solid var(--br)">'+esc0(mejor)+'</td>'
+        +'<td style="padding:6px 8px;border-bottom:1px solid var(--br)">'+esc0(debil)+'</td>'
+        +'<td style="padding:6px 8px;border-bottom:1px solid var(--br)">'+e.tareas+'</td>'
+        +'<td style="padding:6px 8px;border-bottom:1px solid var(--br)">'+esc0(act)+'</td></tr>';
     });
-    h+='</tbody></table></div>';
-    h+='<p class="mu">Lecciones completadas y racha sincronizadas por cada estudiante; los aciertos por area provienen de las preguntas respondidas en su dispositivo ("-" significa que ese dato aun no se ha sincronizado). Con el boton Exportar CSV del panel de acompanamiento bajas la lista basica del grupo.</p>';
+    h+='</tbody></table></div>'
+      +'<p class="mu">Lecciones completadas y racha sincronizadas por cada estudiante; los aciertos por area provienen de las preguntas respondidas en su dispositivo ("-" significa que ese dato aun no se ha sincronizado). Con el boton Exportar CSV del panel de acompanamiento bajas la lista basica del grupo.</p></details>';
   }
   return h+'</section>';
 }

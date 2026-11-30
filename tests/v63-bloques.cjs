@@ -118,6 +118,13 @@ check('v80: sistema de diseno (alfas de acento por paleta, radios, tipografia, f
   !html.includes('rgba(29,78,216,.28)') && !html.includes('rgba(29,78,216,.10)') &&
   schema.split('FIN. Verificacion rapida').length === 2);
 
+check('v80.1: radar hexagonal estilo FIFA en estadisticas del profesor',
+  html.includes('function radarHex') && html.includes('function radarCardsHtml') &&
+  html.includes('rs80grid') && html.includes('rs80hx') && html.includes('rs80data') &&
+  html.includes('Ver tabla detallada') &&
+  html.includes('fill="var(--acA2)" stroke="var(--ac)"') &&
+  html.includes("aria-label=\"Radar de aciertos por área\""));
+
 
 check('v74: autoborrado completo en la nube (push y duelos) y purga automatica programada',
   html.includes("c.from('push_suscripciones').delete().eq('usuario',se.user.id)") &&
