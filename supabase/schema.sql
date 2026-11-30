@@ -21,7 +21,7 @@ create table if not exists public.perfiles (
   email    text,
   nombre   text,
   rol      text    not null default 'estudiante'
-           check (rol in ('estudiante','profesor','desarrollador')),
+           check (rol in ('estudiante','profesor')),
   grado    text,
   baneado  boolean not null default false,
   puntos   bigint  not null default 0,
@@ -69,8 +69,8 @@ create trigger on_auth_user_created
 --    (signup con options: { data: { nombre, grado } }).
 --    v78: el rol SIEMPRE arranca como 'estudiante'. La API de registro es
 --    publica: confiar en los metadatos permitia auto-promoverse a profesor
---    con data: { rol: 'admin' }. Los roles los otorga el desarrollador
---    despues del registro (update ... set rol = ... o Panel de Supervision).
+--    con data: { rol: 'admin' }. Los planes los otorga el dueno del proyecto
+--    despues del registro (update ... set plan = ... desde la base de datos).
 -- ---------------------------------------------------------------------
 create or replace function public.handle_new_user()
 returns trigger
@@ -121,12 +121,19 @@ as $$
   select (select grado from public.perfiles where id = auth.uid());
 $$;
 
--- el usuario actual tiene acceso total: admin o desarrollador (v79), sin baneo
+-- el usuario actual tiene acceso total: plan desarrollador con el correo autorizado (v83), sin baneo
 create or replace function public.rs_es_admin()
 returns boolean
-language sql stable security definer set search_path = public
+language plpgsql stable security definer set search_path = public
 as $$
-  select not public.rs_baneado(auth.uid()) and public.rs_mi_rol() = 'desarrollador';
+begin
+  return not public.rs_baneado(auth.uid())
+    and (select plan from public.perfiles where id = auth.uid()) = 'desarrollador'
+    and exists (
+      select 1 from auth.users u
+      where u.id = auth.uid() and lower(u.email) = 'chechoospinataborda@gmail.com'
+    );
+end;
 $$;
 
 -- el usuario actual es profesor activo del grado indicado
@@ -260,6 +267,7 @@ set search_path = public
 as $$
 declare
   mi_rol   text := public.rs_mi_rol();
+  mi_plan  text := (select plan from public.perfiles where id = auth.uid());
   baneo    boolean := public.rs_baneado(auth.uid());
   cambio   text := '';
 begin
@@ -287,8 +295,8 @@ begin
     return new;  -- solo nombre/puntos: permitido para uno mismo
   end if;
 
-  if mi_rol = 'desarrollador' then
-    return new;  -- desarrollador: todos los grupos y usuarios
+  if mi_plan = 'desarrollador' then
+    return new;  -- plan desarrollador (solo la cuenta autorizada): todos los grupos y usuarios
   end if;
 
   if mi_rol = 'profesor' and cambio = 'baneado' then
@@ -425,7 +433,7 @@ begin
   if new.puntos is null then
     return new;
   end if;
-  if public.rs_mi_rol() <> 'desarrollador' then
+  if (select plan from public.perfiles where id = auth.uid()) is distinct from 'desarrollador' then
     if tg_op = 'INSERT' and new.puntos > 500 then
       new.puntos := 500;
     elsif tg_op = 'UPDATE' and old.puntos is not null and new.puntos > old.puntos
@@ -612,24 +620,26 @@ end $$;
 select cron.schedule('rs-purga', '30 5 * * *', $$ select public.rs_purgar(); $$);
 
 -- ---------------------------------------------------------------------
--- 17) ROLES Y PLANES (v79): dos ejes en perfiles
---     rol:  estudiante | profesor | desarrollador (v81; admin eliminado)
---     plan: gratis | pro | premium | premium_plus
---     - Toda cuenta nueva arranca con rol='estudiante' y plan='gratis'
+-- 17) PLANES Y ROL ESCOLAR (v83): dos ejes en perfiles
+--     rol:  estudiante | profesor (solo significa algo dentro del plan educativo)
+--     plan: basico | educativo | pro | premium | desarrollador
+--     - Toda cuenta nueva arranca con rol='estudiante' y plan='basico'
 --       (seccion 3).
---     - 'desarrollador' es el acceso total del dueno del proyecto: maximo
---       3 cuentas simultaneas y SOLO se concede por SQL directo; nada en
---       la app lo asigna.
---     - El plan lo concede admin o desarrollador por SQL o Panel (mas
---       adelante, el pago automatico lo hara una Edge Function con
---       service_role). El guardia (seccion 7) bloquea que alguien suba
---       su propio plan.
+--     - 'desarrollador' es el plan de acceso total del dueno del proyecto:
+--       SOLO puede tenerlo el correo autorizado (chechoospinataborda@gmail.com)
+--       y SOLO se concede por SQL directo; nada en la app lo asigna y nadie
+--       puede concederselo desde la app.
+--     - educativo lo paga una institucion: beneficios de pro para su grupo;
+--       la tarjeta de supervision y baneo es solo del profesor.
+--     - El plan lo concede el dueno del proyecto por SQL (mas adelante, el
+--       pago automatico lo hara una Edge Function con service_role). El
+--       guardia (seccion 7) bloquea que alguien suba su propio plan.
 -- ---------------------------------------------------------------------
 
 alter table public.perfiles
   add column if not exists plan
-  text not null default 'gratis'
-  check (plan in ('gratis','pro','premium','premium_plus'));
+  text not null default 'basico'
+  check (plan in ('basico','educativo','pro','premium','desarrollador'));
 
 -- ampliar la restriccion de rol para incluir 'desarrollador'
 do $$
@@ -644,16 +654,16 @@ begin
 end $$;
 alter table public.perfiles drop constraint if exists perfiles_rol_check;
 alter table public.perfiles add constraint perfiles_rol_check
-  check (rol in ('estudiante','profesor','desarrollador'));
+  check (rol in ('estudiante','profesor'));
 
 create or replace function public.rs_mi_plan()
 returns text
 language sql stable security definer set search_path = public
 as $$
-  select coalesce((select plan from public.perfiles where id = auth.uid()), 'gratis');
+  select coalesce((select plan from public.perfiles where id = auth.uid()), 'basico');
 $$;
 
--- tope duro: nunca mas de 3 cuentas con rol desarrollador
+-- tope duro: el plan desarrollador solo existe para el correo autorizado (una sola cuenta)
 create or replace function public.rs_tope_desarrollador()
 returns trigger
 language plpgsql
@@ -662,11 +672,19 @@ set search_path = public
 as $$
 declare n int;
 begin
-  if new.rol = 'desarrollador' and (tg_op = 'INSERT' or old.rol is distinct from 'desarrollador') then
-    select count(*) into n from public.perfiles
-      where rol = 'desarrollador' and id is distinct from new.id;
-    if n >= 3 then
-      raise exception 'Ya existen 3 cuentas desarrollador. Retira una antes de conceder otra.';
+  if new.plan = 'desarrollador' and (tg_op = 'INSERT' or old.plan is distinct from 'desarrollador') then
+    if not exists (
+      select 1 from auth.users u
+      where u.id = new.id and lower(u.email) = 'chechoospinataborda@gmail.com'
+    ) then
+      raise exception 'El plan desarrollador solo puede tenerlo la cuenta autorizada (se otorga solo desde la base de datos).';
+    end if;
+    select count(*) into n from public.perfiles p
+      join auth.users u on u.id = p.id
+      where p.plan = 'desarrollador' and p.id is distinct from new.id
+        and lower(u.email) = 'chechoospinataborda@gmail.com';
+    if n >= 1 then
+      raise exception 'Ya existe una cuenta con el plan desarrollador.';
     end if;
   end if;
   return new;
@@ -702,14 +720,66 @@ begin
 end $$;
 alter table public.perfiles drop constraint if exists perfiles_rol_check;
 alter table public.perfiles add constraint perfiles_rol_check
-  check (rol in ('estudiante','profesor','desarrollador'));
+  check (rol in ('estudiante','profesor'));
+
+-- ---------------------------------------------------------------------
+-- 19) PLANES EN LUGAR DE ROLES (v83)
+--     - El eje "rol" desaparece de la interfaz y queda reducido a lo
+--       escolar: estudiante | profesor (solo significa algo dentro del
+--       plan educativo).
+--     - Planes: basico | educativo | pro | premium | desarrollador.
+--       * basico: el plan por defecto de toda cuenta nueva.
+--       * educativo: lo paga una institucion; beneficios de pro para su
+--         grupo; solo el profesor tiene tarjeta de supervision y baneo.
+--       * pro y premium: pago individual (premium = todos los beneficios).
+--       * desarrollador: acceso total; SOLO puede tenerlo el correo
+--         autorizado y solo se concede desde la base de datos.
+--     Migracion de datos existentes y nuevas restricciones.
+-- ---------------------------------------------------------------------
+
+update public.perfiles p set plan = 'desarrollador'
+  from auth.users u
+  where u.id = p.id and p.rol = 'desarrollador'
+    and lower(u.email) = 'chechoospinataborda@gmail.com';
+update public.perfiles set plan = 'premium' where plan = 'premium_plus';
+update public.perfiles set plan = 'basico' where plan = 'gratis' or plan is null or plan = '';
+update public.perfiles set plan = 'educativo' where rol = 'profesor' and plan = 'basico';
+update public.perfiles set rol = 'estudiante' where rol is null or rol not in ('estudiante','profesor');
+
+alter table public.perfiles alter column plan set default 'basico';
+
+do $$
+declare c text;
+begin
+  select conname into c from pg_constraint
+    where conrelid = 'public.perfiles'::regclass and contype = 'c'
+      and pg_get_constraintdef(oid) like '%plan%';
+  if c is not null then
+    execute 'alter table public.perfiles drop constraint ' || c;
+  end if;
+end $$;
+alter table public.perfiles add constraint perfiles_plan_check
+  check (plan in ('basico','educativo','pro','premium','desarrollador'));
+
+do $$
+declare c text;
+begin
+  select conname into c from pg_constraint
+    where conrelid = 'public.perfiles'::regclass and contype = 'c'
+      and pg_get_constraintdef(oid) like '%estudiante%';
+  if c is not null then
+    execute 'alter table public.perfiles drop constraint ' || c;
+  end if;
+end $$;
+alter table public.perfiles add constraint perfiles_rol_check
+  check (rol in ('estudiante','profesor'));
 
 -- ---------------------------------------------------------------------
 -- FIN. Verificacion rapida en el SQL Editor:
 --   select public.rs_purgar();          -> no debe fallar
 --   select * from cron.job;             -> debe listar rs-racha-diaria y rs-purga
---   select public.rs_mi_plan();         -> 'gratis' (o tu plan)
---   select count(*) from public.perfiles where rol='desarrollador';  -> maximo 3
+--   select public.rs_mi_plan();         -> 'basico' (o tu plan)
+--   select count(*) from public.perfiles where plan='desarrollador';  -> 1 (solo el correo autorizado)
 --   select count(*) from public.duelos where estado='fin' and actualizado < now() - interval '30 days';  -> 0 tras la purga
 --   select count(*) from public.auditoria where creado < now() - interval '180 days';                    -> 0 tras la purga
 -- ---------------------------------------------------------------------
