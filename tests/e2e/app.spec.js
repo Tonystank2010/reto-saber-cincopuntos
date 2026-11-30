@@ -38,8 +38,9 @@ test('registro, mapa serpenteante y leccion completa con atajos de teclado', asy
   await expect(omitir).toHaveCount(0)
   await page.waitForSelector('nav')
 
-  // camino: entrar al area y verificar el mapa didactico
+  // camino: entrar al area, abrir el panel de etapas y verificar el mapa didactico
   await page.click('button[data-a="area"]:not([data-v=""])')
+  await page.click('button[data-a="etapas"]')
   await page.waitForSelector('.path')
   expect(await page.locator('.cnx').count()).toBeGreaterThan(0)
   await expect(page.locator('.rs67rg')).toBeVisible()

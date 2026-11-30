@@ -232,10 +232,18 @@ nav{box-shadow:0 -4px 16px rgba(15,18,35,.06)}
 .rs77n small{color:var(--mu);font-size:var(--f1)}
 .rs77ban{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--ok2),#22c55e);color:#fff;border-radius:var(--r5);padding:12px 14px;margin:12px 0 4px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
 .rs77bk{background:rgba(255,255,255,.18);border:0;color:#fff;min-width:44px;min-height:44px;padding:0;border-radius:var(--r3)}
-.rs77bt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
-.rs77et{font-size:var(--f1);font-weight:800;letter-spacing:1.2px;opacity:.95}
-.rs77bt b{font-size:17px}
-.rs77mu{color:rgba(255,255,255,.88);font-size:13.5px}
+.rs88ban{padding-right:52px}
+.rs88tg{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:var(--r3);padding:8px 12px;color:#fff;cursor:pointer;text-align:left}
+.rs88bt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.rs88et{font-size:var(--f1);font-weight:800;letter-spacing:1.2px;opacity:.95;overflow-wrap:break-word}
+.rs88bt b{font-size:14px;line-height:1.3;overflow-wrap:break-word}
+.rs88ch{flex:0 0 auto;font-size:17px;line-height:1}
+.rs88bk{position:fixed;inset:0;z-index:84;background:rgba(15,23,42,.45)}
+.rs88pg{position:fixed;top:0;bottom:0;left:0;z-index:85;width:min(370px,92vw);background:var(--cd);color:var(--tx);overflow-y:auto;padding:14px 14px 28px;box-shadow:10px 0 34px rgba(15,23,42,.3);overscroll-behavior:contain}
+.rs88ph{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.rs88ph b{flex:1;min-width:0;overflow-wrap:break-word}
+.rs88x{flex:0 0 auto;background:var(--cd);color:var(--tx);border:2px solid var(--br);min-width:40px;min-height:40px;padding:0 10px;font-weight:800}
+@media(prefers-reduced-motion:no-preference){.rs88pg{animation:rs88in .18s ease-out}@keyframes rs88in{from{transform:translateX(-32px);opacity:.5}to{transform:translateX(0);opacity:1}}}
 .rs77emp{background:#22c55e;color:#fff;font-size:11.5px;font-weight:800;letter-spacing:1.2px;border-radius:var(--rP);padding:4px 14px;box-shadow:0 3px 0 var(--ok2);margin-top:2px}
 .dot.hoy{box-shadow:0 5px 0 rgba(0,0,0,.18),0 0 0 5px rgba(34,197,94,.32)}
 .rs77lg .row{margin-top:10px}
@@ -298,7 +306,7 @@ function answer(sel,to){const L=S.L,q=L.qs[L.i],u=U(),ok=sel===q.respuesta;L.chk
 setInterval(()=>{const L=S.L;if(!L||L.end||L.chk||!L.t0||L.intro||L.kind==='rev')return;const s=TL()-(Date.now()-L.t0)/1000,b=document.getElementById('tm');
  if(b){b.style.width=Math.max(0,s/TL()*100)+'%';document.getElementById('ts').textContent=Math.ceil(Math.max(0,s))+' s'}if(s<=0){answer(null,1);render()}},250);
 const A={
- at:v=>{S.at=v;S.err='';S.f=null;render()},tab:v=>{S.tab=v;S.L=null;S.R=null;stopTTS();render()},exam:v=>{S.exam=v;render()},area:v=>{S.area=v;S.niv=null;S.etapa=null;render()},niv:v=>{S.niv=+v;render()},etapa:v=>{S.etapa=+v;render()},back:()=>{S.area=null;S.etapa=null;render()},home:()=>{S.L=null;S.R=null;stopTTS();render()},
+ at:v=>{S.at=v;S.err='';S.f=null;render()},tab:v=>{S.tab=v;S.L=null;S.R=null;stopTTS();render()},exam:v=>{S.exam=v;render()},area:v=>{S.area=v;S.niv=null;S.etapa=null;S.etOpen=0;render()},niv:v=>{S.niv=+v;render()},etapa:v=>{S.etapa=+v;render()},etapas:()=>{S.etOpen=S.etOpen?0:1;render()},back:()=>{S.area=null;S.etapa=null;S.etOpen=0;render()},home:()=>{S.L=null;S.R=null;stopTTS();render()},
  les:v=>{const[a,e,i]=v.split('|');if(canPlay(U())){S.L=mk('les',draw(a,null,5),{k:(S.exam==='Saber 11'?'':S.exam+'|')+a+'|L|'+i,et:+e,gi:+i});render()}},
  diag:()=>{if(canPlay(U())){S.L=mk('diag',AR.flatMap(a=>draw(a,null,10)));render()}},
  rev:()=>{const u=U(),d=u.rev.filter(x=>x.due<=Date.now());S.L=mk('rev',(d.length?d:u.rev).slice(0,5).map(x=>x.q),{t0:0});render()},
@@ -404,10 +412,12 @@ function camino0(u){const ex=CAT.examenes.map(e=>`<button class="chip ${e.id===S
   const filas77=Object.values(DB.users).filter(x=>x.liga===u.liga&&x.wk===wk()).map(x=>x.wxp|0).sort((a,b)=>b-a);
   const puesto77=filas77.indexOf(u.wxp|0)+1;
   lg77=`<div class="card rs77lg" data-rs77lg><b>División ${LG[u.liga]}</b><span class="mu">Esta semana vas en el puesto ${puesto77} de ${filas77.length}. Los 3 primeros suben y los 3 últimos bajan al cerrar la semana.</span><div class="row"><button data-a="tab" data-v="liga">Ver ligas</button></div></div>`;
-  b=`<div class="rs77ban"><button class="rs77bk" data-a="back" aria-label="Volver a las áreas">←</button>`+
-   `<div class="rs77bt"><span class="rs77et">ETAPA ${e+1} · SECCIÓN 1</span><b>${esc(ETAPAS[e])}</b><span class="rs77mu">${esc(S.area)} · ${h} de ${tt} lecciones superadas${S.area==='Lectura Crítica'?' · con cuentos en inglés':''}</span></div>`+
+  b=`<div class="rs77ban rs88ban"><button class="rs77bk" data-a="back" aria-label="Volver a las áreas">←</button>`+
+   `<button class="rs88tg" data-a="etapas" aria-expanded="${S.etOpen?'true':'false'}" aria-haspopup="dialog" aria-label="Abrir o cerrar el panel de etapas de ${esc(S.area)}">`+
+   `<span class="rs88bt"><span class="rs88et">ETAPA ${e+1} DE ${NETAPAS} · ${esc(String(ETAPAS[e]).toUpperCase())}</span><b>${esc(S.area)} · ${h} de ${tt} lecciones superadas${S.area==='Lectura Crítica'?' · con cuentos en inglés':''}</b></span>`+
+   `<span class="rs88ch" aria-hidden="true">${S.etOpen?'▾':'▸'}</span></button>`+
    `<svg class="rs67rg" viewBox="0 0 64 64" role="img" aria-label="${pct} por ciento del área completado"><circle class="rs67rgb" cx="32" cy="32" r="26"/><circle class="rs67rgf" cx="32" cy="32" r="26" stroke-dasharray="${AR_.toFixed(1)}" stroke-dashoffset="${of_}"/><text x="32" y="37" text-anchor="middle">${pct}%</text></svg></div>`+
-   secs.join('');
+   (S.etOpen?`<div class="rs88bk" data-a="etapas" aria-label="Cerrar el panel de etapas"></div><div class="rs88pg" role="dialog" aria-modal="true" aria-label="Etapas de ${esc(S.area)}"><div class="rs88ph"><b>Etapas · ${esc(S.area)}</b><button class="rs88x" data-a="etapas" aria-label="Cerrar el panel de etapas">✕</button></div>${secs.join('')}</div>`:'');
  }
  return`${dg}<div class="row sc rs67f">${ex}</div><div class="row sc rs67f" style="margin-top:8px">${as}</div><div class="card" data-rs59="mapa">${b}</div>${lg77}`}
 
@@ -504,8 +514,6 @@ function fb(q,sel,to){if(sel===q.respuesta)return`<div class="fb ok"><b>¡Correc
 function idk(L,q){const p=L.kind==='cu'?ET[L.e].pis:0;return`<div class="row" style="margin:8px 0"><button class="g" data-a="idk">No lo sé</button>${p===1&&q.pista?'<button class="g" data-a="hint">💡 Pista</button>':''}</div>${L.hint&&q.pista?`<p class="mu">💡 ${esc(q.pista)}</p>`:''}`}
 function blk(){const L=S.L;return`<div class="card"><h2>Bloque ${(L.i+1)/10} de ${L.qs.length/10} completado</h2><p>Puedes pausar y continuar cuando quieras: tu avance se guarda.</p><div class="row"><button data-a="nb">Siguiente bloque</button><button class="g" data-a="pz">Pausar y guardar</button></div></div>`}
 function cuEnd(L){const ok=L.ok>=2;return`<div class="card"><h2>${ok?'¡Etapa superada!':'Sigue practicando'}</h2><p>Aciertos: ${L.ok} de ${L.qs.length}${ok?'':'. Necesitas 2 de '+L.qs.length+' para avanzar.'}</p>${L.e>=2?'<label>Tu diario de lectura (privado: nadie lo evalúa ni lo ve)<textarea id="dr" rows="3"></textarea></label>':''}${L.e===3?'<p><b>Resumen con rúbrica</b></p><textarea id="rs" rows="3" placeholder="Resume el cuento en 2 o 3 frases"></textarea>'+['Dice la idea central','Incluye ideas de apoyo','Usa evidencia del texto','Se entiende con claridad'].map(x=>`<label><input type="checkbox" class="rb"> ${x}</label>`).join(''):''}<br><button data-a="svd">Continuar</button></div>`}
-function banner(u){let h='';vidas(u);if(u.v<=0)h+=`<div class="card">💔 <b>Te quedaste sin vidas</b><p>${u.vr<3?`Haz una evaluación de 5 preguntas (3 aciertos para aprobar) y recupera 1 vida. Recuperadas: ${u.vr} de 3.`:'Ya recuperaste 3 vidas con evaluaciones.'} Si no la haces, todas tus vidas vuelven en ${tleft(u)}.</p>${u.vr<3?'<button data-a="vid">Evaluación para recuperar una vida</button>':''}</div>`;else if(u.vt&&u.v<5)h+=`<p class="mu">❤️ Tus vidas se completan en ${tleft(u)}.</p>`;if(ST(u).dg)h+=`<div class="card">⏸️ <b>Examen en pausa</b><p>Vas por la pregunta ${ST(u).dg.i+1} de ${ST(u).dg.qs.length}.</p><button data-a="dgr">Continuar</button></div>`;
- if(ST(u).diag&&!ST(u).dg){const c=sc(ST(u).diag),w=AR.slice().sort((a,b)=>c[a]-c[b])[0],x=ST(u).diag[w];h+=`<div class="card">🧭 <b>Tu siguiente paso (sugerido)</b><p>Tu área con más oportunidad es ${esc(w)} (${c[w]}/100). Te llevo a la etapa sugerida de ese área en el camino. Puedes elegir otra ruta.</p><button class="g" data-a="sug" data-v="${esc(w+'|'+rec(x.ok/x.tot))}">Ir allí</button></div>`}return h}
 const camino=u=>camino0(u)+banner(u);
 const pctabs=()=>{const t=(S.ptab||'prog');return `<div class="row rs41pc" style="margin-bottom:6px">${[['perso','Personalización'],['prog','Progreso'],['ajus','Ajustes']].map(x=>`<button class="chip${t===x[0]?' on':''}" data-a="ptab" data-v="${x[0]}" aria-pressed="${t===x[0]}">${x[1]}</button>`).join('')}</div>`};
 const perfil=u=>{if(!S.ptab)S.ptab='prog';const seg={perso:acc(),prog:perfil0(u)+dominioCard(u)+metaCard(u)+evo(u)+ins(u)+histCard(u)+marcCard(u)+(window.calCard?window.calCard(u):''),ajus:fichaCard()+vozCard()+pilotoCard(u)+panelCard(u)+copiaCard()+`<div class="card"><b>Privacidad y términos</b><p class="mu">Resumen de tus derechos y los documentos completos de la plataforma (versión 1, v72): términos, tratamiento de datos y cookies.</p><div class="row"><button class="g" data-a="pol">Ver privacidad y términos</button><button class="g" data-a="rs61nube">Borrar mis datos de la nube</button></div></div>`+bancoCard()+`<div class="card"><b>Tiempo por pregunta</b><p class="mu">Cada pregunta de las lecciones y evaluaciones tiene 45 s; si se agota, cuenta como fallada y pierdes una vida. En el Repaso y en Cuentos no hay límite. Si necesitas más tiempo por accesibilidad, puedes duplicarlo.</p><button class="${u.reto?'':'g'}" data-a="reto">${u.reto?'Volver a 45 s':'Ampliar a 90 s'}</button><p class="mu">📓 Diario de lectura: ${u.diario.length} entrada(s), solo visibles para ti.</p></div>`}[S.ptab]||'';return pctabs()+seg};
@@ -4871,6 +4879,7 @@ try{
 try{
   document.addEventListener('keydown',function(e){
     try{
+      if(e.key==='Escape'&&typeof S!=='undefined'&&S&&S.etOpen&&typeof A!=='undefined'&&A.etapas){e.preventDefault();A.etapas();return}
       if(e.key!=='Enter'&&e.key!==' ')return;
       var el=e.target;
       if(!el||el.nodeType!==1||el.getAttribute('role')!=='button')return;
