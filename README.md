@@ -930,3 +930,19 @@ Hasta ahora el push exist\u00eda pero nadie lo disparaba. La v71 lo pone a funci
 - La Edge Function enviar-push sigue permitiendo avisar tareas al profesor y ahora al plan desarrollador (redesplegar tras fusionar).
 - Pasos manuales en Supabase tras fusionar: ejecutar la seccion 19 completa (migracion + restricciones); verificar con select email, plan, rol from public.perfiles; (tu cuenta: plan desarrollador, rol estudiante) y select count(*) from public.perfiles where plan='desarrollador'; (1). Redesplegar la funcion: supabase functions deploy enviar-push.
 - Verificacion: v63-bloques (checks v79/v81 actualizados y check nuevo de v83), v21-unicidad, contraste AA, build y E2E Playwright 2/2.
+## v83.2 - Las tarjetas de desarrollador ya no se heredan entre cuentas del mismo dispositivo
+
+- Problema: el estado de plan y correo (window.RS79, sup59, ts) era global del dispositivo: cuando la cuenta desarrollador iniciaba sesion en la nube, ese estado quedaba pegado y las demas cuentas locales (o renders sin sesion) mostraban las tarjetas de desarrollador aunque no les correspondiera.
+- Solucion: nueva funcion limpiarSup() que resetea sup59 y window.RS79 (plan vuelve a basico, correo y rol vacios). Se llama al salir de la nube (RS27.salir, flag __rs79sal), al entrar en una cuenta local (A.in, flag __rs79in) y al salir a la pantalla de autenticacion (A.out, flag __rs79out).
+- El Panel de Supervision retira su tarjeta montada cuando no hay sesion de nube o el plan/correo no dan permiso, y se limpia el estado en ese caso.
+- Los fetch de perfiles (miPerfil, traerGrado) descartan la respuesta si la cuenta activa cambio durante la peticion (DB.cur!==em0) y limpian el estado si no hay sesion.
+- En pantalla las tarjetas de desarrollador solo aparecen con sesion de nube activa de la cuenta con plan desarrollador y el correo autorizado. El servidor ya lo decidia asi; ahora el cliente tambien.
+- Nota: si las tarjetas siguen apareciendo tras recargar, ejecutar la seccion 19 corregida del schema (v83.1 ordena primero quitar la restriccion vieja de plan; sin eso la asignacion de desarrollador falla con error 23514).
+- Verificacion: v63-bloques (check nuevo de v83.2), v21-unicidad, contraste AA, build y E2E Playwright 2/2.
+## v83.3 - Respaldo de planes viejos en el cliente y migracion lista para copiar
+
+- Contexto: el PR #60 se fusiono antes del push de v83.2, por lo que la correccion de las tarjetas de desarrollador no habia llegado a main; este PR la incluye ademas de lo nuevo.
+- El cliente ahora normaliza los planes legacy al leer el perfil: gratis (y vacio) se muestran como basico y premium_plus como premium (normalizarPlan79, aplicada en miPerfil y en plan79). Cualquier rol que no sea estudiante o profesor se muestra como estudiante.
+- Con esto la interfaz es correcta aunque la seccion 19 todavia no se haya ejecutado en Supabase; al ejecutar la migracion, los valores quedan normalizados tambien en la base de datos y el respaldo deja de hacer nada.
+- Nuevo archivo supabase/migraciones/v83-seccion-19.sql: copia exacta de la seccion 19 del schema.sql lista para pegar en el SQL Editor de Supabase (se verifica en los tests que sea identica al schema).
+- Verificacion: v63-bloques (check nuevo de v83.3 y check v83 ajustado), v21-unicidad, contraste AA, build y E2E Playwright 2/2.
