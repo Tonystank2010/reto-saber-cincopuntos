@@ -137,7 +137,7 @@ check('v82: radar en Dominio de practica, tarjeta de marcadas sin duplicado y de
   html.includes('if(esDev79()){') && html.includes('if(esDevMail())'));
 
 check('v83: planes en lugar de roles (basico/educativo/pro/premium/desarrollador) y supervision solo profesor o correo autorizado',
-  !html.includes('Nivel de acceso') && !html.includes("'premium_plus'") && !html.includes("'gratis'") &&
+  !html.includes('Nivel de acceso') && (html.match(/'premium_plus'/g) || []).length === 1 && (html.match(/'gratis'/g) || []).length === 1 &&
   !html.includes("'admin'") &&
   html.includes("{rol:'',plan:'basico'}") &&
   html.includes("plan79()==='desarrollador'") && html.includes("sup59.plan==='desarrollador'") &&
@@ -156,6 +156,19 @@ check('v83.2: el estado de plan y correo se limpia al salir de la nube, al entra
   html.includes('if(!miSesion()){limpiarSup()') &&
   html.includes('DB.cur!==em0') &&
   html.includes("if(DB.cur!==em0){ts.rol='';ts.grado='';return null}"));
+
+const migracion83 = fs.readFileSync(path.join(RAIZ, 'supabase/migraciones/v83-seccion-19.sql'), 'utf8');
+check('v83.3: respaldo cliente para planes viejos (gratis/premium_plus) mientras la migracion no se ejecute, con migracion lista para copiar',
+  html.includes('function normalizarPlan79') &&
+  html.includes("if(p==='gratis'||p==='')return'basico'") &&
+  html.includes("if(p==='premium_plus')return'premium'") &&
+  html.includes('sup59.plan=normalizarPlan79(r.data.plan)') &&
+  html.includes("if(sup59.rol!=='estudiante'&&sup59.rol!=='profesor')sup59.rol='estudiante'") &&
+  html.includes('return normalizarPlan79((window.RS79&&window.RS79.plan)') &&
+  migracion83.includes("check (plan in ('basico','educativo','pro','premium','desarrollador'))") &&
+  migracion83.includes("check (rol in ('estudiante','profesor'))") &&
+  migracion83.includes("update public.perfiles set plan = 'basico' where plan = 'gratis' or plan is null or plan = '';") &&
+  migracion83.includes("update public.perfiles set plan = 'premium' where plan = 'premium_plus';"));
 
 
 check('v74: autoborrado completo en la nube (push y duelos) y purga automatica programada',

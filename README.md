@@ -939,3 +939,10 @@ Hasta ahora el push exist\u00eda pero nadie lo disparaba. La v71 lo pone a funci
 - En pantalla las tarjetas de desarrollador solo aparecen con sesion de nube activa de la cuenta con plan desarrollador y el correo autorizado. El servidor ya lo decidia asi; ahora el cliente tambien.
 - Nota: si las tarjetas siguen apareciendo tras recargar, ejecutar la seccion 19 corregida del schema (v83.1 ordena primero quitar la restriccion vieja de plan; sin eso la asignacion de desarrollador falla con error 23514).
 - Verificacion: v63-bloques (check nuevo de v83.2), v21-unicidad, contraste AA, build y E2E Playwright 2/2.
+## v83.3 - Respaldo de planes viejos en el cliente y migracion lista para copiar
+
+- Contexto: el PR #60 se fusiono antes del push de v83.2, por lo que la correccion de las tarjetas de desarrollador no habia llegado a main; este PR la incluye ademas de lo nuevo.
+- El cliente ahora normaliza los planes legacy al leer el perfil: gratis (y vacio) se muestran como basico y premium_plus como premium (normalizarPlan79, aplicada en miPerfil y en plan79). Cualquier rol que no sea estudiante o profesor se muestra como estudiante.
+- Con esto la interfaz es correcta aunque la seccion 19 todavia no se haya ejecutado en Supabase; al ejecutar la migracion, los valores quedan normalizados tambien en la base de datos y el respaldo deja de hacer nada.
+- Nuevo archivo supabase/migraciones/v83-seccion-19.sql: copia exacta de la seccion 19 del schema.sql lista para pegar en el SQL Editor de Supabase (se verifica en los tests que sea identica al schema).
+- Verificacion: v63-bloques (check nuevo de v83.3 y check v83 ajustado), v21-unicidad, contraste AA, build y E2E Playwright 2/2.
