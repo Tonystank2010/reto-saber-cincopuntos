@@ -67,16 +67,22 @@ test('el juego se recupera offline y conserva los datos locales al volver online
 })
 
 test('espera readiness y control si la respuesta del service worker tarda', async ({ page }) => {
-  let serviceWorkerRequestStarted = false
-  await page.route('**/sw.js', async route => {
-    serviceWorkerRequestStarted = true
-    await new Promise(resolve => setTimeout(resolve, 1000))
-    await route.continue()
+  await page.addInitScript(() => {
+    const sw = navigator.serviceWorker
+    const register = sw.register.bind(sw)
+    Object.defineProperty(sw, 'register', {
+      configurable: true,
+      value: async (...args) => {
+        window.__swRegistrationRequested = true
+        await new Promise(resolve => setTimeout(resolve, 1000))
+        return register(...args)
+      }
+    })
   })
 
   await page.goto('/juego/Reto-Saber.html')
   await waitForGame(page)
-  await expect.poll(() => serviceWorkerRequestStarted).toBe(true)
+  await expect.poll(() => page.evaluate(() => window.__swRegistrationRequested)).toBe(true)
   expect(await page.evaluate(() => navigator.serviceWorker.controller)).toBeNull()
 
   expect(new URL(await waitForServiceWorkerControl(page)).pathname).toBe('/sw.js')
