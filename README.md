@@ -998,3 +998,12 @@ Hasta ahora el push exist\u00eda pero nadie lo disparaba. La v71 lo pone a funci
 - Resultado: la interfaz de cada cuenta se construye segun el plan de SU sesion comprobada. Un dispositivo donde se uso la cuenta desarrollador no filtra nada a las demas cuentas: cada cuenta ve su propia app (basico ve la base, educativo/pro/premium ven sus beneficios, y las tarjetas de supervision/desarrollador solo existen en la sesion comprobada del correo autorizado).
 - Nota: si el correo de la cuenta local y el de la nube llegaran a diferir (p. ej. correo cambiado solo en la nube), la app cierra la sesion de nube por seguridad y sigue en modo local; con iniciar sesion de nuevo queda vinculada.
 - Verificacion: v63-bloques (check nuevo de v85), v21-unicidad, contraste AA, build y E2E Playwright 2/2.
+
+## UI 0b8ff6 - Camino sin duplicados: etapas detras de un boton con panel lateral + ajustes moviles
+
+- Camino dentro de un area: se elimino el banner verde grande (rs77ban con texto estatico de etapa) como seccion permanente; quedaba duplicado con las filas de etapa (rs64et) que mostraban lo mismo (nombre de etapa, area y progreso) justo debajo. Ahora la cabecera es compacta: boton volver, UN boton "Etapa N de 11 · NOMBRE" que abre/cierra un panel lateral (pestaña) que despliega todas las etapas con su mapa de lecciones, y el anillo de porcentaje al otro lado.
+- El panel de etapas se desliza desde el lado izquierdo sobre un fondo oscuro (clic fuera o tecla Escape lo cierran; tambien el boton ✕). El resto de tarjetas de Camino (chips de examen y area, sugerencia, Mi examen, Division de liga) vive en la columna principal, sin repetir tarjetas.
+- Limpieza de duplicado: la funcion banner(u) estaba definida dos veces en el script base (la segunda tapaba a la primera, codigo muerto con tarjetas distintas); se elimino la definicion muerta.
+- Movil (continuacion del ajuste anterior): overflow-wrap:break-word en botones (evita letras apiladas), nav inferior a 11px/10px sin partir palabras, cabecera flexible y botones de estadistica compactos.
+- Copias sincronizadas (demo-html/, desktop/app/) y E2E actualizada: al entrar al area ahora abre el panel de etapas antes de verificar el mapa.
+- Verificacion: v63-bloques OK (34 bloques compilables, copias sincronizadas, sw, schema), v21-unicidad OK (10.003 preguntas), github-pages-paths OK, contraste AA OK, build OK.
