@@ -133,6 +133,13 @@ check('v80.1: radar hexagonal estilo FIFA en estadisticas del profesor',
   html.includes('fill="var(--acA2)" stroke="var(--ac)"') &&
   html.includes("aria-label=\"Radar de aciertos por área\""));
 
+check('v82: radar en Dominio de practica, tarjeta de marcadas sin duplicado y desarrollador solo con correo autorizado',
+  html.includes('radar:radarHex') && html.includes('RS63UI.radar') &&
+  html.split('marcCard(u)').length === 2 && !html.includes('data-v20') &&
+  html.includes('chechoospinataborda@gmail.com') && html.includes('esDev79') &&
+  html.includes('esDevMail') && html.includes('RS79.email') &&
+  html.includes('if(esDev79()){') && html.includes('if(esDevMail())'));
+
 
 check('v74: autoborrado completo en la nube (push y duelos) y purga automatica programada',
   html.includes("c.from('push_suscripciones').delete().eq('usuario',se.user.id)") &&

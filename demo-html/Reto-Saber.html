@@ -782,7 +782,8 @@ function tarjCard(u){const f=isO(u.flk)?u.flk:{n:0,ok:0};return`<div class="card
 window.dominioCard=function(u){const p=isO(u.pst)?u.pst:{},c=isO(u.pstc)?u.pstc:{},ar=Object.entries(p).filter(e=>e[1][1]>0).map(e=>[e[0],e[1][0]/e[1][1],e[1][1]]).sort((x,y)=>x[1]-y[1]);
  if(!ar.length)return'<div class="card"><b>📊 Dominio de práctica</b><p class="mu">Aún no hay respuestas. Practica en cualquier modo y aquí verás tu porcentaje de acierto por área y por competencia.</p></div>';
  const cc=Object.entries(c).filter(e=>e[1][1]>=3).map(e=>[e[0],e[1][0]/e[1][1],e[1][1],e[1][2],e[1][1]-e[1][0]]).sort((x,y)=>y[4]-x[4]).slice(0,5),w=ar[0],wc=Object.entries(c).filter(e=>e[1][2]===w[0]&&e[1][1]>=3).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1])[0];
- return`<div class="card"><b>📊 Dominio de práctica</b><p class="mu">Porcentaje de acierto con las respuestas de todos los modos, de más débil a más fuerte.</p>${ar.map(a=>`<div style="margin:8px 0"><div class="lg" style="padding:2px 0"><span>${esc(a[0])}</span>${Math.round(a[1]*100)} % · ${a[2]} resp.</div><div class="bar"><i style="width:${a[1]*100}%"></i></div></div>`).join('')}<p>👉 <b>Recomendación:</b> practica <b>${esc(w[0])}</b>${wc?', sobre todo «'+esc(wc[0])+'»':''}.</p>${cc.length?`<b>Competencias con más fallos</b>${cc.map(x=>`<div class="lg"><span>${esc(x[0])} <span class="mu">· ${esc(x[3])}</span></span>${x[4]} fallo(s) · ${Math.round(x[1]*100)} %</div>`).join('')}`:''}</div>`};
+ const rv=(window.RS63UI&&RS63UI.radar)?RS63UI.radar({areas:ar.map(x=>({a:x[0],pct:Math.round(x[1]*100),tot:x[2]}))}):'';
+ return`<div class="card"><b>📊 Dominio de práctica</b><p class="mu">Porcentaje de acierto con las respuestas de todos los modos, de más débil a más fuerte.</p>${rv?`<div style="display:flex;justify-content:center;margin:4px 0 2px">${rv}</div>`:''}${ar.map(a=>`<div style="margin:8px 0"><div class="lg" style="padding:2px 0"><span>${esc(a[0])}</span>${Math.round(a[1]*100)} % · ${a[2]} resp.</div><div class="bar"><i style="width:${a[1]*100}%"></i></div></div>`).join('')}<p>👉 <b>Recomendación:</b> practica <b>${esc(w[0])}</b>${wc?', sobre todo «'+esc(wc[0])+'»':''}.</p>${cc.length?`<b>Competencias con más fallos</b>${cc.map(x=>`<div class="lg"><span>${esc(x[0])} <span class="mu">· ${esc(x[3])}</span></span>${x[4]} fallo(s) · ${Math.round(x[1]*100)} %</div>`).join('')}`:''}</div>`};
 
 /* v66: calendario mensual de actividad (dias con preguntas respondidas) */
 window.calCard=function(u){
@@ -879,24 +880,7 @@ try{window.parent.postMessage({origen:'rs-iframe',tipo:'rs-lista'},'/')}catch(e)
 </script>
 <div data-v21-wrap aria-hidden="true"></div>
 <script>
-/* ---- v20: corrección v18 — la tarjeta «★ Preguntas marcadas» (marcCard) estaba definida pero nunca se montaba en el Perfil ---- */
-(function(){
-const inyectar=()=>{try{
- if(!window.marcCard)return;
- if(document.querySelector('[data-v20]'))return;
- const u=U();if(!u)return;
- const h=window.marcCard(u);if(!h)return;
- const env=document.createElement('div');env.setAttribute('data-v20','1');env.innerHTML=h;
- const cards=document.querySelectorAll('.card');
- let ref=null;cards.forEach(c=>{if(/Historial de sesiones/.test(c.textContent||''))ref=c});
- if(!ref)ref=cards[1]||cards[0];
- if(ref)ref.insertAdjacentElement('afterend',env);
-}catch(e){}};
-try{
- const R0=render;
- render=function(){const r=R0.apply(this,arguments);try{(S&&S.view==='app'&&S.tab==='perfil')&&inyectar()}catch(e){}return r};
-}catch(e){}
-})();
+/* v82: el montaje de la tarjeta de preguntas marcadas vive unicamente en la plantilla del Perfil; este modulo de inyeccion se retiro porque la montaba una segunda vez. */
 </script>
 <div data-v21-wrap aria-hidden="true"></div>
 <script>
@@ -4894,12 +4878,15 @@ try{
 
 /* ---------- (b) panel de supervision ---------- */
 var sup59={rol:'',grado:'',filas:null,cuando:0,ocupado:false};
+var RS79DEVMAIL='chechoospinataborda@gmail.com';
+function esDevMail(){try{return sup59.rol==='desarrollador'&&String((window.RS79&&window.RS79.email)||'').trim().toLowerCase()===RS79DEVMAIL}catch(e){return false}}
 function cliente(){try{return (window.RS27&&RS27.cliente&&RS27.cliente())||null}catch(e){return null}}
 function miSesion(){try{return (window.RS27&&RS27.sesion&&RS27.sesion())||null}catch(e){return null}}
 function repintarSup(){
   try{
     if(typeof S==='undefined'||!S||S.view!=='app'||S.tab!=='perfil'||S.L||S.R)return;
     if(sup59.rol!=='profesor'&&sup59.rol!=='desarrollador')return;
+    if(sup59.rol==='desarrollador'&&!esDevMail())return;
     var main=document.querySelector('main');if(!main)return;
     var html=panelHtml();
     var old=main.querySelector('[data-rs59sup]');
@@ -4928,7 +4915,7 @@ function panelHtml(){
     });
     h+='</tbody></table></div>';
   }
-  if(sup59.rol==='desarrollador'){
+  if(esDevMail()){
     h+='<div class="row" style="margin-top:8px"><input id="rs81grado" placeholder="Grado (ej. 11A)" style="flex:1;min-width:120px;padding:8px;border:2px solid var(--br);border-radius:var(--r1);background:var(--cd);color:var(--tx)">'
       +'<button class="g" data-a="rs81grupo" data-v="1">Expulsar grupo</button>'
       +'<button class="g" data-a="rs81grupo" data-v="0">Reincorporar grupo</button></div>';
@@ -4939,6 +4926,7 @@ function panelHtml(){
 function traerSup(forzar){
   try{
     if(sup59.rol!=='profesor'&&sup59.rol!=='desarrollador')return;
+    if(sup59.rol==='desarrollador'&&!esDevMail())return;
     if(sup59.ocupado)return;
     if(sup59.filas&&!forzar&&Date.now()-sup59.cuando<60000){repintarSup();return}
     var c=cliente();if(!c)return;
@@ -4956,12 +4944,14 @@ function traerSup(forzar){
 function miPerfil(){
   try{
     var c=cliente(),uid=miSesion();if(!c||!uid)return;
-    c.from('perfiles').select('rol,grado,baneado,plan').eq('id',uid).maybeSingle().then(function(r){
+    c.from('perfiles').select('rol,grado,baneado,plan,email').eq('id',uid).maybeSingle().then(function(r){
       if(r&&r.data){
         sup59.rol=r.data.rol||'';sup59.grado=r.data.grado||'';sup59.plan=r.data.plan||'gratis';
-        window.RS79.rol=sup59.rol;window.RS79.plan=sup59.plan;
+        window.RS79.rol=sup59.rol;window.RS79.plan=sup59.plan;window.RS79.email=r.data.email||'';
+        try{c.auth.getUser().then(function(g){var em=(g&&g.data&&g.data.user&&g.data.user.email)||'';if(em&&em.toLowerCase()!==String(window.RS79.email||'').toLowerCase()){window.RS79.email=em;repintarSup()}}).catch(function(){})}catch(e){}
         if(r.data.baneado)return;
         traerSup(true);repintarSup();
+        try{window.RS63UI&&RS63UI.inyectar&&RS63UI.inyectar()}catch(e){}
       }
     }).catch(function(){});
   }catch(e){}
@@ -5388,7 +5378,7 @@ function traerTareas(forzar){
   try{
     var c=cliente(),uid=miSesion();
     if(!c||!uid)return;
-    var esProfe=(ts.rol==='profesor'||ts.rol==='desarrollador');
+    var esProfe=(ts.rol==='profesor'||esDev79());
     if(esProfe){
       if(ts.propias&&!forzar&&Date.now()-ts.pcuando<120000)return;
       ts.pcuando=Date.now();
@@ -5479,6 +5469,7 @@ function tareasProfeInyectar(){
   try{
     if(typeof S==='undefined'||!S||S.view!=='app'||S.tab!=='perfil'||S.L||S.R){quitar('data-rs63tp');return}
     if(ts.rol!=='profesor'&&ts.rol!=='desarrollador'){quitar('data-rs63tp');return}
+    if(ts.rol==='desarrollador'&&!esDev79()){quitar('data-rs63tp');return}
     traerGrado().then(function(){traerTareas()});
     montar('data-rs63tp',tareasProfeHtml(),function(main){return main.querySelector('[data-rs59sup]')||main.querySelector('.rs41pc')||null});
   }catch(e){}
@@ -5489,6 +5480,7 @@ try{Object.assign(A,{
       var c=cliente(),uid=miSesion();
       if(!c||!uid)return;
       if(ts.rol!=='profesor'&&ts.rol!=='desarrollador')return;
+      if(ts.rol==='desarrollador'&&!esDev79())return;
       var tt=document.getElementById('rs63tt'),td=document.getElementById('rs63td');
       var titulo=tt?String(tt.value||'').trim():'',detalle=td?String(td.value||'').trim():'';
       if(!titulo||!ts.grado){try{say('Escribe un t\u00edtulo para la tarea')}catch(e){}return}
@@ -5573,7 +5565,8 @@ function traerEstadisticas(forzar){
     var c=cliente(),uid=miSesion();
     if(!c||!uid)return;
     if(ts.rol!=='profesor'&&ts.rol!=='desarrollador')return;
-    var g=(ts.rol==='desarrollador')?(eg.gradoSel||''):ts.grado;
+    if(ts.rol==='desarrollador'&&!esDev79())return;
+    var g=esDev79()?(eg.gradoSel||''):ts.grado;
     if(!g)return;
     if(eg.filas&&!forzar&&Date.now()-eg.cuando<120000)return;
     eg.cuando=Date.now();
@@ -5638,9 +5631,10 @@ function radarCardsHtml(){
   return h+'</div>';
 }
 function estadProfeHtml(){
-  var gr=(ts.rol==='desarrollador')?(eg.gradoSel||''):ts.grado;
+  var gr=esDev79()?(eg.gradoSel||''):ts.grado;
   var h='<section class="card" data-rs73eg="1"><b>Estadisticas del grado'+(gr?' ('+esc0(gr)+')':'')+'</b>';
   if(ts.rol!=='profesor'&&ts.rol!=='desarrollador')return '';
+  if(ts.rol==='desarrollador'&&!esDev79())return '';
   if(ts.rol==='desarrollador'){
     h+='<div class="row" style="margin-top:8px"><input id="rs81stats" placeholder="Grado a consultar (ej. 11A)" style="flex:1;min-width:120px;padding:8px;border:2px solid var(--br);border-radius:var(--r1);background:var(--cd);color:var(--tx)">'
       +'<button class="g" data-a="rs81stats">Ver grupo</button></div>';
@@ -5677,6 +5671,7 @@ function estadProfeInyectar(){
   try{
     if(typeof S==='undefined'||!S||S.view!=='app'||S.tab!=='perfil'||S.L||S.R){quitar('data-rs73eg');return}
     if(ts.rol!=='profesor'&&ts.rol!=='desarrollador'){quitar('data-rs73eg');return}
+    if(ts.rol==='desarrollador'&&!esDev79()){quitar('data-rs73eg');return}
     traerGrado().then(function(){traerEstadisticas()});
     montar('data-rs73eg',estadProfeHtml(),function(main){return main.querySelector('[data-rs63tp]')||main.querySelector('[data-rs59sup]')||main.querySelector('.rs41pc')||null});
   }catch(e){}
@@ -5880,14 +5875,18 @@ function simbInyectar(){
 /* ---------- (k) PLAN Y HERRAMIENTAS DE DESARROLLO (v79) ---------- */
 function plan79(){try{return (window.RS79&&window.RS79.plan)||'gratis'}catch(e){return'gratis'}}
 function rol79(){try{return (window.RS79&&window.RS79.rol)||''}catch(e){return''}}
+var RS79DEVMAIL='chechoospinataborda@gmail.com';
+function email79(){try{return (window.RS79&&window.RS79.email)||''}catch(e){return''}}
+function esDev79(){try{return rol79()==='desarrollador'&&email79().trim().toLowerCase()===RS79DEVMAIL}catch(e){return false}}
 function planHtml(){
   var p=plan79(),r=rol79();
+  var va=r&&!(r==='desarrollador'&&!esDev79());
   var filas79=[
     ['gratis','Acceso basico: camino, lecciones, repaso, ligas y tienda con monedas.'],
     ['pro','Incluye todos los colores premium de la tienda.'],
     ['premium','Todo lo de pro, mas los articulos de avatar premium.'],
     ['premium_plus','Todo lo anterior y las novedades que lleguen con el tiempo.']];
-  var h='<section class="card" data-rs79pl="1"><b>Mi plan</b><p class="mu">Plan actual: <b>'+esc0(p)+'</b>'+(r?' \u00b7 Nivel de acceso: '+esc0(r):'')+'</p><ul style="margin:8px 0;padding-left:20px">';
+  var h='<section class="card" data-rs79pl="1"><b>Mi plan</b><p class="mu">Plan actual: <b>'+esc0(p)+'</b>'+(va?' \u00b7 Nivel de acceso: '+esc0(r):'')+'</p><ul style="margin:8px 0;padding-left:20px">';
   filas79.forEach(function(f){h+='<li'+(f[0]===p?'':' class="mu"')+'><b>'+esc0(f[0])+'</b>: '+esc0(f[1])+'</li>'});
   h+='</ul><p class="mu">Los planes de pago se activan proximamente; tu progreso y tus monedas no dependen del plan.</p></section>';
   return h;
@@ -5898,7 +5897,7 @@ function devHtml(){
   try{gen=(typeof GENPRO!=='undefined'&&GENPRO)?GENPRO.length:0}catch(e){}
   var nu='sin configurar';try{nu=(window.RS_NUBE&&window.RS_NUBE.url)?'conectado':'sin configurar'}catch(e){}
   return '<section class="card" data-rs79dev="1"><b>Herramientas de desarrollo</b>'
-    +'<p class="mu">Version v79 \u00b7 Visible solo con rol desarrollador.</p>'
+    +'<p class="mu">Version v82 \u00b7 Visible solo para el desarrollador autorizado.</p>'
     +'<p>Banco de preguntas cargado: <b>'+ban+'</b> oficiales y <b>'+gen+'</b> generadas.</p>'
     +'<p class="mu">Nube: '+esc0(nu)+'</p>'
     +'<div class="row"><button data-a="rs79banco">Recargar banco de preguntas</button></div>'
@@ -5908,7 +5907,7 @@ function planInyectar(){
   try{
     if(typeof S==='undefined'||!S||S.view!=='app'||S.tab!=='perfil'||S.L||S.R){quitar('data-rs79pl');quitar('data-rs79dev');return}
     montar('data-rs79pl',planHtml(),function(main){return main.querySelector('[data-rs75caja]')||main.querySelector('[data-rs63rec]')||main.querySelector('[data-a="pol"]')||main.querySelector('.rs41pc')});
-    if(rol79()==='desarrollador'){
+    if(esDev79()){
       montar('data-rs79dev',devHtml(),function(main){return main.querySelector('[data-rs79pl]')});
     }else quitar('data-rs79dev');
   }catch(e){}
@@ -5930,7 +5929,7 @@ try{
   });
 }catch(e){}
 
-window.RS63UI={duelo:dv,tareas:ts,inyectar:inyectar};
+window.RS63UI={duelo:dv,tareas:ts,inyectar:inyectar,radar:radarHex};
 })();
 </script>
 <script>/* ---- v68: notificaciones push reales (service worker + VAPID) ----
