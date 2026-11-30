@@ -451,17 +451,6 @@ create trigger rs_guardia_puntos_upd
 -- Supabase (Authentication > Providers > Email > "Confirm email"). Con ella,
 -- las cuentas sin verificar no consumen cupos de verdad.
 
--- =====================================================================
--- FIN. Verificacion rapida en el SQL Editor:
---   select * from public.perfiles;
---   insert into auth.users(...)  -> debe fallar con "CUPO LLENO" al llegar a 50
---   select count(*) from public.progreso where datos ? 'rec';  -> 0 tras el paso 10
---   select count(*) from public.tareas;      -> 0 (tabla nueva)
---   select count(*) from public.auditoria;   -> 0 (tabla nueva)
---   update public.perfiles set puntos = puntos + 99999 where id = auth.uid();
---     -> como estudiante queda limitado a +500 (guardian de puntos, paso 13)
--- =====================================================================
-
 -- ---------------------------------------------------------------------
 -- 13) SUSCRIPCIONES PUSH (v68): endpoints de notificaciones por usuario.
 --     El cliente guarda su suscripcion (endpoint + claves Web Push) y la
@@ -694,11 +683,6 @@ create trigger rs_tope_desarrollador_trg
 --   select * from cron.job;             -> debe listar rs-racha-diaria y rs-purga
 --   select public.rs_mi_plan();         -> 'gratis' (o tu plan)
 --   select count(*) from public.perfiles where rol='desarrollador';  -> maximo 3
---   select count(*) from public.duelos where estado='fin' and actualizado < now() - interval '30 days';  -> 0 tras la purga
---   select count(*) from public.auditoria where creado < now() - interval '180 days';                    -> 0 tras la purga
--- ---------------------------------------------------------------------
---   select public.rs_purgar();          -> no debe fallar
---   select * from cron.job;             -> debe listar rs-racha-diaria y rs-purga
 --   select count(*) from public.duelos where estado='fin' and actualizado < now() - interval '30 days';  -> 0 tras la purga
 --   select count(*) from public.auditoria where creado < now() - interval '180 days';                    -> 0 tras la purga
 -- ---------------------------------------------------------------------
