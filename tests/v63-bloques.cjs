@@ -99,10 +99,18 @@ check('v79: plan y rol en la app (tarjeta Mi plan, herramientas de desarrollo y 
 
 check('v79: roles y planes en la base de datos (columna plan, desarrollador con tope de 3)',
   schema.includes("plan in ('gratis','pro','premium','premium_plus')") &&
-  schema.includes("rol in ('estudiante','profesor','admin','desarrollador')") &&
   schema.includes('rs_mi_plan') && schema.includes('rs_tope_desarrollador') &&
-  schema.includes("public.rs_mi_rol() in ('admin','desarrollador')") &&
   schema.includes("new.plan is distinct from old.plan"));
+
+check('v81: roles simplificados, nivel de acceso en la interfaz y control total del desarrollador',
+  !html.includes("'admin'") && !html.includes('Rol: ') &&
+  html.includes('Nivel de acceso: ') && html.includes('rs81grupo') &&
+  html.includes('rs81stats') && html.includes('Expulsar grupo') &&
+  html.includes('Reincorporar grupo') && html.includes('rs81grado') &&
+  schema.includes("rol in ('estudiante','profesor','desarrollador')") &&
+  !schema.includes("('admin','desarrollador')") &&
+  schema.includes("public.rs_mi_rol() = 'desarrollador'") &&
+  schema.includes("update public.perfiles set rol = 'estudiante' where rol = 'admin';"));
 
 check('v79.1: el guardian de perfiles deja administrar a postgres y service_role sin JWT',
   schema.includes("current_user in ('postgres', 'service_role', 'supabase_admin')") &&
