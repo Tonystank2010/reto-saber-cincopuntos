@@ -16,12 +16,8 @@ console.log('\u2713 ' + bloques.length + ' bloques compilables');
 
 const copia = fs.readFileSync(path.join(RAIZ, 'demo-html/Reto-Saber.html'), 'utf8');
 const desktop = fs.readFileSync(path.join(RAIZ, 'desktop/app/Reto-Saber.html'), 'utf8');
-const juegoPortable = html
-  .replace('<link rel="manifest" href="../manifest.json">', '<link rel="manifest" href="/manifest.json">')
-  .replace("const LEGAL=new URL('../',location.href).href.replace(/\\/$/,'');", "const LEGAL=(location.origin&&location.origin.indexOf('http')===0)?location.origin:'https://reto-saber-cincopuntos.vercel.app';")
-  .replace("const BASE=new URL('../',location.href).href.replace(/\\/$/,'');", "const BASE=(location.origin&&location.origin.indexOf('http')===0)?location.origin:'https://reto-saber-cincopuntos.vercel.app';")
-  .replace("navigator.serviceWorker.register('../sw.js'", "navigator.serviceWorker.register('/sw.js'")
-  .replace("s.src='../vendor/supabase.js';", "s.src='/vendor/supabase.js';");
+const { portable: aPortable } = require('./../tools/juego-portable.cjs');
+const juegoPortable = aPortable(html);
 check('demo-html sincronizado con el juego (rutas por entorno)', copia === juegoPortable);
 check('desktop sincronizado con el juego (rutas por entorno)', desktop === juegoPortable);
 
@@ -189,6 +185,13 @@ check('v84: puntuacion server-side atomica e idempotente como migracion revisabl
   migracion84.includes('on conflict (op) do nothing') &&
   migracion84.includes('revoke all on function public.rs_registrar_puntos') &&
   migracion84.includes('PROPUESTA REVISABLE'));
+
+check('v85: la sesion de nube queda atada a la cuenta local (prueba de identidad por correo antes de cargar el plan)',
+  html.includes("out:()=>{try{window.RS27&&RS27.salir&&RS27.salir()}catch(e){}DB.cur=null") &&
+  html.includes('ub.nube=uid;save()') &&
+  html.includes('if(!ub||!emp||ema!==emp)') &&
+  html.includes('c.auth.getUser().then(function(g){') &&
+  html.indexOf('c.auth.getUser().then') < html.indexOf("from('perfiles').select('rol,grado,baneado,plan,email')"));
 
 
 check('v74: autoborrado completo en la nube (push y duelos) y purga automatica programada',
