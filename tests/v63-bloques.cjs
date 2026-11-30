@@ -109,6 +109,22 @@ check('v79.1: el guardian de perfiles deja administrar a postgres y service_role
   schema.includes("if auth.uid() is null then") &&
   schema.includes("raise exception 'Solo usuarios autenticados pueden modificar perfiles.'"));
 
+check('v80: sistema de diseno (alfas de acento por paleta, radios, tipografia, foco accesible y FIN unico)',
+  html.includes('--acA1:rgba(29,78,216,.14)') && html.includes('--acA1:rgba(96,165,250,.14)') &&
+  html.includes("st.setProperty('--acA1',hexA(ac,.14))") &&
+  html.includes("'--shA','--acA1','--acA2','--acA3'") &&
+  html.includes('--rP:999px') && html.includes('--f1:11px') && html.includes('--f6:26px') &&
+  html.includes('focus-visible') && html.includes('prefers-reduced-motion:reduce') &&
+  !html.includes('rgba(29,78,216,.28)') && !html.includes('rgba(29,78,216,.10)') &&
+  schema.split('FIN. Verificacion rapida').length === 2);
+
+check('v80.1: radar hexagonal estilo FIFA en estadisticas del profesor',
+  html.includes('function radarHex') && html.includes('function radarCardsHtml') &&
+  html.includes('rs80grid') && html.includes('rs80hx') && html.includes('rs80data') &&
+  html.includes('Ver tabla detallada') &&
+  html.includes('fill="var(--acA2)" stroke="var(--ac)"') &&
+  html.includes("aria-label=\"Radar de aciertos por área\""));
+
 
 check('v74: autoborrado completo en la nube (push y duelos) y purga automatica programada',
   html.includes("c.from('push_suscripciones').delete().eq('usuario',se.user.id)") &&
