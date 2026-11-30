@@ -227,6 +227,9 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   *Estado de entrega:* `supabase/tests/rls.sql` (13 pruebas pgTAP transaccionales con rollback y
   fixtures sintéticos @rs-test.local) entregado en PR #77 (fusionado en main). Pendiente: ejecutarlo
   contra Supabase local o temporal; sigue siendo gate para cerrar M2, M4, M5 y M6.
+  *Revisión estática posterior:* detectó `CREATE TEMP FUNCTION`, no válido en PostgreSQL, y falta
+  cobertura para `anon`. Hay una corrección local-only en una worktree; aún no se ha ejecutado contra
+  PostgreSQL/Supabase. T3 permanece sin cerrar y sigue siendo gate para M2, M4, M5 y M6.
 
 ### Grafo de dependencias y cierre
 No ejecutar migraciones concurrentemente sobre una misma base. Las ramas aisladas pueden preparar
