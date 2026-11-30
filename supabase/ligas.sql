@@ -12,18 +12,21 @@
 
 drop view if exists public.liga_publica;
 
+-- Conversion segura del jsonb del cliente: solo castea enteros de hasta 9
+-- digitos; texto no numerico cuenta como 0 y no rompe la vista (issue #89).
 create view public.liga_publica as
 select
   coalesce(nullif(trim(pf.nombre), ''), nullif(trim(j.usuario->>'name'), ''), 'Estudiante') as nombre,
-  coalesce((j.usuario->>'liga')::int, 0)  as liga,
-  coalesce((j.usuario->>'wk')::int, 0)    as wk,
-  coalesce((j.usuario->>'wxp')::int, 0)   as wxp,
-  coalesce((j.usuario->>'xp')::int, 0)    as xp,
-  coalesce((j.usuario->>'ok')::int, 0)    as ok,
-  coalesce((j.usuario->>'tot')::int, 0)   as tot
+  coalesce(case when (j.usuario->>'liga') ~ '^-?[0-9]{1,9}$' then (j.usuario->>'liga')::int else 0 end, 0)  as liga,
+  coalesce(case when (j.usuario->>'wk')   ~ '^-?[0-9]{1,9}$' then (j.usuario->>'wk')::int   else 0 end, 0)  as wk,
+  coalesce(case when (j.usuario->>'wxp')  ~ '^-?[0-9]{1,9}$' then (j.usuario->>'wxp')::int  else 0 end, 0)  as wxp,
+  coalesce(case when (j.usuario->>'xp')   ~ '^-?[0-9]{1,9}$' then (j.usuario->>'xp')::int   else 0 end, 0)  as xp,
+  coalesce(case when (j.usuario->>'ok')   ~ '^-?[0-9]{1,9}$' then (j.usuario->>'ok')::int   else 0 end, 0)  as ok,
+  coalesce(case when (j.usuario->>'tot')  ~ '^-?[0-9]{1,9}$' then (j.usuario->>'tot')::int  else 0 end, 0)  as tot
 from public.progreso p
 cross join lateral jsonb_each(p.datos->'users') as j(clave, usuario)
-left join public.perfiles pf on pf.id = p.user_id;
+left join public.perfiles pf on pf.id = p.user_id
+where coalesce(pf.baneado, false) = false;
 
-revoke select on public.liga_publica from anon;
+revoke all on public.liga_publica from anon, authenticated;
 grant select on public.liga_publica to authenticated;

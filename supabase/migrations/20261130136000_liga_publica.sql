@@ -17,20 +17,28 @@
 
 drop view if exists public.liga_publica;
 
+-- Los valores llegan del jsonb escrito por el cliente: un usuario con
+-- "liga":"abc" (u otro texto) romperia el ::int y con ello la vista COMPLETA
+-- para todos. La conversion solo castea cuando el texto es un entero de
+-- hasta 9 digitos; lo demas cuenta como 0 (issue #89, punto 4).
 create view public.liga_publica as
 select
   coalesce(nullif(trim(pf.nombre), ''), nullif(trim(j.usuario->>'name'), ''), 'Estudiante') as nombre,
-  coalesce((j.usuario->>'liga')::int, 0)  as liga,
-  coalesce((j.usuario->>'wk')::int, 0)    as wk,
-  coalesce((j.usuario->>'wxp')::int, 0)   as wxp,
-  coalesce((j.usuario->>'xp')::int, 0)    as xp,
-  coalesce((j.usuario->>'ok')::int, 0)    as ok,
-  coalesce((j.usuario->>'tot')::int, 0)   as tot
+  coalesce(case when (j.usuario->>'liga') ~ '^-?[0-9]{1,9}$' then (j.usuario->>'liga')::int else 0 end, 0)  as liga,
+  coalesce(case when (j.usuario->>'wk')   ~ '^-?[0-9]{1,9}$' then (j.usuario->>'wk')::int   else 0 end, 0)  as wk,
+  coalesce(case when (j.usuario->>'wxp')  ~ '^-?[0-9]{1,9}$' then (j.usuario->>'wxp')::int  else 0 end, 0)  as wxp,
+  coalesce(case when (j.usuario->>'xp')   ~ '^-?[0-9]{1,9}$' then (j.usuario->>'xp')::int   else 0 end, 0)  as xp,
+  coalesce(case when (j.usuario->>'ok')   ~ '^-?[0-9]{1,9}$' then (j.usuario->>'ok')::int   else 0 end, 0)  as ok,
+  coalesce(case when (j.usuario->>'tot')  ~ '^-?[0-9]{1,9}$' then (j.usuario->>'tot')::int  else 0 end, 0)  as tot
 from public.progreso p
 cross join lateral jsonb_each(p.datos->'users') as j(clave, usuario)
-left join public.perfiles pf on pf.id = p.user_id;
+left join public.perfiles pf on pf.id = p.user_id
+where coalesce(pf.baneado, false) = false;
 
-revoke select on public.liga_publica from anon;
+-- revoke ALL (no solo select): una vista nueva hereda la concesion de SELECT
+-- a PUBLIC si alguna vez se creo con grant; revocar todos los privilegios
+-- asegura que anon y authenticated partan de cero antes del grant.
+revoke all on public.liga_publica from anon, authenticated;
 grant select on public.liga_publica to authenticated;
 
 -- =====================================================================
@@ -44,6 +52,10 @@ grant select on public.liga_publica to authenticated;
 --   select grantee, privilege_type from information_schema.role_table_grants
 --     where table_schema='public' and table_name='liga_publica' and privilege_type='SELECT';
 --     -> solo 'authenticated' (anon NO debe aparecer; decision H4)
+--   Conversion segura: una fila con texto no numerico NO rompe la vista.
+--     select count(*) from liga_publica;  -> consulta completa sin error
+--   Baneados excluidos (coalesce(pf.baneado,false)): los perfiles con
+--     baneado = true no aparecen en la liga.
 --   Con sesion:  select * from liga_publica limit 5;   -> filas de la liga
 --   Sin sesion:  select * from liga_publica limit 5;   -> permission denied
 -- =====================================================================
