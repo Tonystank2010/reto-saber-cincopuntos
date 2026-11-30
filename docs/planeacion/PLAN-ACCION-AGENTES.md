@@ -103,8 +103,9 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   cambio remoto. Esto no autoriza por sí solo a aplicarlo.
 - [ ] **H4.** Solo el dueño decide si la liga es pública para `anon` o solo para usuarios con sesión
   (afecta M2); los agentes no infieren ni registran la decisión hasta confirmación.
-- [ ] **H5.** Solo el dueño decide si se activa la puntuación server-side v84 (afecta M6); los agentes
+- [x] **H5.** Solo el dueño decide si se activa la puntuación server-side v84 (afecta M6); los agentes
   no infieren ni registran la decisión hasta confirmación.
+  *Decisión (confirmada por el dueño):* activar. Ver M6 (PR #87).
 
 ### Fase 1 · Base de datos (Mistral, Large 4) — rama `feat/db-sincronizar`
 
@@ -164,6 +165,10 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   a `rpc('rs_registrar_puntos', {p_op, p_delta})` con un `op` por lección, y retirar
   `functions/puntos-validar` (queda redundante). Si H5 = no, mover la función y la migración a
   `supabase/propuestas/` para que no parezcan pendientes.
+  *Estado de entrega:* migración `20261130137000_puntos_servidor.sql` + juego v86 (cola `RSXP` con
+  un op por evento de XP, sin totales propuestos por el cliente) + retirada de `puntos-validar`,
+  entregados en PR #87 (incluye corrección de la idempotencia invertida de la propuesta v84).
+  Pendiente: T3 antes/después, aplicar la migración y desplegar el juego (orden en el PR).
 - [ ] **M7. Edge Function `enviar-push`.** Depende de M3 para validar el flujo de cron/Vault.
   GLM Flash. Comparar el código del repo con la versión
   desplegada (v1); documentar en `supabase/LEEME.md` los secretos que necesita (`VAPID_PUBLICA`,
