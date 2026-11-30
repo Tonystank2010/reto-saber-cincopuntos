@@ -4880,7 +4880,7 @@ try{
 /* ---------- (b) panel de supervision ---------- */
 var sup59={rol:'',grado:'',filas:null,cuando:0,ocupado:false};
 var RS79DEVMAIL='chechoospinataborda@gmail.com';
-function esDevMail(){try{return sup59.plan==='desarrollador'&&String((window.RS79&&window.RS79.email)||'').trim().toLowerCase()===RS79DEVMAIL}catch(e){return false}}
+function esDevMail(){try{return !!miSesion()&&sup59.plan==='desarrollador'&&String((window.RS79&&window.RS79.email)||'').trim().toLowerCase()===RS79DEVMAIL}catch(e){return false}}
 function limpiarSup(){try{sup59.rol='';sup59.grado='';sup59.plan='';sup59.filas=null;sup59.cuando=0;window.RS79.rol='';window.RS79.plan='basico';window.RS79.email=''}catch(e){}}
 function cliente(){try{return (window.RS27&&RS27.cliente&&RS27.cliente())||null}catch(e){return null}}
 function miSesion(){try{return (window.RS27&&RS27.sesion&&RS27.sesion())||null}catch(e){return null}}
@@ -5892,7 +5892,7 @@ function simbInyectar(){
 }
 
 /* ---------- (k) PLAN Y HERRAMIENTAS DE DESARROLLO (v79) ---------- */
-function plan79(){try{return normalizarPlan79((window.RS79&&window.RS79.plan)||'basico')}catch(e){return'basico'}}
+function plan79(){try{if(!miSesion())return'basico';return normalizarPlan79((window.RS79&&window.RS79.plan)||'basico')}catch(e){return'basico'}}
 function rol79(){try{return (window.RS79&&window.RS79.rol)||''}catch(e){return''}}
 var RS79DEVMAIL='chechoospinataborda@gmail.com';
 function email79(){try{return (window.RS79&&window.RS79.email)||''}catch(e){return''}}

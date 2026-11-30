@@ -945,4 +945,5 @@ Hasta ahora el push exist\u00eda pero nadie lo disparaba. La v71 lo pone a funci
 - El cliente ahora normaliza los planes legacy al leer el perfil: gratis (y vacio) se muestran como basico y premium_plus como premium (normalizarPlan79, aplicada en miPerfil y en plan79). Cualquier rol que no sea estudiante o profesor se muestra como estudiante.
 - Con esto la interfaz es correcta aunque la seccion 19 todavia no se haya ejecutado en Supabase; al ejecutar la migracion, los valores quedan normalizados tambien en la base de datos y el respaldo deja de hacer nada.
 - Nuevo archivo supabase/migraciones/v83-seccion-19.sql: copia exacta de la seccion 19 del schema.sql lista para pegar en el SQL Editor de Supabase (se verifica en los tests que sea identica al schema).
+- Puerta estructural extra: plan79() devuelve basico si no hay sesion de nube activa y esDevMail() exige sesion activa, de modo que ninguna tarjeta de desarrollador pueda verse sin sesion, sin importar el estado que quede en memoria.
 - Verificacion: v63-bloques (check nuevo de v83.3 y check v83 ajustado), v21-unicidad, contraste AA, build y E2E Playwright 2/2.
