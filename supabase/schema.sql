@@ -263,6 +263,12 @@ declare
   baneo    boolean := public.rs_baneado(auth.uid());
   cambio   text := '';
 begin
+  -- v79.1: postgres (SQL Editor) y service_role (Edge Functions) administran
+  -- perfiles sin JWT; el publico (anon/authenticated) sigue bloqueado.
+  if current_user in ('postgres', 'service_role', 'supabase_admin') then
+    return new;
+  end if;
+
   if auth.uid() is null then
     raise exception 'Solo usuarios autenticados pueden modificar perfiles.';
   end if;
