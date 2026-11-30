@@ -202,7 +202,9 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
 ### Pruebas de base de datos
 - [ ] **T3.** Mistral redacta `supabase/tests/rls.sql` con pgTAP y fixtures sintéticos: estudiante no
   lee progreso ajeno, profesor solo ve su grado, baneado no lee datos protegidos, nadie cambia su
-  propio `plan` ni supera +500 puntos. Ejecutar contra Supabase local o una instancia temporal, nunca
+  propio `plan` ni supera +500 puntos; anon no lee los perfiles ni el progreso sintéticos. Ejecutar
+  exclusivamente contra Supabase local o una instancia temporal desechable y confirmada, nunca
+  producción. No pegar el script en el SQL Editor de un proyecto remoto ni usar credenciales de
   producción. Capturar baseline antes y repetir después de M2, M4, M5 y M6 cuando aplique. Probar
   roles/permisos de anon y authenticated, y comprobar que no aparecen IDs ni datos ajenos en salida.
   T3 es gate para cerrar esas tareas; si no se puede ejecutar, dejarlas abiertas y documentar el
