@@ -150,6 +150,13 @@ check('v83: planes en lugar de roles (basico/educativo/pro/premium/desarrollador
   schema.includes("update public.perfiles set plan = 'basico' where plan = 'gratis' or plan is null or plan = '';") &&
   schema.includes("update public.perfiles set plan = 'premium' where plan = 'premium_plus';"));
 
+check('v83.2: el estado de plan y correo se limpia al salir de la nube, al entrar y al cambiar de cuenta local',
+  html.includes('function limpiarSup') && html.includes('__rs79sal') &&
+  html.includes('__rs79in') && html.includes('__rs79out') &&
+  html.includes('if(!miSesion()){limpiarSup()') &&
+  html.includes('DB.cur!==em0') &&
+  html.includes("if(DB.cur!==em0){ts.rol='';ts.grado='';return null}"));
+
 
 check('v74: autoborrado completo en la nube (push y duelos) y purga automatica programada',
   html.includes("c.from('push_suscripciones').delete().eq('usuario',se.user.id)") &&
