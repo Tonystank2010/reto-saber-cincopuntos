@@ -101,8 +101,9 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
 - [ ] **H2.** Supabase > Authentication > Password security: activar *Leaked password protection*.
 - [ ] **H3.** El dueño define y comprueba backup y procedimiento de recuperación antes de cualquier
   cambio remoto. Esto no autoriza por sí solo a aplicarlo.
-- [ ] **H4.** Solo el dueño decide si la liga es pública para `anon` o solo para usuarios con sesión
+- [x] **H4.** Solo el dueño decide si la liga es pública para `anon` o solo para usuarios con sesión
   (afecta M2); los agentes no infieren ni registran la decisión hasta confirmación.
+  *Decisión (confirmada por el dueño):* solo para usuarios con sesión.
 - [x] **H5.** Solo el dueño decide si se activa la puntuación server-side v84 (afecta M6); los agentes
   no infieren ni registran la decisión hasta confirmación.
   *Decisión (confirmada por el dueño):* activar. Ver M6 (PR #87).
@@ -118,6 +119,9 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   *Hecho:* `supabase db reset` en una base local vacía reconstruye el esquema esperado y la secuencia
   incremental se prueba en una base temporal. Se documenta el diff/historial sin datos sensibles;
   esto no afirma que producción se haya reproducido. Actualizar `supabase/README.md`.
+  *Estado de entrega:* migración baseline `supabase/migrations/20261130130000_base_produccion.sql`
+  y actualización de `supabase/README.md` entregadas en PR #71 (fusionado en main). Pendiente:
+  evidencia de ejecución (`supabase db reset` local) y aplicación en producción por el dueño.
 - [ ] **M2. Vista de ligas segura.** Depende de M1 y de la decisión humana H4. Elegir explícitamente
   una vista `security_invoker = on` sobre una política de lectura mínima, o una función
   `SECURITY DEFINER` en esquema privado no expuesto por PostgREST; fijar `search_path`, aplicar
@@ -127,6 +131,9 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   el README principal ya documenta correctamente su ubicación.
   *Hecho:* pruebas T3 con roles anon/autenticado confirman permisos antes/después, límite y campos
   permitidos, sin IDs ni datos de otros usuarios; no hay `security_definer_view` injustificada.
+  *Estado de entrega:* migración `20261130136000_liga_publica.sql` y `ligas.sql` actualizado,
+  entregados en PR #85 (decisión H4 aplicada: vista con columnas mínimas, sin `user_id`, lectura
+  solo para `authenticated`). Pendiente: T3 antes/después y aplicación por el dueño.
 - [ ] **M3. Secciones 15, 16 y 17.** El repo ya contiene migraciones para estas secciones; comprobar
   su contenido y la secuencia después de M1. Antes de proponer/activar cada pieza, comprobar
   disponibilidad, permisos, esquema y límites del proveedor para `pg_cron`, `pg_net` y Vault; usar
@@ -141,6 +148,11 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   *Hecho:* pruebas locales/temporales validan funciones, permisos y jobs simulados o controlados; el
   dueño verifica cualquier capacidad remota. No dar por existentes ni creados jobs por las
   afirmaciones del diagnóstico.
+  *Estado de entrega:* migraciones `20261130131000_seccion15_push_racha.sql`,
+  `20261130132000_seccion16_purga.sql` y `20261130133000_seccion17_tope_desarrollador.sql`
+  entregadas en PR #72 (fusionado en main); el tope desarrollador lee el correo autorizado del Vault
+  (`rs_correo_autorizado`), no del SQL del repo. Pendiente: aplicarlas con el dueño y verificar
+  cron/Vault con evidencia sanitizada.
 - [ ] **M4. Validar el endurecimiento de funciones helper.** La migración del repo ya las mueve a un
   esquema privado; verificar en entorno local/temporal que no está expuesto por PostgREST, fija
   `search_path`, concede solo los grants necesarios, revoca ejecución de `public`/`anon` y recrea
@@ -149,6 +161,9 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   debe consultar IDs arbitrarios a petición del cliente. Ejecutar T3 antes/después.
   *Hecho:* T3 demuestra permisos de roles antes/después, incluyendo acceso propio y denegación de
   otros usuarios, sin usar ni mostrar sus IDs/datos; el linter no informa exposición no autorizada.
+  *Estado de entrega:* migración `20261130134000_endurecer_helpers.sql` entregada en PR #75
+  (fusionado en main). Pendiente: ejecutar T3 antes/después en entorno temporal y aplicación por
+  el dueño.
 - [ ] **M5. Rendimiento de RLS.** Depende de M1 y de una captura de permisos T3 previa. Usar el
   linter vigente para identificar políticas que se beneficien de `(select auth.uid())`, combinar
   políticas permisivas redundantes por acción cuando preserve permisos y crear solo los índices de
@@ -156,6 +171,8 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   *Hecho:* el linter de rendimiento queda sin `auth_rls_initplan`, `multiple_permissive_policies`
   ni `unindexed_foreign_keys`; T3 verifica antes/después que los permisos no se ampliaron ni
   cambiaron accidentalmente.
+  *Estado de entrega:* migración `20261130135000_rendimiento_rls.sql` entregada en PR #78
+  (fusionado en main). Pendiente: captura del linter antes/después con el dueño y aplicación.
 
 ### Fase 2 · Backend y despliegue (Mistral)
 
@@ -182,6 +199,14 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   `Content-Security-Policy-Report-Only` en un deploy de preview y revisar la consola antes de activarla;
   el dueño verifica en el proveedor. Sin
   esa validación, dejar la tarea abierta.
+  *Estado de preview:* el PR #83 (fusionado en `main`) añadió el modo report-only. Desde navegador
+  autenticado, una revisión confirmó para el preview #83 respuesta 200 y
+  `Content-Security-Policy-Report-Only` con la política esperada. El HTML cargado también incluye
+  `https://vercel.live/_next-live/feedback/feedback.js`, script que no aparece en `script-src` y
+  parece inyectado por el tooling de Vercel; puede existir una violación de preview, pero no se debe
+  ampliar la allowlist sin verificarla en consola/reportes. La consola y los reportes del dueño siguen
+  pendientes, el CLI sin autenticación recibió SSO y no hay evidencia runtime completa. M8 permanece
+  abierto hasta esa validación.
 
 ### Fase 3 · Frontend, pruebas y documentación (Copilot) — ramas `feat/tests-*`, `docs/*`
 
@@ -190,19 +215,26 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
 - [ ] **C2. TAREAS.md y DECISIONES.md.** Depende de evidencia verificable para cada versión/entrega y
   de la confirmación humana de H4/H5. No marcar v27-v85 ni despliegues como "Hecho" por inferencia o
   por este diagnóstico; registrar solo lo comprobado y decisiones expresamente confirmadas.
-- [ ] **C3. Prueba E2E de ligas sin nube.** En `tests/e2e/`, verificar que sin Supabase la pantalla
+- [x] **C3. Prueba E2E de ligas sin nube.** En `tests/e2e/`, verificar que sin Supabase la pantalla
   de ligas carga con bots y no muestra errores en consola.
-- [ ] **C4. Prueba E2E de modo offline.** Cargar el juego, esperar readiness/control del service
+  *Evidencia:* PR #76 (fusionado en `main`) valida la carga con bots sin Supabase y la consola sin errores.
+- [x] **C4. Prueba E2E de modo offline.** Cargar el juego, esperar readiness/control del service
   worker, poner `context.setOffline(true)`, recargar y comprobar que el service worker sirve el juego.
   Volver online, comprobar recuperación de conectividad y estado sin datos perdidos; cubrir también
   el caso de readiness tardía. Si el entorno no puede probarlo, dejar la tarea abierta.
-- [ ] **C5. Prueba E2E de guardado local.** Completar una lección, recargar y verificar que el XP persiste
+  *Evidencia:* PR #80 (fusionado en `main`) valida offline, reconexión, persistencia y readiness tardía;
+  CI pasó tras corregir la prueba.
+- [x] **C5. Prueba E2E de guardado local.** Completar una lección, recargar y verificar que el XP persiste
   en `localStorage`.
+  *Evidencia:* PR #74 (fusionado en `main`) valida que el XP persiste tras recargar.
 - [ ] **C6. UI de ligas con error de red.** Depende del contrato de M2. Si `liga_publica` falla, mostrar un aviso discreto
   ("Liga sin conexión, mostrando práctica") en lugar de fallar en silencio. Cambio pequeño en el
   bloque `(d) personas reales de la nube` de `Reto-Saber.html`.
-- [ ] **C7. Descripciones de PR.** Redactar la descripción de cada PR de Mistral con: qué cambia,
+- [x] **C7. Descripciones de PR.** Redactar la descripción de cada PR de Mistral con: qué cambia,
   SQL a revisar, pasos manuales y cómo revertir.
+  *Evidencia:* Las descripciones de PR #71, #72, #75, #77 y #78 incluyen alcance, SQL a revisar,
+  pasos manuales y reversión. La descripción de #77 se actualizó para corregir instrucciones inseguras
+  y aclarar que T3 sigue sin validación runtime.
 
 ### Pruebas de base de datos
 - [ ] **T3.** Mistral redacta `supabase/tests/rls.sql` con pgTAP y fixtures sintéticos: estudiante no
@@ -212,6 +244,19 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   roles/permisos de anon y authenticated, y comprobar que no aparecen IDs ni datos ajenos en salida.
   T3 es gate para cerrar esas tareas; si no se puede ejecutar, dejarlas abiertas y documentar el
   bloqueo. Solo el dueño ejecuta cualquier verificación que requiera acceso remoto.
+  *Estado de entrega:* `supabase/tests/rls.sql` (13 pruebas pgTAP transaccionales con rollback y
+  fixtures sintéticos @rs-test.local) entregado en PR #77 (fusionado en main). Pendiente: ejecutarlo
+  contra Supabase local o temporal; sigue siendo gate para cerrar M2, M4, M5 y M6.
+  *Revisión estática posterior:* detectó `CREATE TEMP FUNCTION`, no válido en PostgreSQL, y falta
+  cobertura para `anon`. Hay una corrección local-only en una worktree; aún no se ha ejecutado contra
+  PostgreSQL/Supabase. T3 permanece sin cerrar y sigue siendo gate para M2, M4, M5 y M6.
+  *Resultado runtime:* en el entorno local/efímero, `supabase start` y `supabase db reset` pasan y
+  pgTAP ejecuta 15 pruebas; 14 pasan y solo falla T12 (`UPDATE` de `plan` no lanza `P0001`). Evidencia:
+  GitHub Actions job [46534013566](https://github.com/Tonystank2010/reto-saber-cincopuntos/actions/runs/46534013566).
+  La revisión atribuye el comportamiento a `SECURITY DEFINER` y al `current_user` privilegiado en
+  `rs_guardia_perfiles()` de las migraciones baseline/M4; es una causa probable/pericial y requiere
+  revisión y corrección productiva separada por su alcance de seguridad. T3 permanece abierto como gate
+  y no debe marcarse superado. Esta tarea no cambia lógica productiva, no aplica SQL remoto ni toca producción.
 
 ### Grafo de dependencias y cierre
 No ejecutar migraciones concurrentemente sobre una misma base. Las ramas aisladas pueden preparar
