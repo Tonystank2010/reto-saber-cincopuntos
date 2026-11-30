@@ -76,7 +76,7 @@ check('v77: mapa de retos estilo circuito y camino tipo seccion con banner verde
   !html.includes('rs55area') && !html.includes('rs67hd') && !html.includes('rs67ht'));
 
 check('v78: plan al final de la leccion y tienda ampliada y corregida',
-  html.includes('const camino=u=>camino0(u)+banner(u);') &&
+  html.includes('const camino=u=>camino0(u);') && html.includes('${banner(u)}') && html.includes('rs89lado') &&
   html.includes("L.kind==='les'?plan(u):''") &&
   html.includes('own=ll?!!it[ll]:false') && !html.includes('own=ll?!it[ll]') &&
   html.includes("'a:13'") && html.includes("'a:14'") &&

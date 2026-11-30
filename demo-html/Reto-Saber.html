@@ -238,12 +238,14 @@ nav{box-shadow:0 -4px 16px rgba(15,18,35,.06)}
 .rs88et{font-size:var(--f1);font-weight:800;letter-spacing:1.2px;opacity:.95;overflow-wrap:break-word}
 .rs88bt b{font-size:14px;line-height:1.3;overflow-wrap:break-word}
 .rs88ch{flex:0 0 auto;font-size:17px;line-height:1}
-.rs88bk{position:fixed;inset:0;z-index:84;background:rgba(15,23,42,.45)}
-.rs88pg{position:fixed;top:0;bottom:0;left:0;z-index:85;width:min(370px,92vw);background:var(--cd);color:var(--tx);overflow-y:auto;padding:14px 14px 28px;box-shadow:10px 0 34px rgba(15,23,42,.3);overscroll-behavior:contain}
+.rs88pg{border:1px solid var(--br);border-radius:var(--r4);background:var(--cd);max-height:70vh;overflow:auto;padding:12px;margin:10px 0 0}
 .rs88ph{display:flex;align-items:center;gap:8px;margin:0 0 10px}
 .rs88ph b{flex:1;min-width:0;overflow-wrap:break-word}
 .rs88x{flex:0 0 auto;background:var(--cd);color:var(--tx);border:2px solid var(--br);min-width:40px;min-height:40px;padding:0 10px;font-weight:800}
-@media(prefers-reduced-motion:no-preference){.rs88pg{animation:rs88in .18s ease-out}@keyframes rs88in{from{transform:translateX(-32px);opacity:.5}to{transform:translateX(0);opacity:1}}}
+.rs89wrap{display:grid;gap:16px;align-items:start}
+.rs89main{min-width:0}
+.rs89lado{min-width:0;display:grid;gap:12px}
+@media(min-width:1024px){.rs89wrap{grid-template-columns:minmax(0,1fr) minmax(300px,360px)}body:has(.rs89wrap) main{max-width:1080px}}
 .rs77emp{background:#22c55e;color:#fff;font-size:11.5px;font-weight:800;letter-spacing:1.2px;border-radius:var(--rP);padding:4px 14px;box-shadow:0 3px 0 var(--ok2);margin-top:2px}
 .dot.hoy{box-shadow:0 5px 0 rgba(0,0,0,.18),0 0 0 5px rgba(34,197,94,.32)}
 .rs77lg .row{margin-top:10px}
@@ -405,21 +407,22 @@ function camino0(u){const ex=CAT.examenes.map(e=>`<button class="chip ${e.id===S
     `<span class="rs64num">${j+1}</span>`+
     `<span class="rs64tt"><b>Etapa ${j+1} · ${ETAPAS[j]}</b><span class="mu">${esc(S.area)} · ${hechas} de ${tot} lecciones</span><span class="bar"><i style="width:${Math.round(hechas/tot*100)}%"></i></span></span>`+
     (enCurso?`<span class="rs64fl">🏁 ${esc(S.area)}</span>`:'')+
-    `<span class="rs64st">${stt}</span>${acc}</div>`+
-    (j===e?(()=>{items.length=0;for(let gi=des;gi<has;gi++)nodo(gi,gi);return`<div class="path">${items.map((it,q)=>(q?cnx(items[q-1],it):'')+it.h).join('')}</div>`})():''));
+    `<span class="rs64st">${stt}</span>${acc}</div>`);
   }
+  items.length=0;{const des=Math.min(e*POR_ETAPA,tt-1),has=Math.min(des+POR_ETAPA,tt);for(let gi=des;gi<has;gi++)nodo(gi,gi)}
+  const pathHtml=`<div class="path">${items.map((it,q)=>(q?cnx(items[q-1],it):'')+it.h).join('')}</div>`;
   const pct=Math.round(h/tt*100),AR_=2*Math.PI*26,of_=(AR_*(1-h/tt)).toFixed(1);
   const filas77=Object.values(DB.users).filter(x=>x.liga===u.liga&&x.wk===wk()).map(x=>x.wxp|0).sort((a,b)=>b-a);
   const puesto77=filas77.indexOf(u.wxp|0)+1;
   lg77=`<div class="card rs77lg" data-rs77lg><b>División ${LG[u.liga]}</b><span class="mu">Esta semana vas en el puesto ${puesto77} de ${filas77.length}. Los 3 primeros suben y los 3 últimos bajan al cerrar la semana.</span><div class="row"><button data-a="tab" data-v="liga">Ver ligas</button></div></div>`;
   b=`<div class="rs77ban rs88ban"><button class="rs77bk" data-a="back" aria-label="Volver a las áreas">←</button>`+
-   `<button class="rs88tg" data-a="etapas" aria-expanded="${S.etOpen?'true':'false'}" aria-haspopup="dialog" aria-label="Abrir o cerrar el panel de etapas de ${esc(S.area)}">`+
+   `<button class="rs88tg" data-a="etapas" aria-expanded="${S.etOpen?'true':'false'}" aria-haspopup="true" aria-controls="rs88pg" aria-label="Abrir o cerrar el panel de etapas de ${esc(S.area)}">`+
    `<span class="rs88bt"><span class="rs88et">ETAPA ${e+1} DE ${NETAPAS} · ${esc(String(ETAPAS[e]).toUpperCase())}</span><b>${esc(S.area)} · ${h} de ${tt} lecciones superadas${S.area==='Lectura Crítica'?' · con cuentos en inglés':''}</b></span>`+
    `<span class="rs88ch" aria-hidden="true">${S.etOpen?'▾':'▸'}</span></button>`+
    `<svg class="rs67rg" viewBox="0 0 64 64" role="img" aria-label="${pct} por ciento del área completado"><circle class="rs67rgb" cx="32" cy="32" r="26"/><circle class="rs67rgf" cx="32" cy="32" r="26" stroke-dasharray="${AR_.toFixed(1)}" stroke-dashoffset="${of_}"/><text x="32" y="37" text-anchor="middle">${pct}%</text></svg></div>`+
-   (S.etOpen?`<div class="rs88bk" data-a="etapas" aria-label="Cerrar el panel de etapas"></div><div class="rs88pg" role="dialog" aria-modal="true" aria-label="Etapas de ${esc(S.area)}"><div class="rs88ph"><b>Etapas · ${esc(S.area)}</b><button class="rs88x" data-a="etapas" aria-label="Cerrar el panel de etapas">✕</button></div>${secs.join('')}</div>`:'');
+   (S.etOpen?`<div class="rs88pg" id="rs88pg" role="region" aria-label="Etapas de ${esc(S.area)}"><div class="rs88ph"><b>Etapas · ${esc(S.area)}</b><button class="rs88x" data-a="etapas" aria-label="Cerrar el panel de etapas">✕</button></div>${secs.join('')}</div>`:'')+pathHtml;
  }
- return`${dg}<div class="row sc rs67f">${ex}</div><div class="row sc rs67f" style="margin-top:8px">${as}</div><div class="card" data-rs59="mapa">${b}</div>${lg77}`}
+ return`<div class="row sc rs67f">${ex}</div><div class="row sc rs67f" style="margin-top:8px">${as}</div><div class="rs89wrap"><div class="rs89main"><div class="card" data-rs59="mapa">${b}</div></div><div class="rs89lado">${banner(u)}${dg}${lg77}<span class="sr" data-rs89fin></span></div></div>`}
 
 function repaso0(u){const d=u.rev.filter(x=>x.due<=Date.now()).length;
  return`<div class="card"><b>Repaso</b><p>${u.rev.length?`Tienes <b>${u.rev.length}</b> pregunta(s) para repasar, <b>${d}</b> lista(s) hoy. Aquí no hay tiempo límite ni se gastan vidas, y te explico cada error.`:'No tienes errores por repasar. Las preguntas que falles aparecerán aquí.'}</p><button data-a="rev" ${u.rev.length?'':'disabled'}>${d||!u.rev.length?'Repasar ahora':'Adelantar repaso'}</button></div>`}
@@ -514,7 +517,7 @@ function fb(q,sel,to){if(sel===q.respuesta)return`<div class="fb ok"><b>¡Correc
 function idk(L,q){const p=L.kind==='cu'?ET[L.e].pis:0;return`<div class="row" style="margin:8px 0"><button class="g" data-a="idk">No lo sé</button>${p===1&&q.pista?'<button class="g" data-a="hint">💡 Pista</button>':''}</div>${L.hint&&q.pista?`<p class="mu">💡 ${esc(q.pista)}</p>`:''}`}
 function blk(){const L=S.L;return`<div class="card"><h2>Bloque ${(L.i+1)/10} de ${L.qs.length/10} completado</h2><p>Puedes pausar y continuar cuando quieras: tu avance se guarda.</p><div class="row"><button data-a="nb">Siguiente bloque</button><button class="g" data-a="pz">Pausar y guardar</button></div></div>`}
 function cuEnd(L){const ok=L.ok>=2;return`<div class="card"><h2>${ok?'¡Etapa superada!':'Sigue practicando'}</h2><p>Aciertos: ${L.ok} de ${L.qs.length}${ok?'':'. Necesitas 2 de '+L.qs.length+' para avanzar.'}</p>${L.e>=2?'<label>Tu diario de lectura (privado: nadie lo evalúa ni lo ve)<textarea id="dr" rows="3"></textarea></label>':''}${L.e===3?'<p><b>Resumen con rúbrica</b></p><textarea id="rs" rows="3" placeholder="Resume el cuento en 2 o 3 frases"></textarea>'+['Dice la idea central','Incluye ideas de apoyo','Usa evidencia del texto','Se entiende con claridad'].map(x=>`<label><input type="checkbox" class="rb"> ${x}</label>`).join(''):''}<br><button data-a="svd">Continuar</button></div>`}
-const camino=u=>camino0(u)+banner(u);
+const camino=u=>camino0(u);
 const pctabs=()=>{const t=(S.ptab||'prog');return `<div class="row rs41pc" style="margin-bottom:6px">${[['perso','Personalización'],['prog','Progreso'],['ajus','Ajustes']].map(x=>`<button class="chip${t===x[0]?' on':''}" data-a="ptab" data-v="${x[0]}" aria-pressed="${t===x[0]}">${x[1]}</button>`).join('')}</div>`};
 const perfil=u=>{if(!S.ptab)S.ptab='prog';const seg={perso:acc(),prog:perfil0(u)+dominioCard(u)+metaCard(u)+evo(u)+ins(u)+histCard(u)+marcCard(u)+(window.calCard?window.calCard(u):''),ajus:fichaCard()+vozCard()+pilotoCard(u)+panelCard(u)+copiaCard()+`<div class="card"><b>Privacidad y términos</b><p class="mu">Resumen de tus derechos y los documentos completos de la plataforma (versión 1, v72): términos, tratamiento de datos y cookies.</p><div class="row"><button class="g" data-a="pol">Ver privacidad y términos</button><button class="g" data-a="rs61nube">Borrar mis datos de la nube</button></div></div>`+bancoCard()+`<div class="card"><b>Tiempo por pregunta</b><p class="mu">Cada pregunta de las lecciones y evaluaciones tiene 45 s; si se agota, cuenta como fallada y pierdes una vida. En el Repaso y en Cuentos no hay límite. Si necesitas más tiempo por accesibilidad, puedes duplicarlo.</p><button class="${u.reto?'':'g'}" data-a="reto">${u.reto?'Volver a 45 s':'Ampliar a 90 s'}</button><p class="mu">📓 Diario de lectura: ${u.diario.length} entrada(s), solo visibles para ti.</p></div>`}[S.ptab]||'';return pctabs()+seg};
 A.ptab=v=>{S.ptab=v;S.L=null;S.R=null;stopTTS();render()};
@@ -2014,7 +2017,8 @@ function inyectar(){
     var u=null;try{u=U()}catch(e){}
     if(!sv||sv.view!=='app'||sv.tab!=='camino'||sv.L||!u)return;
     var main=document.querySelector('main');if(!main)return;
-    main.insertAdjacentHTML('afterbegin',card(u));
+    var lado=document.querySelector('.rs89lado');
+    (lado||main).insertAdjacentHTML('afterbegin',card(u));
   }catch(e){}
 }
 
@@ -5495,7 +5499,7 @@ function tareasInyectar(){
       ts.filas.forEach(function(f){u.tarv=u.tarv||{};if(!u.tarv[f.id]){u.tarv[f.id]=1;cambio=true}});
       if(cambio){save();try{if(window.RS27&&RS27.subir)RS27.subir()}catch(e){}}
     }
-    montar('data-rs63tar',tareasCard(),function(main){return main.children[1]||null});
+    montar('data-rs63tar',tareasCard(),function(main){return main.querySelector('[data-rs89fin]')||main.children[1]||null});
   }catch(e){}
 }
 function tareasProfeHtml(){
