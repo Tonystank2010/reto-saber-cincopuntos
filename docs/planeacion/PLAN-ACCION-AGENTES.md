@@ -190,6 +190,14 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   `Content-Security-Policy-Report-Only` en un deploy de preview y revisar la consola antes de activarla;
   el dueño verifica en el proveedor. Sin
   esa validación, dejar la tarea abierta.
+  *Estado de preview:* el PR #83 (fusionado en `main`) añadió el modo report-only. Desde navegador
+  autenticado, una revisión confirmó para el preview #83 respuesta 200 y
+  `Content-Security-Policy-Report-Only` con la política esperada. El HTML cargado también incluye
+  `https://vercel.live/_next-live/feedback/feedback.js`, script que no aparece en `script-src` y
+  parece inyectado por el tooling de Vercel; puede existir una violación de preview, pero no se debe
+  ampliar la allowlist sin verificarla en consola/reportes. La consola y los reportes del dueño siguen
+  pendientes, el CLI sin autenticación recibió SSO y no hay evidencia runtime completa. M8 permanece
+  abierto hasta esa validación.
 
 ### Fase 3 · Frontend, pruebas y documentación (Copilot) — ramas `feat/tests-*`, `docs/*`
 
@@ -233,6 +241,13 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   *Revisión estática posterior:* detectó `CREATE TEMP FUNCTION`, no válido en PostgreSQL, y falta
   cobertura para `anon`. Hay una corrección local-only en una worktree; aún no se ha ejecutado contra
   PostgreSQL/Supabase. T3 permanece sin cerrar y sigue siendo gate para M2, M4, M5 y M6.
+  *Resultado runtime:* en el entorno local/efímero, `supabase start` y `supabase db reset` pasan y
+  pgTAP ejecuta 15 pruebas; 14 pasan y solo falla T12 (`UPDATE` de `plan` no lanza `P0001`). Evidencia:
+  GitHub Actions job [46534013566](https://github.com/Tonystank2010/reto-saber-cincopuntos/actions/runs/46534013566).
+  La revisión atribuye el comportamiento a `SECURITY DEFINER` y al `current_user` privilegiado en
+  `rs_guardia_perfiles()` de las migraciones baseline/M4; es una causa probable/pericial y requiere
+  revisión y corrección productiva separada por su alcance de seguridad. T3 permanece abierto como gate
+  y no debe marcarse superado. Esta tarea no cambia lógica productiva, no aplica SQL remoto ni toca producción.
 
 ### Grafo de dependencias y cierre
 No ejecutar migraciones concurrentemente sobre una misma base. Las ramas aisladas pueden preparar
