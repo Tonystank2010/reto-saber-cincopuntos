@@ -104,6 +104,11 @@ check('v79: roles y planes en la base de datos (columna plan, desarrollador con 
   schema.includes("public.rs_mi_rol() in ('admin','desarrollador')") &&
   schema.includes("new.plan is distinct from old.plan"));
 
+check('v79.1: el guardian de perfiles deja administrar a postgres y service_role sin JWT',
+  schema.includes("current_user in ('postgres', 'service_role', 'supabase_admin')") &&
+  schema.includes("if auth.uid() is null then") &&
+  schema.includes("raise exception 'Solo usuarios autenticados pueden modificar perfiles.'"));
+
 
 check('v74: autoborrado completo en la nube (push y duelos) y purga automatica programada',
   html.includes("c.from('push_suscripciones').delete().eq('usuario',se.user.id)") &&

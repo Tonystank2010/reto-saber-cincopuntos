@@ -889,3 +889,8 @@ Hasta ahora el push exist\u00eda pero nadie lo disparaba. La v71 lo pone a funci
   - Solo desarrollador: tarjeta "Herramientas de desarrollo" con version de la app, conteo del banco de preguntas cargado, estado de la nube y boton para recargar el banco. La gestion del banco (cargar y reemplazar preguntas) queda reservada para este rol.
 - Tienda por plan: pro incluye todos los colores premium; premium y premium_plus incluyen ademas los articulos de avatar. Los articulos cubiertos muestran "Incluido en tu plan" y se activan sin gastar monedas (tambien se desbloquean solos en Personalizacion). Las ayudas (protector, vidas, x2) siguen comprandose con monedas en todos los planes.
 - Verificacion: v63-bloques (ampliada con 2 checks de v79), v21-unicidad, contraste AA, build y E2E Playwright 2/2.
+## v79.1 - El guardia de perfiles deja administrar desde el servidor
+
+- Correccion de la seccion 7 del schema.sql: el trigger `rs_guardia_perfiles` rechazaba cualquier update sin JWT (`auth.uid() is null`), lo que bloqueaba al propio dueno del proyecto en el SQL Editor de Supabase (conexion como rol `postgres`, sin JWT) y tambien bloquearia a una futura Edge Function de pagos con service_role al conceder planes.
+- Ahora el guardia deja pasar a los roles privilegiados de servidor (`postgres`, `service_role`, `supabase_admin`) y sigue bloqueando todo lo demas: el publico (`anon`/`authenticated`) no puede modificar rol, plan, grado ni baneo, igual que antes.
+- Verificacion: v63-bloques (ampliada con check de v79.1), v21-unicidad, contraste AA, build.
