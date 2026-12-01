@@ -72,10 +72,10 @@ begin
   from pg_namespace
   where oid = pg_my_temp_schema();
 
-  execute format('grant usage on schema %I to anon, authenticated', temp_schema);
+  execute format('grant usage on schema %I to anon, authenticated, service_role', temp_schema);
 end
 $$;
-grant select on _fij to anon, authenticated;
+grant select on _fij to anon, authenticated, service_role;
 
 -- ---------------------------------------------------------------------
 -- 1) ANON: no ve filas sinteticas protegidas
