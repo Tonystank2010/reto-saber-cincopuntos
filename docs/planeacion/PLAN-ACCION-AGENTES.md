@@ -243,7 +243,7 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   y aclarar que T3 sigue sin validación runtime.
 
 ### Pruebas de base de datos
-- [ ] **T3.** Mistral redacta `supabase/tests/rls.sql` con pgTAP y fixtures sintéticos: estudiante no
+- [x] **T3.** Mistral redacta `supabase/tests/rls.sql` con pgTAP y fixtures sintéticos: estudiante no
   lee progreso ajeno, profesor solo ve su grado, baneado no lee datos protegidos, nadie cambia su
   propio `plan` ni supera +500 puntos; anon no lee los perfiles ni el progreso sintéticos. Ejecutar
   exclusivamente contra Supabase local o una instancia temporal desechable y confirmada, nunca
@@ -267,12 +267,13 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   `rs_guardia_perfiles()` de las migraciones baseline/M4; es una causa probable/pericial y requiere
   revisión y corrección productiva separada por su alcance de seguridad. T3 permanece abierto como gate
   y no debe marcarse superado. Esta tarea no cambia lógica productiva, no aplica SQL remoto ni toca producción.
-  **Estado verificado en el PR #97 (draft):** el workflow de GitHub Actions inició Supabase local
-  efímero, reconstruyó la base desde las migraciones del repositorio y pgTAP pasó 18/18 pruebas
+  **Estado verificado en el PR #97 (fusionado en main):** el workflow de GitHub Actions inició Supabase
+  local efímero, reconstruyó la base desde las migraciones del repositorio y pgTAP pasó 18/18 pruebas
   ([run 46543741815](https://github.com/Tonystank2010/reto-saber-cincopuntos/actions/runs/46543741815)).
-  Esta evidencia corresponde a la rama del PR y queda sujeta a revisión e integración; no marcar
-  T3 cerrada en `main` hasta que la corrección se integre. No se ejecutó SQL remoto ni se aplicaron
-  migraciones en producción.
+  Evidencia posterior a la integración: el mismo workflow corre en `main` tras el merge y pasa
+  ([run 46546114824](https://github.com/Tonystank2010/reto-saber-cincopuntos/actions/runs/46546114824),
+  success 2026-12-01). El workflow queda como gate automático en cada cambio de `supabase/**`.
+  No se ejecutó SQL remoto ni se aplicaron migraciones en producción.
   *Integración con main (2026-12-01):* el falso negativo de T12 lo causaba el `current_user` dentro
   de `rs_guardia_perfiles()` (`SECURITY DEFINER`, dueño `postgres`). En producción se corrigió con el
   hotfix `supabase/hotfix/20261130_guardia_y_puntos.sql` y en el repo con el PR #90 (M1 y M4 deciden
