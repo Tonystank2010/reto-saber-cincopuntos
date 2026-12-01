@@ -37,11 +37,14 @@ demo de un solo archivo a una arquitectura moderna lista para desplegar:
 
 **Scripts SQL por variante (no mezclar):**
 
-| Variante | Scripts | Orden |
+| Variante | SQL versionado | Orden y alcance |
 |---|---|---|
-| Juego HTML (la publicada) | `supabase/schema.sql` (19 secciones idempotentes) | Una vez; re-ejecutable |
-| Juego HTML (migraciones puntuales) | `supabase/migraciones/*.sql` | Solo si el schema ya estaba aplicado con version anterior |
-| Variante React (laboratorio) | `supabase/progreso.sql`, luego `supabase/ligas.sql`; `esquema-inicial.sql` opcional | En ese orden |
+| Juego HTML (la publicada) | `supabase/schema.sql` (19 secciones idempotentes) | Esquema completo; no confundir con el baseline de `supabase/migrations/`. |
+| Juego HTML (migraciones puntuales heredadas) | `supabase/migraciones/*.sql` | Scripts por seccion para instalaciones que ya tenian aplicada la version anterior del schema. Esta carpeta no es el historial de Supabase CLI. |
+| Juego HTML (historial de Supabase CLI) | `supabase/migrations/*.sql`: baseline M1 `20261130130000_base_produccion.sql`; M3: `20261130131000_seccion15_push_racha.sql`, `20261130132000_seccion16_purga.sql` y `20261130133000_seccion17_tope_desarrollador.sql`; M4 `20261130134000_endurecer_helpers.sql`; M5 `20261130135000_rendimiento_rls.sql`; vista de ligas M2 `20261130136000_liga_publica.sql`; puntos del servidor M6 `20261130137000_puntos_servidor.sql` | El baseline solo crea una base vacia; no ejecutarlo sobre una base existente. Las migraciones incrementales siguen el orden de sus timestamps. |
+| Variante React (laboratorio) | `supabase/progreso.sql`, luego `supabase/ligas.sql`; `esquema-inicial.sql` opcional | En ese orden; son scripts de esta variante, no del juego HTML. |
+
+**Estado de produccion (verificado con consultas de solo lectura el 2026-12-01):** las migraciones de `supabase/migrations/` estan fusionadas en `main` pero **no aplicadas** en produccion: no existen el esquema `privado`, la vista `liga_publica` ni los jobs de `pg_cron`. Lo unico aplicado despues del esquema original es el hotfix `supabase/hotfix/20261130_guardia_y_puntos.sql` (2026-11-30): `rs_guardia_perfiles` decide por `auth.role()` y existen `rs_ops_puntos` y `rs_registrar_puntos` (M6). Su reversa probada esta en `supabase/hotfix/20261130_guardia_y_puntos_REVERSA.sql`. Para aplicar el resto, seguir el orden del issue #89 con copia previa (`supabase db dump`), porque el plan Free no tiene backups en el panel. `supabase db reset` en CI reconstruye una base efimera y solo valida el esquema y la secuencia alli; no acredita el estado de produccion.
 
 **Variables por entorno (solo nombres, nunca valores en el repo):**
 
