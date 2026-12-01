@@ -2112,6 +2112,21 @@ function inyectar(){
   }catch(e){try{console.warn('[v28] inyectar:',(e&&e.message)||e)}catch(_){}}
 }
 
+/* v96: la sesion se restaura de forma asincrona; si la tarjeta se dibujo
+   antes ("Sin sesion en la nube"), se reemplaza al cambiar el estado. */
+var _uid28=null;
+setInterval(function(){
+  try{
+    var c=document.querySelector('[data-v28]');if(!c)return;
+    var st=estado(),u=st&&st.uid||null;
+    if(u===_uid28&&c.getAttribute('data-uid')===String(u))return;
+    _uid28=u;
+    var t=document.createElement('div');t.innerHTML=html();
+    var n=t.firstChild;if(!n)return;n.setAttribute('data-uid',String(u));
+    c.parentNode.replaceChild(n,c);
+  }catch(e){}
+},1500);
+
 try{
   var _r28=render;
   render=function(){var r=_r28.apply(this,arguments);try{(S&&S.view==='app'&&S.tab==='perfil')&&inyectar()}catch(e){}return r};

@@ -282,3 +282,7 @@ check('edge function de push con VAPID, CORS, filtro de rol y limpieza de caduca
 
 if (fallos) { console.log('FALLOS: ' + fallos); process.exit(1); }
 console.log('v63-bloques OK');
+
+// v96: la tarjeta de la nube se actualiza cuando la sesion termina de restaurarse
+check('v96: tarjeta de la nube se refresca al llegar la sesion',
+  html.includes("var _uid28=null;") && html.includes("c.parentNode.replaceChild(n,c);"));
