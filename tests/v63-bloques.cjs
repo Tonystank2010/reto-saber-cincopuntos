@@ -150,6 +150,9 @@ check('v83: planes en lugar de roles (basico/educativo/pro/premium/desarrollador
   schema.includes("public.rs_mi_plan() = 'desarrollador'") === false &&
   !schema.includes('chechoospinataborda@gmail.com') &&
   schema.includes("rs_correo_autorizado") &&
+  !schema.includes('if not public.rs_baneado(auth.uid())') &&
+  schema.includes("if public.rs_baneado(auth.uid())") &&
+  schema.includes("coalesce((select plan from public.perfiles where id = auth.uid()), '') <> 'desarrollador'") &&
   schema.includes("update public.perfiles set plan = 'basico' where plan = 'gratis' or plan is null or plan = '';") &&
   schema.includes("update public.perfiles set plan = 'premium' where plan = 'premium_plus';"));
 

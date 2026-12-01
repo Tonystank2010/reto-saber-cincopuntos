@@ -132,8 +132,8 @@ as $$
 declare
   v_correo text;
 begin
-  if not public.rs_baneado(auth.uid())
-     or (select plan from public.perfiles where id = auth.uid()) <> 'desarrollador' then
+  if public.rs_baneado(auth.uid())
+     or coalesce((select plan from public.perfiles where id = auth.uid()), '') <> 'desarrollador' then
     return false;
   end if;
   select lower(decrypted_secret) into v_correo
