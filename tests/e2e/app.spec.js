@@ -40,7 +40,12 @@ test('registro, leccion completa y XP local persiste tras recargar', async ({ pa
 
   // camino: entrar al area, verificar el mapa didactico (siempre visible) y
   // abrir la pestana desplegable de etapas
-  await page.click('button[data-a="area"]:not([data-v=""])')
+  // v90: ya no hay botones de area arriba; las areas se eligen en el mapa de
+  // retos. Una cuenta nueva entra directo a un area: volver al mapa primero.
+  const volver = page.locator('button[data-a="back"]')
+  if (await volver.count()) await volver.first().click()
+  await expect(page.locator('.rs77mapa button[data-a="area"]')).toHaveCount(5)
+  await page.click('.rs77mapa button[data-a="area"]:not([data-v=""])')
   await page.waitForSelector('.path')
   expect(await page.locator('.cnx').count()).toBeGreaterThan(0)
   await page.click('button[data-a="etapas"]')
