@@ -1,7 +1,7 @@
 {
   "name": "Reto Saber · Cinco Puntos",
   "short_name": "Reto Saber",
-  "start_url": "./",
+  "start_url": "./juego/Reto-Saber.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#4f46e5",

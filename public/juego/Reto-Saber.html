@@ -269,6 +269,31 @@ nav{box-shadow:0 -4px 16px rgba(15,18,35,.06)}
 .node .rs90e{font-style:normal;color:var(--mu);opacity:.55}
 .lg .rs90st{flex:0 0 auto;white-space:nowrap;overflow-wrap:normal;margin-left:10px}
 @media(max-width:480px){.rs88ban{flex-wrap:wrap;padding-right:52px;gap:10px}.rs88ban .rs88tg{order:3;flex:1 1 100%}.rs88ban .rs67rg{width:52px;height:52px;margin-left:auto}.rs88bt b,.rs88et{overflow-wrap:normal;word-break:normal}}
+.rs93nav{display:flex;align-items:center;gap:10px;margin:6px 0 2px}
+.rs93nav b{flex:1 1 auto;min-width:0;text-align:center;font-size:15px}
+.rs93nav button{flex:0 0 44px!important;width:44px!important;min-width:44px!important;height:44px;padding:0!important;font-size:22px;line-height:1;border-radius:12px}
+.rs93sim{padding:18px!important}
+.rs93hd{display:flex;align-items:center;gap:12px}
+.rs93ic{flex:0 0 auto;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--grad);color:#fff;box-shadow:var(--shA)}
+.rs93ic svg{width:24px;height:24px}
+.rs93tt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rs93tt b{font-size:17px}.rs93tt span{font-size:13px;color:var(--mu)}
+.rs93pc{flex:0 0 auto;font-weight:800;font-size:15px;padding:6px 12px;border-radius:999px;background:var(--acA1);color:var(--ac)}
+.rs93tx{margin:12px 0 14px;font-size:13.5px;line-height:1.55}
+.rs93gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.rs93b{position:relative;display:flex;flex-direction:column;gap:8px;padding:12px;border:2px solid var(--br);border-radius:var(--r4);background:var(--cd)}
+.rs93b.cur{border-color:var(--ac);box-shadow:0 0 0 3px var(--acA2)}
+.rs93b.ok{border-color:var(--ok)}
+.rs93n{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;background:var(--acA1);color:var(--ac)}
+.rs93b.ok .rs93n{background:var(--ok);color:#fff}
+.rs93bt{display:flex;flex-direction:column;gap:1px}.rs93bt b{font-size:14.5px;line-height:1.25}.rs93bt small{font-size:12.5px;color:var(--mu)}
+.rs93e{font-size:12px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px}
+.rs93b.cur .rs93e{color:var(--ac)}.rs93b.ok .rs93e{color:var(--ok);text-transform:none;letter-spacing:0;font-size:13px}
+.rs93m{display:block;height:6px;border-radius:999px;background:var(--br);overflow:hidden}.rs93m i{display:block;height:100%;background:var(--ok)}
+.rs93bar{height:8px;border-radius:999px;background:var(--br);overflow:hidden;margin:14px 0 12px}.rs93bar i{display:block;height:100%;background:var(--grad)}
+.rs93ac{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px}.rs93ac .mu{font-size:13px}
+.rs93res{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}.rs93res span{color:var(--mu)}
+.rs93mov .rs93tt span{color:var(--ac);font-weight:700}
 .path.rs91p{align-items:stretch;gap:0;max-width:560px;width:100%;margin:0 auto;padding:10px 0 6px}
 .path.rs91p .node{transform:none!important;margin:0;width:100%}
 .path.rs91p .node span,.path.rs91p .node b,.path.rs91p .node small{letter-spacing:normal}
@@ -752,10 +777,13 @@ function plan(u){const s=ST(u),dl=u.fe?Math.ceil((new Date(u.fe+'T23:59:59')-Dat
  if(s.diag){const c=sc(s.diag),o=AR.slice().sort((a,b)=>c[a]-c[b]);p.push('Una lección de '+esc(o[dow()%2&&o[1]?1:0]))}else p.push('Tu examen de conocimientos básicos (puedes hacerlo por bloques)');
  const rv=u.rev.filter(x=>x.due<=Date.now()).length;p.push(rv?`Repasa ${Math.min(rv,5)} pregunta(s) de tus errores`:'Mira «Mis errores» en Repaso');
  if(m)h+=`<p>🎯 Meta semanal: <b>${n}</b> de ${m} lecciones</p><div class="bar"><i style="width:${Math.min(100,n/m*100)}%"></i></div>${n>=m?'<p class="mu">¡Meta cumplida! Sin presión por hacer más.</p>':dow()>=4?`<p class="mu">Te faltan ${m-n} para tu meta de esta semana. Sin presión: puedes ajustarla en Perfil.</p>`:''}`;
- return`<div class="card" data-rs59="plan">📌 <b>Mi plan de hoy</b>${h}<ul style="margin:8px 0;padding-left:20px">${p.map(x=>`<li>${x}</li>`).join('')}</ul><button class="g" data-a="sim">Hacer un simulacro completo</button></div>`}
+ return`<div class="card" data-rs59="plan">📌 <b>Mi plan de hoy</b>${h}<ul style="margin:8px 0;padding-left:20px">${p.map(x=>`<li>${x}</li>`).join('')}</ul>${esPC92()?'<button class="g" data-a="sim">Hacer un simulacro completo</button>':'<p class="mu">El simulacro completo se rinde desde un computador.</p>'}</div>`}
 function metaCard(u){return`<div class="card"><b>Mis metas</b><p class="mu">Elige una meta semanal de lecciones (opcional) y la fecha de tu examen para armar tu plan.</p><div class="row" style="margin:8px 0">${[0,3,5,10].map(x=>`<button class="chip ${(u.meta||0)===x?'on':''}" data-a="meta" data-v="${x}">${x?x+' lecciones':'Sin meta'}</button>`).join('')}</div><label>Fecha de mi examen<input id="fe" type="date" value="${u.fe||''}"></label><br><button class="g" data-a="fe">Guardar fecha</button></div>`}
 const OB=[['¿Qué vas a evaluar?','Las cinco áreas de tu examen. Cada una se mide por separado: un buen resultado en una no tapa las dudas de otra.'],['¿Cuánto dura?','Son 5 bloques, uno por área, de 10 preguntas cada uno. Cada pregunta tiene 45 segundos, así que todo puede tomar hasta unos 40 minutos. Puedes pausar entre bloques.'],['¿Para qué sirve?','Para ubicar tu nivel y armar tu ruta. No es una nota. Si no sabes una respuesta, marca «No lo sé»: no resta vida y nos ayuda a ubicarte mejor.']];
 function esEscritorio(){try{return window.matchMedia&&window.matchMedia("(min-width:768px)").matches}catch(e){return true}}
+/* v93: el simulacro del Icfes solo se rinde en computador (pantalla ancha y puntero fino) */
+function esPC92(){try{return window.matchMedia("(min-width:1024px)").matches&&!window.matchMedia("(pointer:coarse)").matches}catch(e){return true}}
+function avisoPC92(){try{alert("El simulacro del Icfes solo se puede rendir desde un computador. Ábrelo en un computador con tu misma cuenta.")}catch(e){}}
 function onbView(){const i=S.ob||0,c=OB[i];document.getElementById('app').innerHTML=`<main><p class="mu">Paso ${i+1} de 3</p><div class="card"><h2>${c[0]}</h2><p>${c[1]}</p><div class="row"><button data-a="onx">${i<2?'Siguiente':'Empezar'}</button><button class="g" data-a="onk">Omitir</button></div></div></main>`}
 function render(){const u=U();if(S.view==='app'&&u){if(!u.onb&&u.tot>0){u.onb=1;save()}if(!u.onb&&esEscritorio()){onbView();return}}render0()}
 function simView(L){if(L.end)return simEnd(L);const q=L.qs[L.i],a=L.ans[L.i],left=Math.max(0,L.dur-(Date.now()-L.tt)),na=Object.keys(L.ans).length;
@@ -776,7 +804,7 @@ Object.assign(A,{
  trn:()=>{S.L.tr=1;render()},
  meta:v=>{U().meta=+v;save();render()},fe:()=>{U().fe=document.getElementById('fe').value||'';save();render()},
  onx:()=>{S.ob=(S.ob||0)+1;if(S.ob>2){U().onb=1;S.ob=0;save()}render()},onk:()=>{U().onb=1;S.ob=0;save();render()},
- sim:()=>{S.L=mk('sim',AR.flatMap(a=>draw(a,null,8)),{ans:{},tt:Date.now(),dur:2400000});render()},
+ sim:()=>{if(!esPC92()){avisoPC92();return}S.L=mk('sim',AR.flatMap(a=>draw(a,null,8)),{ans:{},tt:Date.now(),dur:2400000});render()},
  ss:v=>{S.L.ans[S.L.i]=v;render()},sn:()=>{S.L.i++;S.L.tr=0;render()},sb:()=>{S.L.i--;S.L.tr=0;render()},
  sx:()=>{const L=S.L;if(!L||L.end)return;const u=U(),d={};let ok=0,sin=0;L.qs.forEach((q,i)=>{const a=L.ans[i];if(a!==undefined)est(q,a===q.respuesta);d[q.area]=d[q.area]||{ok:0,tot:0};d[q.area].tot++;if(a===undefined)sin++;else if(a===q.respuesta){d[q.area].ok++;ok++}else if(!u.rev.some(x=>x.q.id===q.id))u.rev.push({q,pk:a,box:0,due:Date.now()})});const xp=ok*2;xpAdd(u,xp);u.tot+=L.qs.length-sin;u.ok+=ok;(u.sim=u.sim||[]).push({t:Date.now(),ex:S.exam,s:sc(d),ok,tot:L.qs.length});L.end=1;Object.assign(L,{res:d,ok,sin,xp});save();render()},
  rpt:v=>{const q=S.L.qs[S.L.i];(DB.rep=DB.rep||[]).push({id:q.id,motivo:v,t:Date.now(),examen:S.exam,area:q.area,nivel:q.nivel,enunciado:String(q.enunciado).slice(0,140)});S.rpd=q.id;save();render()},
@@ -917,7 +945,7 @@ window.calCard=function(u){
   }
   const nombre=base.toLocaleDateString('es-CO',{month:'long',year:'numeric'});
   return '<div class="card"><b>Mi calendario de estudio</b><p class="mu">Dias con al menos una pregunta respondida. Llevas '+dd.length+' dia(s) activos.</p>'+
-   '<div class="row" style="align-items:center;justify-content:space-between"><button class="g" data-a="calm" data-v="-1" aria-label="Mes anterior">&lt;</button><b style="text-transform:capitalize">'+nombre+'</b><button class="g" data-a="calm" data-v="1" aria-label="Mes siguiente" '+(off===0?'disabled':'')+'>&gt;</button></div>'+
+   '<div class="rs93nav"><button class="g" data-a="calm" data-v="-1" aria-label="Mes anterior">&lsaquo;</button><b style="text-transform:capitalize">'+nombre+'</b><button class="g" data-a="calm" data-v="1" aria-label="Mes siguiente" '+(off===0?'disabled':'')+'>&rsaquo;</button></div>'+
    '<div class="rs66cal"><span>Lun</span><span>Mar</span><span>Mie</span><span>Jue</span><span>Vie</span><span>Sab</span><span>Dom</span>'+celdas+'</div></div>';
 };
 window.histCard=function(u){const s=Array.isArray(u.ses)?u.ses:[];return`<div class="card"><b>🕘 Historial de sesiones</b>${s.length?s.slice(0,15).map(x=>`<div class="lg"><span>${new Date(x.t).toLocaleDateString('es-CO',{day:'numeric',month:'short'})} · ${esc(x.m)}</span>${x.ok}/${x.tot} · +${x.xp} monedas</div>`).join('')+`<p class="mu">Se guardan las últimas 40 sesiones.</p>`:'<p class="mu">Aún no hay sesiones registradas.</p>'}</div>`};
@@ -5648,9 +5676,9 @@ function traerTareas(forzar){
     if(esProfe){
       if(ts.propias&&!forzar&&Date.now()-ts.pcuando<120000)return;
       ts.pcuando=Date.now();
-      c.from('tareas').select('id,titulo,detalle,area,grado,creada').order('creada',{ascending:false}).limit(20)
+      c.from('tareas').select('id,titulo,detalle,grado,creada').order('creada',{ascending:false}).limit(20)
         .then(function(r){
-          if(r&&r.error){console.warn('[v63] tareas:',r.error.message||r.error);return}
+          if(r&&r.error){console.warn('[v63] tareas:',r.error.message||r.error);ts.propias=[];return}
           ts.propias=((r&&r.data)||[]).filter(function(f){return f.grado===(ts.grado||'')});
           repintar();
         }).catch(function(){});
@@ -5658,9 +5686,9 @@ function traerTareas(forzar){
       if(ts.grado==null||ts.grado==='')return;
       if(ts.filas&&!forzar&&Date.now()-ts.cuando<300000)return;
       ts.cuando=Date.now();
-      c.from('tareas').select('id,titulo,detalle,area,creada').eq('grado',ts.grado).order('creada',{ascending:false}).limit(10)
+      c.from('tareas').select('id,titulo,detalle,creada').eq('grado',ts.grado).order('creada',{ascending:false}).limit(10)
         .then(function(r){
-          if(r&&r.error){console.warn('[v63] tareas:',r.error.message||r.error);return}
+          if(r&&r.error){console.warn('[v63] tareas:',r.error.message||r.error);ts.filas=[];return}
           ts.filas=(r&&r.data)||[];
           repintar();
         }).catch(function(){});
@@ -6089,7 +6117,7 @@ var simbn=()=>{try{
   if(S.L&&S.L.blk76&&!S.L.end){S.L=null}
   render();
 }catch(e){}};
-try{Object.assign(A,{simb:simb,simbr:simbr,simbx:simbx,simbn:simbn})}catch(e){}
+try{var pc92=function(f){return function(){if(!esPC92()){avisoPC92();return}return f.apply(this,arguments)}};Object.assign(A,{simb:pc92(simb),simbr:pc92(simbr),simbx:simbx,simbn:pc92(simbn)})}catch(e){}
 try{
   var sx0=A.sx;
   A.sx=function(){
@@ -6106,22 +6134,31 @@ try{
 }catch(e){}
 function simbHtml(){
   var st=sbCargar()||{hecho:{},act:null};
-  var filas=SIMB.map(function(b){
-    var h=st.hecho[b[0]];
-    var es=h?('<b>'+((h.ok|0))+'/'+h.tot+'</b> aciertos'):((st.act&&st.act.area===b[0])?'en curso':'pendiente');
-    return '<div class="lg" style="justify-content:space-between"><span>'+esc0(b[0])+' \u00b7 '+b[1]+' preguntas \u00b7 '+b[2]+' min</span><span class="rs90st">'+es+'</span></div>';
+  var totP=0,totM=0;SIMB.forEach(function(b){totP+=b[1];totM+=b[2]});
+  var hechos=SIMB.filter(function(b){return st.hecho[b[0]]}).length;
+  var ic='<span class="rs93ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5M12 2.5V5"/></svg></span>';
+  if(!esPC92()){
+    return '<section class="card rs93sim rs93mov" data-rs76sm="1"><div class="rs93hd">'+ic+'<div class="rs93tt"><b>Simulacro oficial por bloques</b><span>Disponible solo en computador</span></div></div>'
+      +'<p class="mu">Para rendirlo como el examen real ('+totP+' preguntas con cronómetro), ábrelo desde un computador con tu misma cuenta. En el celular puedes seguir practicando con el camino, el repaso y los simulacros a medida.</p></section>';
+  }
+  var cards=SIMB.map(function(b,k){
+    var h=st.hecho[b[0]],cur=st.act&&st.act.area===b[0];
+    var est=h?'ok':cur?'cur':'';
+    var etq=h?((h.ok|0)+' de '+h.tot+' aciertos'):cur?'En curso':'Pendiente';
+    var pct=h&&h.tot?Math.round((h.ok|0)/h.tot*100):0;
+    return '<div class="rs93b '+est+'"><span class="rs93n">'+(h?'✓':k+1)+'</span><div class="rs93bt"><b>'+esc0(b[0])+'</b><small>'+b[1]+' preguntas · '+b[2]+' min</small></div><span class="rs93e">'+etq+'</span>'+(h?'<span class="rs93m" aria-hidden="true"><i style="width:'+pct+'%"></i></span>':'')+'</div>';
   }).join('');
   var pend=SIMB.filter(function(b){return !st.hecho[b[0]]});
   var bot='';
-  if(st.act){bot='<div class="row"><button class="g" data-a="simb">Retomar '+esc0(st.act.area)+'</button><button data-a="simbx">Abandonar este bloque</button></div>'}
-  else if(pend.length){bot='<div class="row"><button class="g" data-a="simb">'+(pend.length<SIMB.length?'Continuar con ':'Empezar por ')+esc0(pend[0][0])+'</button></div>'}
+  if(st.act){bot='<div class="rs93ac"><button data-a="simb">Retomar '+esc0(st.act.area)+'</button><button class="g" data-a="simbx">Abandonar este bloque</button></div>'}
+  else if(pend.length){bot='<div class="rs93ac"><button data-a="simb">'+(pend.length<SIMB.length?'Continuar con ':'Empezar por ')+esc0(pend[0][0])+'</button><span class="mu">Cada bloque se guarda solo y puedes retomarlo.</span></div>'}
   else{
     var tot=0,ok=0;SIMB.forEach(function(b){var h=st.hecho[b[0]];if(h){tot+=h.tot|0;ok+=h.ok|0}});
-    bot='<p>Resultado total: <b>'+ok+' de '+tot+'</b> ('+(tot?Math.round(ok/tot*100):0)+' % de aciertos).</p><div class="row"><button class="g" data-a="simbn">Empezar de nuevo</button></div>';
+    bot='<div class="rs93res"><b>Resultado total: '+ok+' de '+tot+'</b><span>'+(tot?Math.round(ok/tot*100):0)+' % de aciertos</span></div><div class="rs93ac"><button class="g" data-a="simbn">Empezar de nuevo</button></div>';
   }
-  return '<section class="card" data-rs76sm="1"><b>Simulacro oficial por bloques</b>'
-    +'<p class="mu">Rinde el examen como el Saber real: un bloque por prueba, cada uno con su cronometro, guardado automatico y reanudable (el cronometro sigue corriendo mientras no estes en el bloque, como en el examen). Las cinco pruebas del Saber 11 son 254 preguntas repartidas en dos sesiones de 4 horas y 30 minutos; el Icfes no fija tiempo por prueba, asi que cada bloque usa un tiempo recomendado proporcional a sus preguntas.</p>'
-    +filas+bot+'</section>';
+  return '<section class="card rs93sim" data-rs76sm="1"><div class="rs93hd">'+ic+'<div class="rs93tt"><b>Simulacro oficial por bloques</b><span>Saber 11 · 5 pruebas · '+totP+' preguntas · 2 sesiones de 4 h 30 min</span></div><span class="rs93pc" aria-label="'+hechos+' de 5 bloques terminados">'+hechos+'/5</span></div>'
+    +'<p class="mu rs93tx">Un bloque por prueba, con cronómetro, guardado automático y reanudable. El cronómetro sigue corriendo aunque salgas del bloque, como en el examen. El Icfes no fija tiempo por prueba: cada bloque usa un tiempo recomendado según sus preguntas ('+totM+' min en total).</p>'
+    +'<div class="rs93gr">'+cards+'</div><div class="rs93bar" aria-hidden="true"><i style="width:'+Math.round(hechos/5*100)+'%"></i></div>'+bot+'</section>';
 }
 function simbInyectar(){
   try{

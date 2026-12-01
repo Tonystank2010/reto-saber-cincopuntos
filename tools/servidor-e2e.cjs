@@ -43,6 +43,12 @@ http.createServer((req, res) => {
       res.writeHead(404, { 'Content-Type': 'text/plain' })
       return res.end('No encontrado')
     }
+    // v93: las pruebas nunca deben tocar el Supabase de produccion (creaban cuentas
+    // @reto.test reales y llenaban los registros). Se vacia la configuracion de la
+    // nube del juego servido; el juego queda en modo local. E2E_NUBE=1 la conserva.
+    if (path.basename(archivo) === 'Reto-Saber.html' && process.env.E2E_NUBE !== '1') {
+      datos = Buffer.from(datos.toString('utf8').replace(/window\.RS_NUBE=\{url:'[^']*',clave:'[^']*'\};/, "window.RS_NUBE={url:'',clave:''};"))
+    }
     res.writeHead(200, {
       'Content-Type': MIME[path.extname(archivo).toLowerCase()] || 'application/octet-stream',
       'Content-Security-Policy-Report-Only': CSP_REPORT_ONLY
