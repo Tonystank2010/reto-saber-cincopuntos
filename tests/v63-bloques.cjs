@@ -213,6 +213,14 @@ check('v91: camino de lecciones como lista vertical de tarjetas (sin zigzag), pe
   html.includes(".rs77ban{background:var(--grad);color:#fff") &&
   html.includes("const S={view:'auth',at:'in',tab:'camino',exam:'Saber 11',area:null,"));
 
+check('v92: cuentos en espanol en Lectura Critica y en ingles en Ingles (titulo, texto, preguntas, narracion y progreso por idioma)',
+  html.includes('var RAW_ES=[') && (html.match(/\{t:"[^"]+",Q:\[\{e:/g) || []).length === 15 &&
+  html.includes("o.qes=es.Q.map(") && html.includes("l:p[2]==='es'?'es':'en'") &&
+  html.includes("const qq=R.l==='es'?(o&&o.qes):(o&&o.q)") &&
+  html.includes("const ck=L.l==='es'?'cufes':'cuf'") &&
+  html.includes("const lc92=S.area==='Lectura Crítica',in92=S.area==='Inglés'") &&
+  html.includes('data-v="${ce}|${ci}|${lg}"') && html.includes("A.cul=v=>"));
+
 check('v84: puntuacion server-side atomica e idempotente como migracion revisable (no aplicada), con RLS de operaciones',
   migracion84.includes('create table if not exists public.rs_ops_puntos') &&
   migracion84.includes('enable row level security') &&
