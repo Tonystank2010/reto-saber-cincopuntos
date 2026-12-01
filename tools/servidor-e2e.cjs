@@ -21,6 +21,14 @@ const REESCRITURAS = {
   '/landing.html': '/landing.html',
   '/demo/Reto-Saber-Demo.html': '/juego/Reto-Saber.html'
 }
+// Misma politica que vercel.json (M8, modo Report-Only). Al pasarla por cabecera
+// (y no solo por el meta del HTML) se pueden detectar violaciones desde el primer byte.
+const CSP_REPORT_ONLY =
+  "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; " +
+  "connect-src 'self' https://*.supabase.co wss://*.supabase.co; " +
+  "img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; " +
+  "media-src 'self' data: blob:; manifest-src 'self' data:; worker-src 'self' blob:; " +
+  "object-src 'none'; base-uri 'self'; form-action 'self'"
 
 http.createServer((req, res) => {
   let ruta = decodeURIComponent(new URL(req.url, 'http://x').pathname)
@@ -35,7 +43,10 @@ http.createServer((req, res) => {
       res.writeHead(404, { 'Content-Type': 'text/plain' })
       return res.end('No encontrado')
     }
-    res.writeHead(200, { 'Content-Type': MIME[path.extname(archivo).toLowerCase()] || 'application/octet-stream' })
+    res.writeHead(200, {
+      'Content-Type': MIME[path.extname(archivo).toLowerCase()] || 'application/octet-stream',
+      'Content-Security-Policy-Report-Only': CSP_REPORT_ONLY
+    })
     res.end(datos)
   })
 }).listen(PUERTO, () => console.log('Servidor E2E en http://localhost:' + PUERTO))

@@ -57,6 +57,12 @@ begin
 end $$;
 select cron.schedule('rs-racha-diaria', '0 0 * * *', $$ select public.rs_push_racha(); $$);
 
+-- Revision de supervision: por defecto Postgres concede EXECUTE a PUBLIC sobre
+-- toda funcion nueva; sin esto, cualquier visitante sin sesion podria disparar
+-- el aviso masivo de racha por REST (/rest/v1/rpc/rs_push_racha). El cron corre
+-- como el rol que programo el job (postgres) y no se ve afectado.
+revoke execute on function public.rs_push_racha() from public, anon, authenticated;
+
 -- =====================================================================
 -- VERIFICACION (regla 2 del plan), en el SQL Editor:
 --   select jobname, schedule, active from cron.job;
@@ -66,4 +72,7 @@ select cron.schedule('rs-racha-diaria', '0 0 * * *', $$ select public.rs_push_ra
 --        nada (rs_push_racha sale sin error).
 --   select public.rs_push_racha();
 --     -> no debe fallar; con secreto configurado dispara la Edge Function.
+--   select has_function_privilege('anon', 'public.rs_push_racha()', 'execute'),
+--          has_function_privilege('authenticated', 'public.rs_push_racha()', 'execute');
+--     -> false, false (solo el cron/postgres puede dispararla)
 -- =====================================================================

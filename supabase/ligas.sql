@@ -1,28 +1,35 @@
--- Reto Saber · Cinco Puntos — Ligas y duelos con personas reales (v41).
+-- Reto Saber · Cinco Puntos — Ligas y duelos con personas reales (v41, actualizada por M2).
 -- Ejecutar en el SQL Editor de Supabase DESPUES de progreso.sql.
 -- Crea la vista liga_publica: expone SOLO lo minimo para las ligas y duelos
--- (nombre visible, liga, semana y XP/aciertos agregados) de cada cuenta guardada
--- en progreso.datos. No expone correos, respuestas ni historiales.
+-- (nombre visible, liga, semana y XP/aciertos agregados). No expone user_id,
+-- correos, respuestas ni historiales.
+--
+-- DECISION H4 (del dueno): la liga solo es visible para usuarios con sesion.
+-- La vista omite RLS por diseno (justificacion del aviso security_definer_view):
+-- las ligas exigen leer el minimo de otras cuentas, y la alternativa
+-- (politica de lectura de progreso ajeno) expondria el jsonb `datos` completo.
+-- La version migrada esta en supabase/migrations/20261130136000_liga_publica.sql.
 
-create or replace view public.liga_publica as
+drop view if exists public.liga_publica;
+
+-- Conversion segura del jsonb del cliente: solo castea enteros de hasta 9
+-- digitos; texto no numerico cuenta como 0 y no rompe la vista (issue #89).
+create view public.liga_publica as
 select
-  p.user_id,
   coalesce(nullif(trim(pf.nombre), ''), nullif(trim(j.usuario->>'name'), ''), 'Estudiante') as nombre,
-  coalesce((j.usuario->>'liga')::int, 0)          as liga,
-  coalesce((j.usuario->>'wk')::int, 0)            as wk,
-  coalesce((j.usuario->>'wxp')::int, 0)           as wxp,
-  coalesce((j.usuario->>'xp')::int, 0)            as xp,
-  coalesce((j.usuario->>'ok')::int, 0)            as ok,
-  coalesce((j.usuario->>'tot')::int, 0)           as tot,
-  p.updated_at
+  coalesce(case when (j.usuario->>'liga') ~ '^-?[0-9]{1,9}$' then (j.usuario->>'liga')::int else 0 end, 0)  as liga,
+  coalesce(case when (j.usuario->>'wk')   ~ '^-?[0-9]{1,9}$' then (j.usuario->>'wk')::int   else 0 end, 0)  as wk,
+  coalesce(case when (j.usuario->>'wxp')  ~ '^-?[0-9]{1,9}$' then (j.usuario->>'wxp')::int  else 0 end, 0)  as wxp,
+  coalesce(case when (j.usuario->>'xp')   ~ '^-?[0-9]{1,9}$' then (j.usuario->>'xp')::int   else 0 end, 0)  as xp,
+  coalesce(case when (j.usuario->>'ok')   ~ '^-?[0-9]{1,9}$' then (j.usuario->>'ok')::int   else 0 end, 0)  as ok,
+  coalesce(case when (j.usuario->>'tot')  ~ '^-?[0-9]{1,9}$' then (j.usuario->>'tot')::int  else 0 end, 0)  as tot
 from public.progreso p
-cross join lateral jsonb_each(p.datos->'users') as j(clave, usuario)
-left join public.perfiles pf on pf.id = p.user_id;
+-- jsonb_each falla si 'users' no es un objeto (lo escribe el cliente): con un
+-- solo usuario que guarde una lista o un texto, la vista se caeria para todos.
+cross join lateral jsonb_each(case when jsonb_typeof(p.datos->'users') = 'object'
+                                   then p.datos->'users' else '{}'::jsonb end) as j(clave, usuario)
+left join public.perfiles pf on pf.id = p.user_id
+where coalesce(pf.baneado, false) = false;
 
--- Lectura publica de solo-escala: las ligas deben mostrar a los demas.
-grant select on public.liga_publica to anon, authenticated;
-
--- Nota de privacidad: esta vista hace publicos nombre, liga y XP de la semana
--- de las cuentas que usen la nube. Si tu proyecto es de uso privado, limitala:
---   revoke select on public.liga_publica from anon;
--- y crea politicas por institucion segun tu modelo de acudientes/docentes.
+revoke all on public.liga_publica from anon, authenticated;
+grant select on public.liga_publica to authenticated;

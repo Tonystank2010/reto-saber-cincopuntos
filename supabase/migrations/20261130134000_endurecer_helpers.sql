@@ -101,8 +101,16 @@ declare
   mi_plan  text := (select plan from public.perfiles where id = auth.uid());
   baneo    boolean := privado.rs_baneado(auth.uid());
   cambio   text := '';
+  jwt_role text := nullif(auth.role(), '');
 begin
-  if current_user in ('postgres', 'service_role', 'supabase_admin') then
+  -- v90.1: distingue el rol JWT del cliente del dueño efectivo de la
+  -- funcion SECURITY DEFINER. Dentro de la funcion, current_user SIEMPRE
+  -- es 'postgres', de modo que la comparacion anterior con ese nombre
+  -- dejaba pasar cualquier cambio de plan/rol/grado/baneo de cualquier
+  -- cliente. Logica identica a la version que corre en produccion
+  -- (hotfix 2026-11-30).
+  if jwt_role = 'service_role'
+     or (jwt_role is null and session_user in ('postgres', 'service_role', 'supabase_admin')) then
     return new;
   end if;
 
@@ -291,6 +299,37 @@ create policy push_insert_propio on public.push_suscripciones
   with check (usuario = auth.uid() and not privado.rs_baneado(auth.uid()));
 
 -- ---------------------------------------------------------------------
+-- 4b) GUARDIA DE PUNTOS: se recrea ANTES de borrar las helpers publicas.
+-- La version vigente en produccion (endurecimiento aplicado a mano) llama a
+-- public.rs_mi_rol(); Postgres NO registra dependencias dentro del cuerpo
+-- plpgsql, asi que el drop de la seccion 5 no fallaria y dejaria el trigger
+-- roto: cada insert/update en perfiles (registro y sincronizacion de puntos)
+-- daria 'function public.rs_mi_rol() does not exist'. Se alinea con la
+-- version del schema (M1): decide por plan, sin helpers.
+-- ---------------------------------------------------------------------
+create or replace function public.rs_guardia_puntos()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if new.puntos is null then
+    return new;
+  end if;
+  if (select plan from public.perfiles where id = auth.uid()) is distinct from 'desarrollador' then
+    if tg_op = 'INSERT' and new.puntos > 500 then
+      new.puntos := 500;
+    elsif tg_op = 'UPDATE' and old.puntos is not null and new.puntos > old.puntos
+          and new.puntos - old.puntos > 500 then
+      new.puntos := old.puntos + 500;
+    end if;
+  end if;
+  return new;
+end;
+$$;
+
+-- ---------------------------------------------------------------------
 -- 5) BORRAR LAS HELPERS PUBLICAS (las policies ya no dependen de ellas)
 -- ---------------------------------------------------------------------
 drop function if exists public.rs_baneado(uuid);
@@ -350,4 +389,26 @@ alter default privileges in schema privado
 --        - desarrollador (con el secreto rs_correo_autorizado creado):
 --          ve todo (igual que antes). SIN el secreto, el acceso de
 --          desarrollador queda cerrado hasta crearlo: es el fallo seguro.
+--        - insert/update en perfiles sigue funcionando (guardia de puntos
+--          recreada en 4b, sin dependencia de las helpers borradas).
+--   6. Ninguna funcion de public referencia las helpers publicas borradas:
+--        select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+--         where n.nspname = 'public'
+--           and pg_get_functiondef(p.oid) ~ 'public\.rs_(mi_rol|mi_grado|baneado|es_admin|profesor_de)\(';
+--        -> 0 filas
+--   7. La guardia decide por auth.role(), nunca por current_user (issue #89,
+--      punto 1):
+--        select prosrc like '%auth.role()%' and prosrc not like '%current_user in%'
+--          from pg_proc where oid = 'public.rs_guardia_perfiles'::regproc;
+--        -> true
+--      Prueba funcional (con sesion real, en transaccion con rollback):
+--        begin;
+--          select set_config('request.jwt.claims',
+--            json_build_object('sub', (select id from public.perfiles
+--                               where plan = 'basico' limit 1),
+--                              'role', 'authenticated')::text, true);
+--          set local role authenticated;
+--          update public.perfiles set plan = 'desarrollador' where id = auth.uid();
+--            -> ERROR: No tienes permiso para modificar plan en perfiles.
+--        rollback;
 -- =====================================================================

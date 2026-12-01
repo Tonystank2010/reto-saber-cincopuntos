@@ -1,4 +1,4 @@
 project_id = "reto-saber-cincopuntos"
 
 [db]
-major_version = 15
+major_version = 17
