@@ -24,7 +24,10 @@ select
   coalesce(case when (j.usuario->>'ok')   ~ '^-?[0-9]{1,9}$' then (j.usuario->>'ok')::int   else 0 end, 0)  as ok,
   coalesce(case when (j.usuario->>'tot')  ~ '^-?[0-9]{1,9}$' then (j.usuario->>'tot')::int  else 0 end, 0)  as tot
 from public.progreso p
-cross join lateral jsonb_each(p.datos->'users') as j(clave, usuario)
+-- jsonb_each falla si 'users' no es un objeto (lo escribe el cliente): con un
+-- solo usuario que guarde una lista o un texto, la vista se caeria para todos.
+cross join lateral jsonb_each(case when jsonb_typeof(p.datos->'users') = 'object'
+                                   then p.datos->'users' else '{}'::jsonb end) as j(clave, usuario)
 left join public.perfiles pf on pf.id = p.user_id
 where coalesce(pf.baneado, false) = false;
 

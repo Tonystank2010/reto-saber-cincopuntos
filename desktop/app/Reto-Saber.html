@@ -281,11 +281,23 @@ window.RSXP={q:[],uidFn:null,ocupado:false,
  cargar(){try{const v=JSON.parse(localStorage.getItem('retosaber.xpq')||'[]');if(Array.isArray(v))this.q=v.filter(x=>x&&x.op&&x.u&&x.d>0)}catch(e){}return this.q},
  guardar(){try{localStorage.setItem('retosaber.xpq',JSON.stringify(this.q))}catch(e){}},
  add(n){const uid=this.uidFn&&this.uidFn();if(!uid)return;this.cargar();this.q.push({op:rs86uuid(),u:uid,d:n|0});if(this.q.length>400)this.q.splice(0,this.q.length-400);this.guardar()},
- vaciar(c){if(this.ocupado)return;const uid=this.uidFn&&this.uidFn();if(!c||!uid)return;const op=this.cargar()[0];if(!op||op.u!==uid)return;
+ /* v86.2: supabase-js NO rechaza la promesa cuando la llamada falla (red caida,
+    funcion ausente, error del servidor): la resuelve con {error}. Solo se quita
+    la operacion si el servidor la confirmo o la rechazo de forma definitiva
+    (excepcion propia de la funcion, P0001, salvo 'No autenticado'); cualquier
+    otro error la deja en la cola para el siguiente intento. Se envia la primera
+    operacion de la cuenta actual, aunque haya otras cuentas en el dispositivo. */
+ definitivo(e){return!!e&&e.code==='P0001'&&!/No autenticado/i.test(String(e.message||''))},
+ vaciar(c){if(this.ocupado)return;const uid=this.uidFn&&this.uidFn();if(!c||!uid)return;const op=this.cargar().find(x=>x.u===uid);if(!op)return;
   this.ocupado=true;
-  c.rpc('rs_registrar_puntos',{p_op:op.op,p_delta:Math.min(500,Math.max(1,op.d))})
-   .then(()=>{this.ocupado=false;this.cargar();this.q=this.q.filter(x=>x.op!==op.op);this.guardar();this.vaciar(c)})
-   .catch(e=>{this.ocupado=false;console.warn('[v86] puntos pendientes:',(e&&e.message)||e)})}
+  const cerrar=quitar=>{this.ocupado=false;this.cargar();if(quitar){this.q=this.q.filter(x=>x.op!==op.op);this.guardar()}};
+  Promise.resolve(c.rpc('rs_registrar_puntos',{p_op:op.op,p_delta:Math.min(500,Math.max(1,op.d))}))
+   .then(r=>{const e=r&&r.error;
+    if(!e){cerrar(true);this.vaciar(c);return}
+    const def=this.definitivo(e);cerrar(def);
+    console.warn('[v86] '+(def?'operacion de puntos rechazada:':'puntos pendientes, se reintenta luego:'),e.message||e);
+    if(def)this.vaciar(c)})
+   .catch(e=>{cerrar(false);console.warn('[v86] puntos pendientes:',(e&&e.message)||e)})}
 };
 function xpAdd(u,n){u.xp+=n;u.wxp+=n;RSXP.add(n)}
 /* Matemáticas: preguntas generadas con números nuevos cada vez */
