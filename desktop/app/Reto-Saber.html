@@ -3414,10 +3414,16 @@ function css(){
 
 /* ---------- (d) personas reales de la nube (vista liga_publica) ---------- */
 var REM=[],fetched=false,fetching=false,cuando=0;
+var sinConexion=false;
 var STANDALONE=true;
 try{STANDALONE=window.self===window.parent}catch(e){}
 
 function cfgNube(){var c=window.RS_NUBE||{};return (c.url&&c.clave)?c:null}
+
+function falloNube(){
+  fetching=false;fetched=true;cuando=Date.now();REM=[];sinConexion=true;
+  repintar();
+}
 
 function traerNube(forzar){
   if(!STANDALONE)return;
@@ -3432,7 +3438,7 @@ function traerNube(forzar){
       .then(function(r){
         fetching=false;fetched=true;cuando=Date.now();
         var d=(r&&r.data)||[];
-        if(r&&r.error){REM=[];return}
+        if(r&&r.error){falloNube();return}
         var vistos={},out=[];
         d.forEach(function(f){
           var n=(f.nombre||'').trim();
@@ -3441,10 +3447,26 @@ function traerNube(forzar){
           vistos[n]={n:n,liga:f.liga|0,wk:f.wk|0,wxp:f.wxp|0,xp:f.xp|0,ok:f.ok|0,tot:f.tot|0,rs:1};
           out.push(vistos[n]);
         });
-        REM=out;
+        REM=out;sinConexion=false;
         repintar();
-      });
-  }catch(e){fetching=false}
+      }).catch(falloNube);
+  }catch(e){falloNube()}
+}
+
+function actualizarAviso(){
+  var aviso=document.querySelector('[data-rs41aviso]');
+  if(!sinConexion||!S||S.tab!=='liga'||S.L){
+    if(aviso)aviso.parentNode.removeChild(aviso);
+    return;
+  }
+  if(aviso)return;
+  var card=document.querySelector('main .card');
+  if(!card)return;
+  aviso=document.createElement('p');
+  aviso.className='mu';
+  aviso.setAttribute('data-rs41aviso','1');
+  aviso.textContent='Liga sin conexión, mostrando práctica';
+  card.insertBefore(aviso,card.children[1]||null);
 }
 
 function repintar(){
@@ -3541,6 +3563,7 @@ function instalarRender(){
     try{
       document.body.setAttribute('data-rsptab',(typeof S!=='undefined'&&S&&S.ptab)||'');
       if(typeof S!=='undefined'&&S&&S.view==='app')traerNube(false);
+      actualizarAviso();
       reforzarPestanas();
     }catch(e){}
     return out;
