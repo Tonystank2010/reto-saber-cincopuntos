@@ -254,13 +254,14 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   fixtures sintéticos @rs-test.local) entregado en PR #77 (fusionado en main). Pendiente: ejecutarlo
   contra Supabase local o temporal; sigue siendo gate para cerrar M2, M4, M5 y M6.
   *Revisión estática posterior:* detectó `CREATE TEMP FUNCTION`, no válido en PostgreSQL, y falta
-  cobertura para `anon`. Hay una corrección local-only en una worktree; aún no se ha ejecutado contra
-  PostgreSQL/Supabase. T3 permanece sin cerrar y sigue siendo gate para M2, M4, M5 y M6.
+  cobertura para `anon`. El test corregido y el harness se ejecutaron en el entorno local/efímero;
+  el resultado runtime es 14/15 (job 46534013566). T3 permanece sin cerrar y sigue siendo gate para
+  M2, M4, M5 y M6.
   *Resultado runtime:* en el entorno local/efímero, `supabase start` y `supabase db reset` pasan y
   pgTAP ejecuta 15 pruebas; 14 pasan y solo falla T12 (`UPDATE` de `plan` no lanza `P0001`). Evidencia:
   GitHub Actions job [46534013566](https://github.com/Tonystank2010/reto-saber-cincopuntos/actions/runs/46534013566).
-  La revisión atribuye el comportamiento a `SECURITY DEFINER` y al `current_user` privilegiado en
-  `rs_guardia_perfiles()` de las migraciones baseline/M4; es una causa probable/pericial y requiere
+  La revisión plantea como hipótesis de causa `SECURITY DEFINER` y el `current_user` privilegiado en
+  `rs_guardia_perfiles()` de las migraciones baseline/M4; no está probada y requiere
   revisión y corrección productiva separada por su alcance de seguridad. T3 permanece abierto como gate
   y no debe marcarse superado. Esta tarea no cambia lógica productiva, no aplica SQL remoto ni toca producción.
 
