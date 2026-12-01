@@ -211,6 +211,12 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   administrativo, y comprobar que no aparecen IDs ni datos ajenos en salida.
   T3 es gate para cerrar esas tareas; si no se puede ejecutar, dejarlas abiertas y documentar el
   bloqueo. Solo el dueño ejecuta cualquier verificación que requiera acceso remoto.
+  **Estado verificado en el PR #97 (draft):** el workflow de GitHub Actions inició Supabase local
+  efímero, reconstruyó la base desde las migraciones del repositorio y pgTAP pasó 18/18 pruebas
+  ([run 46543741815](https://github.com/Tonystank2010/reto-saber-cincopuntos/actions/runs/46543741815)).
+  Esta evidencia corresponde a la rama del PR y queda sujeta a revisión e integración; no marcar
+  T3 cerrada en `main` hasta que la corrección se integre. No se ejecutó SQL remoto ni se aplicaron
+  migraciones en producción.
 
 ### Grafo de dependencias y cierre
 No ejecutar migraciones concurrentemente sobre una misma base. Las ramas aisladas pueden preparar
