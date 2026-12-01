@@ -294,6 +294,19 @@ dueño humano.
   depende de los PRs de Mistral que describe. C3-C5 son independientes entre sí.
 - Ninguna persona o agente cambia el estado de H4/H5 ni cierra versiones/tareas por inferencia.
 
+### Fase 4 · Automatización (Mistral)
+
+- [x] **A1. Ejecutor automático del plan diario.** Agente gestionado de Mistral (Agents SDK /
+  Workflows) en `automatizacion/plan-diario/`: cada ejecución programada busca el issue abierto más
+  nuevo con la etiqueta `plan-diario` (publicado por Claude), ejecuta SOLO las tareas pendientes
+  asignadas a Mistral respetando las reglas 1, 3, 5 y 6 del plan, corre la batería, abre un draft
+  PR en rama `vibe/plan-diario-<fecha>` y comenta el issue. Nunca empuja a `main`, no aplica SQL
+  remoto y no pregunta: las dudas se saltan y se documentan.
+  *Estado de entrega:* entregado en PR (rama `vibe/plan-diario-bot-0b8ff6`); contrato y puesta en
+  marcha (secret `rs-github-token`, reglas de Sandbox Proxy, horario) en
+  `automatizacion/plan-diario/README.md`. El despliegue queda sujeto al límite de managed
+  deployments del plan del workspace.
+
 ## 4. Prompts listos para copiar
 
 **Mistral (M1 a M5):**
