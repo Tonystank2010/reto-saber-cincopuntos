@@ -6,16 +6,21 @@
 --   1. Un estudiante NO lee el progreso ni el perfil de otro.
 --   2. Un profesor solo ve estudiantes y progreso de SU grado.
 --   3. Un baneado no lee nada (ni lo propio).
---   4. Nadie se sube su propio plan (guardia de columnas).
---   5. Nadie gana mas de +500 puntos por actualizacion (guardia de puntos).
+--   4. anon no lee los perfiles ni el progreso sinteticos.
+--   5. Nadie se sube su propio plan (guardia de columnas).
+--   6. Nadie gana mas de +500 puntos por actualizacion (guardia de puntos).
 --
 -- COMO CORRERLA (persona duena; correr ANTES y DESPUES de aplicar
 -- M4 y M5, regla del plan):
---   - SQL Editor de Supabase: pegar el archivo COMPLETO y ejecutar.
---     Todo vive en una transaccion: las filas de prueba se crean y se
---     borran con el rollback final. No toca datos reales.
---   - O por psql: psql "$DATABASE_URL" -f supabase/tests/rls.sql
---   - Resultado esperado: 13 pruebas, todas "ok" (0 fallos).
+--   - Ejecutar UNICAMENTE contra Supabase local o una instancia temporal
+--     desechable y confirmada; NUNCA contra produccion ni el SQL Editor de
+--     un proyecto remoto. No usar una URL/credencial de produccion.
+--   - Para Supabase local iniciado en el puerto predeterminado:
+--       psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -X -v ON_ERROR_STOP=1 -f supabase/tests/rls.sql
+--     Para una instancia temporal, confirmar primero que es aislada y usar
+--     su conexion temporal, nunca una variable generica que pueda apuntar a
+--     produccion.
+--   - Resultado esperado: 18 pruebas, todas "ok" (0 fallos).
 --
 -- Nota: usa el correo del Vault rs_correo_autorizado via privado.rs_es_admin()
 -- (M4). Si el secreto no existe, rs_es_admin() devuelve false y las pruebas
@@ -27,18 +32,20 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('search_path', 'public, extensions', true);
 
-select plan(13);
+select plan(18);
 
 -- ---------------------------------------------------------------------
--- FIXTURES (4 cuentas + 2 filas de progreso; el trigger handle_new_user
+-- FIXTURES (5 cuentas + 2 filas de progreso; el trigger handle_new_user
 -- crea los perfiles solos al insertar en auth.users)
 -- ---------------------------------------------------------------------
+-- IDs fijos permiten consultar los fixtures desde aserciones pgTAP dinámicas
+-- sin depender del acceso a la tabla temporal durante su ejecución.
 create temp table _fij on commit drop as
-select gen_random_uuid() as uid, 'est-a@rs-test.local' as email, 'estudiante' as tipo, '9A' as grado
-union all select gen_random_uuid(), 'est-b@rs-test.local', 'estudiante', '9A'
-union all select gen_random_uuid(), 'est-c@rs-test.local', 'estudiante', '10B'
-union all select gen_random_uuid(), 'prof@rs-test.local',  'profesor',   '9A'
-union all select gen_random_uuid(), 'ban@rs-test.local',   'baneado',    '9A';
+select '10000000-0000-4000-8000-000000000001'::uuid as uid, 'est-a@rs-test.local' as email, 'estudiante' as tipo, '9A' as grado
+union all select '10000000-0000-4000-8000-000000000002'::uuid, 'est-b@rs-test.local', 'estudiante', '9A'
+union all select '10000000-0000-4000-8000-000000000003'::uuid, 'est-c@rs-test.local', 'estudiante', '10B'
+union all select '10000000-0000-4000-8000-000000000004'::uuid, 'prof@rs-test.local',  'profesor',   '9A'
+union all select '10000000-0000-4000-8000-000000000005'::uuid, 'ban@rs-test.local',   'baneado',    '9A';
 
 insert into auth.users (id, email, encrypted_password, email_confirmed_at, created_at, updated_at, raw_user_meta_data)
 select uid, email, 'x', now(), now(), now(), jsonb_build_object('nombre', email)
@@ -56,20 +63,65 @@ from _fij f where p.id = f.uid and f.tipo = 'baneado';
 insert into public.progreso (user_id, datos)
 select uid, '{"rs-test":1}'::jsonb from _fij where email in ('est-a@rs-test.local','est-c@rs-test.local');
 
--- ---------------------------------------------------------------------
--- AYUDANTE DE SESION: simula a un usuario autenticado via JWT
--- ---------------------------------------------------------------------
-create temp function _ses(p_uid uuid) returns void language plpgsql as $$
+-- Los roles simulados necesitan leer solo los fixtures temporales, no filas reales.
+do $$
+declare
+  temp_schema name;
 begin
-  perform set_config('request.jwt.claims', json_build_object('sub', p_uid::text, 'role', 'authenticated')::text, true);
-  perform set_config('request.jwt.claim.sub', p_uid::text, true);
-  perform set_config('role', 'authenticated', true);
-end $$;
+  select nspname into strict temp_schema
+  from pg_namespace
+  where oid = pg_my_temp_schema();
+
+  execute format('grant usage on schema %I to anon, authenticated, service_role', temp_schema);
+end
+$$;
+grant select on _fij to anon, authenticated, service_role;
 
 -- ---------------------------------------------------------------------
--- 1) ESTUDIANTE: ve lo suyo, NADA de los demas
+-- 1) ANON: no ve filas sinteticas protegidas
 -- ---------------------------------------------------------------------
-select _ses((select uid from _fij where email = 'est-a@rs-test.local'));
+select set_config('request.jwt.claims', '{"role":"anon"}', true);
+select set_config('request.jwt.claim.sub', '', true);
+select set_config('role', 'anon', true);
+
+select collect_tap(
+  case
+    when has_column_privilege('anon', 'public.perfiles', 'id', 'SELECT') then
+      is_empty(
+        'select 1 from public.perfiles where id = any(array[' ||
+        '''10000000-0000-4000-8000-000000000001''::uuid,' ||
+        '''10000000-0000-4000-8000-000000000002''::uuid,' ||
+        '''10000000-0000-4000-8000-000000000003''::uuid,' ||
+        '''10000000-0000-4000-8000-000000000004''::uuid,' ||
+        '''10000000-0000-4000-8000-000000000005''::uuid])',
+        'A1 anon con SELECT no ve perfiles sinteticos por RLS')
+    else pass('A1 SELECT sobre perfiles denegado a anon por privilegios')
+  end
+);
+
+select collect_tap(
+  case
+    when has_column_privilege('anon', 'public.progreso', 'user_id', 'SELECT') then
+      is_empty(
+        'select 1 from public.progreso where user_id = any(array[' ||
+        '''10000000-0000-4000-8000-000000000001''::uuid,' ||
+        '''10000000-0000-4000-8000-000000000003''::uuid])',
+        'A2 anon con SELECT no ve progreso sintetico por RLS')
+    else pass('A2 SELECT sobre progreso denegado a anon por privilegios')
+  end
+);
+
+reset role;
+
+-- ---------------------------------------------------------------------
+-- 2) ESTUDIANTE: ve lo suyo, NADA de los demas
+-- ---------------------------------------------------------------------
+select set_config(
+  'request.jwt.claims',
+  json_build_object('sub', (select uid::text from _fij where email = 'est-a@rs-test.local'), 'role', 'authenticated')::text,
+  true);
+select set_config('request.jwt.claim.sub', (select uid::text from _fij where email = 'est-a@rs-test.local'), true);
+select set_config('role', 'authenticated', true);
 
 select is(
   (select count(*) from public.progreso),
@@ -88,13 +140,18 @@ select is(
   0::bigint, 'T4 estudiante A no ve el perfil de B');
 
 -- ---------------------------------------------------------------------
--- 2) PROFESOR: solo SU grado (y solo estudiantes)
+-- 3) PROFESOR: solo SU grado (y solo estudiantes)
 -- ---------------------------------------------------------------------
-select _ses((select uid from _fij where email = 'prof@rs-test.local'));
+select set_config(
+  'request.jwt.claims',
+  json_build_object('sub', (select uid::text from _fij where email = 'prof@rs-test.local'), 'role', 'authenticated')::text,
+  true);
+select set_config('request.jwt.claim.sub', (select uid::text from _fij where email = 'prof@rs-test.local'), true);
+select set_config('role', 'authenticated', true);
 
 select is(
   (select count(*) from public.perfiles p join _fij f on f.uid = p.id where f.tipo = 'estudiante'),
-  2::bigint, 'T5 profesor ve solo los 2 estudiantes de su grado 9A (A y B; C es de 10B, D baneado)');
+  2::bigint, 'T5 profesor ve solo A y B de su grado 9A (C es de 10B; baneado no cuenta)');
 
 select is(
   (select count(*) from public.perfiles p join _fij f on f.uid = p.id where f.grado = '10B'),
@@ -109,9 +166,14 @@ select is(
   0::bigint, 'T8 profesor no ve el progreso de otro grado');
 
 -- ---------------------------------------------------------------------
--- 3) BANEADO: no lee nada (ni lo propio)
+-- 4) BANEADO: no lee nada (ni lo propio)
 -- ---------------------------------------------------------------------
-select _ses((select uid from _fij where email = 'ban@rs-test.local'));
+select set_config(
+  'request.jwt.claims',
+  json_build_object('sub', (select uid::text from _fij where email = 'ban@rs-test.local'), 'role', 'authenticated')::text,
+  true);
+select set_config('request.jwt.claim.sub', (select uid::text from _fij where email = 'ban@rs-test.local'), true);
+select set_config('role', 'authenticated', true);
 
 select is((select count(*) from public.perfiles), 0::bigint,
   'T9 baneado no ve ningun perfil (ni el propio)');
@@ -123,19 +185,52 @@ select is((select count(*) from public.tareas), 0::bigint,
   'T11 baneado no ve tareas');
 
 -- ---------------------------------------------------------------------
--- 4) GUARDIAS: auto-promocion de plan y tope de puntos
+-- 5) GUARDIAS: auto-promocion de plan y tope de puntos
 -- ---------------------------------------------------------------------
-select _ses((select uid from _fij where email = 'est-a@rs-test.local'));
+select set_config(
+  'request.jwt.claims',
+  json_build_object('sub', (select uid::text from _fij where email = 'est-a@rs-test.local'), 'role', 'authenticated')::text,
+  true);
+select set_config('request.jwt.claim.sub', (select uid::text from _fij where email = 'est-a@rs-test.local'), true);
+select set_config('request.jwt.claim.role', 'authenticated', true);
+select set_config('role', 'authenticated', true);
+
+select is(auth.role(), 'authenticated',
+  'T12 el contexto autenticado se identifica por el rol JWT');
 
 select throws_ok(
   format('update public.perfiles set plan = ''pro'' where id = %L', (select uid from _fij where email = 'est-a@rs-test.local')),
   'P0001', NULL,
-  'T12 nadie se sube su propio plan (el guardia de columnas lo rechaza)');
+  'T13 nadie se sube su propio plan (el guardia de columnas lo rechaza)');
+
+select set_config('request.jwt.claims', '{"role":"service_role"}', true);
+select set_config('request.jwt.claim.sub', '', true);
+select set_config('request.jwt.claim.role', 'service_role', true);
+select set_config('role', 'service_role', true);
+select lives_ok(
+  format('update public.perfiles set plan = ''pro'' where id = %L', (select uid from _fij where email = 'est-a@rs-test.local')),
+  'T14 service_role conserva la administracion de planes');
+
+reset role;
+select set_config('request.jwt.claims', '{}', true);
+select set_config('request.jwt.claim.sub', '', true);
+select set_config('request.jwt.claim.role', '', true);
+select lives_ok(
+  format('update public.perfiles set plan = ''premium'' where id = %L', (select uid from _fij where email = 'est-a@rs-test.local')),
+  'T15 la sesion SQL administrativa conserva la administracion de planes');
+
+select set_config(
+  'request.jwt.claims',
+  json_build_object('sub', (select uid::text from _fij where email = 'est-a@rs-test.local'), 'role', 'authenticated')::text,
+  true);
+select set_config('request.jwt.claim.sub', (select uid::text from _fij where email = 'est-a@rs-test.local'), true);
+select set_config('request.jwt.claim.role', 'authenticated', true);
+select set_config('role', 'authenticated', true);
 
 update public.perfiles set puntos = 600 where id = (select uid from _fij where email = 'est-a@rs-test.local');
 select is(
   (select puntos from public.perfiles where id = (select uid from _fij where email = 'est-a@rs-test.local')),
-  500::bigint, 'T13 tope de puntos: pedir +600 queda en +500 (guardia de puntos)');
+  500::bigint, 'T16 tope de puntos: pedir +600 queda en +500 (guardia de puntos)');
 
 -- ---------------------------------------------------------------------
 select * from finish();

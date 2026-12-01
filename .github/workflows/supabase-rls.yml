@@ -1,0 +1,39 @@
+name: Supabase local RLS
+
+on:
+  push:
+    paths:
+      - ".github/workflows/supabase-rls.yml"
+      - "supabase/**"
+  pull_request:
+    paths:
+      - ".github/workflows/supabase-rls.yml"
+      - "supabase/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Start ephemeral local Supabase
+        run: supabase start
+
+      - name: Rebuild local database from repository migrations
+        run: supabase db reset
+
+      - name: Run pgTAP RLS tests
+        run: supabase test db
+
+      - name: Stop local Supabase
+        if: always()
+        run: supabase stop --no-backup
