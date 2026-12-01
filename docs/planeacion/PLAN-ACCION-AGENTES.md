@@ -245,9 +245,13 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
 ### Pruebas de base de datos
 - [ ] **T3.** Mistral redacta `supabase/tests/rls.sql` con pgTAP y fixtures sintéticos: estudiante no
   lee progreso ajeno, profesor solo ve su grado, baneado no lee datos protegidos, nadie cambia su
-  propio `plan` ni supera +500 puntos. Ejecutar contra Supabase local o una instancia temporal, nunca
+  propio `plan` ni supera +500 puntos; anon no lee los perfiles ni el progreso sintéticos. Ejecutar
+  exclusivamente contra Supabase local o una instancia temporal desechable y confirmada, nunca
+  producción. No pegar el script en el SQL Editor de un proyecto remoto ni usar credenciales de
   producción. Capturar baseline antes y repetir después de M2, M4, M5 y M6 cuando aplique. Probar
-  roles/permisos de anon y authenticated, y comprobar que no aparecen IDs ni datos ajenos en salida.
+  roles/permisos de anon y authenticated, comprobar que el guard de `plan` distingue el rol JWT del
+  cliente del propietario SECURITY DEFINER y conserva la administración por `service_role`/SQL
+  administrativo, y comprobar que no aparecen IDs ni datos ajenos en salida.
   T3 es gate para cerrar esas tareas; si no se puede ejecutar, dejarlas abiertas y documentar el
   bloqueo. Solo el dueño ejecuta cualquier verificación que requiera acceso remoto.
   *Estado de entrega:* `supabase/tests/rls.sql` (13 pruebas pgTAP transaccionales con rollback y
@@ -263,6 +267,17 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   `rs_guardia_perfiles()` de las migraciones baseline/M4; es una causa probable/pericial y requiere
   revisión y corrección productiva separada por su alcance de seguridad. T3 permanece abierto como gate
   y no debe marcarse superado. Esta tarea no cambia lógica productiva, no aplica SQL remoto ni toca producción.
+  **Estado verificado en el PR #97 (draft):** el workflow de GitHub Actions inició Supabase local
+  efímero, reconstruyó la base desde las migraciones del repositorio y pgTAP pasó 18/18 pruebas
+  ([run 46543741815](https://github.com/Tonystank2010/reto-saber-cincopuntos/actions/runs/46543741815)).
+  Esta evidencia corresponde a la rama del PR y queda sujeta a revisión e integración; no marcar
+  T3 cerrada en `main` hasta que la corrección se integre. No se ejecutó SQL remoto ni se aplicaron
+  migraciones en producción.
+  *Integración con main (2026-12-01):* el falso negativo de T12 lo causaba el `current_user` dentro
+  de `rs_guardia_perfiles()` (`SECURITY DEFINER`, dueño `postgres`). En producción se corrigió con el
+  hotfix `supabase/hotfix/20261130_guardia_y_puntos.sql` y en el repo con el PR #90 (M1 y M4 deciden
+  por `auth.role()`). La migración `20261130141000_fix_guardia_plan_contexto.sql` de este PR queda
+  como refuerzo idempotente con la misma lógica.
 
 ### Grafo de dependencias y cierre
 No ejecutar migraciones concurrentemente sobre una misma base. Las ramas aisladas pueden preparar

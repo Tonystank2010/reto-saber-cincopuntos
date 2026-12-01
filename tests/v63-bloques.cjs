@@ -175,7 +175,7 @@ check('v83.3: respaldo cliente para planes viejos (gratis/premium_plus) mientras
   migracion83.includes("update public.perfiles set plan = 'premium' where plan = 'premium_plus';"));
 
 const migracion84 = fs.readFileSync(path.join(RAIZ, 'supabase/migraciones/v84-puntos-servidor.sql'), 'utf8');
-const migracion86 = fs.readFileSync(path.join(RAIZ, 'supabase/migrations/20261130137000_puntos_servidor.sql'), 'utf8');
+const migracion86 = fs.readFileSync(path.join(RAIZ, 'supabase/migrations/20261130137000_puntos_servidor.sql'), 'utf8').replace(/\r\n/g, '\n');
 check('v86: puntos via rpc rs_registrar_puntos (M6): idempotencia por returning, delta 1..500, sin total propuesto por el cliente',
   migracion86.includes('on conflict (op) do nothing\n  returning op into nueva') &&
   migracion86.includes("p_delta < 1 or p_delta > 500") &&
