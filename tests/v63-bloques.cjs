@@ -205,6 +205,14 @@ check('v86.2: la cola de puntos solo quita la operacion si el servidor la confir
   html.includes('.find(x=>x.u===uid)') &&
   !html.includes('.then(()=>{this.ocupado=false;this.cargar();this.q=this.q.filter'));
 
+check('v91: camino de lecciones como lista vertical de tarjetas (sin zigzag), pestana/area recordadas al refrescar y banner de etapas con el color de los botones',
+  html.includes('const pathHtml=`<div class="path rs91p">') &&
+  html.includes('class="rs91m"') && html.includes('.path.rs91p .cnx{') &&
+  !html.includes('const xDe=') &&
+  html.includes("var CL='retosaber.ui'") && html.includes("window.addEventListener('pagehide',guardar)") &&
+  html.includes(".rs77ban{background:var(--grad);color:#fff") &&
+  html.includes("const S={view:'auth',at:'in',tab:'camino',exam:'Saber 11',area:null,"));
+
 check('v84: puntuacion server-side atomica e idempotente como migracion revisable (no aplicada), con RLS de operaciones',
   migracion84.includes('create table if not exists public.rs_ops_puntos') &&
   migracion84.includes('enable row level security') &&

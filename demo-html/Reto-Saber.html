@@ -263,12 +263,36 @@ nav{box-shadow:0 -4px 16px rgba(15,18,35,.06)}
 .rs89lado{min-width:0;display:grid;gap:12px}
 @media(min-width:1024px){.rs89wrap{grid-template-columns:minmax(0,1fr) minmax(300px,360px)}body:has(.rs89wrap) main{max-width:1080px}}
 .node.rs67h::before,.node.rs67h::after,.node::after{display:none!important;content:none!important}
-.rs77ban{background:linear-gradient(135deg,#166534,#15803d)}
-.rs77ban .rs67rg text{fill:#fff}
+.rs77ban{background:var(--grad);color:#fff;box-shadow:var(--shA),0 5px 0 rgba(0,0,0,.12)}
+.rs77ban .rs67rgb{stroke:rgba(255,255,255,.32)}.rs77ban .rs67rgf{stroke:#fff}.rs77ban .rs67rg text{fill:#fff}
 .node .rs77emp{background:#15803d;color:#fff;letter-spacing:1px}
 .node .rs90e{font-style:normal;color:var(--mu);opacity:.55}
 .lg .rs90st{flex:0 0 auto;white-space:nowrap;overflow-wrap:normal;margin-left:10px}
 @media(max-width:480px){.rs88ban{flex-wrap:wrap;padding-right:52px;gap:10px}.rs88ban .rs88tg{order:3;flex:1 1 100%}.rs88ban .rs67rg{width:52px;height:52px;margin-left:auto}.rs88bt b,.rs88et{overflow-wrap:normal;word-break:normal}}
+.path.rs91p{align-items:stretch;gap:0;max-width:560px;width:100%;margin:0 auto;padding:10px 0 6px}
+.path.rs91p .node{transform:none!important;margin:0;width:100%}
+.path.rs91p .node span,.path.rs91p .node b,.path.rs91p .node small{letter-spacing:normal}
+.path.rs91p .dot{width:100%!important;height:auto!important;min-height:66px;border-radius:var(--r4)!important;display:flex;align-items:center;gap:12px;padding:10px 14px!important;text-align:left;font-size:15px!important;background:var(--cd)!important;color:var(--tx)!important;border:2px solid var(--br)!important;box-shadow:0 3px 0 var(--br)!important;animation:none!important;transform:none!important;filter:none!important;cursor:pointer}
+.path.rs91p .dot:not(.lk):hover{border-color:var(--aa,var(--ac))!important}
+.path.rs91p .dot:not(.lk):active{box-shadow:0 1px 0 var(--br)!important;translate:0 2px}
+.path.rs91p .dot.hoy{border-color:var(--aa,var(--ac))!important;box-shadow:0 3px 0 var(--aa,var(--ac)),0 0 0 4px var(--acA2)!important}
+.path.rs91p .dot.lk{background:transparent!important;border-style:dashed!important;box-shadow:none!important;color:var(--mu)!important;cursor:not-allowed}
+.rs91m{flex:0 0 auto;width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;background:var(--aa,var(--ac));color:#fff;transform:rotate(-4deg)}
+.rs91m svg{width:20px;height:20px}
+.path.rs91p .dot.lk .rs91m{background:var(--br);color:var(--mu);transform:none}
+.path.rs91p .node.ok .rs91m{box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
+.rs91t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.path.rs91p .rs91t,.path.rs91p .rs91t b{color:var(--tx)!important}.path.rs91p .rs91t small{color:var(--mu)!important}.path.rs91p .dot.lk .rs91t b{color:var(--mu)!important}
+.path.rs91p .rs91m,.path.rs91p .rs91m svg{color:#fff!important}.path.rs91p .dot.lk .rs91m,.path.rs91p .dot.lk .rs91m svg{color:var(--mu)!important}
+.rs91t b{font-size:15px;line-height:1.25}
+.rs91t small{font-size:12.5px;font-weight:500;color:var(--mu);line-height:1.3}
+.path.rs91p .rs91s{flex:0 0 auto;color:var(--go)!important;font-size:15px;letter-spacing:1px}
+.path.rs91p .rs77emp{flex:0 0 auto;margin:0;background:var(--grad)!important;color:#fff!important;box-shadow:var(--shA)!important;font-size:11.5px;letter-spacing:1px!important}
+.path.rs91p .cnx{width:auto!important;max-width:none!important;height:16px!important;margin:0 0 0 34px!important;border-left:3px dashed var(--br);background:none}
+.path.rs91p .cnx.ok{border-left-style:solid;border-left-color:var(--ac)}
+.path.rs91p .cnx svg{display:none}
+.path.rs91p .node.cu .rs91m{background:#7c3aed;transform:none}
+@media(max-width:380px){.path.rs91p .dot{gap:10px;padding:9px 10px!important}.rs91m{width:38px;height:38px}.path.rs91p .cnx{margin-left:30px!important}}
 .rs77emp{background:#22c55e;color:#fff;font-size:11.5px;font-weight:800;letter-spacing:1.2px;border-radius:var(--rP);padding:4px 14px;box-shadow:0 3px 0 var(--ok2);margin-top:2px}
 .dot.hoy{box-shadow:0 5px 0 rgba(0,0,0,.18),0 0 0 5px rgba(34,197,94,.32)}
 .rs77lg .row{margin-top:10px}
@@ -286,7 +310,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const U=()=>DB.users[DB.cur],day=()=>Math.floor(Date.now()/864e5),wk=()=>Math.floor((day()+3)/7),dow=()=>(day()+3)%7;
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
 const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),f=x=>'$'+x.toLocaleString('es-CO');
-const S={view:'auth',at:'in',tab:'camino',exam:'Saber 11',area:AR[0],niv:null,L:null,err:''};
+const S={view:'auth',at:'in',tab:'camino',exam:'Saber 11',area:null,niv:null,L:null,err:''};
 async function H(p,s){if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
  let h=5381;for(const c of s+p)h=((h*33)^c.charCodeAt(0))>>>0;return'w'+h}
 async function H2(p,s){const t=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(s),iterations:100000},t,256);return'p2.'+[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
@@ -460,14 +484,14 @@ function camino0(u){const ex=CAT.examenes.map(e=>`<button class="chip ${e.id===S
   const pre=(S.exam==='Saber 11'?'':S.exam+'|'),K=gi=>pre+S.area+'|L|'+gi;
   const pend=Math.min(primeraPend(u,S.area),tt-1);
   const NC=(window.RS54&&RS54.DATOS&&RS54.DATOS.length)||15;
-  const cv90=(a,b)=>`M${a.x} 2 C ${a.x} 34, ${b.x} 26, ${b.x} 58`;
-  const cnx=(a,b)=>`<div class="cnx${b.lk?' rs67off':''}" aria-hidden="true"><svg viewBox="-120 0 240 60" preserveAspectRatio="none" fill="none"><path class="cnxg" d="${cv90(a,b)}"/><path class="cnxl" d="${cv90(a,b)}"/></svg></div>`;
-  const xDe=base=>Math.round(Math.sin(base*.9)*64);
+  /* v91: camino de lecciones como ruta de estaciones (lista vertical de tarjetas con riel a la izquierda) */
+  const cnx=(a,b)=>`<div class="cnx rs91c${b.lk?' rs67off':''}${a.ok?' ok':''}" aria-hidden="true"></div>`;
   const items=[];
-  const nodo=(gi,base)=>{const k=K(gi),lk=gi>0&&!u.done[K(gi-1)],st=u.done[k]||0,hoy=gi===pend;
-   items.push({x:xDe(base),lk:lk,h:`<div class="node${hoy?' rs67h':''}" style="--x:${xDe(base)}px"><button class="dot ${lk?'lk':''}${hoy?' hoy':''}" ${lk?'disabled':''} data-a="les" data-v="${esc(S.area+'|'+e+'|'+gi)}" aria-label="Lección ${gi+1}${lk?' (bloqueada: supera la anterior)':hoy?' (tu siguiente lección)':''}">${lk?'🔒':st?'✓':gi+1}</button>${hoy?'<span class="rs77emp">EMPEZAR</span>':''}<span>${'★'.repeat(st)}<i class="rs90e">${'☆'.repeat(3-st)}</i></span></div>`});
+  const nodo=(gi)=>{const k=K(gi),lk=gi>0&&!u.done[K(gi-1)],st=u.done[k]||0,hoy=gi===pend;
+   const sub=hoy?'Tu siguiente lección':lk?'Supera la anterior para abrirla':st?(st===3?'Superada · puntaje perfecto':'Superada · puedes mejorarla'):'Disponible';
+   items.push({lk:lk,ok:!!st,h:`<div class="node rs91n${hoy?' rs67h':''}${st?' ok':''}${lk?' lk':''}"><button class="dot ${lk?'lk':''}${hoy?' hoy':''}" ${lk?'disabled':''} data-a="les" data-v="${esc(S.area+'|'+e+'|'+gi)}" aria-label="Lección ${gi+1}${lk?' (bloqueada: supera la anterior)':hoy?' (tu siguiente lección)':''}"><span class="rs91m">${lk?'🔒':st?'✓':gi+1}</span><span class="rs91t"><b>Lección ${gi+1}</b><small>${sub}</small></span>${hoy?'<span class="rs77emp">EMPEZAR</span>':`<span class="rs91s" aria-label="${st} de 3 estrellas">${'★'.repeat(st)}<i class="rs90e">${'☆'.repeat(3-st)}</i></span>`}</button></div>`});
    if(S.area==='Lectura Crítica'&&(gi+1)%5===0){const ci=(Math.floor((gi+1)/5)-1)%NC,cf=(u.cuf&&(u.cuf[ci]|0))||0,ce=Math.min(cf,3);
-    items.push({x:xDe(base+.5),lk:false,h:`<div class="node" style="--x:${xDe(base+.5)}px"><button class="dot cun ${cf>=4?'ok':''}" data-a="ro" data-v="${ce}|${ci}" aria-label="Cuento ${ci+1} de ${NC}: lectura critica, etapa ${ce+1} de 4${cf>=4?' (completo)':''}">${cf>=4?'✅':'📖'}</button><span>Cuento ${ci+1}</span></div>`})}};
+    items.push({lk:false,ok:cf>=4,h:`<div class="node rs91n cu${cf>=4?' ok':''}"><button class="dot cun ${cf>=4?'ok':''}" data-a="ro" data-v="${ce}|${ci}" aria-label="Cuento ${ci+1} de ${NC}: lectura critica, etapa ${ce+1} de 4${cf>=4?' (completo)':''}"><span class="rs91m">${cf>=4?'✅':'📖'}</span><span class="rs91t"><b>Cuento ${ci+1}</b><small>Lectura en inglés · etapa ${ce+1} de 4${cf>=4?' · completo':''}</small></span></button></div>`})}};
   const secs=[];
   for(let j=0;j<NETAPAS;j++){
    const des=Math.min(j*POR_ETAPA,tt-1),has=Math.min(des+POR_ETAPA,tt);
@@ -484,8 +508,8 @@ function camino0(u){const ex=CAT.examenes.map(e=>`<button class="chip ${e.id===S
     (enCurso?`<span class="rs64fl">🏁 ${esc(S.area)}</span>`:'')+
     `<span class="rs64st">${stt}</span>${acc}</div>`);
   }
-  items.length=0;{const des=Math.min(e*POR_ETAPA,tt-1),has=Math.min(des+POR_ETAPA,tt);for(let gi=des;gi<has;gi++)nodo(gi,gi)}
-  const pathHtml=`<div class="path">${items.map((it,q)=>(q?cnx(items[q-1],it):'')+it.h).join('')}</div>`;
+  items.length=0;{const des=Math.min(e*POR_ETAPA,tt-1),has=Math.min(des+POR_ETAPA,tt);for(let gi=des;gi<has;gi++)nodo(gi)}
+  const pathHtml=`<div class="path rs91p">${items.map((it,q)=>(q?cnx(items[q-1],it):'')+it.h).join('')}</div>`;
   const pct=Math.round(h/tt*100),AR_=2*Math.PI*26,of_=(AR_*(1-h/tt)).toFixed(1);
   const filas77=Object.values(DB.users).filter(x=>x.liga===u.liga&&x.wk===wk()).map(x=>x.wxp|0).sort((a,b)=>b-a);
   const puesto77=filas77.indexOf(u.wxp|0)+1;
@@ -638,7 +662,7 @@ const ST=u=>{u.x=u.x||{};if(!u.x[S.exam])u.x[S.exam]=S.exam==='Saber 11'?{diag:u
 function blk(){const L=S.L,ar=[...new Set(L.qs.map(x=>x.area))];return`<div class="card"><h2>Bloque ${ar.indexOf(L.qs[L.i].area)+1} de ${ar.length} completado</h2><p>Puedes pausar y continuar cuando quieras: tu avance se guarda.</p><div class="row"><button data-a="nb">Siguiente bloque</button><button class="g" data-a="pz">Pausar y guardar</button></div></div>`}
 Object.assign(A,{
  go:()=>{const L=S.L;if(!L.chk)answer(L.sel,0);else if(L.dead||L.i>=L.qs.length-1)fin();else if(L.kind==='diag'&&L.qs[L.i+1].area!==L.qs[L.i].area)L.blk=1;else nx(L);render()},
- exam:v=>{S.exam=v;AR.splice(0,AR.length,...CAT.areas.filter(a=>a.examen===v).map(a=>a.id));S.area=AR[0];S.niv=null;render()}});
+ exam:v=>{S.exam=v;AR.splice(0,AR.length,...CAT.areas.filter(a=>a.examen===v).map(a=>a.id));S.area=null;S.niv=null;render()}});
 
 /* ---- v7: opciones mezcladas, accesibilidad, mis errores ---- */
 const FIJAS=["soc-01", "soc-02", "soc-04", "lec-a02", "lec-a03", "lec-a04", "soc-i03", "soc-i04", "soc-a02", "soc-a04"];
@@ -933,6 +957,25 @@ window.RS63N={sinAudio:sinAudio,misInit:misInit,isO:isO};
 })();
 
 if(DB.cur&&DB.users[DB.cur]){S.view='app';roll(U())}else DB.cur=null;
+/* v91: al refrescar, volver a la misma pestaña, examen, area (o mapa) y subpestaña de perfil */
+(function(){
+ var CL='retosaber.ui',TABS=['camino','tienda','repaso','carreras','liga','perfil','cuentos'],PT=['perso','prog','ajus'];
+ function guardar(){try{if(S.view!=='app'||!DB.cur)return;localStorage.setItem(CL,JSON.stringify({u:DB.cur,tab:S.tab,exam:S.exam,area:S.area==null?null:S.area,ptab:S.ptab||null}))}catch(e){}}
+ try{
+  var g=JSON.parse(localStorage.getItem(CL)||'null');
+  if(g&&S.view==='app'&&g.u===DB.cur){
+   if(typeof g.exam==='string'&&CAT.examenes.some(function(x){return x.id===g.exam})&&g.exam!==S.exam){S.exam=g.exam;AR.splice(0,AR.length,...CAT.areas.filter(function(a){return a.examen===g.exam}).map(function(a){return a.id}))}
+   if(TABS.indexOf(g.tab)>=0)S.tab=g.tab;
+   S.area=(typeof g.area==='string'&&AR.indexOf(g.area)>=0)?g.area:null;
+   if(PT.indexOf(g.ptab)>=0)S.ptab=g.ptab;
+  }else if(S.view==='app')S.area=null;
+ }catch(e){}
+ document.addEventListener('click',function(){setTimeout(guardar,0)},true);
+ document.addEventListener('keydown',function(){setTimeout(guardar,0)},true);
+ window.addEventListener('pagehide',guardar);
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')guardar()});
+ window.RS91UI={guardar:guardar};
+})();
 render();
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
