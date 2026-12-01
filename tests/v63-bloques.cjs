@@ -232,6 +232,20 @@ check('v93: landing solo en computador y sin sesion, app instalada abre el juego
   !html.includes("select('id,titulo,detalle,area,") &&
   e2e93.includes("window.RS_NUBE={url:'',clave:''};"));
 
+check('v94: botones en cuadros redondeados (estilo al final del body) y tarjeta de la nube en Perfil > Ajustes, no encima de la barra superior',
+  html.includes('<style id="rs94btn">') && html.lastIndexOf('<style id="rs94btn">') > html.lastIndexOf('</script>') &&
+  html.includes('#app button:not(.dot):not(.rs59tg),#app .chip{border-radius:12px!important}') &&
+  html.includes("if((sv.ptab||'prog')!=='ajus')return;") && !html.includes("main.insertAdjacentHTML('afterbegin',html());"));
+
+// v95: sin emojis. Los iconos del juego se escriben como marcas \u27E6nombre\u27E7 que el modulo
+// de iconos dibuja como SVG; solo se permiten simbolos tipograficos (estrellas, check, cruz, flechas).
+const SIN_EMOJI_PERMITIDOS = '\u2605\u2606\u2713\u2715\u2717\u25B8\u25BE';
+const emojisEn = (txt) => (txt.match(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF\u2300-\u23FF\u25A0-\u25FF\u203C\u2049\u2139]/gu) || []).filter(c => !SIN_EMOJI_PERMITIDOS.includes(c));
+const archivosSinEmoji = ['public/juego/Reto-Saber.html', 'public/landing.html', 'README.md', 'marketing/textos-redes.txt', 'docs/planeacion/PLAN-ACCION-AGENTES.md'];
+const conEmoji = archivosSinEmoji.filter(f => emojisEn(fs.readFileSync(path.join(RAIZ, f), 'utf8')).length);
+check('v95: sin emojis en el juego, la landing y los documentos principales' + (conEmoji.length ? ' (con emojis: ' + conEmoji.join(', ') + ')' : ''),
+  conEmoji.length === 0 && html.includes("const nom=m[1]||MAP[llave(m[0])];") && html.includes('\\p{Extended_Pictographic}'));
+
 check('v84: puntuacion server-side atomica e idempotente como migracion revisable (no aplicada), con RLS de operaciones',
   migracion84.includes('create table if not exists public.rs_ops_puntos') &&
   migracion84.includes('enable row level security') &&
