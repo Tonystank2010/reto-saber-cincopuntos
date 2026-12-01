@@ -37,11 +37,14 @@ demo de un solo archivo a una arquitectura moderna lista para desplegar:
 
 **Scripts SQL por variante (no mezclar):**
 
-| Variante | Scripts | Orden |
+| Variante | SQL versionado | Orden y alcance |
 |---|---|---|
-| Juego HTML (la publicada) | `supabase/schema.sql` (19 secciones idempotentes) | Una vez; re-ejecutable |
-| Juego HTML (migraciones puntuales) | `supabase/migraciones/*.sql` | Solo si el schema ya estaba aplicado con version anterior |
-| Variante React (laboratorio) | `supabase/progreso.sql`, luego `supabase/ligas.sql`; `esquema-inicial.sql` opcional | En ese orden |
+| Juego HTML (la publicada) | `supabase/schema.sql` (19 secciones idempotentes) | Esquema completo; no confundir con el baseline de `supabase/migrations/`. |
+| Juego HTML (migraciones puntuales heredadas) | `supabase/migraciones/*.sql` | Scripts por seccion para instalaciones que ya tenian aplicada la version anterior del schema. Esta carpeta no es el historial de Supabase CLI. |
+| Juego HTML (historial de Supabase CLI) | `supabase/migrations/*.sql`: baseline M1 `20261130130000_base_produccion.sql`; M3: `20261130131000_seccion15_push_racha.sql`, `20261130132000_seccion16_purga.sql` y `20261130133000_seccion17_tope_desarrollador.sql`; vista de ligas M2 `20261130136000_liga_publica.sql` | El baseline solo crea una base vacia; no ejecutarlo sobre una base existente. Las migraciones incrementales siguen el orden de sus timestamps. |
+| Variante React (laboratorio) | `supabase/progreso.sql`, luego `supabase/ligas.sql`; `esquema-inicial.sql` opcional | En ese orden; son scripts de esta variante, no del juego HTML. |
+
+**Estado de produccion:** M1 (#71), M2 (#85) y M3 (#72) estan versionadas y sus PRs estan fusionados en `main`; eso no demuestra que sus migraciones se hayan aplicado a produccion. No hay evidencia disponible de esa aplicacion. `supabase db reset` en CI reconstruye una base efimera y solo valida el esquema/secuencia alli; no acredita el estado de produccion.
 
 **Variables por entorno (solo nombres, nunca valores en el repo):**
 
