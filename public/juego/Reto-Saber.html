@@ -262,6 +262,13 @@ nav{box-shadow:0 -4px 16px rgba(15,18,35,.06)}
 .rs89main{min-width:0}
 .rs89lado{min-width:0;display:grid;gap:12px}
 @media(min-width:1024px){.rs89wrap{grid-template-columns:minmax(0,1fr) minmax(300px,360px)}body:has(.rs89wrap) main{max-width:1080px}}
+.node.rs67h::before,.node.rs67h::after,.node::after{display:none!important;content:none!important}
+.rs77ban{background:linear-gradient(135deg,#166534,#15803d)}
+.rs77ban .rs67rg text{fill:#fff}
+.node .rs77emp{background:#15803d;color:#fff;letter-spacing:1px}
+.node .rs90e{font-style:normal;color:var(--mu);opacity:.55}
+.lg .rs90st{flex:0 0 auto;white-space:nowrap;overflow-wrap:normal;margin-left:10px}
+@media(max-width:480px){.rs88ban{flex-wrap:wrap;padding-right:52px;gap:10px}.rs88ban .rs88tg{order:3;flex:1 1 100%}.rs88ban .rs67rg{width:52px;height:52px;margin-left:auto}.rs88bt b,.rs88et{overflow-wrap:normal;word-break:normal}}
 .rs77emp{background:#22c55e;color:#fff;font-size:11.5px;font-weight:800;letter-spacing:1.2px;border-radius:var(--rP);padding:4px 14px;box-shadow:0 3px 0 var(--ok2);margin-top:2px}
 .dot.hoy{box-shadow:0 5px 0 rgba(0,0,0,.18),0 0 0 5px rgba(34,197,94,.32)}
 .rs77lg .row{margin-top:10px}
@@ -424,7 +431,6 @@ function cer90(){if(CER90)return CER90;
  return CER90}
 function camino0(u){const ex=CAT.examenes.map(e=>`<button class="chip ${e.id===S.exam?'on':''}" ${e.disponible?`data-a="exam" data-v="${esc(e.id)}"`:'disabled'}>${e.id}${e.disponible?'':' · pronto'}</button>`).join('');
  const areas=CAT.areas.filter(a=>a.examen===S.exam);
- const as=areas.map(a=>{const tt=leccDe(a.id),h=leccHechas(u,a.id);return`<button class="chip ${a.id===S.area?'on':''}" data-a="area" data-v="${esc(a.id)}">${a.id}${h?` · ${Math.round(h/tt*100)}%`:''}</button>`}).join('');
  const dg=ST(u).diag?'':`<div class="card">📋 <b>Examen de conocimientos básicos</b><p>5 bloques, uno por área (45 s por pregunta); puedes pausar entre bloques. Estima tu nivel por área y sugiere por dónde empezar. Si no sabes una respuesta, marca «No lo sé». No gasta vidas.</p><button data-a="diag">Empezar el examen</button></div>`;
  let b,lg77='';
  if(!S.area){
@@ -454,12 +460,12 @@ function camino0(u){const ex=CAT.examenes.map(e=>`<button class="chip ${e.id===S
   const pre=(S.exam==='Saber 11'?'':S.exam+'|'),K=gi=>pre+S.area+'|L|'+gi;
   const pend=Math.min(primeraPend(u,S.area),tt-1);
   const NC=(window.RS54&&RS54.DATOS&&RS54.DATOS.length)||15;
-  const CV1='M30 3 C 32 38, 128 22, 130 57',CV2='M130 3 C 128 38, 32 22, 30 57';
-  const cnx=(a,b)=>`<div class="cnx${b.lk?' rs67off':''}" aria-hidden="true"><svg viewBox="0 0 160 60" preserveAspectRatio="none" fill="none"><path class="cnxg" d="${b.x>=a.x?CV1:CV2}"/><path class="cnxl" d="${b.x>=a.x?CV1:CV2}"/></svg></div>`;
+  const cv90=(a,b)=>`M${a.x} 2 C ${a.x} 34, ${b.x} 26, ${b.x} 58`;
+  const cnx=(a,b)=>`<div class="cnx${b.lk?' rs67off':''}" aria-hidden="true"><svg viewBox="-120 0 240 60" preserveAspectRatio="none" fill="none"><path class="cnxg" d="${cv90(a,b)}"/><path class="cnxl" d="${cv90(a,b)}"/></svg></div>`;
   const xDe=base=>Math.round(Math.sin(base*.9)*64);
   const items=[];
   const nodo=(gi,base)=>{const k=K(gi),lk=gi>0&&!u.done[K(gi-1)],st=u.done[k]||0,hoy=gi===pend;
-   items.push({x:xDe(base),lk:lk,h:`<div class="node${hoy?' rs67h':''}" style="--x:${xDe(base)}px"><button class="dot ${lk?'lk':''}${hoy?' hoy':''}" ${lk?'disabled':''} data-a="les" data-v="${esc(S.area+'|'+e+'|'+gi)}" aria-label="Lección ${gi+1}${lk?' (bloqueada: supera la anterior)':hoy?' (tu siguiente lección)':''}">${lk?'🔒':st?'✓':gi+1}</button>${hoy?'<span class="rs77emp">EMPEZAR</span>':''}<span>${'★'.repeat(st)}${'☆'.repeat(3-st)}</span></div>`});
+   items.push({x:xDe(base),lk:lk,h:`<div class="node${hoy?' rs67h':''}" style="--x:${xDe(base)}px"><button class="dot ${lk?'lk':''}${hoy?' hoy':''}" ${lk?'disabled':''} data-a="les" data-v="${esc(S.area+'|'+e+'|'+gi)}" aria-label="Lección ${gi+1}${lk?' (bloqueada: supera la anterior)':hoy?' (tu siguiente lección)':''}">${lk?'🔒':st?'✓':gi+1}</button>${hoy?'<span class="rs77emp">EMPEZAR</span>':''}<span>${'★'.repeat(st)}<i class="rs90e">${'☆'.repeat(3-st)}</i></span></div>`});
    if(S.area==='Lectura Crítica'&&(gi+1)%5===0){const ci=(Math.floor((gi+1)/5)-1)%NC,cf=(u.cuf&&(u.cuf[ci]|0))||0,ce=Math.min(cf,3);
     items.push({x:xDe(base+.5),lk:false,h:`<div class="node" style="--x:${xDe(base+.5)}px"><button class="dot cun ${cf>=4?'ok':''}" data-a="ro" data-v="${ce}|${ci}" aria-label="Cuento ${ci+1} de ${NC}: lectura critica, etapa ${ce+1} de 4${cf>=4?' (completo)':''}">${cf>=4?'✅':'📖'}</button><span>Cuento ${ci+1}</span></div>`})}};
   const secs=[];
@@ -491,7 +497,7 @@ function camino0(u){const ex=CAT.examenes.map(e=>`<button class="chip ${e.id===S
    `<svg class="rs67rg" viewBox="0 0 64 64" role="img" aria-label="${pct} por ciento del área completado"><circle class="rs67rgb" cx="32" cy="32" r="26"/><circle class="rs67rgf" cx="32" cy="32" r="26" stroke-dasharray="${AR_.toFixed(1)}" stroke-dashoffset="${of_}"/><text x="32" y="37" text-anchor="middle">${pct}%</text></svg></div>`+
    (S.etOpen?`<div class="rs88pg" id="rs88pg" role="region" aria-label="Etapas de ${esc(S.area)}"><div class="rs88ph"><b>Etapas · ${esc(S.area)}</b><button class="rs88x" data-a="etapas" aria-label="Cerrar el panel de etapas">✕</button></div>${secs.join('')}</div>`:'')+pathHtml;
  }
- return`<div class="row sc rs67f">${ex}</div><div class="row sc rs67f" style="margin-top:8px">${as}</div><div class="rs89wrap"><div class="rs89main"><div class="card" data-rs59="mapa">${b}</div></div><div class="rs89lado">${banner(u)}${dg}${lg77}<span class="sr" data-rs89fin></span></div></div>`}
+ return`<div class="row sc rs67f">${ex}</div><div class="rs89wrap"><div class="rs89main"><div class="card" data-rs59="mapa">${b}</div></div><div class="rs89lado">${banner(u)}${dg}${lg77}<span class="sr" data-rs89fin></span></div></div>`}
 
 function repaso0(u){const d=u.rev.filter(x=>x.due<=Date.now()).length;
  return`<div class="card"><b>Repaso</b><p>${u.rev.length?`Tienes <b>${u.rev.length}</b> pregunta(s) para repasar, <b>${d}</b> lista(s) hoy. Aquí no hay tiempo límite ni se gastan vidas, y te explico cada error.`:'No tienes errores por repasar. Las preguntas que falles aparecerán aquí.'}</p><button data-a="rev" ${u.rev.length?'':'disabled'}>${d||!u.rev.length?'Repasar ahora':'Adelantar repaso'}</button></div>`}
@@ -4913,7 +4919,7 @@ try{
       '.card[data-rs59],section.card[data-rs44]{position:relative}',
       '.rs59tg{position:absolute;top:10px;right:10px;width:34px;height:34px;padding:0;border:1px solid var(--br);border-radius:10px;background:var(--cd);color:var(--mu);font-size:var(--f3);line-height:1;cursor:pointer;z-index:2}',
       '.rs59off>*{display:none!important}',
-      '.rs59off>.rs59hd{display:flex!important;align-items:center;gap:8px}',
+      '.rs59off>.rs59hd{display:inline-flex!important;align-items:center;gap:8px;vertical-align:middle;margin-right:6px}',
       '.rs59off>.rs59hd b{font-size:15px}',
       '.rs59off>.rs59tg{display:block!important}'
     ].join('');
@@ -4933,9 +4939,12 @@ function procesar(){
         tg.className='rs59tg';tg.setAttribute('data-a','col');tg.setAttribute('data-v',id);
         tg.setAttribute('aria-label','Plegar o desplegar esta seccion');
         el.insertBefore(tg,el.firstChild);
-        var hd=el.children[1];
-        if(hd)hd.classList.add('rs59hd');
       }
+      /* v90: el icono SVG que reemplaza al emoji queda antes del titulo; se
+         marcan como encabezado los elementos hasta el primero con texto */
+      var kids=el.children,k;
+      for(k=0;k<kids.length;k++)kids[k].classList.remove('rs59hd');
+      for(k=0;k<kids.length;k++){var ch=kids[k];if(ch.classList.contains('rs59tg'))continue;ch.classList.add('rs59hd');if((ch.textContent||'').trim())break}
       el.classList.toggle('rs59off',off);
       var b=el.querySelector('.rs59tg');
       if(b){b.textContent=off?'\u25B8':'\u25BE';b.setAttribute('aria-expanded',off?'false':'true')}
@@ -5733,11 +5742,11 @@ function radarHex(e){
     var q=pt(i,R*datos[i].pct/100);
     fp.push(q[0].toFixed(1)+','+q[1].toFixed(1));
     nodos+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="2.6" fill="var(--ac)"><title>'+esc0(datos[i].a)+': '+datos[i].pct+'%</title></circle>';
-    var l=pt(i,R+16);
-    labels+='<text x="'+l[0].toFixed(1)+'" y="'+(l[1]+3).toFixed(1)+'" text-anchor="middle" font-size="9.5" fill="var(--mu)">'+esc0(RS80CORTO[datos[i].a]||datos[i].a)+'</text>';
+    var l=pt(i,R+8),anc=l[0]<-4?'end':l[0]>4?'start':'middle',dy=l[1]<-4?0:l[1]>4?7:3.5;
+    labels+='<text x="'+l[0].toFixed(1)+'" y="'+(l[1]+dy).toFixed(1)+'" text-anchor="'+anc+'" font-size="11" fill="var(--mu)">'+esc0(RS80CORTO[datos[i].a]||datos[i].a)+'</text>';
   }
   var forma='<g class="rs80data"><polygon points="'+fp.join(' ')+'" fill="var(--acA2)" stroke="var(--ac)" stroke-width="2" stroke-linejoin="round"/>'+nodos+'</g>';
-  return '<svg viewBox="-74 -68 148 140" role="img" aria-label="Radar de aciertos por área">'+grid+ejes+forma+labels+'</svg>';
+  return '<svg viewBox="-112 -68 224 138" role="img" aria-label="Radar de aciertos por área" style="width:100%;max-width:360px;height:auto;overflow:visible">'+grid+ejes+forma+labels+'</svg>';
 }
 function radarCardsHtml(){
   var h='<div class="rs80grid">';
@@ -5966,7 +5975,7 @@ function simbHtml(){
   var filas=SIMB.map(function(b){
     var h=st.hecho[b[0]];
     var es=h?('<b>'+((h.ok|0))+'/'+h.tot+'</b> aciertos'):((st.act&&st.act.area===b[0])?'en curso':'pendiente');
-    return '<div class="lg" style="justify-content:space-between"><span>'+esc0(b[0])+' \u00b7 '+b[1]+' preguntas \u00b7 '+b[2]+' min</span><span>'+es+'</span></div>';
+    return '<div class="lg" style="justify-content:space-between"><span>'+esc0(b[0])+' \u00b7 '+b[1]+' preguntas \u00b7 '+b[2]+' min</span><span class="rs90st">'+es+'</span></div>';
   }).join('');
   var pend=SIMB.filter(function(b){return !st.hecho[b[0]]});
   var bot='';
