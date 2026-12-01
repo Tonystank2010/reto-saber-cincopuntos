@@ -12,11 +12,16 @@
 
 drop view if exists public.liga_publica;
 
+-- PRIVACIDAD DEL NOMBRE: perfiles.nombre viene de split_part(email,'@',1);
+-- mostrarlo expondria la parte local del correo de cada persona. El nombre
+-- visible es el que el jugador eligio (datos->'users'->clave->>'name'),
+-- recortado a 40 caracteres. El join a perfiles SOLO excluye baneados.
+--
 -- Conversion segura del jsonb del cliente: solo castea enteros de hasta 9
 -- digitos; texto no numerico cuenta como 0 y no rompe la vista (issue #89).
 create view public.liga_publica as
 select
-  coalesce(nullif(trim(pf.nombre), ''), nullif(trim(j.usuario->>'name'), ''), 'Estudiante') as nombre,
+  coalesce(nullif(left(trim(j.usuario->>'name'), 40), ''), 'Estudiante') as nombre,
   coalesce(case when (j.usuario->>'liga') ~ '^-?[0-9]{1,9}$' then (j.usuario->>'liga')::int else 0 end, 0)  as liga,
   coalesce(case when (j.usuario->>'wk')   ~ '^-?[0-9]{1,9}$' then (j.usuario->>'wk')::int   else 0 end, 0)  as wk,
   coalesce(case when (j.usuario->>'wxp')  ~ '^-?[0-9]{1,9}$' then (j.usuario->>'wxp')::int  else 0 end, 0)  as wxp,
