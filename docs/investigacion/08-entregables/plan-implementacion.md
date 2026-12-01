@@ -1,6 +1,6 @@
 # Tarea 8 — Plan de implementación por fases
 
-## Fase 0 — Línea de base (✅ CUMPLIDA)
+## Fase 0 — Línea de base (CUMPLIDA)
 - Demo single-file con 17 funcionalidades (Duelo, Contrarreloj, marcadores v20, etc.).
 - Banco rotativo de 10.000 preguntas generadas por la app (v21), sin repetición por usuario/área.
 - Adaptación React + Vercel + Supabase (login, iframe + puente postMessage, sync 30 s, PWA).

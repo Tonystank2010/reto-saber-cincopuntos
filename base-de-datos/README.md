@@ -14,7 +14,7 @@ Un solo archivo, `Reto-Saber.html`. Se abre con doble clic en un navegador recie
 - **Cuentos:** un cuento de muestra con cuatro etapas, diario privado y resumen con rúbrica.
 - **Liga** con rivales ficticios y **panel de acompañamiento** local, con permiso de cada cuenta.
 - **Piloto:** botón para reportar preguntas, exportación anónima (estadísticas, tiempos, opciones elegidas y días de uso), validación del puntaje estimado, carga de un banco `.json` y copia de seguridad de la cuenta.
-- **Accesibilidad:** tamaño de letra, tema claro u oscuro, lectura fácil, ✔ y ✖ además del color, anuncios para lectores de pantalla y navegación con teclado.
+- **Accesibilidad:** tamaño de letra, tema claro u oscuro, lectura fácil, íconos de acierto y error además del color, anuncios para lectores de pantalla y navegación con teclado.
 - **Carreras:** las 8 áreas de educación superior con una ruta de cuatro etapas (propuesta de referencia).
 
 ## Límites

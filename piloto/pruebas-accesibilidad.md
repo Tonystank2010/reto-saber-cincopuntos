@@ -22,7 +22,7 @@
 - [ ] Se llega a todos los botones con la tecla Tab y se ve dónde está el foco.
 - [ ] Un lector de pantalla anuncia si la respuesta fue correcta o incorrecta.
 - [ ] Las gráficas tienen descripción en texto con sus datos.
-- [ ] El acierto y el error se distinguen también con ✔ y ✖, no solo por color.
+- [ ] El acierto y el error se distinguen también con íconos de acierto y error, no solo por color.
 - [ ] Todo se lee con tamaño de letra grande sin que se corte.
 - [ ] Hay una alternativa en texto para cada audio.
 - [ ] El tiempo ampliado es suficiente y fácil de activar.

@@ -107,7 +107,7 @@ Opcional. Sin configurar, el juego es 100% local (como siempre). Para activar el
 
 ### Panel de nube en el Perfil (v28)
 
-El área de **Perfil** incluye la tarjeta «☁️ Nube (Supabase)» con el estado real de la sincronización (conectado / sin sesión / modo local) y dos botones manuales:
+El área de **Perfil** incluye la tarjeta «Nube (Supabase)» con el estado real de la sincronización (conectado / sin sesión / modo local) y dos botones manuales:
 
 - **Subir ahora**: envía inmediatamente tu progreso a la nube (upsert en `progreso` + `perfiles`), sin esperar el ciclo automático de 30 s.
 - **Bajar de la nube**: pide tu progreso guardado y lo fusiona (gana el mayor XP); solo recarga si algo cambió.
@@ -116,7 +116,7 @@ Para depuración desde consola: `window.RS27.estado()` y también `window.RS27.s
 
 ### Cuenta regresiva para el examen (v29)
 
-Camino incluye la tarjeta «🎯 Mi examen»: guardas la fecha de tu citación (el ICFES publica fechas oficiales) y ves los días restantes con una sugerencia de estudio. La fecha vive en tu usuario, así que se sincroniza con la nube como el resto del progreso.
+Camino incluye la tarjeta «Mi examen»: guardas la fecha de tu citación (el ICFES publica fechas oficiales) y ves los días restantes con una sugerencia de estudio. La fecha vive en tu usuario, así que se sincroniza con la nube como el resto del progreso.
 
 ### Pulido visual (v30)
 
@@ -126,14 +126,14 @@ Estética sin cambios de lógica: transiciones suaves en tarjetas, chips, opcion
 
 - **Content-Security-Policy** en el HTML: limita scripts al propio origen + CDN oficial (`https://cdn.jsdelivr.net`), conexiones solo a tu proyecto Supabase, y bloquea objetos/frames externos.
 - **Opt-out de «recordar mi contraseña»**: casilla visible en el formulario de entrada/creación (marcada por defecto para no cambiar la comodidad actual). Si la desmarcas, la clave no quedará guardada en ese dispositivo.
-- **Tarjeta «🛡️ Privacidad, fuentes y legal»** en el Perfil: donde viven tus datos (dispositivo local + tu propia base Supabase), ausencia de rastreadores, atribución al ICFES y aviso de no afiliación.
+- **Tarjeta «Privacidad, fuentes y legal»** en el Perfil: donde viven tus datos (dispositivo local + tu propia base Supabase), ausencia de rastreadores, atribución al ICFES y aviso de no afiliación.
 - **«Olvidar este dispositivo»**: borra la contraseña recordada y cierra la sesión de nube en ese dispositivo, sin tocar tu progreso local.
 
 > Nota de seguridad: esta es una herramienta de estudio sin datos sensibles. No insertes contraseñas que uses en servicios reales.
 
 ### Cambiar contraseña (v32)
 
-En **Perfil → 🔑 Cambiar contraseña**: valida tu clave actual, actualiza el hash local y la clave recordada, y si tienes sesión de nube la cambia también en Supabase Auth (`auth.updateUser`). Punto único de verdad para la misma cuenta en todos los dispositivos.
+En **Perfil → Cambiar contraseña**: valida tu clave actual, actualiza el hash local y la clave recordada, y si tienes sesión de nube la cambia también en Supabase Auth (`auth.updateUser`). Punto único de verdad para la misma cuenta en todos los dispositivos.
 
 La conexión usa la clave anon (pública por diseño); la protección real son las políticas RLS del SQL del punto 1. Sin red, el script de Supabase no carga y el juego queda local, sin errores.
 
@@ -224,7 +224,7 @@ progreso es demasiado grande para un código, la app sugiere usar el archivo.
 ## Descargar el juego y ejecutarlo sin navegador (v25 + desktop)
 
 **Opción 1 · archivo único (recomendado):**
-- En el juego: **Perfil → «💾 Descargar el juego» → «Descargar el juego (un solo archivo)»**.
+- En el juego: **Perfil → «Descargar el juego» → «Descargar el juego (un solo archivo)»**.
 - Descarga `Reto-Saber.html` (~1,1 MB). Se abre con **doble clic**, sin internet; el progreso se guarda en el navegador del archivo (en Chromium/Edge, cada archivo local comparte almacenamiento; en Firefox, por ruta).
 - Alternativa sin abrir el juego: descargar el archivo directamente desde la [app en línea](https://reto-saber-cincopuntos.vercel.app/juego/Reto-Saber.html) (Ctrl/Cmd+S o botón derecho → Guardar como).
 
@@ -260,7 +260,7 @@ Problema detectado en la prueba multi-dispositivo: el gestor de contraseñas del
 
 La app no puede borrar la memoria del navegador, pero ahora ayuda a resolverlo en segundos:
 
-- **Botón «👁 Ver clave»** junto al campo de contraseña (pantalla de acceso): muestra/oculta la clave para revisar qué autocompletó el navegador y corregirla a mano.
+- **Botón «Ver clave»** junto al campo de contraseña (pantalla de acceso): muestra/oculta la clave para revisar qué autocompletó el navegador y corregirla a mano.
 - **Aviso visible** bajo el campo: explica que si el navegador completó la clave y da error, puede tratarse de una clave antigua guardada; se puede borrar y escribirla a mano.
 - No cambia nada del flujo de acceso ni de la nube; solo añade el botón y el aviso cuando se ve `S.view==='auth'`.
 
@@ -326,7 +326,7 @@ Rediseño integral del ecosistema de mascota, por las 4 líneas a la vez:
 - **Editor nuevo en Perfil**: vista previa grande con escena (170 px), chips agrupados y descripción viva («tu Chigüiro con gorra»), más «Sorpréndeme» destacado.
 - **Corrección clave**: v36 tenía un guard que apagaba todo el avatar cuando el demo se abre **fuera de un iframe** (o sea, en GitHub Pages standalone). Eliminado: la mascota funciona en cualquier contexto.
 - **Compatibilidad**: los datos guardados de v36 (y de versiones indexadas numéricamente) se leen igual; los datos corruptos caen a valores de fábrica.
-- **Adiós al emoji restante**: el catálogo de iconos propios se amplía de 32 a **62 iconos SVG** (nuevos: reloj, reloj de arena, pausa, bandera de reporte, cerrar, casilla, trébol, dado, dedo, disquete, gráfica, llave, impresora, escudo, brújula y reproducir) y se mapean los 26 caracteres que aún se veían como emoji (⏱⏳⏸⚑✓✔✕✖▶⬜🍀🎲👉💾📊📲🔐🔑🕘🖨🛡🧭...). Verificado con prueba automática: **cero emojis visibles** en Perfil/Camino/Liga (en v38 se elimina también la última excepción, ver abajo).
+- **Adiós al emoji restante**: el catálogo de iconos propios se amplía de 32 a **62 iconos SVG** (nuevos: reloj, reloj de arena, pausa, bandera de reporte, cerrar, casilla, trébol, dado, dedo, disquete, gráfica, llave, impresora, escudo, brújula y reproducir) y se mapean los 26 caracteres que aún se veían como emoji (✓✕...). Verificado con prueba automática: **cero emojis visibles** en Perfil/Camino/Liga (en v38 se elimina también la última excepción, ver abajo).
 - **Guard eliminado en v35** también: los iconos y colores por área ya no dependen del contexto del documento.
 - **Preview del arte**: nueva página `preview-mascota.html` con las 16 tarjetas (8 formas × normal/celebrando) para evaluar el diseño de un vistazo.
 
@@ -362,7 +362,7 @@ El editor del avatar adopta el patron de los editores de caricatura: todo en una
 La regla visual del juego es estricta: **ni un solo emoji en pantalla**, tampoco en los casos que se veían como tipografía.
 
 - **Flechas → ← sustituidas por iconos SVG propios** (`flecha-der`, `flecha-izq`): desaparecen de la meta semanal, dominio, glosario, rutas y textos de navegación, porque el reemplazo es automático en cada render.
-- **Marcadores ✔ / ✖ del CSS eliminados**: las opciones correcta/errónea ya no usan `content:'✔'`; ahora el `::before` dibuja el icono con una máscara SVG (`mask`) en `currentColor`, a tono con el catálogo propio.
+- **Marcadores / del CSS eliminados**: las opciones correcta/errónea ya no usan `content:''`; ahora el `::before` dibuja el icono con una máscara SVG (`mask`) en `currentColor`, a tono con el catálogo propio.
 - **Iconificador a prueba de todo**: v35 instala un observador ligero (MutationObserver con filtro anti-bucle) que repinta también las vistas que se re-renderizan sin pasar por `render()` (formularios de entrar/crear cuenta, avisos, etc.). Antes esas pantallas quedaban con emojis.
 - **Página de preview limpia**: `preview-mascota.html` ya no tiene emoji ninguno (el dado de «Sorpréndeme» es SVG).
 - **Verificado con pruebas automáticas**: cero emojis y cero flechas en login, registro, app sembrada y Perfil (texto visible y atributos); navegación Cuentos/Repaso/Carreras/Perfil/Camino y flujo de pregunta sin errores de runtime.
@@ -551,7 +551,7 @@ La regla visual del juego es estricta: **ni un solo emoji en pantalla**, tampoco
 
 **Navegación simplificada:**
 - Las secciones largas del Camino (Plan nocturno, Desafío) quedan **plegables con un botón a la derecha del título**; el estado (abierto/cerrado) se recuerda entre sesiones (`DB.pref.col`). Todo el contenido del camino aparece ahora debajo del nombre de usuario y del encabezado «Camino».
-- El tercer botón de la barra superior (junto a la racha) ya no abre la Tienda: ahora son las **Misiones del día** 🎯 con contador de misiones completadas; la sección de misiones desaparece del Camino. La Tienda sigue disponible en su pestaña propia.
+- El tercer botón de la barra superior (junto a la racha) ya no abre la Tienda: ahora son las **Misiones del día** con contador de misiones completadas; la sección de misiones desaparece del Camino. La Tienda sigue disponible en su pestaña propia.
 
 **Cuentos solo en Lectura Crítica y obligatoriamente en inglés:**
 - Los nodos de cuento aparecen únicamente en el camino de **Lectura Crítica** (cada 5 lecciones) y desaparece la sección «Madurez lectora» del final del camino.
@@ -624,7 +624,7 @@ Corrige los hallazgos del análisis de seguridad (H1, M1, M2, M3, M4, L1, L2) si
 - RLS dedicada: profesores solo asignan/leen/eliminan en su grado; estudiantes solo leen las de su grado; admin todo; baneados fuera.
 
 **Simulacro oficial completo (nuevo):**
-- Botón «🎓 Simulacro oficial completo» en el Camino: formato Saber 11 real — Lectura Crítica 41, Matemáticas 50, Sociales y Ciudadanas 50, Ciencias Naturales 58, Inglés 55 (254 preguntas, 4 h 30 min), con el motor de simulacro existente (respuestas revisadas al final).
+- Botón «Simulacro oficial completo» en el Camino: formato Saber 11 real — Lectura Crítica 41, Matemáticas 50, Sociales y Ciudadanas 50, Ciencias Naturales 58, Inglés 55 (254 preguntas, 4 h 30 min), con el motor de simulacro existente (respuestas revisadas al final).
 
 **Panel de Supervisión:**
 - Nuevo botón «Exportar CSV»: descarga el grupo (estudiante, grado, monedas, estado) listo para Excel/Sheets.
@@ -669,14 +669,14 @@ Las versiones históricas, demos y prototipos del proyecto viven en el repositor
 
 **Camino rediseñado (estilo secciones por etapa):**
 - Cada etapa del área es ahora una **sección-banner interactiva** (como en la referencia tipo Duolingo): número de etapa, nombre, área, lecciones hechas y barra de avance.
-- **Zona de estado con color**: etapa terminada = banda verde con «¡COMPLETADO!» y botón «Repasar»; etapa actual = banda del color de acento con «EN CURSO», botón «Continuar» (te lleva a tu siguiente lección) y la **bandera 🏁 con el área que se está estudiando**; etapas futuras = atenuadas con «BLOQUEADA».
+- **Zona de estado con color**: etapa terminada = banda verde con «¡COMPLETADO!» y botón «Repasar»; etapa actual = banda del color de acento con «EN CURSO», botón «Continuar» (te lleva a tu siguiente lección) y la **bandera con el área que se está estudiando**; etapas futuras = atenuadas con «BLOQUEADA».
 - El banner completo es **clicable** (abre/cierra las lecciones de esa etapa) y también responde a Enter/Espacio con el teclado; se abre una etapa a la vez, con las lecciones y cuentos en el mapa de nodos de siempre.
 - Ya no hay fila de chips de etapas: la navegación es la propia pila de secciones.
 
 **Correcciones y ajustes pedidos:**
 - **Bug de colapso arreglado**: al plegar una sección del camino, el botón plegar/desplegar quedaba oculto por el propio CSS y era imposible volver a abrir sin refrescar. Ahora el botón sigue visible (y el encabezado indica el estado con ▸/▾).
-- **Desafío de la semana también en Misiones del día**: la ventana de 🎯 (botón de la barra superior) muestra ahora el bloque del desafío de la semana además de las misiones de hoy (sigue disponible en el Camino).
-- **Icono de Duelos cambiado**: ⚔️ parecía un botón de cerrar (dos espadas en X); ahora es 🥊 en el botón de Duelo, en Duelo en vivo y en las insignias.
+- **Desafío de la semana también en Misiones del día**: la ventana de (botón de la barra superior) muestra ahora el bloque del desafío de la semana además de las misiones de hoy (sigue disponible en el Camino).
+- **Icono de Duelos cambiado**: parecía un botón de cerrar (dos espadas en X); ahora es en el botón de Duelo, en Duelo en vivo y en las insignias.
 - **Plan nocturno eliminado** (módulos v44 y v48): no aportaba y ocupaba mucho espacio. El «Mi plan de hoy» (meta semanal y fecha del examen) se conserva. El juego queda con 33 bloques de script.
 - **Renombrado**: «Evaluación de admisión» pasa a «**Examen de conocimientos básicos**» en todos los textos (camino, perfil, encabezado de preguntas, Saber Pro y sugerencias del plan).
 
