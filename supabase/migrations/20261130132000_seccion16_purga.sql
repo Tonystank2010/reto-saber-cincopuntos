@@ -38,12 +38,21 @@ begin
 end $$;
 select cron.schedule('rs-purga', '30 5 * * *', $$ select public.rs_purgar(); $$);
 
+-- Revision de supervision: por defecto Postgres concede EXECUTE a PUBLIC sobre
+-- toda funcion nueva; sin esto, cualquier visitante sin sesion podria disparar
+-- la purga destructiva por REST (/rest/v1/rpc/rs_purgar). El cron corre como el
+-- rol que programo el job (postgres) y no se ve afectado.
+revoke execute on function public.rs_purgar() from public, anon, authenticated;
+
 -- =====================================================================
 -- VERIFICACION (regla 2 del plan), en el SQL Editor:
 --   select jobname, schedule, active from cron.job;
 --     -> debe listar rs-purga ('30 5 * * *', activo) y rs-racha-diaria
 --   select public.rs_purgar();
 --     -> no debe fallar
+--   select has_function_privilege('anon', 'public.rs_purgar()', 'execute'),
+--          has_function_privilege('authenticated', 'public.rs_purgar()', 'execute');
+--     -> false, false (solo el cron/postgres puede dispararla)
 --   select count(*) from public.duelos where estado='fin'
 --     and actualizado < now() - interval '30 days';   -> 0 tras la purga
 --   select count(*) from public.auditoria

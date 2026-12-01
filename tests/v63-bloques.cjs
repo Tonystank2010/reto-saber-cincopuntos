@@ -175,6 +175,36 @@ check('v83.3: respaldo cliente para planes viejos (gratis/premium_plus) mientras
   migracion83.includes("update public.perfiles set plan = 'premium' where plan = 'premium_plus';"));
 
 const migracion84 = fs.readFileSync(path.join(RAIZ, 'supabase/migraciones/v84-puntos-servidor.sql'), 'utf8');
+const migracion86 = fs.readFileSync(path.join(RAIZ, 'supabase/migrations/20261130137000_puntos_servidor.sql'), 'utf8');
+check('v86: puntos via rpc rs_registrar_puntos (M6): idempotencia por returning, delta 1..500, sin total propuesto por el cliente',
+  migracion86.includes('on conflict (op) do nothing\n  returning op into nueva') &&
+  migracion86.includes("p_delta < 1 or p_delta > 500") &&
+  migracion86.includes('1000000') &&
+  migracion86.includes('enable row level security') &&
+  migracion86.includes('auth.uid() = usuario') &&
+  migracion86.includes('revoke all on function public.rs_registrar_puntos') &&
+  html.includes("rpc('rs_registrar_puntos'") &&
+  html.includes('function xpAdd(u,n){u.xp+=n;u.wxp+=n;RSXP.add(n)}') &&
+  html.includes('RSXP.uidFn=function(){return uid}') &&
+  html.includes('RSXP.vaciar(sb)') &&
+  !html.includes('puntos:(usu&&usu.xp|0)||0'));
+
+check('v86.1: cola de puntos sin carreras (issue #89 punto 2): un solo envio en curso y la operacion confirmada se elimina por su id, no a ciegas',
+  html.includes('window.RSXP={q:[],uidFn:null,ocupado:false') &&
+  html.includes('vaciar(c){if(this.ocupado)return') &&
+  html.includes('this.ocupado=true;') &&
+  html.includes("this.q=this.q.filter(x=>x.op!==op.op)") &&
+  !/\bq\.shift\(\)/.test(html) &&
+  !html.includes('q.shift();this.guardar'));
+
+check('v86.2: la cola de puntos solo quita la operacion si el servidor la confirmo o la rechazo definitivamente (supabase-js resuelve con {error}, no rechaza)',
+  html.includes('Promise.resolve(c.rpc(\'rs_registrar_puntos\'') &&
+  html.includes('.then(r=>{const e=r&&r.error;') &&
+  html.includes('if(!e){cerrar(true);this.vaciar(c);return}') &&
+  html.includes("definitivo(e){return!!e&&e.code==='P0001'") &&
+  html.includes('.find(x=>x.u===uid)') &&
+  !html.includes('.then(()=>{this.ocupado=false;this.cargar();this.q=this.q.filter'));
+
 check('v84: puntuacion server-side atomica e idempotente como migracion revisable (no aplicada), con RLS de operaciones',
   migracion84.includes('create table if not exists public.rs_ops_puntos') &&
   migracion84.includes('enable row level security') &&

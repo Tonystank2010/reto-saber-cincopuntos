@@ -101,10 +101,12 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
 - [ ] **H2.** Supabase > Authentication > Password security: activar *Leaked password protection*.
 - [ ] **H3.** El dueño define y comprueba backup y procedimiento de recuperación antes de cualquier
   cambio remoto. Esto no autoriza por sí solo a aplicarlo.
-- [ ] **H4.** Solo el dueño decide si la liga es pública para `anon` o solo para usuarios con sesión
+- [x] **H4.** Solo el dueño decide si la liga es pública para `anon` o solo para usuarios con sesión
   (afecta M2); los agentes no infieren ni registran la decisión hasta confirmación.
-- [ ] **H5.** Solo el dueño decide si se activa la puntuación server-side v84 (afecta M6); los agentes
+  *Decisión (confirmada por el dueño):* solo para usuarios con sesión.
+- [x] **H5.** Solo el dueño decide si se activa la puntuación server-side v84 (afecta M6); los agentes
   no infieren ni registran la decisión hasta confirmación.
+  *Decisión (confirmada por el dueño):* activar. Ver M6 (PR #87).
 
 ### Fase 1 · Base de datos (Mistral, Large 4) — rama `feat/db-sincronizar`
 
@@ -129,6 +131,9 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   el README principal ya documenta correctamente su ubicación.
   *Hecho:* pruebas T3 con roles anon/autenticado confirman permisos antes/después, límite y campos
   permitidos, sin IDs ni datos de otros usuarios; no hay `security_definer_view` injustificada.
+  *Estado de entrega:* migración `20261130136000_liga_publica.sql` y `ligas.sql` actualizado,
+  entregados en PR #85 (decisión H4 aplicada: vista con columnas mínimas, sin `user_id`, lectura
+  solo para `authenticated`). Pendiente: T3 antes/después y aplicación por el dueño.
 - [ ] **M3. Secciones 15, 16 y 17.** El repo ya contiene migraciones para estas secciones; comprobar
   su contenido y la secuencia después de M1. Antes de proponer/activar cada pieza, comprobar
   disponibilidad, permisos, esquema y límites del proveedor para `pg_cron`, `pg_net` y Vault; usar
@@ -177,6 +182,16 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   a `rpc('rs_registrar_puntos', {p_op, p_delta})` con un `op` por lección, y retirar
   `functions/puntos-validar` (queda redundante). Si H5 = no, mover la función y la migración a
   `supabase/propuestas/` para que no parezcan pendientes.
+  *Estado de entrega:* migración `20261130137000_puntos_servidor.sql` + juego v86 (cola `RSXP` con
+  un op por evento de XP, sin totales propuestos por el cliente) + retirada de `puntos-validar`,
+  entregados en PR #87 (incluye corrección de la idempotencia invertida de la propuesta v84).
+  v86.1 (issue #89, punto 2, PR #92): la cola `RSXP.vaciar` serializa los envíos (bandera
+  `ocupado`) y elimina cada operación por su id al confirmar el servidor, no a ciegas.
+  *Limitación documentada:* `rs_registrar_puntos` solo garantiza suma atómica e idempotente
+  POR OPERACIÓN (un `op` repetido no suma dos veces); NO impide inflar puntos con muchas
+  llamadas legítimas (delta 1-500 repetidas hasta el tope de 1.000.000). No describirla como
+  "puntuación confiable" o "anti-trampa"; solo como anti-duplicado.
+  Pendiente: T3 antes/después, aplicar la migración y desplegar el juego (orden en el PR).
 - [ ] **M7. Edge Function `enviar-push`.** Depende de M3 para validar el flujo de cron/Vault.
   GLM Flash. Comparar el código del repo con la versión
   desplegada (v1); documentar en `supabase/LEEME.md` los secretos que necesita (`VAPID_PUBLICA`,
@@ -190,6 +205,14 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   `Content-Security-Policy-Report-Only` en un deploy de preview y revisar la consola antes de activarla;
   el dueño verifica en el proveedor. Sin
   esa validación, dejar la tarea abierta.
+  *Estado de preview:* el PR #83 (fusionado en `main`) añadió el modo report-only. Desde navegador
+  autenticado, una revisión confirmó para el preview #83 respuesta 200 y
+  `Content-Security-Policy-Report-Only` con la política esperada. El HTML cargado también incluye
+  `https://vercel.live/_next-live/feedback/feedback.js`, script que no aparece en `script-src` y
+  parece inyectado por el tooling de Vercel; puede existir una violación de preview, pero no se debe
+  ampliar la allowlist sin verificarla en consola/reportes. La consola y los reportes del dueño siguen
+  pendientes, el CLI sin autenticación recibió SSO y no hay evidencia runtime completa. M8 permanece
+  abierto hasta esa validación.
 
 ### Fase 3 · Frontend, pruebas y documentación (Copilot) — ramas `feat/tests-*`, `docs/*`
 
@@ -233,6 +256,13 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   *Revisión estática posterior:* detectó `CREATE TEMP FUNCTION`, no válido en PostgreSQL, y falta
   cobertura para `anon`. Hay una corrección local-only en una worktree; aún no se ha ejecutado contra
   PostgreSQL/Supabase. T3 permanece sin cerrar y sigue siendo gate para M2, M4, M5 y M6.
+  *Resultado runtime:* en el entorno local/efímero, `supabase start` y `supabase db reset` pasan y
+  pgTAP ejecuta 15 pruebas; 14 pasan y solo falla T12 (`UPDATE` de `plan` no lanza `P0001`). Evidencia:
+  GitHub Actions job [46534013566](https://github.com/Tonystank2010/reto-saber-cincopuntos/actions/runs/46534013566).
+  La revisión atribuye el comportamiento a `SECURITY DEFINER` y al `current_user` privilegiado en
+  `rs_guardia_perfiles()` de las migraciones baseline/M4; es una causa probable/pericial y requiere
+  revisión y corrección productiva separada por su alcance de seguridad. T3 permanece abierto como gate
+  y no debe marcarse superado. Esta tarea no cambia lógica productiva, no aplica SQL remoto ni toca producción.
 
 ### Grafo de dependencias y cierre
 No ejecutar migraciones concurrentemente sobre una misma base. Las ramas aisladas pueden preparar

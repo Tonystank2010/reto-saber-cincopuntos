@@ -285,6 +285,37 @@ async function H(p,s){if(window.crypto&&crypto.subtle){const b=await crypto.subt
 async function H2(p,s){const t=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(s),iterations:100000},t,256);return'p2.'+[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const phNueva=async(p,s)=>window.crypto&&crypto.subtle?await H2(p,s):await H(p,s);
 const mkU=(name,email,grado)=>({name,email,grado:grado||'',salt:'',ph:'',phv:0,xp:0,streak:0,last:0,done:{},rev:[],liga:0,wk:wk(),wxp:0,ok:0,tot:0,v:5,vt:0,diag:null,reto:0,vr:0,hist:[],dg:null,cu:{e:0},cuf:{},cun:0,tuto:0,diario:[]});
+/* v86 (M6): los puntos los registra el servidor con rpc rs_registrar_puntos.
+   Cada suma de XP encola una operacion con id unico; subir() la confirma y si
+   falla se reintenta con el mismo id: la base no lo cuenta dos veces.
+   v86.1 (issue #89, punto 2): un solo envio en curso (ocupado) y la operacion
+   confirmada se quita de la cola POR SU id; nunca shift() a ciegas ni colas
+   paralelas con copias distintas. Nota: esto hace la suma atomica e
+   idempotente por operacion; NO impide inflar puntos con muchas llamadas. */
+function rs86uuid(){if(self.crypto&&crypto.randomUUID)return crypto.randomUUID();var h='0123456789abcdef',s='',i;for(i=0;i<36;i++)s+=(i===8||i===13||i===18||i===23)?'-':(i===14?'4':h[Math.random()*16|0]);return s}
+window.RSXP={q:[],uidFn:null,ocupado:false,
+ cargar(){try{const v=JSON.parse(localStorage.getItem('retosaber.xpq')||'[]');if(Array.isArray(v))this.q=v.filter(x=>x&&x.op&&x.u&&x.d>0)}catch(e){}return this.q},
+ guardar(){try{localStorage.setItem('retosaber.xpq',JSON.stringify(this.q))}catch(e){}},
+ add(n){const uid=this.uidFn&&this.uidFn();if(!uid)return;this.cargar();this.q.push({op:rs86uuid(),u:uid,d:n|0});if(this.q.length>400)this.q.splice(0,this.q.length-400);this.guardar()},
+ /* v86.2: supabase-js NO rechaza la promesa cuando la llamada falla (red caida,
+    funcion ausente, error del servidor): la resuelve con {error}. Solo se quita
+    la operacion si el servidor la confirmo o la rechazo de forma definitiva
+    (excepcion propia de la funcion, P0001, salvo 'No autenticado'); cualquier
+    otro error la deja en la cola para el siguiente intento. Se envia la primera
+    operacion de la cuenta actual, aunque haya otras cuentas en el dispositivo. */
+ definitivo(e){return!!e&&e.code==='P0001'&&!/No autenticado/i.test(String(e.message||''))},
+ vaciar(c){if(this.ocupado)return;const uid=this.uidFn&&this.uidFn();if(!c||!uid)return;const op=this.cargar().find(x=>x.u===uid);if(!op)return;
+  this.ocupado=true;
+  const cerrar=quitar=>{this.ocupado=false;this.cargar();if(quitar){this.q=this.q.filter(x=>x.op!==op.op);this.guardar()}};
+  Promise.resolve(c.rpc('rs_registrar_puntos',{p_op:op.op,p_delta:Math.min(500,Math.max(1,op.d))}))
+   .then(r=>{const e=r&&r.error;
+    if(!e){cerrar(true);this.vaciar(c);return}
+    const def=this.definitivo(e);cerrar(def);
+    console.warn('[v86] '+(def?'operacion de puntos rechazada:':'puntos pendientes, se reintenta luego:'),e.message||e);
+    if(def)this.vaciar(c)})
+   .catch(e=>{cerrar(false);console.warn('[v86] puntos pendientes:',(e&&e.message)||e)})}
+};
+function xpAdd(u,n){u.xp+=n;u.wxp+=n;RSXP.add(n)}
 /* Matemáticas: preguntas generadas con números nuevos cada vez */
 const Q=(n,en,ok,bad,ex)=>{const o=shuf([[ok,'',1]].concat(bad)).map((p,i)=>({id:'ABCD'[i],texto:String(p[0]),why:p[1],c:p[2]}));
  return{id:'g'+Math.random().toString(36).slice(2,8),area:'Matemáticas',nivel:NIV[n],competencia:'Razonamiento cuantitativo',enunciado:en,opciones:o.map(({id,texto,why})=>({id,texto,why})),respuesta:o.find(x=>x.c).id,explicacion:ex,marcaContenido:'Pregunta de práctica, no oficial'}};
@@ -316,7 +347,7 @@ const mk=(kind,qs,m)=>Object.assign({kind,qs:qs.map(sh),q0:Date.now(),cf:null,i:
 function fin(){const u=U(),L=S.L;if(L.kind==='les')touch(u);let xp=0,st=0;
  if(L.kind==='diag'){const d={};L.hist.forEach(h=>{d[h.a]=d[h.a]||{ok:0,tot:0};d[h.a].tot++;d[h.a].ok+=h.ok});ST(u).diag=d}
  else{if(L.kind==='les'){st=L.dead?0:L.ok===5?3:L.ok===4?2:L.ok>=3?1:0;xp=L.ok*10+(L.ok===5?10:0);if(st)u.done[L.k]=Math.max(u.done[L.k]||0,st);
-  L.bad.forEach(b=>{if(!u.rev.some(x=>x.q.id===b.q.id))u.rev.push({q:b.q,pk:b.pick,cf:b.cf,box:0,due:Date.now()})})}else xp=L.ok*5;u.xp+=xp;u.wxp+=xp}
+  L.bad.forEach(b=>{if(!u.rev.some(x=>x.q.id===b.q.id))u.rev.push({q:b.q,pk:b.pick,cf:b.cf,box:0,due:Date.now()})})}else xp=L.ok*5;xpAdd(u,xp)}
  if(L.kind==='les'&&(u.x2|0)>0){xp*=2;u.x2=(u.x2|0)-1}L.end={xp,st};cuenta(L);save()}
 function answer(sel,to){const L=S.L,q=L.qs[L.i],u=U(),ok=sel===q.respuesta;L.chk=1;L.sel=sel;L.to=to;u.tot++;est(q,ok);say(ok?'Respuesta correcta.':sel==='?'?'Marcaste no lo sé.':sel===null?'Se acabó el tiempo.':'Respuesta incorrecta.');
  if(ok){L.ok++;u.ok++;fcn(q,1)}else{L.bad.push({q,pick:sel,cf:L.cf});fcn(q,0);if(L.kind==='les'){u.v=Math.max(0,u.v-1);if(!u.v){u.vt=Date.now();L.dead=1}}}
@@ -545,8 +576,8 @@ function answer(sel,to){const L=S.L,q=L.qs[L.i],u=U(),ok=sel===q.respuesta;L.chk
  if(L.kind==='diag')L.hist.push({a:q.area,ok:ok?1:0});if(L.kind==='rev')revUp(u,q.id,ok);save()}
 function fin(){const u=U(),L=S.L;if(L.kind==='les')touch(u);let xp=0,st=0;
  if(L.kind==='diag'){const d={};L.hist.forEach(h=>{d[h.a]=d[h.a]||{ok:0,tot:0};d[h.a].tot++;d[h.a].ok+=h.ok});ST(u).diag=d;ST(u).dg=null;ST(u).hist.push({t:Date.now(),s:sc(d)})}
- else if(L.kind==='vid'){st=L.ok>=3?1:0;if(st){u.v=Math.min(5,u.v+1);u.vr++}}else if(L.kind==='cu'){st=L.ok>=2?1:0;if(st){u.cuf=u.cuf||{};const kk=L.c|0;if((u.cuf[kk]|0)<L.e+1)u.cuf[kk]=L.e+1}xp=L.ok*10;u.xp+=xp;u.wxp+=xp}
- else{if(L.kind==='les'){st=L.dead?0:L.ok===5?3:L.ok===4?2:L.ok>=3?1:0;xp=L.ok*10+(L.ok===5?10:0);if(st)u.done[L.k]=Math.max(u.done[L.k]||0,st)}else xp=L.ok*5;u.xp+=xp;u.wxp+=xp}
+ else if(L.kind==='vid'){st=L.ok>=3?1:0;if(st){u.v=Math.min(5,u.v+1);u.vr++}}else if(L.kind==='cu'){st=L.ok>=2?1:0;if(st){u.cuf=u.cuf||{};const kk=L.c|0;if((u.cuf[kk]|0)<L.e+1)u.cuf[kk]=L.e+1}xp=L.ok*10;xpAdd(u,xp)}
+ else{if(L.kind==='les'){st=L.dead?0:L.ok===5?3:L.ok===4?2:L.ok>=3?1:0;xp=L.ok*10+(L.ok===5?10:0);if(st)u.done[L.k]=Math.max(u.done[L.k]||0,st)}else xp=L.ok*5;xpAdd(u,xp)}
  L.bad.forEach(b=>{if(!u.rev.some(x=>x.q.id===b.q.id))u.rev.push({q:b.q,pk:b.pick,cf:b.cf,box:0,due:Date.now()})});L.end={xp,st};cuenta(L);save()}
 function pe(q){return S.L&&S.L.kind==='cu'&&ET[S.L.e].pis===2&&q.pista?`<br>💡 ${esc(q.pista)}`:''}
 function fb(q,sel,to){if(sel===q.respuesta)return`<div class="fb ok"><b>¡Correcto!</b><br>${esc(q.explicacion)}${pe(q)}</div>`;
@@ -636,7 +667,7 @@ function aplicaBanco(d,persist){const a=d.saber11||[],b=d.saberPro||[],m=a.filte
  if(persist){try{localStorage.setItem('retosaber.bank',JSON.stringify(d))}catch(e){S.bm+=' Aviso: no cabe en el almacenamiento del navegador; se perderá al cerrar.'}}return''}
 function bancoCard(){return`<div class="card"><b>Banco de preguntas</b><p class="mu">En el juego: ${BANK.length} de Saber 11 y ${XQ.length} de Saber Pro y TyT. ${S.cus?'Estás usando un banco cargado por ti.':'Estás usando el banco incluido.'}</p><div class="row"><button class="g" data-a="ib">Cargar banco (.json)</button>${S.cus?'<button class="g" data-a="rb">Volver al incluido</button>':''}</div><input id="fb" type="file" accept=".json,application/json" hidden>${S.bm?`<p class="${S.bm.startsWith('Cargadas')?'mu':'err'}">${esc(S.bm)}</p>`:''}<p class="mu">El archivo se genera con exportar_json.py a partir de la base de datos. Se guarda en este navegador.</p></div>`}
 function ds(u){if(u.rs&&u.rs.w===wk())return`<p class="mu">✅ Completaste el desafío de esta semana (${u.rs.ok} de 5).</p>`;return`<div class="card" data-rs59="ds">📅 <b>Desafío de la semana</b> <span class="mu">(opcional)</span><p class="mu">5 preguntas mezcladas, sin tiempo ni vidas. Si aciertas 3 o más, ganas 50 monedas.</p><button class="g" data-a="ds">Hacer el desafío</button></div>`}
-function finDs(){const u=U(),L=S.L;const xp=L.ok>=3?50:10;u.xp+=xp;u.wxp+=xp;u.rs={w:wk(),ok:L.ok};L.bad.forEach(b=>{if(!u.rev.some(x=>x.q.id===b.q.id))u.rev.push({q:b.q,pk:b.pick,cf:b.cf,box:0,due:Date.now()})});L.end={xp,st:L.ok>=3?1:0};save()}
+function finDs(){const u=U(),L=S.L;const xp=L.ok>=3?50:10;xpAdd(u,xp);u.rs={w:wk(),ok:L.ok};L.bad.forEach(b=>{if(!u.rev.some(x=>x.q.id===b.q.id))u.rev.push({q:b.q,pk:b.pick,cf:b.cf,box:0,due:Date.now()})});L.end={xp,st:L.ok>=3?1:0};save()}
 function dsEnd(L){return`<div class="card"><h2>Desafío de la semana completado</h2><p>Aciertos: ${L.ok} de ${L.qs.length}. +${L.end.xp} monedas<br><span class="mu">Es opcional y no afecta tus vidas.</span></p><button data-a="home">Continuar</button></div>`}
 function banner(u){vidas(u);let h='';
  if(u.v<=0)h+=`<div class="card">💔 <b>Te quedaste sin vidas</b><p>${u.vr<3?`Haz una evaluación de 5 preguntas (3 aciertos para aprobar) y recupera 1 vida. Recuperadas: ${u.vr} de 3.`:'Ya recuperaste 3 vidas con evaluaciones.'} Si no la haces, todas tus vidas vuelven en ${tleft(u)}.</p>${u.vr<3?'<button data-a="vid">Evaluación para recuperar una vida</button>':''}</div>`;else if(u.vt&&u.v<5)h+=`<p class="mu">❤️ Tus vidas se completan en ${tleft(u)}.</p>`;
@@ -715,7 +746,7 @@ Object.assign(A,{
  onx:()=>{S.ob=(S.ob||0)+1;if(S.ob>2){U().onb=1;S.ob=0;save()}render()},onk:()=>{U().onb=1;S.ob=0;save();render()},
  sim:()=>{S.L=mk('sim',AR.flatMap(a=>draw(a,null,8)),{ans:{},tt:Date.now(),dur:2400000});render()},
  ss:v=>{S.L.ans[S.L.i]=v;render()},sn:()=>{S.L.i++;S.L.tr=0;render()},sb:()=>{S.L.i--;S.L.tr=0;render()},
- sx:()=>{const L=S.L;if(!L||L.end)return;const u=U(),d={};let ok=0,sin=0;L.qs.forEach((q,i)=>{const a=L.ans[i];if(a!==undefined)est(q,a===q.respuesta);d[q.area]=d[q.area]||{ok:0,tot:0};d[q.area].tot++;if(a===undefined)sin++;else if(a===q.respuesta){d[q.area].ok++;ok++}else if(!u.rev.some(x=>x.q.id===q.id))u.rev.push({q,pk:a,box:0,due:Date.now()})});const xp=ok*2;u.xp+=xp;u.wxp+=xp;u.tot+=L.qs.length-sin;u.ok+=ok;(u.sim=u.sim||[]).push({t:Date.now(),ex:S.exam,s:sc(d),ok,tot:L.qs.length});L.end=1;Object.assign(L,{res:d,ok,sin,xp});save();render()},
+ sx:()=>{const L=S.L;if(!L||L.end)return;const u=U(),d={};let ok=0,sin=0;L.qs.forEach((q,i)=>{const a=L.ans[i];if(a!==undefined)est(q,a===q.respuesta);d[q.area]=d[q.area]||{ok:0,tot:0};d[q.area].tot++;if(a===undefined)sin++;else if(a===q.respuesta){d[q.area].ok++;ok++}else if(!u.rev.some(x=>x.q.id===q.id))u.rev.push({q,pk:a,box:0,due:Date.now()})});const xp=ok*2;xpAdd(u,xp);u.tot+=L.qs.length-sin;u.ok+=ok;(u.sim=u.sim||[]).push({t:Date.now(),ex:S.exam,s:sc(d),ok,tot:L.qs.length});L.end=1;Object.assign(L,{res:d,ok,sin,xp});save();render()},
  rpt:v=>{const q=S.L.qs[S.L.i];(DB.rep=DB.rep||[]).push({id:q.id,motivo:v,t:Date.now(),examen:S.exam,area:q.area,nivel:q.nivel,enunciado:String(q.enunciado).slice(0,140)});S.rpd=q.id;save();render()},
  vs:()=>{const p=+document.getElementById('rp').value,m=+document.getElementById('rm').value;if(!(m>0)||!(p>=0)||p>m){S.vm='Revisa los números: el puntaje debe estar entre 0 y el máximo.';render();return}U().real={ex:S.exam,p,m,t:Date.now()};S.vm='';save();render()},
  xd:()=>{const val=Object.values(DB.users).filter(x=>x.real).map(x=>({examen:x.real.ex,real_pct:Math.round(x.real.p/x.real.m*100),estimado_pct:pct(x,x.real.ex)}));bajar('datos-piloto.json',{generado:new Date().toISOString(),nota:'Datos anónimos del piloto, sin nombre ni correo',estadisticas:Object.entries(DB.est||{}).map(([id,v])=>({id,intentos:v[0],aciertos:v[1]})),reportes:DB.rep||[],validacion:val})},
@@ -784,7 +815,7 @@ const MODO={les:'Lección',diag:'Evaluación',rev:'Repaso',vid:'Recuperar vida',
 const isO=x=>x&&typeof x==='object'&&!Array.isArray(x);
 function misSel(d){let k=d%2147483646+1;const o=[];while(o.length<3){k=k*48271%2147483647;const id=MIS[k%MIS.length].id;if(!o.includes(id))o.push(id)}return o}
 function misInit(u){const m=u.mis;if(!m||!Array.isArray(m.m)||!isO(m.p)||!Array.isArray(m.ok)||m.d!==day())u.mis={d:day(),m:misSel(day()),p:{},ok:[],tot:(m&&m.tot)||0}}
-function misAdd(id,n){const u=U();if(!u)return;misInit(u);u.mis.p[id]=(u.mis.p[id]||0)+n;u.mis.m.forEach(k=>{const d=MIS.find(x=>x.id===k);if(d&&(u.mis.p[k]||0)>=d.n&&!u.mis.ok.includes(k)){u.mis.ok.push(k);u.mis.tot=(u.mis.tot||0)+1;u.xp+=15;u.wxp+=15;say('Misión cumplida: '+d.t+'. Ganaste 15 XP.')}});save()}
+function misAdd(id,n){const u=U();if(!u)return;misInit(u);u.mis.p[id]=(u.mis.p[id]||0)+n;u.mis.m.forEach(k=>{const d=MIS.find(x=>x.id===k);if(d&&(u.mis.p[k]||0)>=d.n&&!u.mis.ok.includes(k)){u.mis.ok.push(k);u.mis.tot=(u.mis.tot||0)+1;xpAdd(u,15);say('Misión cumplida: '+d.t+'. Ganaste 15 XP.')}});save()}
 function rec(q,ok){const u=U();u.pst=isO(u.pst)?u.pst:{};u.pstc=isO(u.pstc)?u.pstc:{};const a=u.pst[q.area]=u.pst[q.area]||[0,0];a[1]++;if(ok)a[0]++;const k=q.competencia||q.area,c=u.pstc[k]=u.pstc[k]||[0,0,q.area];c[1]++;if(ok)c[0]++;if(!ok)u.fl=(u.fl||0)+1}
 function ses(m,ok,tot,xp){const u=U();u.ses=(Array.isArray(u.ses)?u.ses:[]);u.ses.unshift({t:Date.now(),m,ok,tot,xp:xp||0});u.ses=u.ses.slice(0,40);save()}
 function pushRev(bad){const u=U();bad.forEach(b=>{if(!u.rev.some(x=>x.q.id===b.q.id))u.rev.push({q:b.q,pk:b.pick,cf:b.cf,box:0,due:Date.now()})})}
@@ -799,8 +830,8 @@ function endNew(L){const u=U();let t;
  else if(L.kind==='flash')t=`<h2>Ronda de tarjetas terminada</h2><p>Sabías ${L.ok} · Repasar luego ${L.rp}<br>+${L.xp} monedas<br><span class="mu">Acumulado: ${u.flk.n} tarjetas, ${u.flk.ok} que sabías.</span></p>`;
  else t=`<h2>Contrarreloj terminada</h2><p>Aciertos: ${L.ok} de ${L.tot} · Mejor racha: ${L.mrs}<br>+${L.xp} monedas<br><span class="mu">Tu mejor marca: ${u.con.best} aciertos en ${u.con.n} intento(s).</span></p>`;
  return`<div class="card">${t}<button data-a="home">Continuar</button></div>`}
-function finDuel(L){const u=U();const w=L.su>L.bs?'w':L.su<L.bs?'l':'e',xp={w:30,e:15,l:5}[w];u.xp+=xp;u.wxp+=xp;u.duel=isO(u.duel)?u.duel:{w:0,n:0};u.duel.n++;if(w==='w')u.duel.w++;pushRev(L.bad);L.end={xp,st:w==='w'?1:0};L.res=w;ses('Duelo',L.su,L.qs.length,xp);misAdd('duelo',1)}
-function finCon(){const L=S.L;if(!L||L.end)return;const u=U();const xp=L.ok*5+Math.min(50,L.mrs*10);u.xp+=xp;u.wxp+=xp;u.con=isO(u.con)?u.con:{best:0,n:0};u.con.n++;u.con.best=Math.max(u.con.best,L.ok);pushRev(L.bad);L.end=1;L.xp=xp;ses('Contrarreloj',L.ok,L.tot,xp);misAdd('con',1);render()}
+function finDuel(L){const u=U();const w=L.su>L.bs?'w':L.su<L.bs?'l':'e',xp={w:30,e:15,l:5}[w];xpAdd(u,xp);u.duel=isO(u.duel)?u.duel:{w:0,n:0};u.duel.n++;if(w==='w')u.duel.w++;pushRev(L.bad);L.end={xp,st:w==='w'?1:0};L.res=w;ses('Duelo',L.su,L.qs.length,xp);misAdd('duelo',1)}
+function finCon(){const L=S.L;if(!L||L.end)return;const u=U();const xp=L.ok*5+Math.min(50,L.mrs*10);xpAdd(u,xp);u.con=isO(u.con)?u.con:{best:0,n:0};u.con.n++;u.con.best=Math.max(u.con.best,L.ok);pushRev(L.bad);L.end=1;L.xp=xp;ses('Contrarreloj',L.ok,L.tot,xp);misAdd('con',1);render()}
 setInterval(()=>{const L=S.L;if(!L||L.kind!=='con'||L.end)return;const left=L.dur-(Date.now()-L.t);if(left<=0){finCon();return}const b=document.getElementById('cbar'),t=document.getElementById('cts');if(b)b.style.width=(left/L.dur*100)+'%';if(t)t.textContent=Math.ceil(left/1000)+' s'},250);
 /* envolturas */
 const _lesson=lesson;lesson=function(){const L=S.L;if(L){if(L.kind==='flash'&&!L.end)return flashView(L);if(L.kind==='con'&&!L.end)return conView(L);if(L.end&&['duel','flash','con'].includes(L.kind))return endNew(L)}
@@ -872,7 +903,7 @@ Object.assign(A,{
  flash:()=>{S.L=mk('flash',AR.flatMap(a=>sinAudio(a,3)),{ok:0,rp:0,rv:0,xp:0});render()},
  frv:()=>{S.L.rv=1;render()},
  fk:v=>{const L=S.L,u=U(),q=L.qs[L.i];u.flk=isO(u.flk)?u.flk:{n:0,ok:0};u.flk.n++;
-  if(v==='s'){L.ok++;L.xp+=2;u.xp+=2;u.wxp+=2;u.flk.ok++;u.rev=u.rev.filter(x=>x.q.id!==q.id)}else{L.rp++;if(!u.rev.some(x=>x.q.id===q.id))u.rev.push({q,pk:null,box:0,due:Date.now()})}
+  if(v==='s'){L.ok++;L.xp+=2;xpAdd(u,2);u.flk.ok++;u.rev=u.rev.filter(x=>x.q.id!==q.id)}else{L.rp++;if(!u.rev.some(x=>x.q.id===q.id))u.rev.push({q,pk:null,box:0,due:Date.now()})}
   misAdd('tar',1);L.rv=0;L.i++;if(L.i>=L.qs.length){L.end=1;ses('Tarjetas',L.ok,L.qs.length,L.xp)}save();render()},
  con:()=>{S.L=mk('con',shuf(AR.flatMap(a=>sinAudio(a,6))),{t:Date.now(),dur:90000,ok:0,rs:0,mrs:0,tot:0});render()},
  cq:v=>{const L=S.L;if(!L||L.end||L.kind!=='con')return;const q=L.qs[L.i],ok=v===q.respuesta;L.tot++;if(ok){L.ok++;L.rs++;L.mrs=Math.max(L.mrs,L.rs);misAdd('ac',1)}else{L.rs=0;L.bad.push({q,pick:v})}rec(q,ok);L.i++;if(L.i>=L.qs.length)finCon();else render()},
@@ -1722,6 +1753,7 @@ if(window.self!==window.parent)return;
 var cfg=window.RS_NUBE||{};
 var CLAVE='retosaber.v3';
 var sb=null,uid=null,pendiente=false,arrancado=false;
+RSXP.uidFn=function(){return uid}; /* v86: la cola de puntos necesita la sesion actual */
 
 function leerLocal(){try{return JSON.parse(localStorage.getItem(CLAVE))||null}catch(e){return null}}
 function guardarLocal(db){try{localStorage.setItem(CLAVE,JSON.stringify(db))}catch(e){}}
@@ -1757,7 +1789,9 @@ function subir(){
     .then(function(){pendiente=false;try{localStorage.removeItem('retosaber.pend')}catch(e){}})
     .catch(function(e){pendiente=true;try{localStorage.setItem('retosaber.pend','1')}catch(e){}console.warn('[v27] no se pudo guardar en la nube:',(e&&e.message)||e)});
   var usu=db.users&&db.cur?db.users[db.cur]:null;
-  if(nomb||usu)sb.from('perfiles').upsert({id:uid,nombre:nomb||undefined,puntos:(usu&&usu.xp|0)||0}).catch(function(){});
+  /* v86 (M6): el cliente nunca propone un total; el servidor suma con rs_registrar_puntos */
+  if(nomb||usu)sb.from('perfiles').upsert({id:uid,nombre:nomb||undefined}).catch(function(){});
+  RSXP.vaciar(sb);
 }
 
 function iniciarSincronizacion(){
