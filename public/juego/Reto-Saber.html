@@ -219,17 +219,33 @@ main .card .row>button:not(.chip):not(.opt):not(.dot):not(.g):not([disabled]):ac
 nav{box-shadow:0 -4px 16px rgba(15,18,35,.06)}
 
 /* v77: mapa de retos estilo circuito y camino tipo seccion */
-.rs77mapa{position:relative;height:400px;margin:4px 0 2px}
-.rs77mapa>svg.rs77red{position:absolute;inset:0;width:100%;height:100%}
-.rs77red line{stroke:rgba(96,165,250,.30);stroke-width:2.5}
-.rs77red{filter:drop-shadow(0 0 6px rgba(96,165,250,.45))}
-.rs77hub{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--cd);border:3px solid var(--ac);box-shadow:0 0 22px rgba(96,165,250,.55);pointer-events:none}
-.rs77hub svg{width:30px;height:30px;color:var(--ac)}
-.rs77n{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;width:124px}
-.rs77n button{width:72px;height:72px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;background:var(--cd);border:3px solid var(--ac);box-shadow:0 5px 0 rgba(0,0,0,.22),0 0 16px rgba(96,165,250,.35)}
-.rs77n button svg{width:32px;height:32px;color:var(--ac)}
-.rs77n b{font-size:12.5px;text-align:center;line-height:1.25}
-.rs77n small{color:var(--mu);font-size:var(--f1)}
+.rs77mapa{position:relative;width:100%;max-width:440px;aspect-ratio:100/135;margin:8px auto 4px;border-radius:var(--r5);overflow:hidden;background:radial-gradient(120% 90% at 50% 45%,#0a2240 0%,#06142b 45%,#030915 100%);border:1px solid rgba(56,189,248,.35);box-shadow:inset 0 0 40px rgba(34,211,238,.12),0 8px 24px rgba(0,0,0,.25)}
+.rs77mapa>svg{position:absolute;inset:0;width:100%;height:100%}
+.rs77hub{position:absolute;inset:0;pointer-events:none}
+.rs77hub svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 2px rgba(34,211,238,.8)) drop-shadow(0 0 6px rgba(34,211,238,.35))}
+.rs77red{filter:drop-shadow(0 0 3px rgba(74,222,128,.75))}
+.rs77red .rs90b{fill:none;stroke:rgba(125,211,252,.28);stroke-width:1.1;stroke-dasharray:1.6 1.4;stroke-linecap:round}
+.rs77red .rs90l{fill:none;stroke:url(#rs90g);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:3 1.6;animation:rs90f 1.6s linear infinite}
+.rs77red .rs90h{fill:none;stroke:rgba(74,222,128,.22);stroke-width:4;stroke-linecap:round}
+@keyframes rs90f{to{stroke-dashoffset:-9.2}}
+@media(prefers-reduced-motion:reduce){.rs77red .rs90l{animation:none}}
+.rs77n{position:absolute;transform:translate(-50%,-35px);display:flex;flex-direction:column;align-items:center;gap:4px;width:132px;z-index:2}
+.rs77n button{position:relative;width:70px;height:70px;padding:0;background:none;border:0;box-shadow:none;border-radius:0;filter:drop-shadow(0 0 6px rgba(34,211,238,.75)) drop-shadow(0 0 14px rgba(34,211,238,.35));transition:transform .15s}
+.rs77n button:hover{transform:scale(1.06)}
+.rs90oc,.rs90in{position:absolute;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.rs90oc{inset:0;background:linear-gradient(135deg,#22d3ee,#38bdf8 45%,#4ade80)}
+.rs90in{inset:3px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#0e3358,#061428 75%)}
+.rs77n button svg{width:32px;height:32px;color:#a5f3fc}
+.rs90n:not(.on):not(.ok) .rs90oc{background:linear-gradient(135deg,#0e7490,#1e40af)}
+.rs90n:not(.on):not(.ok) button{filter:drop-shadow(0 0 5px rgba(56,189,248,.45))}
+.rs90n.ok .rs90oc{background:linear-gradient(135deg,#4ade80,#22c55e)}
+.rs90n.ok button{filter:drop-shadow(0 0 7px rgba(74,222,128,.85)) drop-shadow(0 0 14px rgba(74,222,128,.4))}
+.rs90n.ok button svg{color:#bbf7d0}
+.rs90num{position:absolute;top:50px;left:calc(50% + 21px);width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11.5px;font-weight:800;color:#e0f2fe;background:#0b1d36;border:1.5px solid #38bdf8;box-shadow:0 0 6px rgba(56,189,248,.7);pointer-events:none}
+.rs90n.ok .rs90num{border-color:#4ade80;box-shadow:0 0 6px rgba(74,222,128,.8)}
+.rs77n b{font-size:11.5px;text-align:center;line-height:1.2;text-transform:uppercase;letter-spacing:.4px;color:#e0f2fe;background:rgba(3,12,28,.88);border:1px solid rgba(56,189,248,.55);border-radius:8px;padding:4px 9px;box-shadow:0 0 8px rgba(34,211,238,.25)}
+.rs77n small{color:#7dd3fc;font-size:var(--f1);text-shadow:0 1px 2px #000}
+@media(max-width:480px){.rs77n{width:108px;gap:3px;transform:translate(-50%,-27px)}.rs77n button{width:54px;height:54px}.rs77n button svg{width:25px;height:25px}.rs90in{inset:2.5px}.rs90num{top:36px;left:calc(50% + 15px);width:19px;height:19px;font-size:10.5px}.rs77n b{font-size:10px;padding:3px 7px;letter-spacing:.2px}.rs77n small{font-size:10px}}
 .rs77ban{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--ok2),#22c55e);color:#fff;border-radius:var(--r5);padding:12px 14px;margin:12px 0 4px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
 .rs77bk{background:rgba(255,255,255,.18);border:0;color:#fff;min-width:44px;min-height:44px;padding:0;border-radius:var(--r3)}
 .rs88ban{padding-right:52px}
@@ -387,14 +403,33 @@ const preExam=()=>S.exam==='Saber 11'?'':S.exam+'|';
 const leccHechas=(u,a)=>{const p=preExam();let n=0;for(let gi=0,m=leccDe(a);gi<m;gi++)if(u.done[p+a+'|L|'+gi])n++;return n};
 const primeraPend=(u,a)=>{const p=preExam(),m=leccDe(a);for(let gi=0;gi<m;gi++)if(!u.done[p+a+'|L|'+gi])return gi;return m};
 const etapaDe=(u,a)=>Math.min(NETAPAS-1,Math.floor(Math.min(primeraPend(u,a),leccDe(a)-1)/POR_ETAPA));
+/* v90: mapa de retos con forma de cerebro de circuitos (solo dibujo; se calcula una vez) */
+let CER90='';
+function cer90(){if(CER90)return CER90;
+ const R=(sc,n)=>{const P=[];for(let k=0;k<n;k++){const t=k/n*2*Math.PI-Math.PI/2,st=Math.sin(t),ct=Math.cos(t);
+   const dt=Math.atan2(Math.sin(t+Math.PI/2),Math.cos(t+Math.PI/2)),db=Math.atan2(Math.sin(t-Math.PI/2),Math.cos(t-Math.PI/2));
+   let f=1+.025*Math.sin(13*t)+.012*Math.sin(29*t+1)-.09*Math.exp(-dt*dt/.03)-.06*Math.exp(-db*db/.05);
+   P.push([50+45*ct*f*(1-.1*Math.max(0,st))*sc,68+62*st*f*sc])}return P};
+ const pth=P=>'M'+P.map(p=>p[0].toFixed(2)+' '+p[1].toFixed(2)).join('L')+'Z';
+ const o=R(1,180),r2=R(.8,120),r3=R(.6,96),r4=R(.4,72);
+ let t='';for(let k=0;k<36;k++){const a=r3[(k*8)%96],c=r2[(k*10)%120],m=k%2?[a[0],c[1]]:[c[0],a[1]];
+  t+=`M${a[0].toFixed(2)} ${a[1].toFixed(2)}L${m[0].toFixed(2)} ${m[1].toFixed(2)}L${c[0].toFixed(2)} ${c[1].toFixed(2)}`}
+ for(let k=0;k<24;k++){const a=r4[(k*3)%72],c=r3[(k*4)%96];t+=`M${a[0].toFixed(2)} ${a[1].toFixed(2)}L${c[0].toFixed(2)} ${a[1].toFixed(2)}L${c[0].toFixed(2)} ${c[1].toFixed(2)}`}
+ let pads='';[r2,r3,r4].forEach((P,q)=>P.forEach((p,k)=>{if(k%(7+q)===0)pads+=`<circle cx="${p[0].toFixed(2)}" cy="${p[1].toFixed(2)}" r=".7"/>`}));
+ CER90=`<svg viewBox="0 0 100 135" preserveAspectRatio="none"><defs><linearGradient id="rs90c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#4ade80"/></linearGradient></defs>`+
+  `<g fill="none" stroke="url(#rs90c)" stroke-linejoin="round"><path d="${pth(o)}" stroke-width="1"/><path d="${pth(R(.93,170))}" stroke-width=".45" stroke-dasharray="2 1" opacity=".7"/>`+
+  `<path d="${pth(r2)}" stroke-width=".55" opacity=".75"/><path d="${pth(r3)}" stroke-width=".5" stroke-dasharray="3 1.2" opacity=".6"/><path d="${pth(r4)}" stroke-width=".45" opacity=".5"/>`+
+  `<path d="${t}" stroke-width=".4" opacity=".55"/><path d="M50 13 C47 34 53 50 50 68 S47 104 50 126" stroke-width=".7" opacity=".65"/></g>`+
+  `<g fill="#a5f3fc" opacity=".85">${pads}</g></svg>`;
+ return CER90}
 function camino0(u){const ex=CAT.examenes.map(e=>`<button class="chip ${e.id===S.exam?'on':''}" ${e.disponible?`data-a="exam" data-v="${esc(e.id)}"`:'disabled'}>${e.id}${e.disponible?'':' · pronto'}</button>`).join('');
  const areas=CAT.areas.filter(a=>a.examen===S.exam);
  const as=areas.map(a=>{const tt=leccDe(a.id),h=leccHechas(u,a.id);return`<button class="chip ${a.id===S.area?'on':''}" data-a="area" data-v="${esc(a.id)}">${a.id}${h?` · ${Math.round(h/tt*100)}%`:''}</button>`}).join('');
  const dg=ST(u).diag?'':`<div class="card">📋 <b>Examen de conocimientos básicos</b><p>5 bloques, uno por área (45 s por pregunta); puedes pausar entre bloques. Estima tu nivel por área y sugiere por dónde empezar. Si no sabes una respuesta, marca «No lo sé». No gasta vidas.</p><button data-a="diag">Empezar el examen</button></div>`;
  let b,lg77='';
  if(!S.area){
-  const P77={'Lectura Crítica':[50,84],'Matemáticas':[16,40],'Sociales y Ciudadanas':[50,44],'Ciencias Naturales':[84,40],'Inglés':[50,8]};
-  const POS77=[[50,8],[16,40],[84,40],[28,74],[72,74],[50,44],[10,60],[90,60]];
+  const ORD90=['Lectura Crítica','Matemáticas','Sociales y Ciudadanas','Ciencias Naturales','Inglés'];
+  const POS90=[[50,80],[25,63],[50,46],[75,29],[50,10],[25,28],[75,63],[50,28]];
   const IC77={
    'hub':'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
    'Lectura Crítica':'<path d="M12 5c-2-1.4-4.8-2-8-2v15c3.2 0 6 .6 8 2 2-1.4 4.8-2 8-2V3c-3.2 0-6 .6-8 2"/><path d="M12 5v15"/>',
@@ -403,11 +438,14 @@ function camino0(u){const ex=CAT.examenes.map(e=>`<button class="chip ${e.id===S
    'Ciencias Naturales':'<path d="M10 2v6l-5.4 9.8A2 2 0 0 0 6.4 21h11.2a2 2 0 0 0 1.8-3.2L14 8V2"/><path d="M8.5 2h7M7.2 15h9.6"/>',
    'Inglés':'<text x="12" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" stroke="none" font-family="inherit">ABC</text>'};
   const ico77=id=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC77[id]||IC77.hub}</svg>`;
-  const ns77=areas.map((a,i)=>{const tt=leccDe(a.id),h=leccHechas(u,a.id),e=etapaDe(u,a.id),p=P77[a.id]||POS77[i%POS77.length];
-   return{x:p[0],y:p[1],h:`<div class="rs77n" style="left:${p[0]}%;top:${p[1]}%"><button data-a="area" data-v="${esc(a.id)}" aria-label="${esc(a.id)}: etapa ${e+1} de ${NETAPAS}, ${h} de ${tt} lecciones">${ico77(a.id)}</button><b>${esc(a.id)}</b><small>${Math.min(100,Math.round(h/tt*100))}% · etapa ${e+1}</small></div>`}});
-  const ln77=ns77.map(n=>`<line x1="50" y1="44" x2="${n.x}" y2="${n.y}"/>`).join('');
+  const ar90=S.exam==='Saber 11'?areas.slice().sort((a,b)=>{const x=ORD90.indexOf(a.id),y=ORD90.indexOf(b.id);return(x<0?99:x)-(y<0?99:y)}):areas;
+  const ns77=ar90.map((a,i)=>{const tt=leccDe(a.id),h=leccHechas(u,a.id),e=etapaDe(u,a.id),p=POS90[i%POS90.length],pc=Math.min(100,Math.round(h/tt*100));
+   return{x:p[0],y:p[1]*1.35,h0:h,pc:pc,h:`<div class="rs77n rs90n${pc>=100?' ok':h?' on':''}" style="left:${p[0]}%;top:${p[1]}%"><button data-a="area" data-v="${esc(a.id)}" aria-label="${esc(a.id)}: nivel ${i+1}, etapa ${e+1} de ${NETAPAS}, ${h} de ${tt} lecciones"><span class="rs90oc"></span><span class="rs90in">${ico77(a.id)}</span></button><i class="rs90num" aria-hidden="true">${i+1}</i><b>${esc(a.id)}</b><small>${pc}% · etapa ${e+1}</small></div>`}});
+  const sg90=(p0,p1,p2,p3)=>{const f=n=>n.toFixed(2);return`M${f(p1.x)} ${f(p1.y)} C${f(p1.x+(p2.x-p0.x)/6)} ${f(p1.y+(p2.y-p0.y)/6)} ${f(p2.x-(p3.x-p1.x)/6)} ${f(p2.y-(p3.y-p1.y)/6)} ${f(p2.x)} ${f(p2.y)}`};
+  let ln77='';for(let k=0;k+1<ns77.length;k++){const d=sg90(ns77[k-1]||ns77[k],ns77[k],ns77[k+1],ns77[k+2]||ns77[k+1]),lit=ns77[k].pc>=100||ns77[k+1].h0>0;
+   ln77+=lit?`<path class="rs90h" d="${d}"/><path class="rs90l" d="${d}"/>`:`<path class="rs90b" d="${d}"/>`}
   b=`<b>Mapa de retos · ${esc(S.exam)}</b><p class="mu">Elige un punto del mapa: cada área es un camino por etapas que usa todas las preguntas del área.</p>`+
-   `<div class="rs77mapa"><svg class="rs77red" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${ln77}</svg><div class="rs77hub" aria-hidden="true">${ico77('hub')}</div>${ns77.map(n=>n.h).join('')}</div>`;
+   `<div class="rs77mapa"><div class="rs77hub" aria-hidden="true">${cer90()}</div><svg class="rs77red" viewBox="0 0 100 135" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="rs90g" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#4ade80"/></linearGradient></defs>${ln77}</svg>${ns77.map(n=>n.h).join('')}</div>`;
  }
  else{
   const tt=leccDe(S.area),h=leccHechas(u,S.area),ea=etapaDe(u,S.area);
