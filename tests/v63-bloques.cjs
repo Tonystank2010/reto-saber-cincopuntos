@@ -221,6 +221,17 @@ check('v92: cuentos en espanol en Lectura Critica y en ingles en Ingles (titulo,
   html.includes("const lc92=S.area==='Lectura Crítica',in92=S.area==='Inglés'") &&
   html.includes('data-v="${ce}|${ci}|${lg}"') && html.includes("A.cul=v=>"));
 
+const landing93 = fs.readFileSync(path.join(RAIZ, 'public/landing.html'), 'utf8');
+const man93 = JSON.parse(fs.readFileSync(path.join(RAIZ, 'public/manifest.json'), 'utf8'));
+const e2e93 = fs.readFileSync(path.join(RAIZ, 'tools/servidor-e2e.cjs'), 'utf8');
+check('v93: landing solo en computador y sin sesion, app instalada abre el juego, simulacro del Icfes solo en computador, tareas sin columna area y pruebas E2E sin nube de produccion',
+  landing93.includes("location.replace('juego/Reto-Saber.html'") && landing93.includes("localStorage.getItem('retosaber.v3')") &&
+  man93.start_url === './juego/Reto-Saber.html' &&
+  html.includes('function esPC92()') && html.includes('simb:pc92(simb)') && html.includes("sim:()=>{if(!esPC92()){avisoPC92();return}") &&
+  html.includes('class="card rs93sim rs93mov"') && html.includes('<div class="rs93nav">') &&
+  !html.includes("select('id,titulo,detalle,area,") &&
+  e2e93.includes("window.RS_NUBE={url:'',clave:''};"));
+
 check('v84: puntuacion server-side atomica e idempotente como migracion revisable (no aplicada), con RLS de operaciones',
   migracion84.includes('create table if not exists public.rs_ops_puntos') &&
   migracion84.includes('enable row level security') &&

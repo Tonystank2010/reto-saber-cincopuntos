@@ -2,6 +2,17 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>
+/* v93: la pagina de inicio solo se muestra en computador y a quien todavia no tiene sesion.
+   App instalada, celular/tableta o sesion guardada: directo al juego. */
+(function(){try{
+ var mm=function(q){try{return window.matchMedia(q).matches}catch(e){return false}};
+ var app=mm('(display-mode: standalone)')||mm('(display-mode: fullscreen)')||window.navigator.standalone===true;
+ var movil=/Android|iPhone|iPad|iPod|Mobile|Tablet/i.test(navigator.userAgent||'')||(mm('(pointer: coarse)')&&!mm('(pointer: fine)'));
+ var ses=false;try{var d=JSON.parse(localStorage.getItem('retosaber.v3')||'null');ses=!!(d&&d.cur&&d.users&&d.users[d.cur])}catch(e){}
+ if(app||movil||ses)location.replace('juego/Reto-Saber.html'+location.hash);
+}catch(e){}})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Reto Saber · Cinco Puntos — Practica gratis para el Saber 11 y Saber Pro/TyT</title>
 <meta name="description" content="Practica gratis para el Saber 11 y el Saber Pro/TyT de Colombia: 10.003 preguntas de practica, 7 areas, simulacros, ligas, duelos y modo offline. Sin instalar nada.">
