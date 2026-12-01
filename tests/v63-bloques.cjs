@@ -232,6 +232,11 @@ check('v93: landing solo en computador y sin sesion, app instalada abre el juego
   !html.includes("select('id,titulo,detalle,area,") &&
   e2e93.includes("window.RS_NUBE={url:'',clave:''};"));
 
+check('v94: botones en cuadros redondeados (estilo al final del body) y tarjeta de la nube en Perfil > Ajustes, no encima de la barra superior',
+  html.includes('<style id="rs94btn">') && html.lastIndexOf('<style id="rs94btn">') > html.lastIndexOf('</script>') &&
+  html.includes('#app button:not(.dot):not(.rs59tg),#app .chip{border-radius:12px!important}') &&
+  html.includes("if((sv.ptab||'prog')!=='ajus')return;") && !html.includes("main.insertAdjacentHTML('afterbegin',html());"));
+
 check('v84: puntuacion server-side atomica e idempotente como migracion revisable (no aplicada), con RLS de operaciones',
   migracion84.includes('create table if not exists public.rs_ops_puntos') &&
   migracion84.includes('enable row level security') &&

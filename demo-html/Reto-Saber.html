@@ -2104,7 +2104,11 @@ function inyectar(){
     var sv=null;try{sv=S}catch(e){}
     if(!sv||sv.view!=='app'||sv.tab!=='perfil'||sv.L)return;
     var main=document.querySelector('main');if(!main)return;
-    main.insertAdjacentHTML('afterbegin',html());
+    /* v94: la tarjeta de la nube va en Perfil > Ajustes, debajo de las pestanas
+       (antes se insertaba al principio de main, encima de la barra superior) */
+    if((sv.ptab||'prog')!=='ajus')return;
+    var ancla=main.querySelector('.rs41pc')||main.querySelector('.top');
+    if(ancla)ancla.insertAdjacentHTML('afterend',html());else main.insertAdjacentHTML('beforeend',html());
   }catch(e){try{console.warn('[v28] inyectar:',(e&&e.message)||e)}catch(_){}}
 }
 
@@ -6294,5 +6298,29 @@ try{Object.assign(A,{
 window.RS68={suscribir,cancelar,tarjeta,soportado};
 })();
 </script>
+<style id="rs94btn">
+/* v94: todos los botones del juego en cuadros redondeados, con el mismo lenguaje
+   que las tarjetas del camino: esquina de 12 px, borde de 2 px y relieve inferior.
+   Va al final del body para quedar por encima de los estilos que los modulos
+   inyectan en el head. No toca: tarjetas de leccion (.dot), nodos del mapa,
+   barra de navegacion inferior ni opciones de respuesta. */
+#app button:not(.dot):not(.rs59tg),#app .chip{border-radius:12px!important}
+#app nav button,#app .rs77n button{border-radius:0!important;box-shadow:none!important}
+#app main button:not(.g):not(.chip):not(.opt):not(.dot):not(.stb):not(.rs59tg):not(.rs77bk):not(.rs88tg):not(.rs40c):not(.rs40t):not([data-a="area"]):not(:disabled){box-shadow:0 3px 0 rgba(0,0,0,.28)!important;transition:transform .1s ease,box-shadow .1s ease}
+#app main button:not(.g):not(.chip):not(.opt):not(.dot):not(.stb):not(.rs59tg):not(.rs77bk):not(.rs88tg):not(.rs40c):not(.rs40t):not([data-a="area"]):not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.28)!important}
+#app main button.g{background:var(--cd)!important;border:2px solid var(--br)!important;box-shadow:0 3px 0 var(--br)!important;transition:transform .1s ease,box-shadow .1s ease}
+#app main button.g:not(:disabled):hover{border-color:var(--ac)!important}
+#app main button.g:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 var(--br)!important}
+#app .rs77ban button.g,#app .rs77ban .rs77bk{background:rgba(255,255,255,.18)!important;border:0!important;box-shadow:none!important}
+#app .chip{border-width:2px!important;border-style:solid!important;box-shadow:0 3px 0 var(--br)!important;transition:transform .1s ease,box-shadow .1s ease}
+#app .chip:not(.rs35a){border-color:var(--br)!important}
+#app .chip.on:not(.rs35a){border-color:var(--ac)!important;background:var(--acA1)!important;color:var(--ac)!important;box-shadow:0 3px 0 var(--ac)!important}
+#app .chip.rs35a{box-shadow:0 3px 0 var(--aa,var(--br))!important}
+#app .chip:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 var(--br)!important}
+#app .stb{border:2px solid var(--br)!important;box-shadow:0 2px 0 var(--br)!important}
+#app .opt{border-radius:12px!important}
+#app button:disabled{box-shadow:none!important;transform:none!important}
+@media(prefers-reduced-motion:reduce){#app button,#app .chip{transition:none!important}}
+</style>
 </body>
 </html>
