@@ -121,18 +121,32 @@ as $$
   select (select grado from public.perfiles where id = auth.uid());
 $$;
 
--- el usuario actual tiene acceso total: plan desarrollador con el correo autorizado (v83), sin baneo
+-- el usuario actual tiene acceso total: plan desarrollador con el correo
+-- autorizado (v83), sin baneo. El correo NO va escrito aqui (regla 3 del
+-- plan): vive en el secreto rs_correo_autorizado del Vault. Fallo seguro:
+-- sin secreto, rs_es_admin() devuelve false.
 create or replace function public.rs_es_admin()
 returns boolean
-language plpgsql stable security definer set search_path = public
+language plpgsql stable security definer set search_path = public, vault
 as $$
+declare
+  v_correo text;
 begin
-  return not public.rs_baneado(auth.uid())
-    and (select plan from public.perfiles where id = auth.uid()) = 'desarrollador'
-    and exists (
-      select 1 from auth.users u
-      where u.id = auth.uid() and lower(u.email) = 'chechoospinataborda@gmail.com'
-    );
+  if not public.rs_baneado(auth.uid())
+     or (select plan from public.perfiles where id = auth.uid()) <> 'desarrollador' then
+    return false;
+  end if;
+  select lower(decrypted_secret) into v_correo
+    from vault.decrypted_secrets
+   where name = 'rs_correo_autorizado'
+   limit 1;
+  if v_correo is null or v_correo = '' then
+    return false;
+  end if;
+  return exists (
+    select 1 from auth.users u
+    where u.id = auth.uid() and lower(u.email) = v_correo
+  );
 end;
 $$;
 
@@ -626,8 +640,9 @@ select cron.schedule('rs-purga', '30 5 * * *', $$ select public.rs_purgar(); $$)
 --     - Toda cuenta nueva arranca con rol='estudiante' y plan='basico'
 --       (seccion 3).
 --     - 'desarrollador' es el plan de acceso total del dueno del proyecto:
---       SOLO puede tenerlo el correo autorizado (chechoospinataborda@gmail.com)
---       y SOLO se concede por SQL directo; nada en la app lo asigna y nadie
+--       SOLO puede tenerlo el correo autorizado (secreto rs_correo_autorizado
+--       del Vault, nunca escrito en el repo) y SOLO se concede por SQL
+--       directo; nada en la app lo asigna y nadie
 --       puede concederselo desde la app.
 --     - educativo lo paga una institucion: beneficios de pro para su grupo;
 --       la tarjeta de supervision y baneo es solo del profesor.
@@ -671,18 +686,26 @@ security definer
 set search_path = public
 as $$
 declare n int;
+  v_correo text;
 begin
   if new.plan = 'desarrollador' and (tg_op = 'INSERT' or old.plan is distinct from 'desarrollador') then
+    select lower(decrypted_secret) into v_correo
+      from vault.decrypted_secrets
+     where name = 'rs_correo_autorizado'
+     limit 1;
+    if v_correo is null or v_correo = '' then
+      raise exception 'Falta el secreto rs_correo_autorizado en el Vault: no se puede conceder el plan desarrollador.';
+    end if;
     if not exists (
       select 1 from auth.users u
-      where u.id = new.id and lower(u.email) = 'chechoospinataborda@gmail.com'
+      where u.id = new.id and lower(u.email) = v_correo
     ) then
       raise exception 'El plan desarrollador solo puede tenerlo la cuenta autorizada (se otorga solo desde la base de datos).';
     end if;
     select count(*) into n from public.perfiles p
       join auth.users u on u.id = p.id
       where p.plan = 'desarrollador' and p.id is distinct from new.id
-        and lower(u.email) = 'chechoospinataborda@gmail.com';
+        and lower(u.email) = v_correo;
     if n >= 1 then
       raise exception 'Ya existe una cuenta con el plan desarrollador.';
     end if;
@@ -755,7 +778,9 @@ end $$;
 update public.perfiles p set plan = 'desarrollador'
   from auth.users u
   where u.id = p.id and p.rol = 'desarrollador'
-    and lower(u.email) = 'chechoospinataborda@gmail.com';
+    and lower(u.email) = (select lower(decrypted_secret)
+                            from vault.decrypted_secrets
+                           where name = 'rs_correo_autorizado' limit 1);
 update public.perfiles set plan = 'premium' where plan = 'premium_plus';
 update public.perfiles set plan = 'basico' where plan = 'gratis' or plan is null or plan = '';
 update public.perfiles set plan = 'educativo' where rol = 'profesor' and plan = 'basico';

@@ -33,10 +33,14 @@ begin
 end $$;
 
 -- 2) migracion de datos (sin restriccion de plan activa)
+-- El correo autorizado se lee del Vault (secreto rs_correo_autorizado),
+-- nunca escrito en el repo (regla 3 del plan).
 update public.perfiles p set plan = 'desarrollador'
   from auth.users u
   where u.id = p.id and p.rol = 'desarrollador'
-    and lower(u.email) = 'chechoospinataborda@gmail.com';
+    and lower(u.email) = (select lower(decrypted_secret)
+                            from vault.decrypted_secrets
+                           where name = 'rs_correo_autorizado' limit 1);
 update public.perfiles set plan = 'premium' where plan = 'premium_plus';
 update public.perfiles set plan = 'basico' where plan = 'gratis' or plan is null or plan = '';
 update public.perfiles set plan = 'educativo' where rol = 'profesor' and plan = 'basico';
