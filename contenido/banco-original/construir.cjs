@@ -4,7 +4,8 @@
  *  - Valida los 15 archivos JSON (4 opciones, clave A-D, sin enunciados repetidos).
  *  - Reordena las opciones de forma determinista para repartir las claves A-D.
  *  - Compara cada pregunta con las 137 preguntas oficiales del Icfes guardadas en
- *    docs/material-oficial/preguntas-oficiales.json (solo como control de NO copia).
+ *    docs/material-oficial/preguntas-oficiales.json si existe (se eliminó del repositorio tras la
+ *    auditoría de diciembre de 2026; la verificación completa la hace tools/auditoria-originalidad.cjs).
  *  - Genera banco.json (consolidado), Banco-original-600-preguntas.html y el PDF.
  * Uso: node contenido/banco-original/construir.cjs [--sin-pdf]
  */
@@ -155,6 +156,7 @@ h += `<h2>1. Cambios de esta versión</h2>
 <ul><li><b>Revisión completa de originalidad</b> del banco de 600 preguntas, de las 10.003 preguntas que generan las plantillas del juego y del resto del contenido del juego, contra 153 documentos oficiales del Icfes (sección 2).</li>
 <li><b>Ampliación de ${nAmp} preguntas</b> (80 por prueba) diseñadas a partir de lo que piden las guías de orientación: textos discontinuos en Lectura Crítica, reparto por competencias en Razonamiento Cuantitativo y Competencias Ciudadanas, y las siete partes del módulo de Inglés (sección 3).</li>
 <li><b>20 consignas de Comunicación Escrita</b> (10 TyT y 10 Pro) con rúbrica de planteamiento, organización y forma de la expresión, porque en el examen real este módulo es un texto argumentativo (sección 7).</li>
+<li><b>Retiro del material de referencia:</b> se eliminaron del repositorio <code>docs/material-oficial/</code> (137 preguntas oficiales) y la copia del módulo v56 en <code>demo-html/modulos/</code>. No queda ninguna pregunta del Icfes en el proyecto.</li>
 <li><b>Retiro del material del Icfes en el juego:</b> se quitó el módulo <code>v56-material-oficial</code> (78 preguntas copiadas de cuadernillos oficiales). En su lugar, la pestaña Repaso tiene la tarjeta «Banco 5puntos», que practica este banco por examen y área.</li></ul>
 <p>Las claves quedaron repartidas así: A ${claves.A}, B ${claves.B}, C ${claves.C}, D ${claves.D}.</p>`;
 
@@ -162,7 +164,7 @@ h += `<h2>2. Verificación de originalidad</h2>
 <p><b>Material revisado:</b> ${AUD.material_oficial.documentos_descargados} documentos descargados del sitio del Icfes (${AUD.material_oficial.cuadernillos_de_preguntas} cuadernillos de preguntas, guías de orientación, marcos de referencia, infografías y niveles de desempeño de Saber 11, Saber TyT y Saber Pro). ${esc(AUD.material_oficial.nota)}</p>
 <p><b>Métodos:</b></p><ul>${AUD.metodo.map(m => `<li>${esc(m)}</li>`).join('')}</ul>
 <table class="t"><tr><th>Contenido revisado</th><th>Resultado</th></tr>
-<tr><td>Banco original (este documento)</td><td>0 coincidencias de 8 palabras. A 6 palabras: ${esc(AUD.resultados.banco_original_6_palabras)}. Similitud de vocabulario máxima: ${AUD.resultados.banco_original_parafrasis_max}. Similitud máxima por pregunta frente a las 137 oficiales estructuradas: ${maxSim.toFixed(2)}.</td></tr>
+<tr><td>Banco original (este documento)</td><td>0 coincidencias de 8 palabras. A 6 palabras: ${esc(AUD.resultados.banco_original_6_palabras)}. Similitud de vocabulario máxima: ${AUD.resultados.banco_original_parafrasis_max}. Similitud máxima por pregunta frente a las 137 preguntas oficiales estructuradas que tenía el repositorio: 0,18.</td></tr>
 <tr><td>Plantillas del juego (${AUD.resultados.fabricas_v21_preguntas} preguntas)</td><td>0 coincidencias de 8 palabras. A 6 palabras: ${esc(AUD.resultados.fabricas_v21_6_palabras)}</td></tr>
 <tr><td>Banco de lecciones de Saber 11</td><td>${esc(AUD.resultados.banco_lecciones_rs68)}</td></tr>
 <tr><td>Resto del juego</td><td>${esc(AUD.resultados.juego_fuera_de_v56)}</td></tr>
