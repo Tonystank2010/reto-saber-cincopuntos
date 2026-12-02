@@ -718,6 +718,13 @@ create trigger rs_tope_desarrollador_trg
   before insert or update on public.perfiles
   for each row execute function public.rs_tope_desarrollador();
 
+-- Menor privilegio (M9, linter de seguridad): sin EXECUTE publico.
+-- El trigger funciona igual (PostgreSQL verifica EXECUTE al crear el
+-- trigger, no al dispararse); authenticated conserva rs_mi_plan porque
+-- la usan las politicas RLS y el juego con sesion activa.
+revoke execute on function public.rs_tope_desarrollador() from public, anon, authenticated;
+revoke execute on function public.rs_mi_plan() from public, anon;
+
 -- ---------------------------------------------------------------------
 -- 18) SIMPLIFICACION DE ROLES (v81): estudiante | profesor | desarrollador
 --     - El rol 'admin' desaparece: su poder se concentra en 'desarrollador'
