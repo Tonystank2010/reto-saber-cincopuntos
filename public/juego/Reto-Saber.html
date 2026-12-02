@@ -261,6 +261,9 @@ nav{box-shadow:0 -4px 16px rgba(15,18,35,.06)}
 .rs89wrap{display:grid;gap:16px;align-items:start}
 .rs89main{min-width:0}
 .rs89lado{min-width:0;display:grid;gap:12px}
+.rs89lado>.card,.rs89main>.card:last-child{margin:0}.rs89lado>.sr{position:absolute}
+.card>p:last-child,.card>.mu:last-child{margin-bottom:0}
+.rs29fx{display:flex;flex-direction:column;gap:4px;font-size:var(--f2);font-weight:600}.rs29fx input{min-height:44px;min-width:180px;max-width:240px}
 @media(min-width:1024px){.rs89wrap{grid-template-columns:minmax(0,1fr) minmax(300px,360px)}body:has(.rs89wrap) main{max-width:1080px}}
 .node.rs67h::before,.node.rs67h::after,.node::after{display:none!important;content:none!important}
 .rs77ban{background:var(--grad);color:#fff;box-shadow:var(--shA),0 5px 0 rgba(0,0,0,.12)}
@@ -555,7 +558,7 @@ function liga(u){const rows=Object.values(DB.users).filter(x=>x!==u&&x.liga===u.
  return`<div class="card"><b>⟦liga⟧ Liga ${LG[u.liga]}</b><p class="mu">Los 3 primeros suben y los 3 últimos bajan al cerrar la semana. Con la nube activa compites contra cuentas reales sincronizadas (marca nube); las demás son cuentas de este dispositivo o rivales de ejemplo.</p>${b.map((x,i)=>`<div class="lg ${x.me?'me':''} ${i<3?'up':i>=b.length-3?'dn':''}"><b>${i+1}</b><span>${esc(x.n)}${x.me?' (tú)':x.rs?' · nube':''}</span>${x.xp} XP${x.me?'':` <button class="g rs41d" data-a="rs41d" data-v="${encodeURIComponent(x.n)}" aria-label="Duelo contra ${esc(x.n)}">Duelo</button>`}</div>`).join('')}</div>`}
 function perfil0(u){return`<div class="card"><b>${esc(u.name)}</b> <span class="mu">${esc(u.email)} ${esc(u.grado)}</span><p>⟦estrella⟧ ${Math.max(0,(u.xp|0)-(u.gasto||0))} monedas · ⟦fuego⟧ racha ${u.streak} (${u.pr||0} protector(es)) · ⟦corazon⟧ ${u.v}/5 · ⟦medalla⟧ ${LG[u.liga]}<br>Aciertos: ${u.ok} de ${u.tot}${u.tot?` (${Math.round(u.ok/u.tot*100)}%)`:''}</p></div>
 ${ST(u).diag?`<div class="card"><b>Examen de conocimientos básicos</b>${diagRes(ST(u).diag,ST(u).hist)}<button class="g" data-a="diag">Repetir el examen</button></div>`:''}
-<div class="card"><div class="row"><button class="g" data-a="out">Cerrar sesión</button><button class="g" data-a="del">Eliminar cuenta</button></div><p class="mu">Las cuentas viven solo en este navegador.${mem?' ⟦alerta⟧ Tu navegador bloqueó el guardado: el progreso se perderá al cerrar.':''}</p></div>${window.RS68?window.RS68.tarjeta(u):''}`}
+<div class="card"><div class="row"><button class="g" data-a="out">Cerrar sesión</button><button class="g" data-a="del">Eliminar cuenta</button></div><p class="mu">${(window.RS27&&RS27.sesion&&RS27.sesion())?'Tu progreso se guarda en la nube: entra con el mismo correo en otro dispositivo y lo verás igual.':'Esta cuenta todavía no está conectada a la nube. Para verla en el celular o en otro computador, cierra sesión y entra con tu correo y contraseña.'}${mem?' ⟦alerta⟧ Tu navegador bloqueó el guardado: el progreso se perderá al cerrar.':''}</p></div>${window.RS68?window.RS68.tarjeta(u):''}`}
 function fb(q,sel,to){if(sel===q.respuesta)return`<div class="fb ok"><b>¡Correcto!</b><br>${esc(q.explicacion)}</div>`;
  const p=q.opciones.find(o=>o.id===sel),c=q.opciones.find(o=>o.id===q.respuesta);
  return`<div class="fb no"><b>${to?'⟦reloj⟧ Se acabó el tiempo.':'Tu error:'}</b> ${p?`elegiste «${esc(p.texto)}». ${esc(p.why||'Esa opción no responde a lo que se pregunta.')}`:''}<br><b>Correcta: ${c.id}. ${esc(c.texto)}</b><br>${esc(q.explicacion)}</div>`}
@@ -919,9 +922,9 @@ window.misionesCard=function(u){if(!u.onb)return'';misInit(u);const m=u.mis,sz=[
 window.dsCard=function(u){try{return ds(u)}catch(e){return ''}};
 function cuadCard(u){const n=u.rev.length;return`<div class="card"><b>⟦cuaderno⟧ Cuadernillo de errores</b><p>Fallos registrados: <b>${u.fl||0}</b> · Sin dominar: <b>${n}</b></p><button data-a="cuad" ${n?'':'disabled'}>Practicar ${Math.min(15,n)} errores</button></div>`}
 function tarjCard(u){const f=isO(u.flk)?u.flk:{n:0,ok:0};return`<div class="card"><b>⟦pin⟧ Tarjetas</b><p class="mu">Ronda de 15 preguntas: mira la pregunta, revela la respuesta y califícate. Sin vidas ni tiempo. Acumulado: ${f.n} tarjetas, ${f.ok} que sabías.</p><button class="g" data-a="flash">Empezar ronda</button></div>`}
-window.dominioCard=function(u){const p=isO(u.pst)?u.pst:{},c=isO(u.pstc)?u.pstc:{},ar=Object.entries(p).filter(e=>e[1][1]>0).map(e=>[e[0],e[1][0]/e[1][1],e[1][1]]).sort((x,y)=>x[1]-y[1]);
+window.dominioCard=function(u){const p=isO(u.pst)?u.pst:{},c=isO(u.pstc)?u.pstc:{},ar=Object.entries(p).filter(e=>e[1][1]>0&&AR.includes(e[0])).map(e=>[e[0],e[1][0]/e[1][1],e[1][1]]).sort((x,y)=>x[1]-y[1]);
  if(!ar.length)return'<div class="card"><b>⟦grafica⟧ Dominio de práctica</b><p class="mu">Aún no hay respuestas. Practica en cualquier modo y aquí verás tu porcentaje de acierto por área y por competencia.</p></div>';
- const cc=Object.entries(c).filter(e=>e[1][1]>=3).map(e=>[e[0],e[1][0]/e[1][1],e[1][1],e[1][2],e[1][1]-e[1][0]]).sort((x,y)=>y[4]-x[4]).slice(0,5),w=ar[0],wc=Object.entries(c).filter(e=>e[1][2]===w[0]&&e[1][1]>=3).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1])[0];
+ const cc=Object.entries(c).filter(e=>e[1][1]>=3&&AR.includes(e[1][2])).map(e=>[e[0],e[1][0]/e[1][1],e[1][1],e[1][2],e[1][1]-e[1][0]]).sort((x,y)=>y[4]-x[4]).slice(0,5),w=ar[0],wc=Object.entries(c).filter(e=>e[1][2]===w[0]&&e[1][1]>=3).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1])[0];
  const rv=(window.RS63UI&&RS63UI.radar)?RS63UI.radar({areas:ar.map(x=>({a:x[0],pct:Math.round(x[1]*100),tot:x[2]}))}):'';
  return`<div class="card"><b>⟦grafica⟧ Dominio de práctica</b><p class="mu">Porcentaje de acierto con las respuestas de todos los modos, de más débil a más fuerte.</p>${rv?`<div style="display:flex;justify-content:center;margin:4px 0 2px">${rv}</div>`:''}${ar.map(a=>`<div style="margin:8px 0"><div class="lg" style="padding:2px 0"><span>${esc(a[0])}</span>${Math.round(a[1]*100)} % · ${a[2]} resp.</div><div class="bar"><i style="width:${a[1]*100}%"></i></div></div>`).join('')}<p>⟦dedo⟧ <b>Recomendación:</b> practica <b>${esc(w[0])}</b>${wc?', sobre todo «'+esc(wc[0])+'»':''}.</p>${cc.length?`<b>Competencias con más fallos</b>${cc.map(x=>`<div class="lg"><span>${esc(x[0])} <span class="mu">· ${esc(x[3])}</span></span>${x[4]} fallo(s) · ${Math.round(x[1]*100)} %</div>`).join('')}`:''}</div>`};
 
@@ -951,7 +954,7 @@ window.calCard=function(u){
 window.histCard=function(u){const s=Array.isArray(u.ses)?u.ses:[];return`<div class="card"><b>⟦reloj⟧ Historial de sesiones</b>${s.length?s.slice(0,15).map(x=>`<div class="lg"><span>${new Date(x.t).toLocaleDateString('es-CO',{day:'numeric',month:'short'})} · ${esc(x.m)}</span>${x.ok}/${x.tot} · +${x.xp} monedas</div>`).join('')+`<p class="mu">Se guardan las últimas 40 sesiones.</p>`:'<p class="mu">Aún no hay sesiones registradas.</p>'}</div>`};
 window.marcCard=function(u){const k=Object.keys(isO(u.mrk)?u.mrk:{});if(!k.length)return'<div class="card"><b>★ Preguntas marcadas</b><p class="mu">Marca preguntas con «☆ Marcar» mientras practicas y aparecerán aquí con tus notas.</p></div>';
  return`<div class="card"><b>★ Preguntas marcadas (${k.length})</b><div class="row" style="margin:8px 0"><button data-a="pmk">Practicar marcadas</button></div>${k.map((id,i)=>{const m=u.mrk[id],en=String(m.q.enunciado);return`<div class="fb" style="margin-top:10px"><span class="mu">${esc(m.q.area)} · ${esc(m.q.competencia||'')}</span><br>${esc(en.slice(0,110))}${en.length>110?'…':''}<label>Mi nota<textarea id="nt${i}" rows="2" maxlength="400">${esc(m.n||'')}</textarea></label><div class="row"><button class="g" data-a="nota" data-v="${i}">Guardar nota</button><button class="g" data-a="qmk" data-v="${i}">Quitar</button></div></div>`}).join('')}</div>`};
-window.fichaCard=function(){return`<div class="card"><b>⟦impresora⟧ Ficha de práctica imprimible</b><p class="mu">Genera un archivo con 20 preguntas (4 por área) de ${esc(S.exam)} y una hoja de respuestas. Ábrelo y usa «Imprimir → Guardar como PDF».</p><button class="g" data-a="ficha">Descargar ficha</button></div>`};
+window.fichaCard=function(){const ex=['Saber 11','Saber TyT','Saber Pro'];return`<div class="card" data-ficha="1"><b>⟦impresora⟧ Ficha de práctica imprimible</b><p class="mu">¿De qué examen quieres la ficha? Cada descarga trae 20 preguntas distintas, elegidas al azar (4 por área), y una hoja de respuestas. Ábrela y usa «Imprimir → Guardar como PDF».</p><div class="row" style="flex-wrap:wrap;gap:8px">${ex.map(e=>`<button class="g" data-a="ficha" data-v="${e}" aria-label="Descargar ficha de ${e}">${e}</button>`).join('')}</div></div>`};
 window.vozCard=function(){const p=DB.pref||{},rt=p.rate||1;return`<div class="card"><b>⟦altavoz⟧ Voz</b><p class="mu">Velocidad de lectura y lectura automática de las explicaciones. Usa la voz de tu navegador.</p><div class="row">${[[.8,'Lenta ×0.8'],[1,'Normal ×1'],[1.3,'Rápida ×1.3']].map(x=>`<button class="chip ${rt===x[0]?'on':''}" data-a="rate" data-v="${x[0]}">${x[1]}</button>`).join('')}</div><div class="row" style="margin-top:8px"><button class="chip ${p.tts?'on':''}" data-a="tts">${p.tts?'✓ ':''}Leer la explicación al responder</button></div></div>`};
 function insX(u){u.bd2=isO(u.bd2)?u.bd2:{};const L=[['⟦duelo⟧','Duelo ganado',u.duel&&u.duel.w>=1],['⟦duelo⟧','3 duelos ganados',u.duel&&u.duel.w>=3],['⟦reloj⟧','Contrarreloj: 8 aciertos',u.con&&u.con.best>=8],['⟦pin⟧','50 tarjetas',u.flk&&u.flk.n>=50],['⟦fuego⟧','Racha de 14 días',u.streak>=14],['⟦diana⟧','10 misiones',u.mis&&u.mis.tot>=10],['⟦gema⟧','1000 monedas',u.xp>=1000]];let n=0;L.forEach(x=>{if(x[2]&&!u.bd2[x[1]]){u.bd2[x[1]]=1;n=1}});if(n)save();
  return`<div class="card"><b>Insignias extra</b><div class="row" style="margin-top:8px">${L.map(x=>`<span class="chip ${u.bd2[x[1]]?'on':''}" style="${u.bd2[x[1]]?'':'opacity:.5'}">${x[0]} ${x[1]}</span>`).join('')}</div></div>`}
@@ -977,10 +980,14 @@ Object.assign(A,{
  rate:v=>{DB.pref=DB.pref||{};DB.pref.rate=+v;save();render()},tts:()=>{DB.pref=DB.pref||{};DB.pref.tts=DB.pref.tts?0:1;save();render()},
  lee:()=>{const L=S.L,q=L.qs[L.i],ss=window.speechSynthesis;if(!ss){alert('Tu navegador no ofrece voz.');return}ss.cancel();const t=new SpeechSynthesisUtterance((q.graf?'Gráfica '+q.graf.t+': '+q.graf.e.map((x,i)=>x+' '+q.graf.v[i]).join(', ')+'. ':'')+q.enunciado+'. '+q.opciones.map(o=>'Opción '+o.id+': '+o.texto).join('. '));t.lang='es-ES';t.rate=(DB.pref&&DB.pref.rate)||1;ss.speak(t)},
  aud:()=>{const q=S.L.qs[S.L.i],ss=window.speechSynthesis;if(!ss){alert('Tu navegador no ofrece voz. Usa «Ver texto».');return}ss.cancel();const t=new SpeechSynthesisUtterance(q.audio);t.lang='en-US';t.rate=.9*((DB.pref&&DB.pref.rate)||1);ss.speak(t)},
- ficha:()=>{const qs=AR.flatMap(a=>sinAudio(a,4)).map(sh),hoy=new Date().toLocaleDateString('es-CO');
+ ficha:v=>{const ex=['Saber 11','Saber TyT','Saber Pro'].includes(v)?v:S.exam,hoy=new Date().toLocaleDateString('es-CO');
+  const desdeJuego=()=>{const e0=S.exam,a0=AR.slice();S.exam=ex;AR.splice(0,AR.length,...CAT.areas.filter(a=>a.examen===ex).map(a=>a.id));try{return AR.flatMap(a=>shuf(sinAudio(a,8)).slice(0,4))}finally{S.exam=e0;AR.splice(0,AR.length,...a0)}};
+  const armar=qs=>{qs=qs.map(sh);
   const body=qs.map((q,i)=>`<section class="q"><p><b>${i+1}.</b> <span class="a">${esc(q.area)} · ${esc(q.competencia)}</span></p><p>${esc(q.enunciado)}</p>${q.graf?barras(q.graf):''}${q.opciones.map(o=>`<p class="o">${o.id}. ${esc(o.texto)}</p>`).join('')}</section>`).join(''),hoja=qs.map(q=>`<li><b>${q.respuesta}</b> — ${esc(q.explicacion)}</li>`).join('');
-  const html='<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Ficha de práctica · Reto Saber</title><style>:root{--ac:#1d4ed8}body{font:14px/1.5 system-ui,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;color:#111}h1{font-size:var(--f5)}.a{color:#555;font-size:var(--f2)}.q{break-inside:avoid;margin:14px 0}.o{margin:2px 0 2px 16px}.n{border-bottom:1px solid #000;display:inline-block;width:220px}ol{padding-left:22px}svg{max-width:320px}@media print{.hoja{break-before:page}}</style></head><body><h1>Ficha de práctica · '+esc(S.exam)+'</h1><p>Nombre: <span class="n"></span> &nbsp; Fecha: '+hoy+'</p><p class="a">Preguntas de práctica, no oficiales. Sin afiliación al ICFES.</p>'+body+'<div class="hoja"><h1>Hoja de respuestas</h1><ol>'+hoja+'</ol></div></body></html>';
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='ficha-practica.html';a.click()},
+  const html='<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Ficha de práctica · Reto Saber</title><style>:root{--ac:#1d4ed8}body{font:14px/1.5 system-ui,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;color:#111}h1{font-size:20px}.a{color:#555;font-size:12px}.q{break-inside:avoid;margin:14px 0}.o{margin:2px 0 2px 16px}.n{border-bottom:1px solid #000;display:inline-block;width:220px}ol{padding-left:22px}svg{max-width:320px}@media print{.hoja{break-before:page}}</style></head><body><h1>Ficha de práctica · '+esc(ex)+'</h1><p>Nombre: <span class="n"></span> &nbsp; Fecha: '+hoy+'</p><p class="a">Preguntas de práctica, no oficiales. Sin afiliación al ICFES.</p>'+body+'<div class="hoja"><h1>Hoja de respuestas</h1><ol>'+hoja+'</ol></div></body></html>';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='ficha-'+ex.toLowerCase().replace(/\s+/g,'-')+'-'+Date.now().toString(36)+'.html';a.click();window.RS_FICHA={examen:ex,ids:qs.map(q=>q.id),areas:qs.map(q=>q.area)}};
+  const R=window.RS97;if(!R||!R.cargar){armar(desdeJuego());return}
+  R.cargar().then(()=>{const qs=R.areas[ex].flatMap(a=>shuf(R.porArea(ex,a)).slice(0,4).map(R.pregunta));armar(qs.length>=20?qs:desdeJuego())}).catch(()=>armar(desdeJuego()))},
  cbx:()=>{const u=U(),c={};KP.forEach(k=>{if(u[k]!==undefined)c[k]=u[k]});bajar('reto-saber-cuenta-'+u.name.replace(/[^\wÀ-ÿ-]+/g,'_')+'.json',{reto_saber:'cuenta',version:2,cuenta:c,pref:DB.pref||{}})}});
 const _sx=A.sx;A.sx=()=>{const L=S.L;if(L&&L.kind==='sim'&&!L.end)L.qs.forEach((q,i)=>{const a=L.ans[i];if(a!==undefined)rec(q,a===q.respuesta)});_sx();if(L&&L.kind==='sim'&&L.end&&!L._t){L._t=1;ses('Simulacro',L.ok,L.qs.length,L.xp);misAdd('sim',1);misAdd('ac',L.ok)}};
 window.RS63N={sinAudio:sinAudio,misInit:misInit,isO:isO};
@@ -2168,7 +2175,7 @@ function diasRest(f){
 
 function card(u){
   var f=u.fex||'';
-  if(!f)return'<div class="card" data-v29="1"><b>⟦diana⟧ Mi examen</b><p class="mu">Elige la fecha de tu examen para ver tu cuenta regresiva y un recordatorio en el Camino. (El ICFES publica fechas oficiales: elige la de tu citación.)</p><div class="row"><input id="fex29" type="date" style="max-width:210px"><button data-a="fex">Guardar fecha</button></div></div>';
+  if(!f)return'<div class="card" data-v29="1"><b>⟦diana⟧ Mi examen</b><p class="mu">Elige la fecha de tu examen para ver tu cuenta regresiva y un recordatorio en el Camino. (El ICFES publica fechas oficiales: elige la de tu citación.)</p><div class="row" style="align-items:flex-end"><label class="rs29fx" for="fex29">Fecha del examen<input id="fex29" type="date" aria-label="Fecha del examen"></label><button data-a="fex">Guardar fecha</button></div></div>';
   var d=diasRest(f),msg,sug='concertado';
   if(isNaN(d))msg='Fecha no válida; actualízala.';
   else if(d<0)msg='Tu examen fue el '+esc(f)+'. Si tienes nueva fecha, actualízala.';
@@ -5011,7 +5018,7 @@ try{
   try{if(S.L&&S.L.bo&&S.L.end)h=h.replace('Repaso terminado','Práctica del banco 5puntos terminada')}catch(e){}
   return h};
 }catch(e){}
-window.RS97={cargar:cargar,porArea:porArea,datos:function(){return DATOS}};
+window.RS97={cargar:cargar,porArea:porArea,datos:function(){return DATOS},pregunta:qGame,areas:AREAS};
 try{var app97=document.getElementById('app');if(app97&&!app97.querySelector('[data-rs97]')&&typeof render==='function'&&S&&S.view==='app'&&S.tab==='repaso')render()}catch(e){}
 })();
 </script>
@@ -5303,7 +5310,7 @@ function simofInyectar(){
     if(!card||card.querySelector('[data-rs63sim]'))return;
     var b=document.createElement('button');
     b.setAttribute('data-a','simof');b.setAttribute('data-rs63sim','1');
-    b.className='g';b.textContent='\ud83c\udf93 Simulacro oficial completo (254 preguntas \u00b7 4h30)';
+    b.className='g';b.textContent='Simulacro completo (254 preguntas \u00b7 4h30)';
     fila.appendChild(b);
   }catch(e){}
 }
@@ -6096,7 +6103,7 @@ function simbHtml(){
   var hechos=SIMB.filter(function(b){return st.hecho[b[0]]}).length;
   var ic='<span class="rs93ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5M12 2.5V5"/></svg></span>';
   if(!esPC92()){
-    return '<section class="card rs93sim rs93mov" data-rs76sm="1"><div class="rs93hd">'+ic+'<div class="rs93tt"><b>Simulacro oficial por bloques</b><span>Disponible solo en computador</span></div></div>'
+    return '<section class="card rs93sim rs93mov" data-rs76sm="1"><div class="rs93hd">'+ic+'<div class="rs93tt"><b>Simulacro por bloques</b><span>Disponible solo en computador</span></div></div>'
       +'<p class="mu">Para rendirlo como el examen real ('+totP+' preguntas con cronómetro), ábrelo desde un computador con tu misma cuenta. En el celular puedes seguir practicando con el camino, el repaso y los simulacros a medida.</p></section>';
   }
   var cards=SIMB.map(function(b,k){
@@ -6114,7 +6121,7 @@ function simbHtml(){
     var tot=0,ok=0;SIMB.forEach(function(b){var h=st.hecho[b[0]];if(h){tot+=h.tot|0;ok+=h.ok|0}});
     bot='<div class="rs93res"><b>Resultado total: '+ok+' de '+tot+'</b><span>'+(tot?Math.round(ok/tot*100):0)+' % de aciertos</span></div><div class="rs93ac"><button class="g" data-a="simbn">Empezar de nuevo</button></div>';
   }
-  return '<section class="card rs93sim" data-rs76sm="1"><div class="rs93hd">'+ic+'<div class="rs93tt"><b>Simulacro oficial por bloques</b><span>Saber 11 · 5 pruebas · '+totP+' preguntas · 2 sesiones de 4 h 30 min</span></div><span class="rs93pc" aria-label="'+hechos+' de 5 bloques terminados">'+hechos+'/5</span></div>'
+  return '<section class="card rs93sim" data-rs76sm="1"><div class="rs93hd">'+ic+'<div class="rs93tt"><b>Simulacro por bloques</b><span>Saber 11 · 5 pruebas · '+totP+' preguntas · 2 sesiones de 4 h 30 min</span></div><span class="rs93pc" aria-label="'+hechos+' de 5 bloques terminados">'+hechos+'/5</span></div>'
     +'<p class="mu rs93tx">Un bloque por prueba, con cronómetro, guardado automático y reanudable. El cronómetro sigue corriendo aunque salgas del bloque, como en el examen. El Icfes no fija tiempo por prueba: cada bloque usa un tiempo recomendado según sus preguntas ('+totM+' min en total).</p>'
     +'<div class="rs93gr">'+cards+'</div><div class="rs93bar" aria-hidden="true"><i style="width:'+Math.round(hechos/5*100)+'%"></i></div>'+bot+'</section>';
 }

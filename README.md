@@ -63,7 +63,7 @@ demo de un solo archivo a una arquitectura moderna lista para desplegar:
 
 **Tamanos:** el banco externo `banco-rs68.js` pesa ~734 KB sin comprimir (10.003 preguntas); se sirve con gzip/brotli de Vercel. Si el peso en moviles modestos se vuelve un problema, el siguiente paso es cargarlo por area bajo demanda (pendiente de decision).
 
-**Licencias:** el material oficial del Icfes (`docs/material-oficial/`) tiene la **distribucion bloqueada** hasta confirmar autorizacion (ver su LEEME.md y `docs/investigacion/07-legal/licencias-uso.md`); no se empaqueta en la app desplegada. El banco del juego (10.003 preguntas) es contenido original del equipo. Esta guia no declara aprobacion legal: toda redistribucion o monetizacion requiere revision juridica humana.
+**Licencias:** el repositorio y el juego no contienen preguntas del Icfes. El material de referencia (`docs/material-oficial/`, 137 preguntas) y el módulo v56 (78 preguntas) se retiraron en diciembre de 2026 tras una auditoría de originalidad (ver `contenido/banco-original/`); `docs/investigacion/` solo conserva un inventario de títulos y enlaces. El banco del juego (10.003 preguntas de plantillas, 585 de lecciones y 840 del banco original) es contenido original del equipo. Esta guia no declara aprobacion legal: toda redistribucion o monetizacion requiere revision juridica humana.
 
 **Historial de versiones:** se mantiene en este README (secciones vNN) y se cruza con `versiones/indice.txt` del repo `reto-saber-prototipos` (convencion de archivo). No se mueve a un changelog separado para no romper esa convencion.
 
@@ -74,6 +74,20 @@ demo de un solo archivo a una arquitectura moderna lista para desplegar:
 | Entrar | Sin cuenta, directo a jugar | Correo + contraseña (Supabase Auth) |
 | Progreso | `localStorage` de este navegador | Tabla `progreso` + respaldo local |
 | Instalación | Cero pasos | `supabase/progreso.sql` + `demo-html/actualizar_nube.py` |
+
+### Cómo conectar el celular a la nube
+
+1. En el computador, entra al juego con tu correo y contraseña. En **Perfil → Ajustes**, la
+   tarjeta de nube debe decir que la sesión está activa.
+2. En el celular, abre la misma dirección del juego. Si ya había una cuenta local, ve a
+   **Perfil → Cerrar sesión**.
+3. Elige **Entrar** y escribe el mismo correo y la misma contraseña. Si el gestor de
+   contraseñas del celular rellena una clave vieja, bórrala y escríbela a mano (ver v33).
+4. Espera unos segundos: el progreso se descarga y la tarjeta de cuenta dice «Tu progreso se
+   guarda en la nube».
+
+Si la tarjeta muestra «Sin sesión en la nube» durante más de un minuto, cierra sesión y vuelve
+a entrar con correo y contraseña.
 
 ## Desarrollo
 
@@ -536,7 +550,9 @@ La regla visual del juego es estricta: **ni un solo emoji en pantalla**, tampoco
 
 **Módulos:** `demo-html/modulos/v55-apariencia.js` (nuevo; API `window.RS55`), `v21-banco-rotativo.js` (reutilizado sin filtro de nivel), `v40-avatars.js` y `v42-tienda.js` (ampliados). 
 
-### v56 — Material oficial del Icfes dentro del juego
+### v56 — Material oficial del Icfes dentro del juego (retirado en v97)
+
+> **Retirado en diciembre de 2026.** Este módulo incluía preguntas copiadas de cuadernillos del Icfes. Se eliminó del juego (v97), junto con `docs/material-oficial/` y `demo-html/modulos/v56-material-oficial.js`. La tarjeta de Repaso ahora practica el banco original de 5PUNTOS SAS. El texto de abajo se conserva solo como historial.
 
 - Nueva tarjeta **«Material oficial · Icfes»** en la pestaña Repaso: práctica con **82 preguntas oficiales** extraídas de los cuadernillos y guías Saber 11 que el equipo sube al repositorio `material` (Matemáticas, Lectura Crítica, Ciencias Naturales y Sociales y Ciudadanas, con la clave oficial de respuestas). Se practican de a 10 al azar, sin vidas ni límite de tiempo, y cada acierto da 5 monedas.
 - Cada pregunta conserva su **afirmación/evidencia evaluada** como retroalimentación («Clave oficial: B. Esta pregunta evalúa: …») y las de las guías traen la **explicación oficial completa**.
@@ -544,7 +560,7 @@ La regla visual del juego es estricta: **ni un solo emoji en pantalla**, tampoco
 - El dataset completo (137 preguntas normalizadas al esquema de la Tarea 2, con fuentes, URL y licencia) queda en `docs/material-oficial/preguntas-oficiales.json`, validado con `validar_preguntas.py`. Las preguntas que dependen de figuras/tablas no reconstruibles en texto quedan marcadas con `requiere_imagen` y se excluyen del juego hasta disponer de sus imágenes.
 - Pendiente para próximas cargas del repo `material`: respuestas del Mini Test 2027, más cuadernillos (Inglés) y los cuentos.
 
-**Módulos:** `demo-html/modulos/v56-material-oficial.js` (nuevo; API `window.RS56`).
+**Módulos:** `demo-html/modulos/v56-material-oficial.js` (nuevo; API `window.RS56`; eliminado en v97).
 
 ### v57 — Cuentos alineados al material oficial de Lectura Crítica
 
@@ -1012,7 +1028,7 @@ Hasta ahora el push exist\u00eda pero nadie lo disparaba. La v71 lo pone a funci
 - Variante React: Login.jsx ahora captura fallos de red de signUp/signInWithPassword con mensaje seguro; App.jsx maneja el rechazo de getSession (nunca queda la pantalla de carga sin salida); el puente iframe (Game.jsx) verifica que el mensaje venga de la ventana del iframe esperado y valida el esquema del payload (rs-export exige objeto plano; datos malformados se descartan sin perder el progreso anterior). El guardado previo a pagehide sigue siendo de mejor esfuerzo, con respaldo en localStorage que ya existia.
 - CI: npm ci en lugar de npm install (lockfile fijado), cache de npm en e2e y eliminado el build duplicado del job e2e (las E2E sirven public/ y no necesitan dist; el build sigue verificandose en el job test y en app.yml).
 - Puntuacion confiable: nueva migracion revisable (NO aplicada) supabase/migraciones/v84-puntos-servidor.sql: tabla rs_ops_puntos con RLS y funcion security definer rs_registrar_puntos(p_op, p_delta) que suma de forma atomica e idempotente (reenviar la misma operacion no suma dos veces), con techo de +500 y tope total de 1.000.000. Queda como propuesta: activarla es una decision de producto que se tomara aparte; nada se despliega a produccion desde aqui.
-- Derechos de contenido: nota de bloqueo de distribucion anadida a docs/material-oficial/LEEME.md (el contenido no se toca ni se mueve; requiere confirmacion humana antes de redistribuirse o monetizarse).
+- Derechos de contenido: nota de bloqueo de distribucion anadida a docs/material-oficial/LEEME.md (carpeta eliminada en v97).
 - Escaneo de secretos en el repo: sin claves reales (solo referencias documentales y placeholders).
 - Verificacion: v63-bloques (check nuevo de v84), v21-unicidad, contraste AA, build (React compila), E2E Playwright 2/2 sobre public/.
 ## v85 - La sesion de nube queda atada a la cuenta local: la interfaz se ramifica de verdad por plan

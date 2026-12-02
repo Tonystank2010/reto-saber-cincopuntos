@@ -15,7 +15,7 @@
  "metodo": [
   "Coincidencia textual: búsqueda de secuencias de 8 y de 6 palabras seguidas compartidas con el texto de los 153 documentos oficiales.",
   "Paráfrasis: comparación del vocabulario de cada pregunta (índice de Jaccard sobre palabras de contenido) con ventanas de 60 palabras de los cuadernillos y las guías.",
-  "Control por pregunta contra las 137 preguntas oficiales estructuradas de docs/material-oficial (índice de Jaccard)."
+  "Control por pregunta contra las 137 preguntas oficiales estructuradas que tenía el repositorio en docs/material-oficial (índice de Jaccard; máximo 0,18). Esa carpeta se eliminó después de la auditoría."
  ],
  "resultados": {
   "banco_original_8_palabras": 0,
@@ -26,6 +26,7 @@
   "fabricas_v21_6_palabras": "13 variantes de una plantilla de probabilidad que empieza con «En una bolsa hay 3 bolas rojas»; la pregunta oficial con esa frase evalúa otra cosa. Se cambia la redacción de la plantilla por precaución.",
   "juego_fuera_de_v56": "solo nombres propios (Icfes, Saber 11, Saber TyT, Saber Pro) y una tarjeta de enlaces a recursos del Icfes; similitud de vocabulario máxima 0,25 en esa tarjeta, no en preguntas",
   "modulo_v56": "78 preguntas copiadas de cuadernillos oficiales (464 tramos de 8 palabras coincidentes). En esta versión se retiraron del juego y la tarjeta se reemplazó por la práctica del banco original.",
-  "banco_lecciones_rs68": "585 preguntas de Saber 11 (public/juego/banco-rs68.js): 0 coincidencias de 8 y de 6 palabras; similitud de vocabulario máxima 0,15 (temas generales como el área de un triángulo)"
+  "banco_lecciones_rs68": "585 preguntas de Saber 11 (public/juego/banco-rs68.js): 0 coincidencias de 8 y de 6 palabras; similitud de vocabulario máxima 0,15 (temas generales como el área de un triángulo)",
+  "material_de_referencia": "docs/material-oficial (137 preguntas oficiales) y demo-html/modulos/v56-material-oficial.js se eliminaron del repositorio. Solo queda docs/investigacion con títulos y enlaces a los documentos públicos del Icfes."
  }
 }
