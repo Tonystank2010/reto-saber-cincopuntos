@@ -6210,7 +6210,7 @@ window.RS63UI={duelo:dv,tareas:ts,inyectar:inyectar,radar:radarHex};
       tarjeta lo explica. Sin nube, la suscripcion vive solo en el navegador. */
 (function(){
 'use strict';
-const VAPID_PUB='BCi9dj-YQGHNIXf31lnRgOpoNDlZUi6l988P4YXBpQZXAz2ZW7620ykr632EHNLYGBl60E0b0zmfKLqKstwa_vM';
+const VAPID_PUB='BDt4cNBjznVtZ1qCNyRXFeHMTnHvTsFwYOGlAOOzKp4BQaiFUuLDbXRk3667YRJ8OwvHAbiA-A4__FStKcgW74s';
 function soportado(){return typeof navigator!=='undefined'&&'serviceWorker' in navigator&&'PushManager' in window}
 function swReg(){return navigator.serviceWorker.getRegistration()}
 async function guardar(sub){
@@ -6223,6 +6223,24 @@ async function guardar(sub){
   return !error;
  }catch(e){return false}
 }
+function b64u(b){const u=new Uint8Array(b);let t='';for(let i=0;i<u.length;i++)t+=String.fromCharCode(u[i]);return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+// v98: si la suscripcion guardada usa otra clave VAPID (cambio de claves del servidor), se renueva sola
+let intentos98=0;
+async function alinear(){
+ try{
+  if(!(window.RS27&&RS27.sesion&&RS27.sesion())){if(++intentos98<7)setTimeout(alinear,10000);return}
+  if(!soportado()||!VAPID_PUB||typeof Notification==='undefined'||Notification.permission!=='granted')return;
+  const reg=await swReg();if(!reg)return;
+  const sub=await reg.pushManager.getSubscription();if(!sub)return;
+  const k=sub.options&&sub.options.applicationServerKey;
+  if(k&&b64u(k)===VAPID_PUB)return;
+  try{const api=(window.RS27&&RS27.cliente&&RS27.cliente())||null;if(api&&RS27.sesion())await api.from('push_suscripciones').delete().eq('endpoint',sub.endpoint)}catch(e){}
+  await sub.unsubscribe();
+  const nueva=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:VAPID_PUB});
+  await guardar(nueva);
+ }catch(e){}
+}
+setTimeout(alinear,8000);
 async function suscribir(){
  try{
   if(!soportado())return{ok:false,msg:'Tu navegador no soporta notificaciones.'};
@@ -6260,7 +6278,7 @@ try{Object.assign(A,{
  pushon:async()=>{const r=await suscribir();S.t68m=r.msg;render()},
  pushoff:async()=>{const r=await cancelar();S.t68m=r.msg;render()}
 })}catch(e){}
-window.RS68={suscribir,cancelar,tarjeta,soportado};
+window.RS68={suscribir,cancelar,tarjeta,soportado,alinear};
 })();
 </script>
 <style id="rs94btn">
