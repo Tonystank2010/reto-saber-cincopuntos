@@ -538,6 +538,10 @@ function camino0(u){const ex=CAT.examenes.map(e=>`<button class="chip ${e.id===S
     `<span class="rs64st">${stt}</span>${acc}</div>`);
   }
   items.length=0;{const des=Math.min(e*POR_ETAPA,tt-1),has=Math.min(des+POR_ETAPA,tt);for(let gi=des;gi<has;gi++)nodo(gi)}
+  /* v98: solo se muestra la primera lección bloqueada; las demás se resumen en una línea */
+  {let vista=[],ocultas=0,yaLk=false;items.forEach(it=>{if(it.lk){if(yaLk){ocultas++;return}yaLk=true}vista.push(it)});
+   if(ocultas)vista.push({lk:true,ok:false,h:`<div class="node rs91n lk rs98res" data-rs98res="${ocultas}"><div class="dot lk" role="note"><span class="rs91m">⟦candado⟧</span><span class="rs91t"><b>${ocultas} ${ocultas===1?'lección bloqueada más':'lecciones bloqueadas más'}</b><small>Se abren una a una al superar la anterior</small></span></div></div>`});
+   items.splice(0,items.length,...vista)}
   const pathHtml=`<div class="path rs91p">${items.map((it,q)=>(q?cnx(items[q-1],it):'')+it.h).join('')}</div>`;
   const pct=Math.round(h/tt*100),AR_=2*Math.PI*26,of_=(AR_*(1-h/tt)).toFixed(1);
   const filas77=Object.values(DB.users).filter(x=>x.liga===u.liga&&x.wk===wk()).map(x=>x.wxp|0).sort((a,b)=>b-a);
