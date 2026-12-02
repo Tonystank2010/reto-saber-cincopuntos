@@ -10,6 +10,14 @@ Que script ejecutar segun la variante que uses. **No mezclar conjuntos.**
 
 La configuracion de nube del juego vive en `window.RS_NUBE` (bloque b10 del HTML): URL y anon key. La anon key es publica por diseno; la proteccion real es la RLS de cada tabla.
 
+## Estado de produccion (segun el plan del 3 de diciembre de 2026; actualizar en cada aplicacion)
+
+- **Aplicadas y verificadas en produccion** (1 de diciembre de 2026): `20261130131000_seccion15_push_racha.sql` (131), `20261130132000_seccion16_purga.sql` (132), `20261130133000_seccion17_tope_desarrollador.sql` (133), `20261130134000_endurecer_helpers.sql` (134), `20261130135000_rendimiento_rls.sql` (135), `20261130136000_liga_publica.sql` (136) y `20261130141000_fix_guardia_plan_contexto.sql` (141000).
+- **`20261130137000_puntos_servidor.sql` (137000): NO aplicar como migracion.** Su contenido ya esta en produccion via el hotfix `hotfix/20261130_guardia_y_puntos.sql` (30 de noviembre de 2026); ejecutarlo de nuevo fallaria por objetos ya existentes.
+- **Aplicada y verificada en produccion** (2 de diciembre de 2026): `20261130142000_revoke_execute_funciones.sql` (142000). Comprobado con una consulta de solo lectura de `has_function_privilege`: `anon` no ejecuta `rs_mi_plan()` ni `rs_tope_desarrollador()`, y `authenticated` conserva `rs_mi_plan()`.
+- **Nunca aplicar en produccion:** `20261130130000_base_produccion.sql` (solo sirve para crear bases vacias).
+- Sin evidencia de aplicacion no se marca nada como aplicado: los PR fusionados no prueban que el SQL se haya ejecutado en produccion; lo acredita la persona duena tras ejecutarlo en el SQL Editor.
+
 ## Variante React (src/) — laboratorio, NO se publica
 
 - `progreso.sql` — tablas minimas que la app React usa hoy: `perfiles` y `progreso` con RLS.
