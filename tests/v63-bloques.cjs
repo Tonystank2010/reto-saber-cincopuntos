@@ -131,11 +131,13 @@ check('v80.1: radar hexagonal estilo FIFA en estadisticas del profesor',
   html.includes('fill="var(--acA2)" stroke="var(--ac)"') &&
   html.includes("aria-label=\"Radar de aciertos por área\""));
 
-check('v82: radar en Dominio de practica, tarjeta de marcadas sin duplicado y desarrollador solo con correo autorizado',
+check('v82: radar en Dominio de practica, tarjeta de marcadas sin duplicado y desarrollador solo por plan del servidor (sin correo en el juego)',
   html.includes('radar:radarHex') && html.includes('RS63UI.radar') &&
   html.split('marcCard(u)').length === 2 && !html.includes('data-v20') &&
-  html.includes('chechoospinataborda@gmail.com') && html.includes('esDev79') &&
+  !html.includes('RS79DEVMAIL') && !/@gmail\.com/i.test(html) && html.includes('esDev79') &&
   html.includes('esDevMail') && html.includes('RS79.email') &&
+  html.includes("function esDev79(){try{return !!miSesion()&&plan79()==='desarrollador'}") &&
+  html.includes("function esDevMail(){try{return !!miSesion()&&sup59.plan==='desarrollador'}") &&
   html.includes('if(esDev79()){') && html.includes('if(esDevMail())'));
 
 check('v83: planes en lugar de roles (basico/educativo/pro/premium/desarrollador) y supervision solo profesor o correo autorizado',
@@ -148,7 +150,7 @@ check('v83: planes en lugar de roles (basico/educativo/pro/premium/desarrollador
   schema.includes("plan in ('basico','educativo','pro','premium','desarrollador')") &&
   schema.includes("rol in ('estudiante','profesor')") &&
   schema.includes("public.rs_mi_plan() = 'desarrollador'") === false &&
-  !schema.includes('chechoospinataborda@gmail.com') &&
+  !/@gmail\.com/i.test(schema) &&
   schema.includes("rs_correo_autorizado") &&
   !schema.includes('if not public.rs_baneado(auth.uid())') &&
   schema.includes("if public.rs_baneado(auth.uid())") &&

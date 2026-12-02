@@ -5161,8 +5161,10 @@ try{
 
 /* ---------- (b) panel de supervision ---------- */
 var sup59={rol:'',grado:'',filas:null,cuando:0,ocupado:false};
-var RS79DEVMAIL='chechoospinataborda@gmail.com';
-function esDevMail(){try{return !!miSesion()&&sup59.plan==='desarrollador'&&String((window.RS79&&window.RS79.email)||'').trim().toLowerCase()===RS79DEVMAIL}catch(e){return false}}
+/* v97: el plan desarrollador lo lee el servidor (perfiles.plan) y la base de datos solo
+   lo permite a la cuenta autorizada (trigger rs_tope_desarrollador + secreto del Vault),
+   asi que el juego ya no necesita tener el correo escrito. */
+function esDevMail(){try{return !!miSesion()&&sup59.plan==='desarrollador'}catch(e){return false}}
 function limpiarSup(){try{sup59.rol='';sup59.grado='';sup59.plan='';sup59.filas=null;sup59.cuando=0;window.RS79.rol='';window.RS79.plan='basico';window.RS79.email=''}catch(e){}}
 function cliente(){try{return (window.RS27&&RS27.cliente&&RS27.cliente())||null}catch(e){return null}}
 function miSesion(){try{return (window.RS27&&RS27.sesion&&RS27.sesion())||null}catch(e){return null}}
@@ -6194,9 +6196,8 @@ function simbInyectar(){
 /* ---------- (k) PLAN Y HERRAMIENTAS DE DESARROLLO (v79) ---------- */
 function plan79(){try{if(!miSesion())return'basico';return normalizarPlan79((window.RS79&&window.RS79.plan)||'basico')}catch(e){return'basico'}}
 function rol79(){try{return (window.RS79&&window.RS79.rol)||''}catch(e){return''}}
-var RS79DEVMAIL='chechoospinataborda@gmail.com';
 function email79(){try{return (window.RS79&&window.RS79.email)||''}catch(e){return''}}
-function esDev79(){try{return plan79()==='desarrollador'&&email79().trim().toLowerCase()===RS79DEVMAIL}catch(e){return false}}
+function esDev79(){try{return !!miSesion()&&plan79()==='desarrollador'}catch(e){return false}}
 function planHtml(){
   var p=plan79();
   var filas79=[
