@@ -303,9 +303,9 @@ check('M9: revoke de EXECUTE publico (linter): anon sin rs_mi_plan ni rs_tope_de
   migracionRevoke.includes("raise exception 'VERIFICACION") &&
   schema.includes('revoke execute on function public.rs_mi_plan() from public, anon;'));
 
-if (fallos) { console.log('FALLOS: ' + fallos); process.exit(1); }
-console.log('v63-bloques OK');
-
 // v96: la tarjeta de la nube se actualiza cuando la sesion termina de restaurarse
 check('v96: tarjeta de la nube se refresca al llegar la sesion',
   html.includes("var _uid28=null;") && html.includes("c.parentNode.replaceChild(n,c);"));
+
+if (fallos) { console.log('FALLOS: ' + fallos); process.exit(1); }
+console.log('v63-bloques OK');
