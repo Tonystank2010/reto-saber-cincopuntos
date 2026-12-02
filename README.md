@@ -77,17 +77,9 @@ demo de un solo archivo a una arquitectura moderna lista para desplegar:
 
 ### Cómo conectar el celular a la nube
 
-1. En el computador, entra al juego con tu correo y contraseña. En **Perfil → Ajustes**, la
-   tarjeta de nube debe decir que la sesión está activa.
-2. En el celular, abre la misma dirección del juego. Si ya había una cuenta local, ve a
-   **Perfil → Cerrar sesión**.
-3. Elige **Entrar** y escribe el mismo correo y la misma contraseña. Si el gestor de
-   contraseñas del celular rellena una clave vieja, bórrala y escríbela a mano (ver v33).
-4. Espera unos segundos: el progreso se descarga y la tarjeta de cuenta dice «Tu progreso se
-   guarda en la nube».
-
-Si la tarjeta muestra «Sin sesión en la nube» durante más de un minuto, cierra sesión y vuelve
-a entrar con correo y contraseña.
+En el celular, abre el juego y ve a **Perfil → Salir → Entrar**. Inicia sesión con el mismo
+correo y contraseña que usas en el computador; **no crees una cuenta nueva**. Así se vincula y
+sincroniza tu progreso.
 
 ## Desarrollo
 
