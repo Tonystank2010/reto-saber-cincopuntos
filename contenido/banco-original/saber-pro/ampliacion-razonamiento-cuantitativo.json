@@ -1,0 +1,36 @@
+{
+ "prueba": "Saber Pro",
+ "area": "Razonamiento Cuantitativo",
+ "ampliacion": "Distribución de la guía Pro: interpretación y representación (33 %), formulación y ejecución (33 %), argumentación (34 %).",
+ "bloques": [
+  {"contexto": "SITUACIÓN A. Un estudio compara dos tratamientos para el dolor de espalda. Tratamiento X: 80 de 100 pacientes mejoraron. Tratamiento Y: 150 de 200 pacientes mejoraron.",
+   "preguntas": [
+    {"e": "¿Qué tratamiento tuvo mayor porcentaje de mejoría?", "o": ["X, con 80 %.", "Y, con 75 %.", "Son iguales.", "Y, porque tiene más pacientes mejorados."], "k": "A", "x": "80/100 = 80 %; 150/200 = 75 %.", "comp": "Formulación y ejecución"},
+    {"e": "Un vendedor de Y afirma: «Nuestro tratamiento es mejor porque 150 pacientes mejoraron frente a solo 80». El error es", "o": ["comparar cantidades absolutas de grupos de distinto tamaño.", "usar porcentajes.", "no mencionar el precio.", "que 150 es menor que 80."], "k": "A", "x": "Se deben comparar proporciones.", "comp": "Argumentación"},
+    {"e": "Para concluir que X es más eficaz, sería importante saber además", "o": ["si los pacientes de ambos grupos tenían condiciones similares.", "el color de las pastillas.", "el nombre de los médicos.", "la fecha del estudio solamente."], "k": "A", "x": "Grupos comparables evitan sesgos.", "comp": "Argumentación"},
+    {"e": "Si se combinan ambos grupos, ¿qué porcentaje de pacientes mejoró?", "o": ["76,7 %", "77,5 %", "155 %", "80 %"], "k": "A", "x": "230/300 ≈ 0,767.", "comp": "Formulación y ejecución"}
+   ]},
+  {"contexto": "SITUACIÓN B. La gráfica de una empresa muestra sus utilidades (en millones) por trimestre: T1: 50; T2: 55; T3: 45; T4: 70. El eje vertical empieza en 40.",
+   "preguntas": [
+    {"e": "¿En qué trimestre disminuyeron las utilidades respecto al anterior?", "o": ["T3.", "T2.", "T4.", "Ninguno."], "k": "A", "x": "De 55 a 45.", "comp": "Interpretación y representación"},
+    {"e": "Como el eje empieza en 40, visualmente la barra de T4 parece", "o": ["mucho más alta en proporción de lo que realmente es.", "igual a la de T1.", "más baja que la de T3.", "del tamaño correcto."], "k": "A", "x": "Truncar el eje amplifica las diferencias.", "comp": "Argumentación"},
+    {"e": "¿Cuál fue el crecimiento porcentual de T3 a T4?", "o": ["Aproximadamente 55,6 %", "25 %", "70 %", "35,7 %"], "k": "A", "x": "(70 − 45)/45 ≈ 0,556.", "comp": "Formulación y ejecución"},
+    {"e": "La utilidad promedio trimestral fue", "o": ["55 millones.", "50 millones.", "70 millones.", "220 millones."], "k": "A", "x": "220 / 4 = 55.", "comp": "Formulación y ejecución"}
+   ]},
+  {"contexto": "",
+   "preguntas": [
+    {"e": "Un candidato afirma: «Durante mi gobierno el desempleo bajó de 12 % a 9 %, una reducción del 3 %». ¿Qué precisión es correcta?", "o": ["Bajó 3 puntos porcentuales, que equivale a una reducción relativa del 25 %.", "Bajó exactamente 3 % relativo.", "Bajó 9 puntos porcentuales.", "No bajó."], "k": "A", "x": "(12 − 9)/12 = 0,25.", "comp": "Argumentación"},
+    {"e": "Una población crece según P = 1.000 × 2^(t/5), con t en años. ¿Cuánto tarda en duplicarse?", "o": ["5 años.", "2 años.", "10 años.", "1.000 años."], "k": "A", "x": "Se duplica cuando t/5 = 1.", "comp": "Interpretación y representación"},
+    {"e": "Con la misma fórmula, ¿cuál es la población a los 15 años?", "o": ["8.000", "3.000", "6.000", "15.000"], "k": "A", "x": "2³ = 8.", "comp": "Formulación y ejecución"},
+    {"e": "Un analista dice: «En el último año los accidentes aumentaron 100 %». Si se pasó de 2 a 4 accidentes, la afirmación es", "o": ["correcta en términos relativos, pero puede exagerar la gravedad porque los números son pequeños.", "falsa.", "un aumento de 2 %.", "imposible de calcular."], "k": "A", "x": "Con bases pequeñas, los porcentajes engañan.", "comp": "Argumentación"},
+    {"e": "La función C(x) = 2.000x + 50.000 representa el costo de producir x unidades. El número 50.000 representa", "o": ["el costo fijo.", "el costo por unidad.", "la ganancia.", "el número de unidades."], "k": "A", "x": "No depende de x.", "comp": "Interpretación y representación"},
+    {"e": "Si cada unidad se vende a $3.000, ¿cuántas unidades se deben vender para cubrir los costos?", "o": ["50", "25", "100", "17"], "k": "A", "x": "3.000x = 2.000x + 50.000 → x = 50.", "comp": "Formulación y ejecución"},
+    {"e": "Un banco ofrece 1 % mensual compuesto. Un cliente piensa que en un año ganará exactamente 12 %. Su cálculo", "o": ["subestima el rendimiento: con interés compuesto se obtiene cerca de 12,68 %.", "es exacto.", "sobreestima el rendimiento.", "no tiene sentido."], "k": "A", "x": "(1,01)¹² ≈ 1,1268.", "comp": "Argumentación"},
+    {"e": "En un examen, la media fue 60 y la desviación estándar 10. Un estudiante con 80 está", "o": ["2 desviaciones estándar por encima de la media.", "en la media.", "1 desviación por debajo.", "20 desviaciones por encima."], "k": "A", "x": "(80 − 60)/10 = 2.", "comp": "Interpretación y representación"},
+    {"e": "Una encuesta en línea con 10.000 respuestas voluntarias concluye que «el 80 % de los colombianos prefiere trabajar desde casa». La principal debilidad es", "o": ["la muestra no es aleatoria: responden quienes usan internet y quieren opinar.", "10.000 es una muestra pequeña.", "el porcentaje está mal calculado.", "no tiene debilidades."], "k": "A", "x": "Sesgo de autoselección.", "comp": "Argumentación"},
+    {"e": "Un terreno triangular tiene base 40 m y altura 25 m. Su área es", "o": ["500 m²", "1.000 m²", "65 m²", "250 m²"], "k": "A", "x": "40 × 25 / 2.", "comp": "Formulación y ejecución"},
+    {"e": "Si la razón entre hombres y mujeres en una facultad es 2 : 3 y hay 600 estudiantes, ¿cuántas son mujeres?", "o": ["360", "240", "400", "300"], "k": "A", "x": "3/5 × 600.", "comp": "Formulación y ejecución"},
+    {"e": "Un gráfico de dispersión muestra que a más horas de estudio, mejores notas, con algunos puntos alejados. La conclusión más prudente es que", "o": ["existe una asociación positiva, aunque no es perfecta ni demuestra causalidad por sí sola.", "estudiar no sirve.", "todos los que estudian más sacan mejores notas.", "los puntos alejados invalidan todo."], "k": "A", "x": "Correlación con variabilidad.", "comp": "Argumentación"}
+   ]}
+ ]
+}

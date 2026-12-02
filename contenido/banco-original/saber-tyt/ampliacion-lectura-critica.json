@@ -1,0 +1,39 @@
+{
+ "prueba": "Saber TyT",
+ "area": "Lectura Crítica",
+ "ampliacion": "Textos discontinuos e informativos propios del trabajo técnico y tecnológico.",
+ "bloques": [
+  {"contexto": "TEXTO A (tabla de mantenimiento de un compresor). Cada 8 horas: drenar el agua del tanque. Cada 50 horas: limpiar el filtro de aire. Cada 500 horas: cambiar el aceite. Cada 1.000 horas: revisar válvulas y correas. Nota: «En ambientes con mucho polvo, reduzca a la mitad el intervalo de limpieza del filtro».",
+   "preguntas": [
+    {"e": "Un compresor trabaja 8 horas diarias. ¿Cada cuánto se debe drenar el tanque?", "o": ["Una vez al día.", "Cada semana.", "Cada 50 días.", "Una vez al mes."], "k": "A", "x": "Cada 8 horas equivale a una vez por jornada de 8 horas.", "comp": "Identificar y entender los contenidos locales"},
+    {"e": "En una carpintería con mucho polvo, el filtro de aire se debe limpiar cada", "o": ["25 horas.", "50 horas.", "100 horas.", "8 horas."], "k": "A", "x": "La nota indica reducir el intervalo a la mitad: 50 / 2.", "comp": "Comprender cómo se articulan las partes de un texto"},
+    {"e": "¿Qué tarea se hace con MENOS frecuencia?", "o": ["Drenar el tanque.", "Limpiar el filtro.", "Cambiar el aceite.", "Revisar válvulas y correas."], "k": "D", "x": "Cada 1.000 horas es el intervalo más largo.", "comp": "Identificar y entender los contenidos locales"},
+    {"e": "La nota al pie cumple la función de", "o": ["adaptar una instrucción general a una condición especial.", "contradecir toda la tabla.", "explicar cómo funciona el compresor.", "indicar el precio del filtro."], "k": "A", "x": "Modifica un intervalo según el ambiente de trabajo.", "comp": "Comprender cómo se articulan las partes de un texto"},
+    {"e": "Si un técnico cambia el aceite cada 1.000 horas para ahorrar, está", "o": ["cumpliendo la tabla.", "duplicando el intervalo recomendado, lo que puede dañar el equipo.", "haciendo el mantenimiento más seguido.", "siguiendo la nota al pie."], "k": "B", "x": "La tabla indica cada 500 horas.", "comp": "Reflexionar a partir de un texto y evaluar su contenido"}
+   ]},
+  {"contexto": "TEXTO B (gráfica descrita). Barras de «Quejas de clientes por mes» en un call center: enero 120; febrero 95; marzo 140; abril 60; mayo 55. Una flecha en marzo dice: «Cambio de sistema de facturación». Otra en abril: «Capacitación al personal».",
+   "preguntas": [
+    {"e": "¿En qué mes hubo más quejas?", "o": ["Enero.", "Febrero.", "Marzo.", "Mayo."], "k": "C", "x": "140 es el valor más alto.", "comp": "Identificar y entender los contenidos locales"},
+    {"e": "¿Qué relación sugiere la gráfica entre las anotaciones y los datos?", "o": ["El cambio de sistema coincidió con más quejas y la capacitación con una reducción.", "Las anotaciones no tienen relación con los datos.", "La capacitación aumentó las quejas.", "El cambio de sistema eliminó las quejas."], "k": "A", "x": "Marzo sube a 140; abril baja a 60.", "comp": "Comprender cómo se articulan las partes de un texto"},
+    {"e": "Un gerente concluye que «la capacitación redujo las quejas a la mitad para siempre». ¿Qué objeción es válida?", "o": ["Solo hay dos meses posteriores; no se puede afirmar que el efecto sea permanente.", "Las quejas aumentaron en abril.", "La gráfica no muestra la capacitación.", "Las barras no tienen números."], "k": "A", "x": "Pocos datos no permiten afirmar un efecto «para siempre».", "comp": "Reflexionar a partir de un texto y evaluar su contenido"},
+    {"e": "¿Cuántas quejas menos hubo en mayo que en marzo?", "o": ["85", "55", "140", "195"], "k": "A", "x": "140 − 55 = 85.", "comp": "Identificar y entender los contenidos locales"},
+    {"e": "El propósito de las flechas con texto en la gráfica es", "o": ["contextualizar los cambios en los datos.", "decorar la gráfica.", "ocultar información.", "mostrar el nombre de los clientes."], "k": "A", "x": "Señalan hechos que pueden explicar las variaciones.", "comp": "Comprender cómo se articulan las partes de un texto"}
+   ]},
+  {"contexto": "TEXTO C (etiqueta de un producto de limpieza). «USO: diluir 50 mL en 1 litro de agua. PRECAUCIONES: no mezclar con cloro; usar guantes; mantener fuera del alcance de los niños. PRIMEROS AUXILIOS: en caso de contacto con los ojos, lavar con abundante agua durante 15 minutos y consultar al médico. Vence: 12/2027».",
+   "preguntas": [
+    {"e": "Para preparar 4 litros de solución se necesitan", "o": ["50 mL de producto.", "100 mL de producto.", "200 mL de producto.", "4 litros de producto."], "k": "C", "x": "50 mL por litro × 4 = 200 mL.", "comp": "Identificar y entender los contenidos locales"},
+    {"e": "Si el producto salpica en los ojos, lo primero es", "o": ["mezclarlo con cloro.", "lavar con abundante agua durante 15 minutos.", "ponerse guantes.", "esperar a que pase."], "k": "B", "x": "Lo indica la sección de primeros auxilios.", "comp": "Identificar y entender los contenidos locales"},
+    {"e": "La advertencia «no mezclar con cloro» probablemente busca evitar", "o": ["una reacción química peligrosa.", "que el producto pierda el olor.", "que se gaste más rápido.", "que el agua se enfríe."], "k": "A", "x": "Algunas mezclas de productos de limpieza liberan gases tóxicos.", "comp": "Reflexionar a partir de un texto y evaluar su contenido"},
+    {"e": "La etiqueta está organizada en", "o": ["secciones con títulos que facilitan encontrar la información.", "un solo párrafo narrativo.", "versos.", "un diálogo."], "k": "A", "x": "USO, PRECAUCIONES, PRIMEROS AUXILIOS.", "comp": "Comprender cómo se articulan las partes de un texto"},
+    {"e": "En enero de 2028, el producto", "o": ["está vencido.", "está vigente.", "vence ese mes.", "no tiene fecha de vencimiento."], "k": "A", "x": "Vence en diciembre de 2027.", "comp": "Identificar y entender los contenidos locales"}
+   ]},
+  {"contexto": "TEXTO D (correo de recursos humanos). «Asunto: Nuevo horario. A partir del 1 de julio, la planta trabajará en dos turnos: 6:00 a. m. – 2:00 p. m. y 2:00 p. m. – 10:00 p. m. Los trabajadores que estudian pueden solicitar el turno de la mañana presentando su certificado de matrícula antes del 20 de junio. Las solicitudes se asignarán por orden de llegada».",
+   "preguntas": [
+    {"e": "Un trabajador que estudia de noche debe", "o": ["presentar su certificado de matrícula antes del 20 de junio para pedir el turno de la mañana.", "trabajar en el turno de la tarde obligatoriamente.", "renunciar.", "esperar al 1 de julio para hablar con recursos humanos."], "k": "A", "x": "El correo establece ese procedimiento.", "comp": "Reflexionar a partir de un texto y evaluar su contenido"},
+    {"e": "La frase «por orden de llegada» implica que", "o": ["quienes entreguen primero la solicitud tienen prioridad.", "todos recibirán el turno que pidan.", "el turno se sortea.", "decide el jefe directo."], "k": "A", "x": "Define el criterio de asignación.", "comp": "Identificar y entender los contenidos locales"},
+    {"e": "¿Cuántas horas dura cada turno?", "o": ["6", "8", "10", "12"], "k": "B", "x": "De 6 a 2 y de 2 a 10: 8 horas.", "comp": "Identificar y entender los contenidos locales"},
+    {"e": "Una información que falta en el correo y que los trabajadores probablemente necesitan es", "o": ["a quién o dónde entregar el certificado.", "la fecha de inicio.", "los horarios de los turnos.", "el requisito para pedir la mañana."], "k": "A", "x": "No dice dónde ni a quién entregar el documento.", "comp": "Reflexionar a partir de un texto y evaluar su contenido"},
+    {"e": "El tono del correo es", "o": ["informativo e institucional.", "humorístico.", "agresivo.", "poético."], "k": "A", "x": "Comunica una medida de forma formal.", "comp": "Comprender cómo se articulan las partes de un texto"}
+   ]}
+ ]
+}

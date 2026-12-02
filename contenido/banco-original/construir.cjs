@@ -37,13 +37,17 @@ for (const [carpeta, nombre, areas] of ORDEN) {
   for (const a of areas) {
     const f = path.join(DIR, carpeta, a + '.json');
     const d = JSON.parse(fs.readFileSync(f, 'utf8'));
-    const area = { slug: a, nombre: d.area, nota: d.nota || '', bloques: [] };
+    const fa = path.join(DIR, carpeta, 'ampliacion-' + a + '.json');
+    const amp = fs.existsSync(fa) ? JSON.parse(fs.readFileSync(fa, 'utf8')) : null;
+    const area = { slug: a, nombre: d.area, nota: d.nota || '', ampliacion: amp ? amp.ampliacion : '', bloques: [] };
     const vistos = new Set();
     let n = 0;
-    for (const b of d.bloques) {
-      const bloque = { contexto: b.contexto || '', preguntas: [] };
+    const todosBloques = d.bloques.map(b => Object.assign({ amp: false }, b)).concat(amp ? amp.bloques.map(b => Object.assign({ amp: true }, b)) : []);
+    let base = 0;
+    for (const b of todosBloques) {
+      const bloque = { contexto: b.contexto || '', amp: b.amp, preguntas: [] };
       for (const q of b.preguntas) {
-        n++;
+        n++; if (!b.amp) base++;
         const id = `${PREF[carpeta]}-${SIGLA[a]}-${String(n).padStart(3, '0')}`;
         if (!q.e || !Array.isArray(q.o) || q.o.length !== 4 || !LETRAS.includes(q.k) || !q.x) errores.push(`${id}: estructura inválida`);
         if (new Set(q.o).size !== 4) errores.push(`${id}: opciones repetidas`);
@@ -68,7 +72,8 @@ for (const [carpeta, nombre, areas] of ORDEN) {
       }
       area.bloques.push(bloque);
     }
-    if (n !== 40) errores.push(`${nombre} · ${d.area}: ${n} preguntas (se esperaban 40)`);
+    if (base !== 40) errores.push(`${nombre} · ${d.area}: ${base} preguntas base (se esperaban 40)`);
+    if (amp && n - base !== 20) errores.push(`${nombre} · ${d.area}: ${n - base} preguntas de ampliación (se esperaban 20)`);
     area.total = n;
     prueba.areas.push(area);
   }
@@ -99,11 +104,20 @@ todas.forEach(q => claves[q.k]++);
 if (errores.length) { console.error('ERRORES:\n' + errores.join('\n')); process.exit(1); }
 
 fs.writeFileSync(path.join(DIR, 'banco.json'), JSON.stringify({
-  titulo: 'Banco original de preguntas estilo Saber',
+  titulo: 'Banco original de preguntas estilo Saber', version: '2.0',
   autores: 'Samuel y Sergio', titular: '5PUNTOS SAS', total: todas.length,
   nota: 'Preguntas originales. No provienen de los cuadernillos ni del banco del Icfes y no usan su marca.',
   pruebas
 }, null, 1));
+
+// ---------- datos para el juego (tarjeta «Banco 5puntos» del módulo v97) ----------
+const paraJuego = [];
+for (const p of pruebas) for (const a of p.areas) for (const b of a.bloques) for (const q of b.preguntas)
+  paraJuego.push({ id: q.id, p: p.nombre, a: a.nombre, c: q.comp, ctx: b.contexto || undefined, e: q.e, o: q.o, k: q.k, x: q.x });
+fs.writeFileSync(path.join(RAIZ, 'public', 'juego', 'banco-original.js'),
+  '/* Reto Saber v97: banco original de 5PUNTOS SAS (generado por contenido/banco-original/construir.cjs; no editar a mano).\n' +
+  '   Preguntas originales estilo Saber, sin preguntas ni marca del Icfes. Se carga solo al abrir la práctica. */\n' +
+  'window.RS97BANCO=' + JSON.stringify(paraJuego) + ';\n');
 
 // ---------- HTML ----------
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
@@ -126,37 +140,64 @@ table.t{border-collapse:collapse;width:100%;margin:8px 0;font-size:9.5pt}table.t
 footer{font-size:8pt;color:#6b7690}
 </style></head><body>`;
 
+const AUD = require('./auditoria-resumen.json');
+const CONS = require('./consignas-escritura.json');
+const nAmp = todas.length - 600;
+const porPrueba = c => pruebas.find(x => x.carpeta === c).areas.reduce((s, a) => s + a.total, 0);
+
 h += `<section class="port"><h1>Banco original de preguntas<br>estilo Saber</h1>
-<div class="sub">600 preguntas de selección múltiple con única respuesta, clave y explicación<br>Saber 11 · Saber TyT · Saber Pro</div>
+<div class="sub">${todas.length} preguntas de selección múltiple con única respuesta, clave y explicación,<br>más 20 consignas de escritura con rúbrica · Saber 11 · Saber TyT · Saber Pro</div>
 <table><tr><td><b>Autores</b></td><td>Samuel y Sergio</td></tr><tr><td><b>Titular</b></td><td>5PUNTOS SAS</td></tr>
-<tr><td><b>Proyecto</b></td><td>Reto Saber · 5puntos</td></tr><tr><td><b>Fecha</b></td><td>${FECHA}</td></tr><tr><td><b>Versión</b></td><td>1.0</td></tr></table>
-<div class="sello">Declaración de originalidad: las 600 preguntas de este documento fueron redactadas para el proyecto. Siguen el formato de las pruebas Saber (selección múltiple con única respuesta y competencias evaluadas), pero no reproducen, adaptan ni parafrasean preguntas, textos, gráficas o claves de los cuadernillos, guías o bancos del Icfes, y no usan su marca. Guarde el certificado de registro de esta obra como prueba de propiedad.</div></section>`;
+<tr><td><b>Proyecto</b></td><td>Reto Saber · 5puntos</td></tr><tr><td><b>Fecha</b></td><td>${FECHA}</td></tr><tr><td><b>Versión</b></td><td>2.0</td></tr></table>
+<div class="sello">Declaración de originalidad: las ${todas.length} preguntas y las 20 consignas de este documento fueron redactadas para el proyecto. Siguen el formato y la estructura de competencias de las pruebas Saber, pero no reproducen, adaptan ni parafrasean preguntas, textos, gráficas o claves de los cuadernillos, guías o bancos del Icfes, y no usan su marca. La verificación automática contra 153 documentos oficiales se resume en la sección 2. Guarde el certificado de registro de esta obra como prueba de propiedad.</div></section>`;
 
-h += `<h2>1. Cambios frente a la versión anterior</h2>
-<p><b>Retiro del material del Icfes.</b> La revisión del repositorio encontró que el juego incluía <b>78 preguntas tomadas de cuadernillos oficiales del Icfes</b> (módulo <code>v56-material-oficial</code> en <code>public/juego/Reto-Saber.html</code>, con la marca «Clave oficial del Icfes»), además de 137 preguntas oficiales guardadas como referencia en <code>docs/material-oficial/</code>. Este documento las reemplaza por un banco 100 % propio. Recomendación: retirar el módulo v56 del juego y dejar el material oficial solo como referencia interna, sin distribuirlo.</p>
-<p><b>Control de originalidad.</b> Cada una de las 600 preguntas se comparó automáticamente con las 137 preguntas oficiales disponibles en el repositorio (coincidencia de vocabulario, índice de Jaccard). La similitud máxima encontrada fue <b>${maxSim.toFixed(2)}</b> (umbral de alerta: ${UMBRAL}); ninguna pregunta se acerca a una oficial.</p>
-<p><b>Formato.</b> Se conserva el esquema de formulación de las pruebas Saber: contexto (texto, situación, tabla o gráfica descrita) seguido de preguntas de selección múltiple con cuatro opciones (A, B, C, D) y una sola respuesta correcta, alineadas con las competencias que evalúa cada módulo. Las claves quedaron repartidas así: A ${claves.A}, B ${claves.B}, C ${claves.C}, D ${claves.D}.</p>`;
+h += `<h2>1. Cambios de esta versión</h2>
+<ul><li><b>Revisión completa de originalidad</b> del banco de 600 preguntas, de las 10.003 preguntas que generan las plantillas del juego y del resto del contenido del juego, contra 153 documentos oficiales del Icfes (sección 2).</li>
+<li><b>Ampliación de ${nAmp} preguntas</b> (80 por prueba) diseñadas a partir de lo que piden las guías de orientación: textos discontinuos en Lectura Crítica, reparto por competencias en Razonamiento Cuantitativo y Competencias Ciudadanas, y las siete partes del módulo de Inglés (sección 3).</li>
+<li><b>20 consignas de Comunicación Escrita</b> (10 TyT y 10 Pro) con rúbrica de planteamiento, organización y forma de la expresión, porque en el examen real este módulo es un texto argumentativo (sección 7).</li>
+<li><b>Retiro del material del Icfes en el juego:</b> se quitó el módulo <code>v56-material-oficial</code> (78 preguntas copiadas de cuadernillos oficiales). En su lugar, la pestaña Repaso tiene la tarjeta «Banco 5puntos», que practica este banco por examen y área.</li></ul>
+<p>Las claves quedaron repartidas así: A ${claves.A}, B ${claves.B}, C ${claves.C}, D ${claves.D}.</p>`;
 
-h += `<h2>2. Distribución de las 600 preguntas</h2><p>Reparto igualitario: 200 preguntas por prueba y 40 por área. Las áreas elegidas son las de cada prueba en las que la aplicación puede profundizar mejor con sus mecánicas actuales (cuentos y lecturas guiadas, retos de cálculo con explicación, casos ciudadanos, ejercicios de escritura y práctica de inglés por niveles).</p>
-<table class="t"><tr><th>Prueba</th><th>Áreas (40 preguntas cada una)</th><th>Enfoque de los contextos</th><th>Total</th></tr>
-<tr><td>Saber 11</td><td>Lectura Crítica, Matemáticas, Sociales y Ciudadanas, Ciencias Naturales, Inglés</td><td>Vida escolar, barrio, medios, ciencia cotidiana</td><td>200</td></tr>
-<tr><td>Saber TyT</td><td>Lectura Crítica, Razonamiento Cuantitativo, Competencias Ciudadanas, Comunicación Escrita, Inglés</td><td>Taller, obra, comercio, servicio al cliente, seguridad laboral</td><td>200</td></tr>
-<tr><td>Saber Pro</td><td>Lectura Crítica, Razonamiento Cuantitativo, Competencias Ciudadanas, Comunicación Escrita, Inglés</td><td>Universidad, investigación, políticas públicas, mundo profesional</td><td>200</td></tr>
-<tr><th colspan="3">Total</th><th>${todas.length}</th></tr></table>
-<p class="nota">Comunicación Escrita es una prueba abierta en el examen real; aquí se entrena con preguntas de selección múltiple sobre planteamiento, organización y forma de la expresión, que la aplicación puede corregir de inmediato.</p>`;
+h += `<h2>2. Verificación de originalidad</h2>
+<p><b>Material revisado:</b> ${AUD.material_oficial.documentos_descargados} documentos descargados del sitio del Icfes (${AUD.material_oficial.cuadernillos_de_preguntas} cuadernillos de preguntas, guías de orientación, marcos de referencia, infografías y niveles de desempeño de Saber 11, Saber TyT y Saber Pro). ${esc(AUD.material_oficial.nota)}</p>
+<p><b>Métodos:</b></p><ul>${AUD.metodo.map(m => `<li>${esc(m)}</li>`).join('')}</ul>
+<table class="t"><tr><th>Contenido revisado</th><th>Resultado</th></tr>
+<tr><td>Banco original (este documento)</td><td>0 coincidencias de 8 palabras. A 6 palabras: ${esc(AUD.resultados.banco_original_6_palabras)}. Similitud de vocabulario máxima: ${AUD.resultados.banco_original_parafrasis_max}. Similitud máxima por pregunta frente a las 137 oficiales estructuradas: ${maxSim.toFixed(2)}.</td></tr>
+<tr><td>Plantillas del juego (${AUD.resultados.fabricas_v21_preguntas} preguntas)</td><td>0 coincidencias de 8 palabras. A 6 palabras: ${esc(AUD.resultados.fabricas_v21_6_palabras)}</td></tr>
+<tr><td>Banco de lecciones de Saber 11</td><td>${esc(AUD.resultados.banco_lecciones_rs68)}</td></tr>
+<tr><td>Resto del juego</td><td>${esc(AUD.resultados.juego_fuera_de_v56)}</td></tr>
+<tr><td>Módulo v56 del juego</td><td><b>${esc(AUD.resultados.modulo_v56)}</b></td></tr></table>
+<p class="nota">Conclusión: ninguna pregunta del banco original ni de las plantillas proviene de las cartillas del Icfes ni tiene una similitud relevante con ellas. El único contenido copiado era el módulo v56, que ya se retiró del juego.</p>`;
 
-// orden de presentación pedido: Saber 11, Saber TyT, Saber Pro
+h += `<h2 class="salto">3. En qué consiste cada examen y cómo se reparte el banco</h2>
+<p>Resumen tomado de las guías de orientación vigentes del Icfes (información general sobre el examen; no se copian preguntas).</p>
+<table class="t"><tr><th>Examen</th><th>Pruebas o módulos (número de preguntas en el examen)</th><th>Duración</th></tr>
+<tr><td>Saber 11</td><td>Matemáticas 50, Lectura Crítica 41, Sociales y Ciudadanas 50, Ciencias Naturales 58, Inglés 55 (en dos sesiones)</td><td>2 sesiones de 4 h 30 min</td></tr>
+<tr><td>Saber TyT</td><td>Módulos genéricos: Razonamiento Cuantitativo 35, Lectura Crítica 35, Competencias Ciudadanas 35, Comunicación Escrita 1 texto argumentativo, Inglés 55. Una segunda sesión con módulos específicos según el programa.</td><td>4 h 40 min (genéricos)</td></tr>
+<tr><td>Saber Pro</td><td>Módulos genéricos: Comunicación Escrita 1 texto argumentativo, Razonamiento Cuantitativo 35, Lectura Crítica 35, Competencias Ciudadanas 35, Inglés 55. Una segunda sesión con módulos específicos (40 ofertados en 2026-2).</td><td>4 h 40 min (genéricos)</td></tr></table>
+<table class="t"><tr><th>Módulo</th><th>Lo que evalúa (distribución aproximada de preguntas según las guías)</th></tr>
+<tr><td>Razonamiento Cuantitativo</td><td>Interpretación y representación, formulación y ejecución, argumentación. TyT: 40 % / 40 % / 20 %. Pro: 33 % / 33 % / 34 %.</td></tr>
+<tr><td>Lectura Crítica</td><td>Identificar contenidos locales (26 %), comprender cómo se articulan las partes (40 %) y reflexionar y evaluar (34 %). TyT da más peso a textos discontinuos e informativos (45 % discontinuos); Pro, a textos continuos informativos (70 %). Textos de máximo 500 palabras.</td></tr>
+<tr><td>Competencias Ciudadanas</td><td>Conocimientos 30 %, argumentación 20 %, multiperspectivismo 30 %, pensamiento sistémico 20 %.</td></tr>
+<tr><td>Comunicación Escrita</td><td>Un texto argumentativo sobre una situación; se califican el planteamiento, la organización y la forma de la expresión.</td></tr>
+<tr><td>Inglés</td><td>Siete partes: avisos (11 %), vocabulario (11 %), conversaciones (11 %), texto incompleto gramatical (18 %), comprensión literal (16 %), comprensión inferencial (11 %) y texto incompleto léxico-gramatical (22 %).</td></tr></table>
+<table class="t"><tr><th>Prueba</th><th>Áreas y número de preguntas en este banco (base + ampliación)</th><th>Total</th></tr>
+${['saber11', 'saber-tyt', 'saber-pro'].map(c => { const p = pruebas.find(x => x.carpeta === c); return `<tr><td>${p.nombre}</td><td>${p.areas.map(a => `${esc(a.nombre)} ${a.total}`).join(' · ')}</td><td>${porPrueba(c)}</td></tr>`; }).join('')}
+<tr><th colspan="2">Total de preguntas de selección múltiple</th><th>${todas.length}</th></tr></table>
+<p class="nota">Las áreas con ampliación se eligieron donde la aplicación puede profundizar y donde el banco anterior cubría menos lo que pide la guía. Comunicación Escrita conserva sus 40 preguntas de selección múltiple (que la app corrige al instante) y suma las 20 consignas de escritura de la sección 7.</p>`;
+
 const orden = ['saber11', 'saber-tyt', 'saber-pro'];
-let sec = 3;
+let sec = 4;
 for (const c of orden) {
   const p = pruebas.find(x => x.carpeta === c);
   h += `<h2 class="salto">${sec}. ${p.nombre}</h2>`;
   let sub = 1;
   for (const a of p.areas) {
-    h += `<h3>${sec}.${sub} ${esc(a.nombre)} · 40 preguntas</h3>`;
+    h += `<h3>${sec}.${sub} ${esc(a.nombre)} · ${a.total} preguntas</h3>`;
     if (a.nota) h += `<p class="nota">${esc(a.nota)}</p>`;
-    let num = 1;
+    let num = 1, ampMarcada = false;
     for (const b of a.bloques) {
+      if (b.amp && !ampMarcada) { h += `<p class="nota"><b>Ampliación (versión 2.0).</b> ${esc(a.ampliacion)}</p>`; ampMarcada = true; }
       if (b.contexto) h += `<div class="ctx">${esc(b.contexto)}</div>`;
       for (const q of b.preguntas) {
         h += `<div class="q"><span class="n">${num}. </span>${esc(q.e)} <span class="nota">(${q.id})</span><ol>${q.o.map(o => `<li>${esc(o)}</li>`).join('')}</ol></div>`;
@@ -172,13 +213,22 @@ for (const c of orden) {
   sec++;
 }
 
+h += `<h2 class="salto">${sec}. Comunicación Escrita: consignas de escritura con rúbrica</h2><p>${esc(CONS.descripcion)}</p>
+<table class="t"><tr><th>Aspecto</th><th>Pregunta guía</th><th>Niveles (0 a 3)</th></tr>${CONS.rubrica.map(r => `<tr><td>${esc(r.aspecto)}</td><td>${esc(r.pregunta)}</td><td>${r.niveles.map(esc).join('<br>')}</td></tr>`).join('')}</table>
+<p class="nota">Instrucción para el estudiante en todas las consignas: escriba un texto argumentativo de 200 a 300 palabras en el que tome una postura frente a la pregunta, la sustente con al menos dos razones y responda a una posible objeción.</p>`;
+for (const prueba of ['Saber TyT', 'Saber Pro']) {
+  h += `<h3>${prueba}</h3><ol>${CONS.consignas[prueba].map(c => `<li><b>Situación:</b> ${esc(c.situacion)}<br><b>Pregunta:</b> ${esc(c.pregunta)}</li>`).join('')}</ol>`;
+}
+sec++;
+
 h += `<h2 class="salto">${sec}. Cinco áreas de mejora y prompts</h2><p>Lista breve y práctica de mejoras dentro y fuera de la plataforma. Cada punto trae un prompt listo para copiar en un asistente de IA (Claude, Mistral o Copilot) y avanzar en esa área.</p>`;
 MEJORAS.forEach((m, i) => {
   h += `<h3>${i + 1}. ${esc(m.titulo)} <span class="nota">(${esc(m.donde)})</span></h3><p>${esc(m.que)}</p><ul>${m.acciones.map(a => `<li>${esc(a)}</li>`).join('')}</ul><p><b>Indicador:</b> ${esc(m.indicador)}</p><div class="prompt">${esc(m.prompt)}</div>`;
 });
 h += `<footer><p>© 2026 5PUNTOS SAS. Autores: Samuel y Sergio. Obra original. Prohibida su reproducción sin autorización del titular.</p></footer></body></html>`;
 
-const HTML = path.join(DIR, 'Banco-original-600-preguntas.html');
+const NOMBRE = 'Banco-original-preguntas-Saber';
+const HTML = path.join(DIR, NOMBRE + '.html');
 fs.writeFileSync(HTML, h);
 console.log(`OK: ${todas.length} preguntas · claves A${claves.A} B${claves.B} C${claves.C} D${claves.D} · similitud máxima con material oficial ${maxSim.toFixed(2)} (${maxId})`);
 
@@ -189,7 +239,7 @@ if (!process.argv.includes('--sin-pdf')) {
     const b = await chromium.launch(exe);
     const pg = await b.newPage();
     await pg.goto('file://' + HTML);
-    await pg.pdf({ path: path.join(DIR, 'Banco-original-600-preguntas.pdf'), format: 'Letter', printBackground: true,
+    await pg.pdf({ path: path.join(DIR, NOMBRE + '.pdf'), format: 'Letter', printBackground: true,
       displayHeaderFooter: true, headerTemplate: '<span></span>',
       footerTemplate: '<div style="font-size:7pt;color:#6b7690;width:100%;text-align:center">5PUNTOS SAS · Banco original de preguntas · página <span class="pageNumber"></span> de <span class="totalPages"></span></div>',
       margin: { top: '16mm', bottom: '18mm', left: '14mm', right: '14mm' } });

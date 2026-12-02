@@ -1,0 +1,267 @@
+{
+ "prueba": "Saber 11",
+ "area": "Ciencias Naturales",
+ "ampliacion": "Énfasis en indagación: diseño experimental, variables, lectura de datos y conclusiones.",
+ "bloques": [
+  {
+   "contexto": "EXPERIMENTO A. Un grupo quiere saber si la temperatura del agua afecta la rapidez con que se disuelve el azúcar. Usan 4 vasos con 200 mL de agua a 10 °C, 30 °C, 50 °C y 70 °C, y agregan a cada uno una cucharada de azúcar sin revolver. Tiempos de disolución: 10 °C: 9 min; 30 °C: 6 min; 50 °C: 4 min; 70 °C: 2 min.",
+   "preguntas": [
+    {
+     "e": "¿Cuál es la variable dependiente?",
+     "o": [
+      "La temperatura del agua.",
+      "El tiempo de disolución.",
+      "La cantidad de agua.",
+      "El tipo de vaso."
+     ],
+     "k": "B",
+     "x": "Es lo que se mide como resultado.",
+     "comp": "Indagación"
+    },
+    {
+     "e": "¿Qué variables se mantuvieron constantes?",
+     "o": [
+      "Volumen de agua, cantidad de azúcar y no revolver.",
+      "Solo la temperatura.",
+      "El tiempo de disolución.",
+      "Ninguna."
+     ],
+     "k": "A",
+     "x": "Se controlan para que solo cambie la temperatura.",
+     "comp": "Indagación"
+    },
+    {
+     "e": "¿Qué conclusión apoyan los datos?",
+     "o": [
+      "A mayor temperatura, menor tiempo de disolución.",
+      "La temperatura no influye.",
+      "A mayor temperatura, más tiempo de disolución.",
+      "El azúcar no se disuelve en agua fría."
+     ],
+     "k": "A",
+     "x": "El tiempo baja de 9 a 2 minutos al subir la temperatura.",
+     "comp": "Explicación de fenómenos"
+    },
+    {
+     "e": "¿Cuál explicación es más adecuada para el resultado?",
+     "o": [
+      "A mayor temperatura, las partículas de agua se mueven más rápido y separan antes las del azúcar.",
+      "El agua caliente tiene menos moléculas.",
+      "El azúcar se evapora con el calor.",
+      "El vaso caliente absorbe el azúcar."
+     ],
+     "k": "A",
+     "x": "La agitación térmica favorece la disolución.",
+     "comp": "Explicación de fenómenos"
+    },
+    {
+     "e": "Si quisieran mejorar el experimento, deberían",
+     "o": [
+      "repetir cada medición varias veces y promediar.",
+      "usar diferente cantidad de azúcar en cada vaso.",
+      "revolver solo algunos vasos.",
+      "medir con un reloj distinto cada vez."
+     ],
+     "k": "A",
+     "x": "Las repeticiones aumentan la confiabilidad.",
+     "comp": "Indagación"
+    }
+   ]
+  },
+  {
+   "contexto": "EXPERIMENTO B. Se dejan caer desde la misma altura una hoja de papel extendida y otra hoja igual arrugada como una bola. La hoja arrugada llega primero al suelo.",
+   "preguntas": [
+    {
+     "e": "¿Qué factor explica la diferencia?",
+     "o": [
+      "La resistencia del aire, mayor en la hoja extendida.",
+      "La masa, porque la hoja arrugada pesa más.",
+      "El color del papel.",
+      "La gravedad actúa solo sobre la hoja arrugada."
+     ],
+     "k": "A",
+     "x": "Ambas tienen la misma masa; cambia la superficie expuesta al aire.",
+     "comp": "Explicación de fenómenos"
+    },
+    {
+     "e": "Si el experimento se hiciera en el vacío, lo esperado es que",
+     "o": [
+      "ambas hojas caigan al mismo tiempo.",
+      "la hoja extendida caiga primero.",
+      "ninguna caiga.",
+      "la hoja arrugada caiga mucho más rápido."
+     ],
+     "k": "A",
+     "x": "Sin aire, todos los cuerpos caen con la misma aceleración.",
+     "comp": "Uso comprensivo del conocimiento científico"
+    },
+    {
+     "e": "¿Por qué es importante usar hojas iguales?",
+     "o": [
+      "Para que la única diferencia sea la forma.",
+      "Para que el experimento dure más.",
+      "Porque el papel es barato.",
+      "No es importante."
+     ],
+     "k": "A",
+     "x": "Se controla la masa y el material.",
+     "comp": "Indagación"
+    }
+   ]
+  },
+  {
+   "contexto": "DATOS C. Un estudio registró la frecuencia cardiaca (latidos por minuto) de un estudiante: en reposo 70; caminando 95; trotando 130; 5 minutos después de trotar 85.",
+   "preguntas": [
+    {
+     "e": "¿Por qué aumenta la frecuencia cardiaca al trotar?",
+     "o": [
+      "Los músculos necesitan más oxígeno y nutrientes, y el corazón bombea más sangre.",
+      "El corazón se cansa y late más lento.",
+      "Los pulmones dejan de funcionar.",
+      "La sangre se vuelve más espesa."
+     ],
+     "k": "A",
+     "x": "El ejercicio aumenta la demanda de oxígeno.",
+     "comp": "Explicación de fenómenos"
+    },
+    {
+     "e": "El dato de 5 minutos después muestra que",
+     "o": [
+      "el cuerpo regresa gradualmente a su estado de reposo.",
+      "el corazón se detuvo.",
+      "el estudiante sigue trotando.",
+      "la medición está equivocada."
+     ],
+     "k": "A",
+     "x": "85 está entre 130 y 70: recuperación.",
+     "comp": "Indagación"
+    },
+    {
+     "e": "Para afirmar que esto ocurre en todos los jóvenes, faltaría",
+     "o": [
+      "medir a muchos jóvenes distintos.",
+      "medir otra vez al mismo estudiante en reposo.",
+      "cambiar las unidades.",
+      "nada, un caso basta."
+     ],
+     "k": "A",
+     "x": "Un solo individuo no permite generalizar.",
+     "comp": "Indagación"
+    },
+    {
+     "e": "La gráfica de frecuencia contra actividad (reposo, caminar, trotar) sería",
+     "o": [
+      "creciente.",
+      "decreciente.",
+      "constante.",
+      "imposible de hacer."
+     ],
+     "k": "A",
+     "x": "70 → 95 → 130.",
+     "comp": "Indagación"
+    }
+   ]
+  },
+  {
+   "contexto": "",
+   "preguntas": [
+    {
+     "e": "Un estudiante quiere saber si la música hace crecer más las plantas. ¿Cuál es la hipótesis bien formulada?",
+     "o": [
+      "«Las plantas expuestas a música 3 horas diarias crecerán más que las que no la escuchan, en las mismas condiciones».",
+      "«La música es bonita».",
+      "«Las plantas sienten emociones».",
+      "«Voy a poner música a mis plantas»."
+     ],
+     "k": "A",
+     "x": "Es comprobable y compara dos condiciones.",
+     "comp": "Indagación"
+    },
+    {
+     "e": "En un experimento, el grupo control sirve para",
+     "o": [
+      "comparar los resultados con un grupo que no recibe el tratamiento.",
+      "aumentar el número de variables.",
+      "evitar medir resultados.",
+      "darle más agua a las plantas."
+     ],
+     "k": "A",
+     "x": "Permite atribuir el efecto al tratamiento.",
+     "comp": "Indagación"
+    },
+    {
+     "e": "Una investigadora mide la temperatura de un río en 5 puntos, de la montaña a la desembocadura: 12, 15, 19, 24, 27 °C. La mejor conclusión es que",
+     "o": [
+      "la temperatura del agua aumenta a medida que el río baja.",
+      "el río se enfría al bajar.",
+      "la temperatura no cambia.",
+      "el río tiene 5 temperaturas aleatorias."
+     ],
+     "k": "A",
+     "x": "Los datos crecen de forma constante.",
+     "comp": "Indagación"
+    },
+    {
+     "e": "Al medir el pH de cinco jugos, un estudiante obtiene valores entre 3 y 4. Concluye que «todos los jugos de frutas son ácidos». Esta conclusión",
+     "o": [
+      "generaliza más allá de los datos: solo midió cinco jugos.",
+      "está totalmente demostrada.",
+      "es falsa porque el pH 3 es básico.",
+      "no tiene relación con los datos."
+     ],
+     "k": "A",
+     "x": "Cinco muestras no cubren todos los jugos.",
+     "comp": "Indagación"
+    },
+    {
+     "e": "¿Cuál instrumento es el adecuado para medir el volumen de un líquido con precisión?",
+     "o": [
+      "Una probeta graduada.",
+      "Una regla.",
+      "Un termómetro.",
+      "Una balanza."
+     ],
+     "k": "A",
+     "x": "La probeta mide volúmenes.",
+     "comp": "Indagación"
+    },
+    {
+     "e": "Un estudiante quiere comprobar si la sal acelera la oxidación de clavos de hierro. ¿Qué montaje es el adecuado?",
+     "o": [
+      "Dos frascos con clavos iguales y la misma cantidad de agua, uno con sal y otro sin sal, observados el mismo tiempo.",
+      "Un frasco con sal y clavos de distinto tamaño.",
+      "Dos frascos con sal.",
+      "Un clavo en el aire y otro en aceite."
+     ],
+     "k": "A",
+     "x": "Solo cambia la presencia de sal; lo demás se controla.",
+     "comp": "Indagación"
+    },
+    {
+     "e": "Después de una semana, el clavo con agua salada tiene más óxido. La conclusión más adecuada es que",
+     "o": [
+      "en estas condiciones, la sal se asoció con mayor oxidación del hierro.",
+      "la sal es el único factor que produce óxido.",
+      "el hierro no se oxida en agua dulce.",
+      "el experimento no sirvió."
+     ],
+     "k": "A",
+     "x": "Concluye dentro de lo observado, sin generalizar en exceso.",
+     "comp": "Indagación"
+    },
+    {
+     "e": "¿Por qué los barcos de hierro necesitan pintura especial y mantenimiento frecuente?",
+     "o": [
+      "Porque el agua de mar, que tiene sal, favorece la corrosión del hierro.",
+      "Porque el agua de mar es dulce.",
+      "Porque la pintura hace que floten.",
+      "Porque el hierro no se oxida."
+     ],
+     "k": "A",
+     "x": "Aplicación del resultado a una situación real.",
+     "comp": "Uso comprensivo del conocimiento científico"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "prueba": "Saber TyT",
+ "area": "Inglés",
+ "ampliacion": "Organizado por las siete partes del módulo (avisos, vocabulario, conversaciones, texto incompleto, comprensión literal, comprensión inferencial y texto incompleto léxico-gramatical).",
+ "bloques": [
+  {"contexto": "PARTE 1 (avisos). Where can you see these notices?",
+   "preguntas": [
+    {"e": "«Please scan your badge to enter.»", "o": ["At the entrance of an office building.", "On a pizza box.", "In a park.", "On a bus seat."], "k": "A", "x": "Badges are used to access workplaces.", "comp": "Parte 1"},
+    {"e": "«Lift capacity: 8 people or 600 kg.»", "o": ["Inside an elevator.", "On a bicycle.", "On a book.", "In a swimming pool."], "k": "A", "x": "«Lift» means elevator in British English.", "comp": "Parte 1"},
+    {"e": "«Self-checkout. Card payments only.»", "o": ["At a supermarket.", "At a hospital bed.", "In a classroom.", "On a highway."], "k": "A", "x": "Self-checkout machines are in shops.", "comp": "Parte 1"}
+   ]},
+  {"contexto": "PARTE 2 (vocabulario). Choose the word that matches the description.",
+   "preguntas": [
+    {"e": "A written list of the steps to follow to do a task safely.", "o": ["A procedure.", "A receipt.", "A ticket.", "A menu."], "k": "A", "x": "A procedure describes steps.", "comp": "Parte 2"},
+    {"e": "The money a worker receives every month.", "o": ["Salary.", "Discount.", "Tip only.", "Tax refund."], "k": "A", "x": "Salary is regular payment.", "comp": "Parte 2"},
+    {"e": "A machine part that has broken and must be replaced.", "o": ["A faulty part.", "A new client.", "A warranty card.", "A meeting room."], "k": "A", "x": "Faulty means defective.", "comp": "Parte 2"}
+   ]},
+  {"contexto": "PARTE 3 (conversaciones). Choose the best answer.",
+   "preguntas": [
+    {"e": "«Has the technician fixed the printer yet?»", "o": ["Not yet. He's coming this afternoon.", "Yes, it's a printer.", "I print every day.", "He is a technician."], "k": "A", "x": "Answers about the state of the repair.", "comp": "Parte 3"},
+    {"e": "«Could you tell me where the meeting room is?»", "o": ["Of course. It's on the second floor, on the left.", "The meeting is boring.", "At 3 p.m.", "Yes, I could."], "k": "A", "x": "Gives the location requested.", "comp": "Parte 3"},
+    {"e": "«I'm sorry, I'm going to be late for my shift.»", "o": ["No problem. Thanks for letting me know.", "Congratulations!", "It's a long shift.", "I don't work here."], "k": "A", "x": "Appropriate response to an apology.", "comp": "Parte 3"}
+   ]},
+  {"contexto": "PARTE 4 (texto incompleto). Read and choose the correct word.\n\nOur company (1) ______ solar panels for homes. Last year we (2) ______ more than 300 systems. Our technicians (3) ______ trained every six months, and they always (4) ______ safety equipment when they work on roofs.",
+   "preguntas": [
+    {"e": "Space (1)", "o": ["installs", "install", "installing", "installed it"], "k": "A", "x": "Present simple, third person singular.", "comp": "Parte 4"},
+    {"e": "Space (2)", "o": ["installed", "install", "installs", "are installing"], "k": "A", "x": "«Last year» requires past simple.", "comp": "Parte 4"},
+    {"e": "Space (3)", "o": ["are", "is", "be", "was"], "k": "A", "x": "Passive voice with plural subject.", "comp": "Parte 4"},
+    {"e": "Space (4)", "o": ["wear", "wears", "wearing", "wore"], "k": "A", "x": "Present simple with «they» after «always».", "comp": "Parte 4"}
+   ]},
+  {"contexto": "PARTES 5 y 6 (comprensión). Read the text.\n\nJuan Pablo started a small business repairing cell phones in Pereira. At first, he worked alone from his house and received about five phones a week. He created a social media page where he posted short videos explaining common problems, like broken screens and batteries that discharge too fast. Customers liked the videos because they could understand what was wrong before paying. Two years later, he rented a small shop and hired two assistants. He says the videos were not about selling: they were about building trust.",
+   "preguntas": [
+    {"e": "Where did Juan Pablo work at first?", "o": ["From his house.", "In a big shop.", "In a factory.", "In another city."], "k": "A", "x": "Stated in the text.", "comp": "Parte 5"},
+    {"e": "What did his videos explain?", "o": ["Common phone problems.", "How to cook.", "How to open a shop.", "Football matches."], "k": "A", "x": "Broken screens and batteries.", "comp": "Parte 5"},
+    {"e": "How many assistants did he hire?", "o": ["Two.", "Five.", "None.", "Three hundred."], "k": "A", "x": "Stated in the text.", "comp": "Parte 5"},
+    {"e": "Why did customers like the videos?", "o": ["They could understand the problem before paying.", "The videos were very long.", "The videos were free phones.", "They showed famous people."], "k": "A", "x": "Stated in the text.", "comp": "Parte 6"},
+    {"e": "What does Juan Pablo mean when he says the videos «were about building trust»?", "o": ["Explaining openly made customers believe in his work.", "He wanted to sell more phones.", "He did not like social media.", "He wanted to become an actor."], "k": "A", "x": "Transparency generated confidence.", "comp": "Parte 6"}
+   ]},
+  {"contexto": "PARTE 7 (texto incompleto léxico-gramatical). Read and choose the correct option.\n\nWorking in a team is not always easy. Each person has (1) ______ own way of doing things. However, when people listen to (2) ______ other, the results are much better than when everyone works alone.",
+   "preguntas": [
+    {"e": "Space (1)", "o": ["their", "there", "they're", "them"], "k": "A", "x": "Possessive adjective.", "comp": "Parte 7"},
+    {"e": "Space (2)", "o": ["each", "every", "all", "some"], "k": "A", "x": "«Each other» expresses reciprocity.", "comp": "Parte 7"}
+   ]}
+ ]
+}

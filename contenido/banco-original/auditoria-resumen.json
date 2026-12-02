@@ -1,0 +1,31 @@
+{
+ "fecha": "2 de diciembre de 2026",
+ "material_oficial": {
+  "documentos_descargados": 155,
+  "documentos_con_texto": 153,
+  "cuadernillos_de_preguntas": 13,
+  "fuentes": [
+   "https://www.icfes.gov.co/evaluaciones-icfes/examen-saber-tyt/",
+   "https://www.icfes.gov.co/evaluaciones-icfes/acerca-del-examen-saber-pro/",
+   "subpáginas de guías de orientación de Saber TyT y Saber Pro",
+   "cuadernillos de Saber 11, Saber TyT y Saber Pro enlazados desde el inventario del proyecto"
+  ],
+  "nota": "El material oficial se usó solo para entender la estructura de los exámenes y para verificar que no hubiera copia. No se guarda en el repositorio."
+ },
+ "metodo": [
+  "Coincidencia textual: búsqueda de secuencias de 8 y de 6 palabras seguidas compartidas con el texto de los 153 documentos oficiales.",
+  "Paráfrasis: comparación del vocabulario de cada pregunta (índice de Jaccard sobre palabras de contenido) con ventanas de 60 palabras de los cuadernillos y las guías.",
+  "Control por pregunta contra las 137 preguntas oficiales estructuradas de docs/material-oficial (índice de Jaccard)."
+ ],
+ "resultados": {
+  "banco_original_8_palabras": 0,
+  "banco_original_6_palabras": "4 coincidencias, todas frases generales o jurídicas: «Colombia es un Estado social de derecho», «el libre desarrollo de la personalidad», «el uso de los recursos» y «la tabla se puede confirmar que el»",
+  "banco_original_parafrasis_max": 0.13,
+  "fabricas_v21_preguntas": 10003,
+  "fabricas_v21_8_palabras": 0,
+  "fabricas_v21_6_palabras": "13 variantes de una plantilla de probabilidad que empieza con «En una bolsa hay 3 bolas rojas»; la pregunta oficial con esa frase evalúa otra cosa. Se cambia la redacción de la plantilla por precaución.",
+  "juego_fuera_de_v56": "solo nombres propios (Icfes, Saber 11, Saber TyT, Saber Pro) y una tarjeta de enlaces a recursos del Icfes; similitud de vocabulario máxima 0,25 en esa tarjeta, no en preguntas",
+  "modulo_v56": "78 preguntas copiadas de cuadernillos oficiales (464 tramos de 8 palabras coincidentes). En esta versión se retiraron del juego y la tarjeta se reemplazó por la práctica del banco original.",
+  "banco_lecciones_rs68": "585 preguntas de Saber 11 (public/juego/banco-rs68.js): 0 coincidencias de 8 y de 6 palabras; similitud de vocabulario máxima 0,15 (temas generales como el área de un triángulo)"
+ }
+}
