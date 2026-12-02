@@ -294,6 +294,15 @@ check('edge function de push con VAPID, CORS, filtro de rol y limpieza de caduca
   funcion.includes("req.method === 'OPTIONS'") && funcion.includes('Access-Control-Allow-Origin') &&
   funcion.includes(".eq('rol', 'estudiante')"));
 
+// M9: sin EXECUTE publico en rs_mi_plan y rs_tope_desarrollador (linter de seguridad)
+const migracionRevoke = fs.readFileSync(path.join(RAIZ, 'supabase/migrations/20261130142000_revoke_execute_funciones.sql'), 'utf8').replace(/\r\n/g, '\n');
+check('M9: revoke de EXECUTE publico (linter): anon sin rs_mi_plan ni rs_tope_desarrollador, authenticated conserva rs_mi_plan, con verificacion has_function_privilege',
+  migracionRevoke.includes('revoke execute on function public.rs_tope_desarrollador() from public, anon, authenticated;') &&
+  migracionRevoke.includes('revoke execute on function public.rs_mi_plan() from public, anon;') &&
+  migracionRevoke.includes("has_function_privilege('authenticated', 'public.rs_mi_plan()', 'execute')") &&
+  migracionRevoke.includes("raise exception 'VERIFICACION") &&
+  schema.includes('revoke execute on function public.rs_mi_plan() from public, anon;'));
+
 if (fallos) { console.log('FALLOS: ' + fallos); process.exit(1); }
 console.log('v63-bloques OK');
 
