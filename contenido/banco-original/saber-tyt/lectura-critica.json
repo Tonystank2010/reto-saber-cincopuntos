@@ -1,0 +1,541 @@
+{
+ "prueba": "Saber TyT",
+ "area": "Lectura Crítica",
+ "bloques": [
+  {
+   "contexto": "TEXTO 1 (manual de seguridad). «Antes de iniciar cualquier reparación eléctrica: 1) desconecte la fuente de energía; 2) verifique con un probador que no hay voltaje; 3) bloquee el tablero y coloque una etiqueta con su nombre; 4) use guantes dieléctricos. Nunca omita el paso 2, aunque el interruptor esté apagado: los circuitos pueden estar mal marcados».",
+   "preguntas": [
+    {
+     "e": "¿Por qué el manual insiste en no omitir el paso 2?",
+     "o": [
+      "Porque los guantes no sirven.",
+      "Porque un interruptor apagado no garantiza la ausencia de voltaje si el circuito está mal marcado.",
+      "Porque el probador es costoso.",
+      "Porque la etiqueta reemplaza la verificación."
+     ],
+     "k": "B",
+     "x": "El texto lo explica: los circuitos pueden estar mal marcados.",
+     "comp": "Identificar y entender los contenidos locales"
+    },
+    {
+     "e": "La función de la etiqueta con el nombre es",
+     "o": [
+      "decorar el tablero.",
+      "advertir que alguien está trabajando y evitar que otra persona reconecte la energía.",
+      "registrar la hora de llegada.",
+      "identificar al fabricante."
+     ],
+     "k": "B",
+     "x": "Es parte del bloqueo y etiquetado de seguridad.",
+     "comp": "Reflexionar a partir de un texto"
+    },
+    {
+     "e": "El texto es de tipo",
+     "o": [
+      "instructivo.",
+      "narrativo.",
+      "poético.",
+      "argumentativo de opinión."
+     ],
+     "k": "A",
+     "x": "Da pasos ordenados para realizar una tarea.",
+     "comp": "Comprender cómo se articulan las partes de un texto"
+    },
+    {
+     "e": "Un técnico que se pone los guantes y luego desconecta la energía, sin verificar voltaje, incumple",
+     "o": [
+      "solo el orden de los pasos 1 y 4.",
+      "el paso 2, que el manual señala como indispensable.",
+      "ningún paso.",
+      "solo el paso 3."
+     ],
+     "k": "B",
+     "x": "Omitir la verificación es lo que el manual prohíbe expresamente.",
+     "comp": "Reflexionar a partir de un texto"
+    }
+   ]
+  },
+  {
+   "contexto": "TEXTO 2 (correo interno). «Equipo: a partir del lunes, los pedidos que lleguen después de las 3:00 p. m. se despacharán al día siguiente. Esta medida busca reducir los errores de empaque que aumentaron 30 % el último mes por el afán de despachar todo el mismo día. Los clientes con contrato preferencial mantienen el despacho en el mismo día hasta las 5:00 p. m.».",
+   "preguntas": [
+    {
+     "e": "¿Cuál es la razón del cambio?",
+     "o": [
+      "Reducir costos de transporte.",
+      "Reducir los errores de empaque asociados al afán.",
+      "Contratar más personal.",
+      "Atender más clientes."
+     ],
+     "k": "B",
+     "x": "El correo lo dice explícitamente.",
+     "comp": "Identificar y entender los contenidos locales"
+    },
+    {
+     "e": "Un pedido de un cliente preferencial que llega a las 4:00 p. m. se despacha",
+     "o": [
+      "el mismo día.",
+      "al día siguiente.",
+      "en dos días.",
+      "no se despacha."
+     ],
+     "k": "A",
+     "x": "Los preferenciales tienen plazo hasta las 5:00 p. m.",
+     "comp": "Comprender cómo se articulan las partes de un texto"
+    },
+    {
+     "e": "Un pedido de un cliente regular que llega a las 3:30 p. m. se despacha",
+     "o": [
+      "el mismo día.",
+      "al día siguiente.",
+      "a las 5:00 p. m.",
+      "en una semana."
+     ],
+     "k": "B",
+     "x": "Después de las 3:00 p. m. pasa al día siguiente.",
+     "comp": "Comprender cómo se articulan las partes de un texto"
+    },
+    {
+     "e": "La cifra del 30 % sirve en el correo para",
+     "o": [
+      "justificar la medida con un dato.",
+      "amenazar al equipo.",
+      "anunciar un aumento salarial.",
+      "felicitar al equipo."
+     ],
+     "k": "A",
+     "x": "Respalda la necesidad del cambio.",
+     "comp": "Reflexionar a partir de un texto"
+    }
+   ]
+  },
+  {
+   "contexto": "TEXTO 3. «Un buen técnico no es el que nunca se equivoca, sino el que documenta sus errores para que no se repitan. En nuestro taller, cada falla se registra en una bitácora con la causa y la solución. En dos años, el tiempo promedio de reparación bajó de cuatro a dos horas».",
+   "preguntas": [
+    {
+     "e": "La idea principal del texto es que",
+     "o": [
+      "los técnicos nunca deben equivocarse.",
+      "documentar los errores mejora el desempeño del equipo.",
+      "las bitácoras son costosas.",
+      "el taller cerró en dos años."
+     ],
+     "k": "B",
+     "x": "Relaciona el registro de fallas con la mejora del tiempo de reparación.",
+     "comp": "Identificar y entender los contenidos globales"
+    },
+    {
+     "e": "El dato de las horas de reparación funciona como",
+     "o": [
+      "evidencia de los beneficios de la bitácora.",
+      "una crítica al taller.",
+      "una definición de técnico.",
+      "una opinión sin sustento."
+     ],
+     "k": "A",
+     "x": "Respalda la tesis con un resultado medible.",
+     "comp": "Comprender cómo se articulan las partes de un texto"
+    },
+    {
+     "e": "¿Qué otra explicación podría tener la reducción del tiempo de reparación y que el texto no considera?",
+     "o": [
+      "Que se compraron mejores herramientas o se contrató personal más experimentado.",
+      "Que la bitácora es de papel.",
+      "Que los técnicos se equivocan.",
+      "Que el taller tiene dos años."
+     ],
+     "k": "A",
+     "x": "Otros factores podrían explicar la mejora.",
+     "comp": "Reflexionar a partir de un texto"
+    },
+    {
+     "e": "El tono del texto es",
+     "o": [
+      "positivo y orientado a la mejora.",
+      "pesimista.",
+      "irónico.",
+      "agresivo."
+     ],
+     "k": "A",
+     "x": "Presenta el error como oportunidad.",
+     "comp": "Comprender cómo se articulan las partes de un texto"
+    }
+   ]
+  },
+  {
+   "contexto": "TEXTO 4 (ficha técnica). «Taladro inalámbrico X20. Batería: 18 V, 2,0 Ah. Autonomía: hasta 45 minutos de uso continuo. Tiempo de carga: 60 minutos. Velocidad: 0–1.500 rpm. Garantía: 12 meses, no cubre daños por caídas ni uso de baterías de otras marcas».",
+   "preguntas": [
+    {
+     "e": "Si un técnico necesita trabajar 90 minutos continuos, lo más conveniente es",
+     "o": [
+      "usar una sola batería.",
+      "tener una batería adicional cargada.",
+      "cargar la batería 30 minutos.",
+      "usar una batería de otra marca."
+     ],
+     "k": "B",
+     "x": "La autonomía es de 45 minutos; necesita otra batería.",
+     "comp": "Reflexionar a partir de un texto"
+    },
+    {
+     "e": "La garantía NO cubre",
+     "o": [
+      "fallas de fábrica en el primer mes.",
+      "daños por caídas.",
+      "defectos del motor en el mes seis.",
+      "problemas del interruptor en garantía."
+     ],
+     "k": "B",
+     "x": "La ficha lo excluye expresamente.",
+     "comp": "Identificar y entender los contenidos locales"
+    },
+    {
+     "e": "La expresión «hasta 45 minutos» indica que",
+     "o": [
+      "la batería siempre dura exactamente 45 minutos.",
+      "45 minutos es el máximo; puede durar menos según el uso.",
+      "la batería dura más de 45 minutos.",
+      "la batería no se puede recargar."
+     ],
+     "k": "B",
+     "x": "«Hasta» marca un límite superior.",
+     "comp": "Identificar y entender los contenidos locales"
+    }
+   ]
+  },
+  {
+   "contexto": "TEXTO 5. «En la cocina de un restaurante, el orden no es una manía: es seguridad alimentaria. Separar alimentos crudos de cocidos evita la contaminación cruzada; etiquetar con fecha permite rotar el inventario con el principio de “primero en entrar, primero en salir”; y limpiar mientras se trabaja reduce accidentes».",
+   "preguntas": [
+    {
+     "e": "El autor sostiene que el orden en la cocina es",
+     "o": [
+      "una preferencia personal.",
+      "una condición de seguridad alimentaria.",
+      "una pérdida de tiempo.",
+      "una exigencia estética."
+     ],
+     "k": "B",
+     "x": "«No es una manía: es seguridad alimentaria».",
+     "comp": "Identificar y entender los contenidos globales"
+    },
+    {
+     "e": "El principio «primero en entrar, primero en salir» significa",
+     "o": [
+      "usar primero los productos más antiguos.",
+      "usar primero los productos más nuevos.",
+      "atender primero al cliente que llega.",
+      "cocinar primero los platos más rápidos."
+     ],
+     "k": "A",
+     "x": "Rotación de inventario para evitar vencimientos.",
+     "comp": "Identificar y entender los contenidos locales"
+    },
+    {
+     "e": "La estructura del texto es",
+     "o": [
+      "tesis seguida de tres razones que la sustentan.",
+      "una narración cronológica.",
+      "una pregunta sin respuesta.",
+      "una lista de recetas."
+     ],
+     "k": "A",
+     "x": "Afirma y luego da tres ejemplos de por qué.",
+     "comp": "Comprender cómo se articulan las partes de un texto"
+    },
+    {
+     "e": "Si un cocinero guarda pollo crudo encima de una ensalada lista, viola principalmente",
+     "o": [
+      "la rotación de inventario.",
+      "la separación de crudos y cocidos para evitar contaminación cruzada.",
+      "la limpieza durante el trabajo.",
+      "el etiquetado."
+     ],
+     "k": "B",
+     "x": "Los líquidos del crudo pueden contaminar alimentos listos.",
+     "comp": "Reflexionar a partir de un texto"
+    }
+   ]
+  },
+  {
+   "contexto": "TEXTO 6 (fragmento de cuento). «Don Ismael llevaba treinta años arreglando radios en un local de dos metros. Cuando abrieron el centro comercial con tiendas de celulares, todos pensaron que cerraría. Pero Don Ismael aprendió a cambiar pantallas y baterías, y ahora los jóvenes hacen fila en su local porque, dicen, él “explica lo que hace”».",
+   "preguntas": [
+    {
+     "e": "¿Qué permitió que Don Ismael siguiera trabajando?",
+     "o": [
+      "Que bajó los precios a cero.",
+      "Que aprendió nuevas habilidades y mantuvo su forma de atender.",
+      "Que se fue al centro comercial.",
+      "Que dejó de arreglar aparatos."
+     ],
+     "k": "B",
+     "x": "Se actualizó y conservó su cercanía con los clientes.",
+     "comp": "Identificar y entender los contenidos globales"
+    },
+    {
+     "e": "La frase «él explica lo que hace» sugiere que los clientes valoran",
+     "o": [
+      "la confianza y la transparencia en el servicio.",
+      "el tamaño del local.",
+      "la velocidad por encima de todo.",
+      "los precios altos."
+     ],
+     "k": "A",
+     "x": "Explicar genera confianza.",
+     "comp": "Reflexionar a partir de un texto"
+    },
+    {
+     "e": "El centro comercial representa en el relato",
+     "o": [
+      "una amenaza que finalmente no lo derrota.",
+      "el lugar donde vive Don Ismael.",
+      "un aliado del protagonista.",
+      "un detalle sin importancia."
+     ],
+     "k": "A",
+     "x": "Todos esperaban que cerrara por la competencia.",
+     "comp": "Comprender cómo se articulan las partes de un texto"
+    },
+    {
+     "e": "Una enseñanza que se puede extraer del texto es",
+     "o": [
+      "la experiencia sumada a la actualización permite adaptarse a los cambios.",
+      "los negocios pequeños siempre fracasan.",
+      "la tecnología no cambia.",
+      "los jóvenes no confían en nadie."
+     ],
+     "k": "A",
+     "x": "Combina treinta años de oficio con nuevas habilidades.",
+     "comp": "Reflexionar a partir de un texto"
+    }
+   ]
+  },
+  {
+   "contexto": "TEXTO 7 (aviso de una empresa de transporte). «Señor usuario: debido a obras en la vía, la ruta 12 tomará un desvío por la calle 50 entre el 3 y el 17 de marzo. Las paradas de las carreras 20 y 22 quedarán suspendidas temporalmente. Use la parada de la carrera 24».",
+   "preguntas": [
+    {
+     "e": "¿Por qué cambia la ruta?",
+     "o": [
+      "Por un paro de conductores.",
+      "Por obras en la vía.",
+      "Por cambio de empresa.",
+      "Por baja demanda."
+     ],
+     "k": "B",
+     "x": "Lo dice el aviso.",
+     "comp": "Identificar y entender los contenidos locales"
+    },
+    {
+     "e": "Un usuario que suele subirse en la carrera 22 el 10 de marzo debe",
+     "o": [
+      "esperar en la carrera 22 como siempre.",
+      "ir a la parada de la carrera 24.",
+      "tomar la ruta 50.",
+      "esperar al 18 de marzo para viajar."
+     ],
+     "k": "B",
+     "x": "La parada de la carrera 22 está suspendida en ese periodo.",
+     "comp": "Reflexionar a partir de un texto"
+    },
+    {
+     "e": "La palabra «temporalmente» indica que la suspensión",
+     "o": [
+      "es definitiva.",
+      "tiene una duración limitada.",
+      "ya terminó.",
+      "depende del usuario."
+     ],
+     "k": "B",
+     "x": "Va del 3 al 17 de marzo.",
+     "comp": "Identificar y entender los contenidos locales"
+    }
+   ]
+  },
+  {
+   "contexto": "TEXTO 8. Un proveedor anuncia: «Nuestro software reduce los tiempos de facturación hasta en un 80 %». En letra pequeña se lee: «Resultados obtenidos en una empresa piloto con 5 empleados durante un mes».",
+   "preguntas": [
+    {
+     "e": "¿Qué limita la confiabilidad de la cifra anunciada?",
+     "o": [
+      "Que proviene de una sola empresa pequeña durante un periodo corto.",
+      "Que el software es nuevo.",
+      "Que el porcentaje es alto.",
+      "Que está escrito en letra grande."
+     ],
+     "k": "A",
+     "x": "Una muestra mínima no permite generalizar.",
+     "comp": "Reflexionar a partir de un texto"
+    },
+    {
+     "e": "La expresión «hasta en un 80 %» significa que",
+     "o": [
+      "todas las empresas reducirán exactamente 80 %.",
+      "80 % es el máximo observado, no lo típico.",
+      "la reducción mínima es 80 %.",
+      "el tiempo aumenta 80 %."
+     ],
+     "k": "B",
+     "x": "«Hasta» indica el límite superior.",
+     "comp": "Identificar y entender los contenidos locales"
+    },
+    {
+     "e": "Antes de comprar el software, un administrador prudente debería",
+     "o": [
+      "pedir resultados de varias empresas similares a la suya o una prueba piloto propia.",
+      "comprarlo de inmediato.",
+      "confiar solo en la letra grande.",
+      "pedir un descuento del 80 %."
+     ],
+     "k": "A",
+     "x": "Verifica la evidencia en su contexto.",
+     "comp": "Reflexionar a partir de un texto"
+    }
+   ]
+  },
+  {
+   "contexto": "TEXTO 9. «El servicio al cliente no termina con la venta. Una llamada de seguimiento a la semana permite detectar problemas antes de que se conviertan en quejas. En nuestra ferretería, desde que hacemos esas llamadas, las devoluciones bajaron a la mitad y aumentaron las recomendaciones».",
+   "preguntas": [
+    {
+     "e": "La tesis del texto es que",
+     "o": [
+      "el servicio al cliente continúa después de la venta.",
+      "las llamadas son molestas para los clientes.",
+      "las devoluciones no importan.",
+      "las ferreterías no necesitan clientes."
+     ],
+     "k": "A",
+     "x": "Primera oración.",
+     "comp": "Identificar y entender los contenidos globales"
+    },
+    {
+     "e": "La llamada de seguimiento sirve, según el texto, para",
+     "o": [
+      "vender más productos en la llamada.",
+      "detectar problemas a tiempo.",
+      "cobrar deudas.",
+      "promocionar otras tiendas."
+     ],
+     "k": "B",
+     "x": "«Detectar problemas antes de que se conviertan en quejas».",
+     "comp": "Identificar y entender los contenidos locales"
+    },
+    {
+     "e": "El resultado que reporta la ferretería es",
+     "o": [
+      "más devoluciones y menos recomendaciones.",
+      "la mitad de devoluciones y más recomendaciones.",
+      "ningún cambio.",
+      "el cierre del negocio."
+     ],
+     "k": "B",
+     "x": "Dato del texto.",
+     "comp": "Identificar y entender los contenidos locales"
+    }
+   ]
+  },
+  {
+   "contexto": "TEXTO 10 (política de devoluciones). «Aceptamos devoluciones dentro de los 30 días siguientes a la compra, con factura y empaque original. Los productos en promoción solo se cambian por otra talla o color. No se aceptan devoluciones de ropa interior por razones de higiene».",
+   "preguntas": [
+    {
+     "e": "Un cliente compró una camisa en promoción y quiere el dinero de vuelta. Según la política,",
+     "o": [
+      "puede recibir el dinero si tiene la factura.",
+      "solo puede cambiarla por otra talla o color.",
+      "puede devolverla después de 60 días.",
+      "no puede hacer ningún cambio."
+     ],
+     "k": "B",
+     "x": "Los productos en promoción solo se cambian.",
+     "comp": "Reflexionar a partir de un texto"
+    },
+    {
+     "e": "¿Qué se necesita para una devolución normal?",
+     "o": [
+      "Factura, empaque original y estar dentro de los 30 días.",
+      "Solo la cédula.",
+      "Una carta al gerente.",
+      "El producto usado sin empaque."
+     ],
+     "k": "A",
+     "x": "Son las tres condiciones del texto.",
+     "comp": "Identificar y entender los contenidos locales"
+    },
+    {
+     "e": "La razón que da la tienda para no aceptar devoluciones de ropa interior es",
+     "o": [
+      "la higiene.",
+      "el precio.",
+      "el color.",
+      "la talla."
+     ],
+     "k": "A",
+     "x": "Lo dice explícitamente.",
+     "comp": "Identificar y entender los contenidos locales"
+    },
+    {
+     "e": "El propósito principal del texto es",
+     "o": [
+      "informar las condiciones para devolver productos.",
+      "vender ropa interior.",
+      "anunciar una promoción.",
+      "contar la historia de la tienda."
+     ],
+     "k": "A",
+     "x": "Es una política informativa.",
+     "comp": "Comprender cómo se articulan las partes de un texto"
+    }
+   ]
+  },
+  {
+   "contexto": "TEXTO 11. «Muchos emprendimientos de comida fracasan no por la calidad del producto, sino por no llevar cuentas. Quien no sabe cuánto le cuesta cada plato no sabe si gana o pierde. Anotar cada gasto, por pequeño que sea, es el primer ingrediente de un negocio sostenible».",
+   "preguntas": [
+    {
+     "e": "Según el texto, una causa frecuente del fracaso de los emprendimientos de comida es",
+     "o": [
+      "la mala calidad del producto.",
+      "no llevar el registro de costos y gastos.",
+      "tener demasiados clientes.",
+      "cobrar barato."
+     ],
+     "k": "B",
+     "x": "«Sino por no llevar cuentas».",
+     "comp": "Identificar y entender los contenidos globales"
+    },
+    {
+     "e": "La expresión «el primer ingrediente de un negocio sostenible» es",
+     "o": [
+      "una metáfora que relaciona la contabilidad con la cocina.",
+      "una receta literal.",
+      "un dato estadístico.",
+      "una crítica a los cocineros."
+     ],
+     "k": "A",
+     "x": "Usa el lenguaje culinario en sentido figurado.",
+     "comp": "Comprender cómo se articulan las partes de un texto"
+    },
+    {
+     "e": "Una emprendedora que vende arepas y no sabe cuánto le cuesta cada una, según el texto,",
+     "o": [
+      "no puede saber si su negocio gana o pierde.",
+      "seguro gana dinero.",
+      "debe subir los precios al doble.",
+      "debe cerrar de inmediato."
+     ],
+     "k": "A",
+     "x": "«Quien no sabe cuánto le cuesta cada plato no sabe si gana o pierde».",
+     "comp": "Reflexionar a partir de un texto"
+    },
+    {
+     "e": "¿Con cuál afirmación estaría de acuerdo el autor?",
+     "o": [
+      "Registrar los pequeños gastos es importante.",
+      "Solo importan los gastos grandes.",
+      "La calidad del producto no importa en absoluto.",
+      "Los negocios de comida siempre fracasan."
+     ],
+     "k": "A",
+     "x": "«Anotar cada gasto, por pequeño que sea».",
+     "comp": "Reflexionar a partir de un texto"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+  "prueba": "Saber TyT",
+  "area": "Comunicación Escrita",
+  "nota": "En la prueba oficial este módulo es un texto abierto. Estas preguntas de selección múltiple entrenan las mismas competencias con textos del mundo laboral.",
+  "bloques": [
+    {
+      "contexto": "TAREA 1. Un técnico debe escribir un informe para su jefe sobre la falla de una máquina empacadora que detuvo la producción dos horas.",
+      "preguntas": [
+        {"e": "¿Cuál es el mejor inicio del informe?", "o": ["«Hoy pasó algo con la máquina».", "«El 4 de marzo, entre las 9:00 y las 11:00 a. m., la empacadora 2 se detuvo por recalentamiento del motor; a continuación se describen la causa, la solución y las recomendaciones».", "«Las máquinas siempre fallan».", "«Hola jefe, ¿cómo está?»."], "k": "B", "x": "Precisa qué, cuándo y anuncia la estructura.", "comp": "Planteamiento"},
+        {"e": "El orden más lógico de las secciones es", "o": ["recomendaciones, causa, hechos.", "hechos, causa, solución, recomendaciones.", "solución, saludo, hechos.", "causa, firma, hechos."], "k": "B", "x": "Va de lo ocurrido a lo que se debe hacer.", "comp": "Organización"},
+        {"e": "¿Cuál recomendación está mejor redactada?", "o": ["«Hay que hacer algo».", "«Revisar el sistema de ventilación del motor cada 15 días y registrar la temperatura al inicio de cada turno».", "«Tener más cuidado».", "«Que no vuelva a pasar»."], "k": "B", "x": "Es concreta, medible y aplicable.", "comp": "Planteamiento"},
+        {"e": "El registro adecuado para este informe es", "o": ["formal, técnico y objetivo.", "humorístico.", "poético.", "coloquial con abreviaturas de chat."], "k": "A", "x": "Es un documento laboral.", "comp": "Forma de la expresión"}
+      ]
+    },
+    {
+      "contexto": "TAREA 2. Elija la mejor versión de cada mensaje laboral.",
+      "preguntas": [
+        {"e": "Un mensaje para informar a un cliente que su pedido se retrasará:", "o": ["«Su pedido no llega, lo sentimos».", "«Estimado cliente: le informamos que su pedido 4587 llegará el jueves 12 y no el martes 10, por un retraso del proveedor. Ofrecemos disculpas y quedamos atentos a cualquier inquietud».", "«No sabemos cuándo llegará».", "«Ya llegará algún día»."], "k": "B", "x": "Informa qué, por qué, nueva fecha y ofrece atención.", "comp": "Forma de la expresión"},
+        {"e": "Una solicitud de permiso a un supervisor:", "o": ["«Me voy mañana».", "«Buenos días, señor Pérez: solicito permiso para ausentarme el viernes de 8:00 a 10:00 a. m. por una cita médica. Recuperaré las horas el sábado. Quedo atento a su respuesta».", "«No puedo ir, chao».", "«¿Me deja ir? jeje»."], "k": "B", "x": "Es formal, precisa y propone una compensación.", "comp": "Forma de la expresión"},
+        {"e": "Un aviso para la cartelera de la empresa sobre un simulacro de evacuación:", "o": ["«Simulacro el jueves 15 a las 10:00 a. m. Al sonar la alarma, salga por la escalera más cercana y diríjase al punto de encuentro del parqueadero. No use el ascensor».", "«Habrá un simulacro, estén pendientes».", "«Simulacro pronto».", "«Si hay alarma corran»."], "k": "A", "x": "Incluye fecha, hora, instrucción y advertencia.", "comp": "Planteamiento"},
+        {"e": "Un correo para pedir una cotización:", "o": ["«Mándeme precios».", "«Cordial saludo. Solicito cotización de 50 cascos de seguridad con certificación, incluyendo precio unitario, tiempo de entrega y condiciones de pago. Agradezco su respuesta antes del viernes».", "«¿Cuánto valen cosas?».", "«Necesito cascos ya»."], "k": "B", "x": "Especifica producto, cantidad y datos requeridos.", "comp": "Planteamiento"}
+      ]
+    },
+    {
+      "contexto": "TAREA 3. Identifique y corrija errores frecuentes.",
+      "preguntas": [
+        {"e": "¿Cuál oración está bien escrita?", "o": ["«Se les informa a los usuarios que el servicio estará suspendido».", "«Se le informa a los usuarios que el servicio estará suspendido».", "«Se informa a los usuario que el servicio estara suspendido».", "«Se les informó a el usuario»."], "k": "A", "x": "«Les» concuerda con «los usuarios» y la tilde de «estará» es correcta.", "comp": "Forma de la expresión"},
+        {"e": "La forma correcta es", "o": ["«Hubieron muchas quejas».", "«Hubo muchas quejas».", "«Habían muchas quejas este mes que hubieron».", "«Hubiesen quejas ayer»."], "k": "B", "x": "«Haber» impersonal va en singular.", "comp": "Forma de la expresión"},
+        {"e": "¿Qué palabra está bien escrita?", "o": ["«Ahí que revisar»", "«Hay que revisar»", "«Ay que revisar»", "«Hai que revisar»"], "k": "B", "x": "«Hay» del verbo haber.", "comp": "Forma de la expresión"},
+        {"e": "¿Cuál es correcta?", "o": ["«Voy a hechar la mezcla»", "«Voy a echar la mezcla»", "«Voy a hecharle la mezcla»", "«Voy ha echar la mezcla»"], "k": "B", "x": "«Echar» se escribe sin h; «a» es preposición.", "comp": "Forma de la expresión"},
+        {"e": "En «La reunión es a las 3 pm en la sala b», lo más adecuado es", "o": ["«La reunión es a las 3:00 p. m. en la sala B».", "«La reunion es a las 3 PM en la Sala b».", "«la reunión es a las tres P.M en la sala b».", "No necesita cambios."], "k": "A", "x": "Hora con minutos, abreviatura «p. m.» y letra mayúscula para identificar la sala.", "comp": "Forma de la expresión"},
+        {"e": "¿Cuál oración es más clara?", "o": ["«El técnico le dijo al supervisor que su máquina estaba dañada».", "«El técnico le dijo al supervisor que la máquina del supervisor estaba dañada».", "«Le dijo que su máquina estaba dañada».", "«Dijo dañada máquina»."], "k": "B", "x": "Elimina la ambigüedad de «su».", "comp": "Forma de la expresión"},
+        {"e": "La palabra correcta en «Por favor, ______ el formato antes de enviarlo» es", "o": ["«revise»", "«revice»", "«rebise»", "«reviséé»"], "k": "A", "x": "«Revisar» se escribe con v y s.", "comp": "Forma de la expresión"},
+        {"e": "La oración «El cliente estaba molesto. Porque el producto llegó dañado» tiene un error de", "o": ["puntuación: debe unirse con coma o sin punto.", "concordancia de género.", "tildes.", "vocabulario."], "k": "A", "x": "«Porque…» no puede ir sola como oración.", "comp": "Forma de la expresión"}
+      ]
+    },
+    {
+      "contexto": "TAREA 4. Organización y claridad.",
+      "preguntas": [
+        {"e": "Ordene un instructivo para cambiar un filtro: (1) Instale el filtro nuevo. (2) Apague y desconecte el equipo. (3) Retire el filtro usado. (4) Encienda y verifique el funcionamiento.", "o": ["2, 3, 1, 4", "1, 2, 3, 4", "3, 2, 1, 4", "2, 1, 3, 4"], "k": "A", "x": "Seguridad primero, luego retirar, instalar y verificar.", "comp": "Organización"},
+        {"e": "En un instructivo, lo más recomendable es usar", "o": ["oraciones cortas con verbos en imperativo y pasos numerados.", "párrafos largos sin orden.", "metáforas.", "opiniones personales."], "k": "A", "x": "Facilita seguir los pasos.", "comp": "Forma de la expresión"},
+        {"e": "Un acta de reunión debe incluir", "o": ["fecha, asistentes, temas tratados, decisiones y responsables.", "solo los chistes de la reunión.", "la opinión del secretario sobre cada asistente.", "únicamente la hora de salida."], "k": "A", "x": "Son los elementos básicos de un acta.", "comp": "Planteamiento"},
+        {"e": "Un mensaje de WhatsApp a un grupo de trabajo debe", "o": ["ser breve, claro y con la información necesaria (qué, cuándo, quién).", "tener muchos audios largos.", "usar solo emoticones.", "ser ambiguo para no comprometerse."], "k": "A", "x": "La claridad evita malentendidos.", "comp": "Forma de la expresión"},
+        {"e": "Si un párrafo de un informe mezcla la descripción de la falla con quejas personales sobre un compañero, el problema es", "o": ["falta de pertinencia y objetividad.", "exceso de datos técnicos.", "falta de mayúsculas.", "uso de números."], "k": "A", "x": "Un informe técnico debe centrarse en los hechos.", "comp": "Planteamiento"},
+        {"e": "Para resaltar una advertencia de seguridad en un documento, lo más adecuado es", "o": ["ubicarla al inicio, destacada y redactada de forma directa.", "ponerla al final en letra pequeña.", "omitirla para no asustar.", "escribirla como chiste."], "k": "A", "x": "La seguridad debe ser visible.", "comp": "Organización"},
+        {"e": "¿Cuál conector expresa consecuencia?", "o": ["«por lo tanto»", "«aunque»", "«sin embargo»", "«mientras que»"], "k": "A", "x": "Indica resultado.", "comp": "Organización"},
+        {"e": "¿Cuál conector expresa contraste?", "o": ["«en cambio»", "«por eso»", "«además»", "«en primer lugar»"], "k": "A", "x": "Opone dos ideas.", "comp": "Organización"},
+        {"e": "Un resumen ejecutivo de un informe debe", "o": ["presentar en pocas líneas los hallazgos principales y las recomendaciones.", "repetir todo el informe.", "contar la historia de la empresa.", "incluir solo tablas sin texto."], "k": "A", "x": "Permite decidir rápidamente.", "comp": "Planteamiento"},
+        {"e": "Una hoja de vida bien redactada describe la experiencia con", "o": ["logros concretos y verbos de acción, por ejemplo: «Reduje en 20 % el tiempo de entrega de pedidos».", "frases vagas como «hice cosas».", "toda la historia familiar.", "errores de ortografía."], "k": "A", "x": "Los logros medibles muestran competencia.", "comp": "Planteamiento"}
+      ]
+    },
+    {
+      "contexto": "TAREA 5. Lea el borrador: «Buenas, les escribo pa decirles q la entrega del material se va a demorar xq el camion se vararon en la vía, mañana les aviso».",
+      "preguntas": [
+        {"e": "El principal problema del borrador para un contexto laboral es", "o": ["el registro informal, las abreviaturas y los errores de concordancia y ortografía.", "que es demasiado formal.", "que tiene demasiados datos.", "que no tiene emoticones."], "k": "A", "x": "«pa», «q», «xq», «se vararon» y la falta de tilde en «camión».", "comp": "Forma de la expresión"},
+        {"e": "La versión mejorada es", "o": ["«Buenos días. Les informo que la entrega del material se retrasará porque el camión se varó en la vía. Mañana a las 9:00 a. m. les confirmaré la nueva fecha».", "«Buenas, se demora el material, chao».", "«El camión se varó jaja».", "«Mañana vemos»."], "k": "A", "x": "Es formal, correcta y da un compromiso concreto.", "comp": "Forma de la expresión"},
+        {"e": "Agregar «Mañana a las 9:00 a. m. les confirmaré la nueva fecha» mejora el mensaje porque", "o": ["establece un compromiso concreto y reduce la incertidumbre.", "lo hace más largo.", "cambia el tema.", "lo vuelve más informal."], "k": "A", "x": "La precisión genera confianza.", "comp": "Planteamiento"}
+      ]
+    },
+    {
+      "contexto": "",
+      "preguntas": [
+        {"e": "En un texto laboral, el uso de mayúsculas sostenidas («ENTREGUEN YA») suele interpretarse como", "o": ["gritar o exigir de forma agresiva.", "una forma elegante de escribir.", "un estilo técnico.", "un error sin importancia."], "k": "A", "x": "En comunicación escrita equivale a alzar la voz.", "comp": "Forma de la expresión"},
+        {"e": "La palabra correcta es", "o": ["«a través»", "«atravéz»", "«a travez»", "«atraves»"], "k": "A", "x": "Se escribe separado y con tilde en la e.", "comp": "Forma de la expresión"},
+        {"e": "Un buen título para un procedimiento es", "o": ["«Procedimiento para el cambio seguro de filtros en compresores»", "«Cosas que hacer»", "«Lo del filtro»", "«Leer esto»"], "k": "A", "x": "Es específico e informativo.", "comp": "Planteamiento"},
+        {"e": "En una carta de reclamo a un proveedor, es fundamental", "o": ["describir el problema con datos (número de pedido, fecha, defecto) y solicitar una solución concreta.", "insultar al proveedor.", "escribir sin datos.", "amenazar sin pruebas."], "k": "A", "x": "Los datos y la solicitud clara facilitan la respuesta.", "comp": "Planteamiento"},
+        {"e": "La oración «Se requiere personal con experiencia, responsables y puntuales» presenta un problema de", "o": ["concordancia: «personal» es singular y los adjetivos están en plural.", "ortografía.", "tildes.", "puntuación final."], "k": "A", "x": "Debe ser «personal con experiencia, responsable y puntual».", "comp": "Forma de la expresión"},
+        {"e": "Antes de enviar un documento importante, lo más recomendable es", "o": ["releerlo para revisar ortografía, datos y claridad.", "enviarlo sin revisar para ahorrar tiempo.", "cambiar la fuente a una decorativa.", "agregar emoticones."], "k": "A", "x": "La revisión evita errores costosos.", "comp": "Forma de la expresión"},
+        {"e": "El objetivo de un texto de bienvenida para nuevos empleados es", "o": ["orientar sobre normas, horarios y contactos clave de forma clara y amable.", "asustar a los nuevos empleados.", "contar chismes de la empresa.", "evaluar a los empleados."], "k": "A", "x": "Es un texto informativo y de acogida.", "comp": "Planteamiento"},
+        {"e": "¿Cuál es la forma correcta de escribir la cifra en un documento formal?", "o": ["«$1.500.000 (un millón quinientos mil pesos)»", "«$1500000 pesos milones»", "«1,5 palos»", "«un melón y medio»"], "k": "A", "x": "Cifra con separadores y en letras para evitar ambigüedades.", "comp": "Forma de la expresión"},
+        {"e": "Un mensaje que dice «Ya saben qué hacer» a un grupo nuevo es problemático porque", "o": ["supone información que el lector puede no tener.", "es muy largo.", "usa demasiados datos.", "es demasiado formal."], "k": "A", "x": "La claridad exige explicitar la información necesaria.", "comp": "Planteamiento"},
+        {"e": "Para presentar datos de ventas de varios meses en un informe, lo más claro es", "o": ["una tabla o un gráfico con un breve análisis.", "un párrafo con todos los números seguidos.", "un dibujo sin datos.", "un audio."], "k": "A", "x": "Organiza la información para su lectura rápida.", "comp": "Organización"},
+        {"e": "La expresión «cordial saludo» es apropiada para", "o": ["abrir un correo formal.", "cerrar un chat entre amigos.", "titular un informe técnico.", "escribir una receta."], "k": "A", "x": "Es una fórmula de cortesía formal.", "comp": "Forma de la expresión"}
+      ]
+    }
+  ]
+}

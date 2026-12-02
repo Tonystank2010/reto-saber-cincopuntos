@@ -1,0 +1,511 @@
+{
+ "prueba": "Saber 11",
+ "area": "Sociales y Ciudadanas",
+ "bloques": [
+  {
+   "contexto": "SITUACIÓN 1. En un colegio, el consejo estudiantil propone instalar cámaras en los pasillos para reducir los robos. Algunos estudiantes apoyan la medida; otros dicen que afecta su privacidad.",
+   "preguntas": [
+    {
+     "e": "¿Qué derechos o valores están en tensión en esta situación?",
+     "o": [
+      "Seguridad y privacidad.",
+      "Educación y salud.",
+      "Libre desarrollo de la personalidad y derecho al trabajo.",
+      "Propiedad y libertad de culto."
+     ],
+     "k": "A",
+     "x": "Las cámaras buscan seguridad, pero pueden afectar la intimidad de los estudiantes.",
+     "comp": "Pensamiento social"
+    },
+    {
+     "e": "¿Cuál sería el procedimiento más democrático para decidir?",
+     "o": [
+      "Que el rector decida sin consultar.",
+      "Abrir un debate informado y votar en el gobierno escolar, con reglas claras sobre el uso de las grabaciones.",
+      "Instalar las cámaras en secreto.",
+      "Que decidan solo los estudiantes de grado once."
+     ],
+     "k": "B",
+     "x": "La participación informada y las reglas de uso protegen ambos valores.",
+     "comp": "Multiperspectivismo"
+    },
+    {
+     "e": "Un argumento a favor de las cámaras que tenga en cuenta la privacidad sería",
+     "o": [
+      "«Si no tienes nada que esconder, no te preocupes».",
+      "«Las cámaras solo estarán en pasillos, no en baños ni aulas, y las grabaciones solo las revisará un comité ante una denuncia».",
+      "«Todos los colegios del país las tienen».",
+      "«Las cámaras son baratas»."
+     ],
+     "k": "B",
+     "x": "Limita el alcance y el acceso a las grabaciones: concilia ambos intereses.",
+     "comp": "Pensamiento sistémico"
+    },
+    {
+     "e": "Los estudiantes que se oponen podrían proponer una alternativa que también reduzca los robos, como",
+     "o": [
+      "casilleros con candado y turnos de vigilancia acordados.",
+      "prohibir llevar cualquier objeto al colegio.",
+      "suspender a todo el curso cuando haya un robo.",
+      "ignorar el problema."
+     ],
+     "k": "A",
+     "x": "Atiende la causa sin vigilar permanentemente a las personas.",
+     "comp": "Pensamiento sistémico"
+    }
+   ]
+  },
+  {
+   "contexto": "SITUACIÓN 2. Según la Constitución de 1991, Colombia es un Estado social de derecho, organizado en forma de república unitaria, descentralizada, con autonomía de sus entidades territoriales, democrática, participativa y pluralista.",
+   "preguntas": [
+    {
+     "e": "Que Colombia sea «descentralizada» significa que",
+     "o": [
+      "todas las decisiones las toma el presidente.",
+      "los departamentos y municipios tienen competencias y recursos para gestionar sus asuntos.",
+      "cada región puede tener su propia constitución.",
+      "no existe un gobierno nacional."
+     ],
+     "k": "B",
+     "x": "La descentralización reparte funciones y recursos hacia las entidades territoriales.",
+     "comp": "Conocimientos sobre la Constitución"
+    },
+    {
+     "e": "¿Cuál es un mecanismo de participación ciudadana previsto en la Constitución?",
+     "o": [
+      "La tutela de los bienes privados.",
+      "La consulta popular.",
+      "El nombramiento directo de jueces por los ciudadanos.",
+      "El servicio militar."
+     ],
+     "k": "B",
+     "x": "El voto, el plebiscito, el referendo, la consulta popular, el cabildo abierto, la iniciativa legislativa y la revocatoria del mandato.",
+     "comp": "Conocimientos sobre la Constitución"
+    },
+    {
+     "e": "Que el Estado sea «pluralista» implica",
+     "o": [
+      "que solo existe una religión oficial.",
+      "el reconocimiento y respeto de la diversidad étnica, cultural, religiosa y política.",
+      "que todos deben pensar igual.",
+      "que solo pueden existir dos partidos políticos."
+     ],
+     "k": "B",
+     "x": "El pluralismo reconoce la diversidad como parte de la nación.",
+     "comp": "Conocimientos sobre la Constitución"
+    },
+    {
+     "e": "Una persona a quien una EPS le niega un tratamiento urgente puede proteger de forma inmediata su derecho a la salud mediante",
+     "o": [
+      "la acción de tutela.",
+      "una consulta popular.",
+      "un referendo.",
+      "una carta al Congreso."
+     ],
+     "k": "A",
+     "x": "La tutela protege derechos fundamentales de manera rápida.",
+     "comp": "Conocimientos sobre la Constitución"
+    },
+    {
+     "e": "La separación de poderes busca principalmente",
+     "o": [
+      "que el poder no se concentre en una sola rama del Estado.",
+      "que el presidente pueda cambiar las leyes cuando quiera.",
+      "eliminar el Congreso.",
+      "que los jueces elijan al presidente."
+     ],
+     "k": "A",
+     "x": "Las ramas legislativa, ejecutiva y judicial se controlan mutuamente.",
+     "comp": "Conocimientos sobre la Constitución"
+    }
+   ]
+  },
+  {
+   "contexto": "SITUACIÓN 3. Un municipio cafetero vio caer el precio internacional del café. Muchos jóvenes migraron a la ciudad buscando empleo y algunos campesinos empezaron a sembrar aguacate para exportar.",
+   "preguntas": [
+    {
+     "e": "¿Qué relación muestra la situación?",
+     "o": [
+      "Los precios internacionales pueden afectar decisiones económicas y migratorias locales.",
+      "El clima es la única causa de la migración.",
+      "La ciudad no tiene relación con el campo.",
+      "El café dejó de cultivarse en todo el país."
+     ],
+     "k": "A",
+     "x": "Un factor global (el precio) produce efectos locales (cambio de cultivo y migración).",
+     "comp": "Pensamiento sistémico"
+    },
+    {
+     "e": "Un posible efecto de la migración de jóvenes en el municipio es",
+     "o": [
+      "el aumento de la mano de obra disponible en el campo.",
+      "la reducción de la mano de obra joven y el envejecimiento de la población rural.",
+      "el aumento del precio del café.",
+      "la desaparición de las ciudades."
+     ],
+     "k": "B",
+     "x": "Si los jóvenes se van, el campo queda con menos trabajadores y una población mayor.",
+     "comp": "Pensamiento sistémico"
+    },
+    {
+     "e": "¿Qué riesgo tiene que todos los campesinos cambien al aguacate?",
+     "o": [
+      "Ninguno, porque el aguacate siempre se vende bien.",
+      "Volver a depender de un solo producto sujeto a precios internacionales.",
+      "Que el aguacate no crezca en Colombia.",
+      "Que el café se vuelva más barato en las tiendas."
+     ],
+     "k": "B",
+     "x": "El monocultivo repite la vulnerabilidad: diversificar reduce el riesgo.",
+     "comp": "Pensamiento sistémico"
+    },
+    {
+     "e": "Una política pública para reducir la migración juvenil rural podría ser",
+     "o": [
+      "prohibir viajar a la ciudad.",
+      "crear programas de educación técnica y crédito para proyectos productivos rurales.",
+      "cerrar los colegios rurales.",
+      "subir los impuestos al campo."
+     ],
+     "k": "B",
+     "x": "Atiende las causas: falta de oportunidades de formación y empleo.",
+     "comp": "Multiperspectivismo"
+    }
+   ]
+  },
+  {
+   "contexto": "SITUACIÓN 4. Una empresa minera quiere explotar oro cerca de un río usado por una comunidad indígena para pescar. La empresa promete empleo; la comunidad teme la contaminación del agua.",
+   "preguntas": [
+    {
+     "e": "Según la normatividad colombiana, antes de iniciar el proyecto debe realizarse",
+     "o": [
+      "una consulta previa con la comunidad indígena.",
+      "una votación nacional.",
+      "un concurso de méritos.",
+      "una encuesta a los trabajadores de la empresa."
+     ],
+     "k": "A",
+     "x": "La consulta previa es un derecho de los pueblos étnicos ante proyectos que los afecten.",
+     "comp": "Conocimientos sobre la Constitución"
+    },
+    {
+     "e": "¿Cuál pregunta ayudaría MÁS a evaluar el proyecto de forma equilibrada?",
+     "o": [
+      "¿Cuánto oro hay?",
+      "¿Qué impactos ambientales y sociales tendría y cómo se mitigarían?",
+      "¿Cuántos años tiene la empresa?",
+      "¿Cuál es el color del río?"
+     ],
+     "k": "B",
+     "x": "Considera los intereses de todas las partes y las consecuencias.",
+     "comp": "Multiperspectivismo"
+    },
+    {
+     "e": "Desde la perspectiva de la comunidad, el río representa",
+     "o": [
+      "solo una fuente de agua potable.",
+      "un recurso de subsistencia y parte de su identidad cultural.",
+      "un obstáculo para el desarrollo.",
+      "una propiedad de la empresa."
+     ],
+     "k": "B",
+     "x": "La pesca y el territorio están ligados a su forma de vida.",
+     "comp": "Multiperspectivismo"
+    },
+    {
+     "e": "Si la empresa solo habla de empleo y no menciona la contaminación, su discurso",
+     "o": [
+      "es completo y objetivo.",
+      "omite un aspecto relevante del conflicto.",
+      "es ilegal.",
+      "favorece a la comunidad."
+     ],
+     "k": "B",
+     "x": "Destacar solo los beneficios deja por fuera los costos.",
+     "comp": "Pensamiento social"
+    }
+   ]
+  },
+  {
+   "contexto": "",
+   "preguntas": [
+    {
+     "e": "La Revolución Industrial, iniciada en Inglaterra a finales del siglo XVIII, produjo principalmente",
+     "o": [
+      "el paso de una economía artesanal a la producción mecanizada en fábricas.",
+      "el fin del comercio internacional.",
+      "la desaparición de las ciudades.",
+      "el regreso a la agricultura de subsistencia."
+     ],
+     "k": "A",
+     "x": "La máquina de vapor y las fábricas transformaron la producción y el trabajo.",
+     "comp": "Pensamiento social"
+    },
+    {
+     "e": "Una consecuencia social de la Revolución Industrial fue",
+     "o": [
+      "la reducción de la población urbana.",
+      "el crecimiento de las ciudades y la aparición de la clase obrera.",
+      "la eliminación del trabajo infantil desde el primer día.",
+      "la abolición de la propiedad privada."
+     ],
+     "k": "B",
+     "x": "La migración del campo a las fábricas creó ciudades obreras con duras condiciones.",
+     "comp": "Pensamiento social"
+    },
+    {
+     "e": "El Frente Nacional (1958–1974) en Colombia consistió en",
+     "o": [
+      "un acuerdo para alternar el poder entre los partidos Liberal y Conservador.",
+      "una alianza militar con otros países.",
+      "un movimiento campesino armado.",
+      "la primera constitución del país."
+     ],
+     "k": "A",
+     "x": "Fue un pacto de alternancia y paridad tras La Violencia.",
+     "comp": "Pensamiento social"
+    },
+    {
+     "e": "Una crítica frecuente al Frente Nacional es que",
+     "o": [
+      "permitió demasiados partidos.",
+      "excluyó a otras fuerzas políticas de la competencia por el poder.",
+      "eliminó las elecciones presidenciales.",
+      "duró solo un año."
+     ],
+     "k": "B",
+     "x": "La alternancia cerrada limitó la participación de terceros partidos.",
+     "comp": "Pensamiento sistémico"
+    },
+    {
+     "e": "En un mapa, Colombia limita al sureste con",
+     "o": [
+      "Panamá.",
+      "Brasil.",
+      "Venezuela al occidente.",
+      "Ecuador al norte."
+     ],
+     "k": "B",
+     "x": "Brasil está al sureste; Panamá al noroccidente; Venezuela al oriente; Ecuador al sur.",
+     "comp": "Pensamiento social"
+    },
+    {
+     "e": "La región natural colombiana con mayor biodiversidad por kilómetro cuadrado y altas lluvias, ubicada sobre el océano Pacífico, es",
+     "o": [
+      "la región Caribe.",
+      "la región Pacífica.",
+      "la Orinoquía.",
+      "la región Insular."
+     ],
+     "k": "B",
+     "x": "El Chocó biogeográfico es uno de los lugares más lluviosos y biodiversos del mundo.",
+     "comp": "Pensamiento social"
+    },
+    {
+     "e": "Un estudiante dice: «La pobreza existe porque las personas no quieren trabajar». Este argumento",
+     "o": [
+      "considera todas las causas de la pobreza.",
+      "reduce un problema complejo a una sola causa individual.",
+      "está basado en estadísticas oficiales.",
+      "es una definición económica aceptada."
+     ],
+     "k": "B",
+     "x": "Ignora factores estructurales como acceso a educación, empleo y salud.",
+     "comp": "Pensamiento sistémico"
+    },
+    {
+     "e": "La Declaración Universal de los Derechos Humanos fue adoptada en 1948 como respuesta, entre otros hechos, a",
+     "o": [
+      "la Revolución Francesa.",
+      "los horrores de la Segunda Guerra Mundial.",
+      "la independencia de Colombia.",
+      "la caída del muro de Berlín."
+     ],
+     "k": "B",
+     "x": "Tras la guerra, la ONU buscó establecer derechos mínimos universales.",
+     "comp": "Pensamiento social"
+    },
+    {
+     "e": "Si en una votación de curso gana una propuesta por 21 votos contra 19, lo democrático es",
+     "o": [
+      "ignorar a los 19 que votaron en contra.",
+      "aplicar la decisión respetando los derechos de la minoría y permitiendo que sigan expresando su opinión.",
+      "repetir la votación hasta que gane la otra opción.",
+      "anular la votación porque la diferencia es pequeña."
+     ],
+     "k": "B",
+     "x": "La democracia decide por mayoría pero protege a las minorías.",
+     "comp": "Pensamiento social"
+    },
+    {
+     "e": "La inflación se define como",
+     "o": [
+      "el aumento generalizado y sostenido de los precios.",
+      "la disminución del desempleo.",
+      "el aumento de las exportaciones.",
+      "la reducción de los impuestos."
+     ],
+     "k": "A",
+     "x": "Es el alza sostenida del nivel general de precios.",
+     "comp": "Pensamiento social"
+    },
+    {
+     "e": "Si la inflación es alta y los salarios no suben al mismo ritmo, las familias",
+     "o": [
+      "pueden comprar más productos.",
+      "pierden poder adquisitivo.",
+      "pagan menos impuestos.",
+      "no se ven afectadas."
+     ],
+     "k": "B",
+     "x": "Con el mismo dinero se compra menos.",
+     "comp": "Pensamiento sistémico"
+    },
+    {
+     "e": "La independencia de Colombia se asocia con el 20 de julio de 1810 porque ese día",
+     "o": [
+      "se firmó la Constitución de 1991.",
+      "se conformó en Santafé una junta de gobierno que inició el proceso de independencia.",
+      "terminó la guerra con España definitivamente.",
+      "se fundó Bogotá."
+     ],
+     "k": "B",
+     "x": "El grito del 20 de julio abrió el proceso; la independencia se consolidó en 1819.",
+     "comp": "Pensamiento social"
+    },
+    {
+     "e": "Un periódico tituló: «Ola de inseguridad azota la ciudad». Para evaluar si el título es justo, lo MÁS útil es",
+     "o": [
+      "ver si la foto es impactante.",
+      "comparar las cifras de delitos con las de años anteriores.",
+      "preguntar la opinión del vendedor de periódicos.",
+      "contar cuántas veces aparece la palabra «inseguridad»."
+     ],
+     "k": "B",
+     "x": "Solo los datos comparables permiten saber si hay una «ola».",
+     "comp": "Pensamiento sistémico"
+    },
+    {
+     "e": "El derecho a la libertad de expresión tiene como límite",
+     "o": [
+      "no existir ningún límite.",
+      "el respeto a los derechos de los demás, como la honra y el buen nombre.",
+      "la opinión del gobierno de turno.",
+      "la edad de la persona."
+     ],
+     "k": "B",
+     "x": "No ampara la calumnia, la injuria ni la incitación a la violencia.",
+     "comp": "Conocimientos sobre la Constitución"
+    },
+    {
+     "e": "La Personería municipal tiene como una de sus funciones",
+     "o": [
+      "juzgar delitos.",
+      "defender los derechos humanos y vigilar la conducta de los servidores públicos en el municipio.",
+      "aprobar el presupuesto nacional.",
+      "dirigir la Policía."
+     ],
+     "k": "B",
+     "x": "Es parte del Ministerio Público a nivel local.",
+     "comp": "Conocimientos sobre la Constitución"
+    },
+    {
+     "e": "El cambio climático es un problema global porque",
+     "o": [
+      "solo afecta a los países que más contaminan.",
+      "las emisiones de cualquier país afectan la atmósfera de todo el planeta.",
+      "solo ocurre en los polos.",
+      "depende únicamente del clima local."
+     ],
+     "k": "B",
+     "x": "Los gases de efecto invernadero se mezclan en la atmósfera común.",
+     "comp": "Pensamiento sistémico"
+    },
+    {
+     "e": "Dos vecinos discuten por el ruido de una fiesta. La forma de resolver el conflicto que mejor respeta a ambos es",
+     "o": [
+      "llamar a todos los vecinos para que voten quién tiene razón.",
+      "conversar, escuchar las necesidades de cada uno y acordar horarios.",
+      "subir más el volumen.",
+      "dejar de hablarse."
+     ],
+     "k": "B",
+     "x": "La conciliación busca un acuerdo que atienda los intereses de ambos.",
+     "comp": "Multiperspectivismo"
+    },
+    {
+     "e": "La Primera Guerra Mundial (1914–1918) tuvo entre sus causas",
+     "o": [
+      "la crisis financiera de 2008.",
+      "las rivalidades imperialistas y el sistema de alianzas entre potencias europeas.",
+      "la invención de internet.",
+      "la independencia de América Latina."
+     ],
+     "k": "B",
+     "x": "El imperialismo, el nacionalismo y las alianzas convirtieron un conflicto regional en mundial.",
+     "comp": "Pensamiento social"
+    },
+    {
+     "e": "El Acuerdo de Paz de 2016 entre el Gobierno colombiano y las FARC-EP incluyó un punto sobre",
+     "o": [
+      "la reforma rural integral.",
+      "la creación de una nueva moneda.",
+      "la eliminación de los departamentos.",
+      "la privatización de la educación."
+     ],
+     "k": "A",
+     "x": "El primer punto fue la reforma rural integral; también participación política, fin del conflicto, drogas ilícitas, víctimas e implementación.",
+     "comp": "Pensamiento social"
+    },
+    {
+     "e": "Una ciudad decide hacer ciclorrutas quitando carriles a los carros. Un grupo que probablemente se oponga es",
+     "o": [
+      "los ciclistas.",
+      "algunos conductores que temen más trancones.",
+      "los peatones que caminan por el parque.",
+      "los estudiantes que van en bicicleta."
+     ],
+     "k": "B",
+     "x": "Identificar actores e intereses es clave para analizar una política.",
+     "comp": "Multiperspectivismo"
+    },
+    {
+     "e": "Un análisis que solo considera la opinión del dueño de una fábrica sobre un conflicto laboral es incompleto porque",
+     "o": [
+      "los dueños siempre mienten.",
+      "no incluye la perspectiva de los trabajadores ni de otros actores involucrados.",
+      "las fábricas no tienen conflictos.",
+      "solo el Estado puede opinar."
+     ],
+     "k": "B",
+     "x": "El multiperspectivismo exige considerar a todos los actores.",
+     "comp": "Multiperspectivismo"
+    },
+    {
+     "e": "La urbanización acelerada sin planeación suele generar",
+     "o": [
+      "más zonas verdes y transporte eficiente.",
+      "asentamientos informales y presión sobre los servicios públicos.",
+      "reducción de la población urbana.",
+      "menor demanda de vivienda."
+     ],
+     "k": "B",
+     "x": "El crecimiento rápido supera la capacidad de vivienda y servicios.",
+     "comp": "Pensamiento sistémico"
+    },
+    {
+     "e": "Un afiche dice «Vota por mí: bajaré todos los impuestos y aumentaré todos los subsidios». Un ciudadano crítico debería preguntarse",
+     "o": [
+      "de dónde saldrán los recursos para financiar más subsidios con menos impuestos.",
+      "qué color de camisa usa el candidato.",
+      "cuántos seguidores tiene en redes.",
+      "si el afiche es bonito."
+     ],
+     "k": "A",
+     "x": "Evalúa la coherencia y viabilidad de la propuesta.",
+     "comp": "Pensamiento sistémico"
+    }
+   ]
+  }
+ ]
+}

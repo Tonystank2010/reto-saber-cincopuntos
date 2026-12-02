@@ -1,0 +1,506 @@
+{
+ "prueba": "Saber TyT",
+ "area": "Razonamiento Cuantitativo",
+ "bloques": [
+  {
+   "contexto": "SITUACIÓN 1. Un maestro de obra debe enchapar un baño cuyo piso mide 2,4 m × 1,5 m. Cada caja de baldosa cubre 1,2 m² y cuesta $48.000. Se recomienda comprar 10 % adicional por cortes y desperdicio.",
+   "preguntas": [
+    {
+     "e": "¿Cuál es el área del piso?",
+     "o": [
+      "3,6 m²",
+      "3,9 m²",
+      "7,8 m²",
+      "2,4 m²"
+     ],
+     "k": "A",
+     "x": "2,4 × 1,5 = 3,6 m².",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Con el 10 % adicional, ¿cuántos metros cuadrados se deben comprar?",
+     "o": [
+      "3,6 m²",
+      "3,96 m²",
+      "4,6 m²",
+      "3,7 m²"
+     ],
+     "k": "B",
+     "x": "3,6 × 1,1 = 3,96 m².",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "¿Cuántas cajas se deben comprar como mínimo?",
+     "o": [
+      "3",
+      "4",
+      "5",
+      "33"
+     ],
+     "k": "B",
+     "x": "3,96 ÷ 1,2 = 3,3; se redondea hacia arriba: 4 cajas.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "¿Cuánto cuestan las cajas necesarias?",
+     "o": [
+      "$144.000",
+      "$192.000",
+      "$158.400",
+      "$240.000"
+     ],
+     "k": "B",
+     "x": "4 × 48.000 = 192.000.",
+     "comp": "Formulación y ejecución"
+    }
+   ]
+  },
+  {
+   "contexto": "SITUACIÓN 2. Una panadería produce 400 panes al día. El costo de ingredientes por pan es $250, los gastos fijos diarios son $60.000 y cada pan se vende a $500.",
+   "preguntas": [
+    {
+     "e": "¿Cuál es la ganancia diaria si se venden los 400 panes?",
+     "o": [
+      "$100.000",
+      "$40.000",
+      "$200.000",
+      "$140.000"
+     ],
+     "k": "B",
+     "x": "Ingresos 200.000 − ingredientes 100.000 − fijos 60.000 = 40.000.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "¿Cuántos panes debe vender como mínimo para no tener pérdidas?",
+     "o": [
+      "120",
+      "240",
+      "300",
+      "400"
+     ],
+     "k": "B",
+     "x": "Cada pan deja 250 de margen; 60.000 ÷ 250 = 240.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Si sube el precio de la harina y el costo por pan pasa a $300, el punto de equilibrio",
+     "o": [
+      "baja.",
+      "sube a 300 panes.",
+      "se mantiene en 240.",
+      "sube a 400 panes."
+     ],
+     "k": "B",
+     "x": "Nuevo margen 200; 60.000 ÷ 200 = 300.",
+     "comp": "Argumentación"
+    },
+    {
+     "e": "La expresión de la ganancia G para x panes vendidos es",
+     "o": [
+      "G = 500x − 60.000",
+      "G = 250x − 60.000",
+      "G = 250x + 60.000",
+      "G = 500x − 250x"
+     ],
+     "k": "B",
+     "x": "(500 − 250)x − 60.000.",
+     "comp": "Interpretación y representación"
+    }
+   ]
+  },
+  {
+   "contexto": "SITUACIÓN 3. Un técnico registra la temperatura de un motor cada 10 minutos: 40 °C, 46 °C, 52 °C, 58 °C, 64 °C. El motor debe apagarse si supera 80 °C.",
+   "preguntas": [
+    {
+     "e": "¿A qué ritmo aumenta la temperatura?",
+     "o": [
+      "4 °C cada 10 minutos.",
+      "6 °C cada 10 minutos.",
+      "10 °C cada 10 minutos.",
+      "12 °C cada 10 minutos."
+     ],
+     "k": "B",
+     "x": "Cada lectura sube 6 °C.",
+     "comp": "Interpretación y representación"
+    },
+    {
+     "e": "Si el ritmo se mantiene, ¿cuántos minutos después de la última lectura superará los 80 °C?",
+     "o": [
+      "Entre 20 y 30 minutos.",
+      "Entre 10 y 20 minutos.",
+      "Más de 40 minutos.",
+      "Nunca."
+     ],
+     "k": "A",
+     "x": "64 → 70 → 76 → 82: supera 80 en el tercer intervalo (entre 20 y 30 min).",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "La gráfica de temperatura contra tiempo sería",
+     "o": [
+      "una recta creciente.",
+      "una recta horizontal.",
+      "una curva decreciente.",
+      "puntos sin patrón."
+     ],
+     "k": "A",
+     "x": "Aumento constante: relación lineal creciente.",
+     "comp": "Interpretación y representación"
+    }
+   ]
+  },
+  {
+   "contexto": "",
+   "preguntas": [
+    {
+     "e": "Un electricista cobra $35.000 la hora. Un trabajo le tomó 2 horas y 45 minutos. ¿Cuánto debe cobrar?",
+     "o": [
+      "$96.250",
+      "$87.500",
+      "$105.000",
+      "$94.500"
+     ],
+     "k": "A",
+     "x": "2,75 × 35.000 = 96.250.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Una receta para 8 porciones usa 600 g de arroz. ¿Cuánto se necesita para 20 porciones?",
+     "o": [
+      "1.200 g",
+      "1.500 g",
+      "1.800 g",
+      "2.000 g"
+     ],
+     "k": "B",
+     "x": "600/8 = 75 g por porción × 20 = 1.500 g.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Un tanque cilíndrico tiene radio 0,5 m y altura 2 m. Su volumen aproximado es",
+     "o": [
+      "0,785 m³",
+      "1,57 m³",
+      "3,14 m³",
+      "6,28 m³"
+     ],
+     "k": "B",
+     "x": "π × 0,5² × 2 ≈ 1,57 m³.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "1 m³ equivale a 1.000 litros. ¿Cuántos litros caben aproximadamente en el tanque anterior?",
+     "o": [
+      "157 L",
+      "1.570 L",
+      "15.700 L",
+      "785 L"
+     ],
+     "k": "B",
+     "x": "1,57 × 1.000 = 1.570 L.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Una pieza mide 3/4 de pulgada. Si 1 pulgada = 2,54 cm, ¿cuánto mide en centímetros?",
+     "o": [
+      "1,905 cm",
+      "3,39 cm",
+      "0,75 cm",
+      "2,54 cm"
+     ],
+     "k": "A",
+     "x": "0,75 × 2,54 = 1,905.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Un vendedor gana un salario básico de $1.300.000 más 5 % de comisión sobre sus ventas. Si vendió $8.000.000, ¿cuánto gana?",
+     "o": [
+      "$1.700.000",
+      "$1.400.000",
+      "$9.300.000",
+      "$1.340.000"
+     ],
+     "k": "A",
+     "x": "1.300.000 + 0,05 × 8.000.000 = 1.700.000.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "En un lote de 500 piezas, el control de calidad encontró 15 defectuosas. ¿Qué porcentaje es defectuoso?",
+     "o": [
+      "1,5 %",
+      "3 %",
+      "15 %",
+      "5 %"
+     ],
+     "k": "B",
+     "x": "15/500 = 0,03.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Si la meta es tener menos del 2 % de defectos, ¿cuántas piezas defectuosas como máximo se aceptan en un lote de 500?",
+     "o": [
+      "9",
+      "10",
+      "2",
+      "20"
+     ],
+     "k": "A",
+     "x": "Menos del 2 % de 500 (10): máximo 9.",
+     "comp": "Argumentación"
+    },
+    {
+     "e": "Una moto recorre 35 km por litro de gasolina. ¿Cuántos litros necesita para 210 km?",
+     "o": [
+      "5",
+      "6",
+      "7",
+      "7,35"
+     ],
+     "k": "B",
+     "x": "210 ÷ 35 = 6.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Un producto cuesta $50.000 sin IVA. Con IVA del 19 % cuesta",
+     "o": [
+      "$59.500",
+      "$69.000",
+      "$50.190",
+      "$40.500"
+     ],
+     "k": "A",
+     "x": "50.000 × 1,19 = 59.500.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Si un producto cuesta $119.000 con IVA del 19 % incluido, su precio sin IVA es",
+     "o": [
+      "$96.390",
+      "$100.000",
+      "$119.000",
+      "$97.000"
+     ],
+     "k": "B",
+     "x": "119.000 ÷ 1,19 = 100.000.",
+     "comp": "Argumentación"
+    },
+    {
+     "e": "Un técnico tarda 15 minutos en revisar un equipo. ¿Cuántos equipos revisa en una jornada de 7,5 horas sin pausas?",
+     "o": [
+      "25",
+      "30",
+      "45",
+      "50"
+     ],
+     "k": "B",
+     "x": "450 minutos ÷ 15 = 30.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Las ventas de una tienda en una semana fueron (en miles): 120, 150, 90, 200, 180, 250, 60. ¿Qué día se vendió menos?",
+     "o": [
+      "El tercer día.",
+      "El séptimo día.",
+      "El primer día.",
+      "El cuarto día."
+     ],
+     "k": "B",
+     "x": "60 es el menor valor (séptimo dato).",
+     "comp": "Interpretación y representación"
+    },
+    {
+     "e": "Con los datos anteriores, el promedio diario de ventas es aproximadamente",
+     "o": [
+      "$135.700",
+      "$150.000",
+      "$120.000",
+      "$1.050.000"
+     ],
+     "k": "B",
+     "x": "120 + 150 + 90 + 200 + 180 + 250 + 60 = 1.050 miles; 1.050 ÷ 7 = 150 miles.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Un cable de 25 m se corta en trozos de 1,5 m. ¿Cuántos trozos completos se obtienen y cuánto sobra?",
+     "o": [
+      "16 trozos y sobra 1 m.",
+      "17 trozos y no sobra nada.",
+      "16 trozos y sobran 0,5 m.",
+      "15 trozos y sobran 2,5 m."
+     ],
+     "k": "A",
+     "x": "16 × 1,5 = 24 m; sobra 1 m.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Una empresa tiene 3 turnos de 8 horas y en cada turno trabajan 12 operarios. ¿Cuántas horas-hombre se trabajan al día?",
+     "o": [
+      "96",
+      "288",
+      "36",
+      "24"
+     ],
+     "k": "B",
+     "x": "3 × 8 × 12 = 288.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Un plano está a escala 1 : 50. Una pared mide 8 cm en el plano. ¿Cuánto mide en la realidad?",
+     "o": [
+      "4 m",
+      "40 cm",
+      "400 m",
+      "0,4 m"
+     ],
+     "k": "A",
+     "x": "8 × 50 = 400 cm = 4 m.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Una bodega tiene 1.200 unidades y despacha 80 por día sin reabastecer. ¿En cuántos días se agota?",
+     "o": [
+      "12",
+      "15",
+      "18",
+      "20"
+     ],
+     "k": "B",
+     "x": "1.200 ÷ 80 = 15.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Si el proveedor tarda 5 días en entregar un pedido, ¿con cuántas unidades en bodega se debe hacer el pedido para no quedarse sin inventario?",
+     "o": [
+      "Con 400 unidades.",
+      "Con 80 unidades.",
+      "Con 200 unidades.",
+      "Con 1.200 unidades."
+     ],
+     "k": "A",
+     "x": "5 días × 80 unidades = 400 (punto de reorden).",
+     "comp": "Argumentación"
+    },
+    {
+     "e": "Un préstamo de $2.000.000 se paga en 10 cuotas iguales de $230.000. ¿Cuánto se paga en intereses en total?",
+     "o": [
+      "$300.000",
+      "$230.000",
+      "$2.300.000",
+      "$30.000"
+     ],
+     "k": "A",
+     "x": "10 × 230.000 = 2.300.000; 2.300.000 − 2.000.000 = 300.000.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Un ángulo recto mide",
+     "o": [
+      "45°",
+      "90°",
+      "180°",
+      "360°"
+     ],
+     "k": "B",
+     "x": "Por definición.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Un técnico debe mezclar pintura en proporción 3 partes de pintura por 1 de diluyente. Para 12 litros de mezcla necesita",
+     "o": [
+      "9 L de pintura y 3 L de diluyente.",
+      "8 L de pintura y 4 L de diluyente.",
+      "6 L de cada uno.",
+      "10 L de pintura y 2 L de diluyente."
+     ],
+     "k": "A",
+     "x": "12 ÷ 4 partes = 3 L por parte: 9 y 3.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Una tienda compra un artículo en $40.000 y quiere ganar 25 % sobre el costo. ¿A qué precio debe venderlo?",
+     "o": [
+      "$45.000",
+      "$50.000",
+      "$53.333",
+      "$65.000"
+     ],
+     "k": "B",
+     "x": "40.000 × 1,25 = 50.000.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Un gráfico de líneas muestra que las ventas suben cada mes durante el año. Un gerente concluye que «la publicidad causó el aumento». ¿Qué falta para sostener esa conclusión?",
+     "o": [
+      "Comparar con periodos o tiendas sin publicidad y descartar otros factores, como la temporada.",
+      "Hacer el gráfico de barras.",
+      "Nada: el gráfico lo prueba.",
+      "Cambiar el color del gráfico."
+     ],
+     "k": "A",
+     "x": "Una tendencia no demuestra causalidad.",
+     "comp": "Argumentación"
+    },
+    {
+     "e": "Un operario produce 45 piezas por hora; otro, 30. Trabajando juntos, ¿cuántas horas tardan en hacer 600 piezas?",
+     "o": [
+      "6",
+      "8",
+      "10",
+      "12"
+     ],
+     "k": "B",
+     "x": "75 piezas/h; 600 ÷ 75 = 8.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Si un litro de pintura cubre 10 m² y una pared mide 4 m × 2,5 m, ¿cuántos litros se necesitan para dos manos?",
+     "o": [
+      "1 L",
+      "2 L",
+      "4 L",
+      "10 L"
+     ],
+     "k": "B",
+     "x": "Área 10 m² × 2 manos = 20 m² ÷ 10 = 2 L.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Un repartidor gana $4.000 por domicilio y gasta $15.000 diarios en gasolina. ¿Cuántos domicilios debe hacer para ganar $85.000 netos en un día?",
+     "o": [
+      "21",
+      "25",
+      "20",
+      "30"
+     ],
+     "k": "B",
+     "x": "4.000n − 15.000 = 85.000 → n = 25.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Un local mide 6 m × 4 m y el arriendo cuesta $30.000 por metro cuadrado. ¿Cuánto es el arriendo mensual?",
+     "o": [
+      "$300.000",
+      "$720.000",
+      "$600.000",
+      "$240.000"
+     ],
+     "k": "B",
+     "x": "24 m² × 30.000 = 720.000.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "En una encuesta a 200 clientes, 150 están satisfechos. Si se encuestan 1.000 clientes con la misma proporción, ¿cuántos estarían satisfechos?",
+     "o": [
+      "750",
+      "150",
+      "800",
+      "600"
+     ],
+     "k": "A",
+     "x": "150/200 = 0,75; 0,75 × 1.000 = 750.",
+     "comp": "Formulación y ejecución"
+    }
+   ]
+  }
+ ]
+}

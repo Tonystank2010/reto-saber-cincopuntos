@@ -1,0 +1,81 @@
+{
+  "prueba": "Saber 11",
+  "area": "Inglés",
+  "bloques": [
+    {
+      "contexto": "PART 1. Where can you see these notices?",
+      "preguntas": [
+        {"e": "«Please keep your seatbelt fastened while the sign is on.»", "o": ["In an airplane.", "In a library.", "In a supermarket.", "In a swimming pool."], "k": "A", "x": "Seatbelt signs are typical in airplanes.", "comp": "Pragmatic: notices"},
+        {"e": "«Return books before the due date to avoid fines.»", "o": ["At a bakery.", "At a library.", "At a bus stop.", "At a gym."], "k": "B", "x": "Libraries lend books with due dates.", "comp": "Pragmatic: notices"},
+        {"e": "«Wet floor. Caution.»", "o": ["On a menu.", "In a hallway that has just been cleaned.", "On a train ticket.", "On a birthday card."], "k": "B", "x": "It warns people walking on a recently cleaned floor.", "comp": "Pragmatic: notices"},
+        {"e": "«Do not feed the animals.»", "o": ["At a zoo.", "At a bank.", "At a cinema.", "At a post office."], "k": "A", "x": "Zoos ask visitors not to feed animals.", "comp": "Pragmatic: notices"},
+        {"e": "«Mobile phones must be switched off during the exam.»", "o": ["In a classroom during a test.", "In a restaurant kitchen.", "On a beach.", "In a parking lot."], "k": "A", "x": "The word «exam» points to a classroom.", "comp": "Pragmatic: notices"}
+      ]
+    },
+    {
+      "contexto": "PART 2. Choose the word that matches the description.",
+      "preguntas": [
+        {"e": "You use this to open a door that is locked.", "o": ["A key.", "A spoon.", "A pillow.", "A ticket."], "k": "A", "x": "A key opens locks.", "comp": "Lexical"},
+        {"e": "This person takes care of sick people in a hospital.", "o": ["A pilot.", "A nurse.", "A farmer.", "A lawyer."], "k": "B", "x": "Nurses care for patients.", "comp": "Lexical"},
+        {"e": "You need this to buy things in a shop.", "o": ["Money.", "Rain.", "Homework.", "A map."], "k": "A", "x": "Money is used for buying.", "comp": "Lexical"},
+        {"e": "People sleep in this at night.", "o": ["A bed.", "A desk.", "A fridge.", "A window."], "k": "A", "x": "A bed is for sleeping.", "comp": "Lexical"},
+        {"e": "This is the meal people eat in the morning.", "o": ["Dinner.", "Lunch.", "Breakfast.", "Dessert."], "k": "C", "x": "Breakfast is the morning meal.", "comp": "Lexical"}
+      ]
+    },
+    {
+      "contexto": "PART 3. Complete the conversations.",
+      "preguntas": [
+        {"e": "A: «Can I borrow your pencil?» B: «______»", "o": ["Sure, here you are.", "It's three o'clock.", "I'm from Cali.", "Yes, I am."], "k": "A", "x": "It is the natural answer to a request.", "comp": "Pragmatic: communicative exchanges"},
+        {"e": "A: «How was your weekend?» B: «______»", "o": ["Next Saturday.", "It was great, thanks.", "I'm sixteen.", "By bus."], "k": "B", "x": "The question asks for an opinion about a past event.", "comp": "Pragmatic: communicative exchanges"},
+        {"e": "A: «I failed my math test.» B: «______»", "o": ["Congratulations!", "Oh no, I'm sorry to hear that.", "Have a nice trip.", "You're welcome."], "k": "B", "x": "It expresses sympathy.", "comp": "Pragmatic: communicative exchanges"},
+        {"e": "A: «Would you like some coffee?» B: «______»", "o": ["No, thanks. I don't drink coffee.", "Yes, it's on Monday.", "I like Medellín.", "At the park."], "k": "A", "x": "It answers an offer.", "comp": "Pragmatic: communicative exchanges"},
+        {"e": "A: «How long have you lived here?» B: «______»", "o": ["For five years.", "Five years ago.", "In five years.", "Five kilometers."], "k": "A", "x": "«How long have you…» asks for duration: «for + period».", "comp": "Pragmatic: communicative exchanges"}
+      ]
+    },
+    {
+      "contexto": "PART 4. Read the text and choose the correct word for each space.\n\nMy name is Daniela and I live in Pasto. Every Saturday I (1) ______ to the market with my grandmother. She (2) ______ the best fruit because she knows all the sellers. Last week we (3) ______ a new kind of fruit called «chontaduro». I didn't like it at first, but now I eat it (4) ______ week. Next month we (5) ______ visit my cousins in Popayán.",
+      "preguntas": [
+        {"e": "Space (1)", "o": ["go", "goes", "went", "going"], "k": "A", "x": "Present simple with «I» for a routine.", "comp": "Grammatical"},
+        {"e": "Space (2)", "o": ["choose", "chooses", "choosing", "chose"], "k": "B", "x": "Third person singular adds -s.", "comp": "Grammatical"},
+        {"e": "Space (3)", "o": ["try", "tries", "tried", "trying"], "k": "C", "x": "«Last week» requires the past simple.", "comp": "Grammatical"},
+        {"e": "Space (4)", "o": ["all", "every", "many", "few"], "k": "B", "x": "«Every week» expresses frequency.", "comp": "Grammatical"},
+        {"e": "Space (5)", "o": ["are going to", "went to", "goes to", "was"], "k": "A", "x": "A future plan: «are going to visit».", "comp": "Grammatical"}
+      ]
+    },
+    {
+      "contexto": "PART 5. Read the text and answer the questions.\n\nThe Caño Cristales river in La Macarena, Meta, is known as «the river of five colors». Between June and November, a plant called Macarenia clavigera turns the riverbed red, pink and purple. Thousands of tourists visit every year, so the authorities have created strict rules: visitors cannot swim in some areas, sunscreen is not allowed, and every group must go with a local guide. These rules protect the plant, which is very sensitive to chemicals. Local families now earn money as guides and hotel owners, and many of them say that tourism has changed their lives.",
+      "preguntas": [
+        {"e": "Why is Caño Cristales called «the river of five colors»?", "o": ["Because of the colorful fish.", "Because a plant changes the color of the riverbed.", "Because tourists paint the rocks.", "Because the water is always red."], "k": "B", "x": "The plant Macarenia clavigera colors the riverbed.", "comp": "Reading comprehension: literal"},
+        {"e": "Sunscreen is not allowed because", "o": ["it is too expensive.", "the plant is sensitive to chemicals.", "tourists do not need it.", "it changes the color of the water to blue."], "k": "B", "x": "The text says the plant is very sensitive to chemicals.", "comp": "Reading comprehension: literal"},
+        {"e": "When is the best time to see the colors?", "o": ["From December to May.", "From June to November.", "Only in January.", "All year round."], "k": "B", "x": "The text states «Between June and November».", "comp": "Reading comprehension: literal"},
+        {"e": "What can we infer about the local families?", "o": ["They are against tourism.", "Tourism has become an important source of income for them.", "They do not live near the river.", "They do not follow the rules."], "k": "B", "x": "They earn money as guides and hotel owners.", "comp": "Reading comprehension: inferential"},
+        {"e": "What is the main purpose of the text?", "o": ["To sell hotel rooms.", "To describe a natural place and how it is protected.", "To explain how to swim in rivers.", "To criticize the local guides."], "k": "B", "x": "It describes the river, its colors and the rules that protect it.", "comp": "Reading comprehension: global"},
+        {"e": "The word «strict» in the text is closest in meaning to", "o": ["flexible.", "firm and severe.", "funny.", "optional."], "k": "B", "x": "The rules are firm: visitors must follow them.", "comp": "Reading comprehension: vocabulary in context"}
+      ]
+    },
+    {
+      "contexto": "PART 6. Read the text and answer the questions.\n\nWhen Andrés started university, he thought he could study at night after playing video games all afternoon. After the first month his grades were low and he felt tired all the time. A classmate suggested the «two-hour rule»: two hours of study first, and then free time. At the beginning it was difficult, but after a few weeks Andrés noticed that he remembered more and slept better. He still plays video games, but now he says they feel like a reward, not an escape.",
+      "preguntas": [
+        {"e": "What was Andrés's first problem at university?", "o": ["He didn't have a computer.", "He studied late after playing for hours and got low grades.", "He didn't like his classmates.", "He lived very far from the university."], "k": "B", "x": "He studied at night after playing all afternoon.", "comp": "Reading comprehension: literal"},
+        {"e": "What is the «two-hour rule»?", "o": ["Playing two hours before studying.", "Studying two hours before free time.", "Sleeping two hours a day.", "Going to class two hours a week."], "k": "B", "x": "Two hours of study first, then free time.", "comp": "Reading comprehension: literal"},
+        {"e": "What changed after a few weeks?", "o": ["He stopped playing video games completely.", "He remembered more and slept better.", "He changed universities.", "He felt more tired."], "k": "B", "x": "The text says so directly.", "comp": "Reading comprehension: literal"},
+        {"e": "The sentence «they feel like a reward, not an escape» means that Andrés", "o": ["plays to avoid his responsibilities.", "enjoys playing after finishing his work.", "never plays anymore.", "plays instead of sleeping."], "k": "B", "x": "Playing is now something he earns after studying.", "comp": "Reading comprehension: inferential"},
+        {"e": "The best title for this text is", "o": ["«Why video games are dangerous»", "«A simple rule that changed a student's routine»", "«How to choose a university»", "«The best video games of the year»"], "k": "B", "x": "The text is about how the rule changed his habits.", "comp": "Reading comprehension: global"},
+        {"e": "The word «suggested» is closest in meaning to", "o": ["ordered.", "recommended.", "forgot.", "refused."], "k": "B", "x": "The classmate recommended a strategy.", "comp": "Reading comprehension: vocabulary in context"}
+      ]
+    },
+    {
+      "contexto": "PART 7. Choose the correct option.",
+      "preguntas": [
+        {"e": "If it ______ tomorrow, we will stay at home.", "o": ["rain", "rains", "rained", "will rain"], "k": "B", "x": "First conditional: if + present simple, will + verb.", "comp": "Grammatical"},
+        {"e": "She has lived in Bogotá ______ 2019.", "o": ["for", "since", "ago", "during"], "k": "B", "x": "«Since» with a point in time.", "comp": "Grammatical"},
+        {"e": "This book is ______ than the movie.", "o": ["more interesting", "most interesting", "interestinger", "the more interesting"], "k": "A", "x": "Comparative of a long adjective: more + adjective + than.", "comp": "Grammatical"},
+        {"e": "We ______ watching TV when the lights went out.", "o": ["are", "were", "was", "have been"], "k": "B", "x": "Past continuous with «we»: were + -ing.", "comp": "Grammatical"},
+        {"e": "You ______ wear a helmet when you ride a motorcycle. It's the law.", "o": ["must", "might", "can't", "would"], "k": "A", "x": "«Must» expresses obligation.", "comp": "Grammatical"},
+        {"e": "The students ______ the project yet.", "o": ["haven't finished", "didn't finished", "don't finish", "hasn't finish"], "k": "A", "x": "Present perfect negative with «yet».", "comp": "Grammatical"},
+        {"e": "Choose the correct question: «______ does the next bus leave?»", "o": ["What time", "How much", "Who", "Which one person"], "k": "A", "x": "It asks for the time of departure.", "comp": "Grammatical"},
+        {"e": "Choose the correct sentence.", "o": ["He don't like coffee.", "He doesn't likes coffee.", "He doesn't like coffee.", "He not like coffee."], "k": "C", "x": "Third person negative: doesn't + base verb.", "comp": "Grammatical"}
+      ]
+    }
+  ]
+}

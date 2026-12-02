@@ -1,0 +1,77 @@
+{
+  "prueba": "Saber Pro",
+  "area": "Comunicación Escrita",
+  "nota": "En la prueba oficial este módulo es un texto abierto. Estas preguntas de selección múltiple entrenan las mismas competencias: planteamiento, organización y forma de la expresión.",
+  "bloques": [
+    {
+      "contexto": "TAREA 1. Un estudiante debe escribir un ensayo breve sobre la pregunta: «¿Debería ser obligatorio el voto en Colombia?».",
+      "preguntas": [
+        {"e": "¿Cuál es la mejor tesis para iniciar el ensayo?", "o": ["«El voto es un tema muy interesante que ha generado muchas discusiones».", "«El voto obligatorio aumentaría la participación, pero no garantizaría un voto informado; por eso propongo incentivos en lugar de sanciones».", "«En Colombia hay elecciones cada cuatro años».", "«Muchos países tienen voto obligatorio y otros no»."], "k": "B", "x": "Toma postura y anuncia el argumento.", "comp": "Planteamiento"},
+        {"e": "¿Cuál argumento apoya mejor la tesis elegida?", "o": ["«A mí no me gusta votar».", "«En países con voto obligatorio la participación supera el 80 %, pero aumentan los votos en blanco y nulos, lo que sugiere participación sin convicción».", "«Votar es aburrido».", "«Los políticos siempre mienten»."], "k": "B", "x": "Aporta evidencia y la conecta con la tesis.", "comp": "Planteamiento"},
+        {"e": "Para darle credibilidad al texto, lo más adecuado es", "o": ["citar fuentes verificables para los datos.", "usar muchos adjetivos.", "escribir en mayúsculas.", "repetir la tesis en cada párrafo con las mismas palabras."], "k": "A", "x": "Las fuentes respaldan las afirmaciones.", "comp": "Forma de la expresión"},
+        {"e": "Un buen párrafo de cierre debería", "o": ["introducir un tema nuevo.", "retomar la tesis a la luz de los argumentos y proponer una reflexión.", "copiar la introducción.", "terminar con una pregunta sin relación."], "k": "B", "x": "La conclusión sintetiza y proyecta.", "comp": "Organización"},
+        {"e": "Incluir un contraargumento y responderlo en el ensayo", "o": ["debilita el texto.", "fortalece la argumentación al anticipar objeciones.", "está prohibido en un ensayo.", "solo sirve para alargar el texto."], "k": "B", "x": "Muestra que el autor consideró otras posturas.", "comp": "Planteamiento"}
+      ]
+    },
+    {
+      "contexto": "TAREA 2. Elija el conector que mejor une las ideas.",
+      "preguntas": [
+        {"e": "«La empresa aumentó sus ventas; ______, sus ganancias disminuyeron por el alza de los costos».", "o": ["por lo tanto", "sin embargo", "además", "es decir"], "k": "B", "x": "Las ideas se oponen: contraste.", "comp": "Organización"},
+        {"e": "«El proyecto no tenía presupuesto suficiente; ______, se suspendió».", "o": ["en consecuencia", "no obstante", "por ejemplo", "aunque"], "k": "A", "x": "Relación de causa y efecto.", "comp": "Organización"},
+        {"e": "«Muchas ciudades han reducido el uso del carro; ______, Bogotá amplió su red de ciclorrutas».", "o": ["por ejemplo", "sin embargo", "en cambio", "a pesar de"], "k": "A", "x": "Presenta un caso que ilustra la idea general.", "comp": "Organización"},
+        {"e": "«El informe es extenso; ______, sus conclusiones caben en una página».", "o": ["así que", "no obstante", "además", "por lo cual"], "k": "B", "x": "Contraste entre extensión y síntesis.", "comp": "Organización"},
+        {"e": "«La medida reduce costos ______ mejora la atención al usuario».", "o": ["y además", "pero", "aunque", "sino"], "k": "A", "x": "Suma dos beneficios.", "comp": "Organización"},
+        {"e": "«No se trata de trabajar más horas, ______ de trabajar mejor».", "o": ["pero", "sino", "sin embargo", "también"], "k": "B", "x": "Tras una negación, «sino» introduce la alternativa correcta.", "comp": "Forma de la expresión"}
+      ]
+    },
+    {
+      "contexto": "TAREA 3. Identifique el problema de redacción o la versión correcta.",
+      "preguntas": [
+        {"e": "¿Cuál oración está escrita correctamente?", "o": ["«Habían muchas personas en la reunión».", "«Había muchas personas en la reunión».", "«Hubieron muchas personas en la reunión».", "«Habíamos muchas personas en la reunión que asistió»."], "k": "B", "x": "«Haber» impersonal se usa en singular.", "comp": "Forma de la expresión"},
+        {"e": "La oración «El gerente le informó a los empleados el cambio» tiene un error de", "o": ["concordancia del pronombre: debe ser «les informó».", "ortografía en «gerente».", "puntuación al final.", "uso de mayúsculas."], "k": "A", "x": "El pronombre debe concordar con «los empleados».", "comp": "Forma de la expresión"},
+        {"e": "¿Cuál versión evita la ambigüedad?", "o": ["«Vendo camisas para hombres de algodón».", "«Vendo camisas de algodón para hombres».", "«Vendo de algodón camisas hombres».", "«Camisas vendo para algodón de hombres»."], "k": "B", "x": "El complemento queda junto a la palabra que modifica.", "comp": "Forma de la expresión"},
+        {"e": "En la oración «Los estudiantes que llegaron tarde no pudieron entrar», si se ponen comas («Los estudiantes, que llegaron tarde, no pudieron entrar»), el significado", "o": ["no cambia.", "cambia: ahora se afirma que todos los estudiantes llegaron tarde.", "se vuelve una pregunta.", "se vuelve incorrecto gramaticalmente."], "k": "B", "x": "Con comas, la oración de relativo es explicativa y se aplica a todos.", "comp": "Forma de la expresión"},
+        {"e": "¿Cuál es la forma correcta?", "o": ["«A nivel de» presupuesto, estamos bien.", "En cuanto al presupuesto, estamos bien.", "En base a presupuesto, estamos bien.", "Presupuestalmente hablando a nivel, estamos bien."], "k": "B", "x": "«En cuanto a» es la forma recomendada; «a nivel de» y «en base a» se desaconsejan en este uso.", "comp": "Forma de la expresión"},
+        {"e": "La palabra que debe llevar tilde es", "o": ["«examen»", "«canción»", "«joven»", "«resumen»"], "k": "B", "x": "Aguda terminada en n: canción. Las demás son graves terminadas en n.", "comp": "Forma de la expresión"},
+        {"e": "¿Cuál oración usa correctamente «porque», «por qué» o «porqué»?", "o": ["«No sé porque se fue».", "«No sé por qué se fue».", "«Se fue por qué estaba cansado».", "«Explícame el por qué de tu decisión»."], "k": "B", "x": "En pregunta indirecta va «por qué»; el sustantivo es «el porqué».", "comp": "Forma de la expresión"},
+        {"e": "La oración «Se le recomienda a los usuarios que lean las instrucciones» debe corregirse así:", "o": ["«Se les recomienda a los usuarios que lean las instrucciones».", "«Se le recomiendan a los usuarios que lean».", "«Se recomienda a el usuario».", "No necesita corrección."], "k": "A", "x": "«Les» concuerda con «los usuarios».", "comp": "Forma de la expresión"}
+      ]
+    },
+    {
+      "contexto": "TAREA 4. Organice y adecúe el texto.",
+      "preguntas": [
+        {"e": "Para un correo a un profesor solicitando una prórroga, el registro más adecuado es", "o": ["«Profe, ¿me da más tiempo? jaja».", "«Estimado profesor: le escribo para solicitar una prórroga de dos días para la entrega del informe, debido a una incapacidad médica que adjunto».", "«Necesito más tiempo, gracias».", "«Hola, no alcancé»."], "k": "B", "x": "Formal, claro, justificado y con soporte.", "comp": "Forma de la expresión"},
+        {"e": "Un informe técnico debe priorizar", "o": ["el lenguaje figurado y emotivo.", "la claridad, la precisión y la organización de la información.", "las opiniones personales sin datos.", "la extensión por encima del contenido."], "k": "B", "x": "Es un texto funcional orientado a la información.", "comp": "Forma de la expresión"},
+        {"e": "Ordene las ideas de un párrafo: (1) Por eso, las ciudades deben invertir en transporte público. (2) El tráfico genera pérdidas de tiempo y contaminación. (3) Un bus puede reemplazar hasta 40 carros en la vía.", "o": ["1, 2, 3", "2, 3, 1", "3, 1, 2", "1, 3, 2"], "k": "B", "x": "Problema, evidencia de la solución y conclusión.", "comp": "Organización"},
+        {"e": "Si un párrafo trata sobre el reciclaje y de repente habla del precio del dólar sin conexión, el problema es de", "o": ["coherencia temática.", "ortografía.", "puntuación.", "registro formal."], "k": "A", "x": "Rompe la unidad temática del párrafo.", "comp": "Organización"},
+        {"e": "Repetir la misma palabra en cada oración de un párrafo se corrige mejor con", "o": ["sinónimos, pronombres y elipsis.", "más signos de exclamación.", "oraciones más largas sin puntos.", "mayúsculas."], "k": "A", "x": "Son mecanismos de cohesión.", "comp": "Forma de la expresión"},
+        {"e": "Un texto que dice «Todos los jóvenes son irresponsables con el dinero» tiene un problema de", "o": ["generalización excesiva sin sustento.", "ortografía.", "cohesión gramatical.", "formato."], "k": "A", "x": "Una afirmación absoluta sin evidencia debilita el planteamiento.", "comp": "Planteamiento"},
+        {"e": "En un texto argumentativo, la introducción debe", "o": ["contextualizar el tema y presentar la tesis.", "presentar todos los datos.", "concluir el debate.", "contar una anécdota sin relación."], "k": "A", "x": "Orienta al lector sobre el tema y la postura.", "comp": "Organización"},
+        {"e": "¿Cuál es la mejor manera de citar una idea ajena en un texto académico?", "o": ["Copiarla sin comillas.", "Parafrasearla o citarla entre comillas indicando la fuente.", "Cambiar dos palabras y no mencionar al autor.", "Ponerla en mayúsculas."], "k": "B", "x": "Evita el plagio y da crédito.", "comp": "Forma de la expresión"},
+        {"e": "Un texto con oraciones de más de 80 palabras sin puntos suele tener problemas de", "o": ["legibilidad y claridad.", "creatividad.", "originalidad.", "ninguno."], "k": "A", "x": "Las oraciones muy largas dificultan la comprensión.", "comp": "Forma de la expresión"},
+        {"e": "¿Cuál título es más adecuado para un artículo sobre el ahorro de agua en hogares urbanos?", "o": ["«Cosas»", "«Cinco hábitos que reducen el consumo de agua en casa»", "«El agua (parte 1 de muchas)»", "«Lo que pienso»"], "k": "B", "x": "Es específico, informativo y atractivo.", "comp": "Planteamiento"}
+      ]
+    },
+    {
+      "contexto": "TAREA 5. Revise el siguiente párrafo: «El reciclaje es importante. El reciclaje reduce la basura. El reciclaje también ahorra recursos. Mucha gente no recicla porque no sabe cómo. Hay que enseñar a reciclar».",
+      "preguntas": [
+        {"e": "El principal problema del párrafo es", "o": ["la repetición de «el reciclaje» y la falta de conectores.", "la falta de tema.", "el uso de palabras técnicas.", "la ortografía."], "k": "A", "x": "Las oraciones están yuxtapuestas y repiten el sujeto.", "comp": "Forma de la expresión"},
+        {"e": "¿Cuál versión mejora la cohesión?", "o": ["«El reciclaje es importante porque reduce la basura y ahorra recursos. Sin embargo, mucha gente no lo practica por desconocimiento; por eso, es necesario enseñarlo».", "«Reciclaje importante. Basura menos. Recursos más».", "«El reciclaje, el reciclaje y el reciclaje son importantes».", "«Hay que enseñar. Es importante. Reciclar»."], "k": "A", "x": "Usa conectores de causa, contraste y consecuencia, y pronombres.", "comp": "Organización"},
+        {"e": "Para fortalecer el planteamiento, convendría agregar", "o": ["un dato sobre cuántas toneladas de residuos se podrían aprovechar en la ciudad.", "un chiste.", "más repeticiones de la palabra «importante».", "una opinión sobre otro tema."], "k": "A", "x": "La evidencia sustenta la afirmación.", "comp": "Planteamiento"}
+      ]
+    },
+    {
+      "contexto": "",
+      "preguntas": [
+        {"e": "En un resumen, lo correcto es", "o": ["incluir opiniones personales sobre el texto.", "presentar las ideas principales del texto original con palabras propias y de forma breve.", "copiar los primeros párrafos.", "agregar información nueva."], "k": "B", "x": "El resumen es fiel, breve y objetivo.", "comp": "Planteamiento"},
+        {"e": "La diferencia entre un texto expositivo y uno argumentativo es que el argumentativo", "o": ["busca convencer de una postura.", "solo describe hechos.", "no tiene estructura.", "siempre es más corto."], "k": "A", "x": "El expositivo informa; el argumentativo persuade.", "comp": "Planteamiento"},
+        {"e": "¿Cuál oración tiene un uso correcto de la coma?", "o": ["«Los estudiantes, presentaron el examen».", "«Los estudiantes presentaron el examen, y luego, salieron».", "«Juan, ven acá».", "«El, profesor llegó tarde»."], "k": "C", "x": "La coma separa el vocativo. No se pone coma entre sujeto y verbo.", "comp": "Forma de la expresión"},
+        {"e": "Un texto dirigido a niños de primaria sobre la importancia de lavarse las manos debe", "o": ["usar lenguaje sencillo, ejemplos cercanos y oraciones cortas.", "usar terminología médica especializada.", "ser muy extenso.", "evitar cualquier ejemplo."], "k": "A", "x": "El registro se adapta al destinatario.", "comp": "Forma de la expresión"},
+        {"e": "Si un ensayo afirma «Está científicamente comprobado que…» sin citar ninguna fuente, el lector crítico", "o": ["debería aceptar la afirmación sin dudar.", "debería pedir la fuente antes de aceptarla.", "debería ignorar todo el ensayo.", "debería suponer que es falsa."], "k": "B", "x": "Una afirmación de autoridad necesita respaldo verificable.", "comp": "Planteamiento"},
+        {"e": "La palabra «sin embargo» se escribe", "o": ["«sinembargo»", "«sin embargo»", "«sin-embargo»", "«sin embargó»"], "k": "B", "x": "Son dos palabras.", "comp": "Forma de la expresión"},
+        {"e": "Un párrafo de desarrollo bien construido contiene", "o": ["una idea principal y oraciones que la sustentan.", "muchas ideas principales sin relación.", "solo una oración.", "únicamente citas de otros autores."], "k": "A", "x": "Unidad temática con apoyo.", "comp": "Organización"},
+        {"e": "La expresión correcta es", "o": ["«Hubo muchos problemas».", "«Hubieron muchos problemas».", "«Habían muchos problemas el año pasado que hubieron».", "«Hubieran muchos problemas ayer»."], "k": "A", "x": "«Haber» impersonal en singular.", "comp": "Forma de la expresión"}
+      ]
+    }
+  ]
+}

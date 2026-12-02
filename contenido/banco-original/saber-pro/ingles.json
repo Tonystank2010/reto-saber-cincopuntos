@@ -1,0 +1,76 @@
+{
+  "prueba": "Saber Pro",
+  "area": "Inglés",
+  "bloques": [
+    {
+      "contexto": "PART 1. Read the text and answer the questions.\n\nRemote work was once considered a privilege for a few technology companies. After 2020, it became common in many industries. Supporters argue that it reduces commuting time, lowers office costs and allows companies to hire talent from anywhere. Critics, however, point out that new employees may learn more slowly without daily contact with experienced colleagues, and that the boundary between work and personal life can disappear. Many organizations now choose a hybrid model, in which employees work from home some days and meet in the office on others.",
+      "preguntas": [
+        {"e": "According to the text, which is an advantage of remote work?", "o": ["Faster learning for new employees.", "Lower office costs.", "More time with colleagues.", "Clearer separation between work and personal life."], "k": "B", "x": "Supporters mention lower office costs.", "comp": "Reading comprehension: literal"},
+        {"e": "What concern do critics have about new employees?", "o": ["They may learn more slowly without daily contact with experienced colleagues.", "They prefer to work in the office.", "They earn less money.", "They don't have computers."], "k": "A", "x": "Stated directly in the text.", "comp": "Reading comprehension: literal"},
+        {"e": "The word «boundary» is closest in meaning to", "o": ["limit.", "salary.", "meeting.", "office."], "k": "A", "x": "A boundary separates two areas.", "comp": "Reading comprehension: vocabulary in context"},
+        {"e": "What is a hybrid model?", "o": ["Working only from home.", "Working only in the office.", "Combining days at home and days in the office.", "Working for two companies."], "k": "C", "x": "Defined in the last sentence.", "comp": "Reading comprehension: literal"},
+        {"e": "What is the author's attitude toward remote work?", "o": ["Completely negative.", "Completely positive.", "Balanced: it presents advantages and disadvantages.", "Indifferent: it gives no information."], "k": "C", "x": "It presents both supporters and critics.", "comp": "Reading comprehension: global"},
+        {"e": "The word «however» introduces", "o": ["an example.", "a contrast.", "a conclusion.", "a cause."], "k": "B", "x": "It contrasts critics with supporters.", "comp": "Reading comprehension: discourse markers"}
+      ]
+    },
+    {
+      "contexto": "PART 2. Read the text and answer the questions.\n\nColombia is one of the most biodiverse countries in the world, with more species of birds than any other nation. This has created an opportunity for «birdwatching tourism», which attracts visitors who spend long periods in rural areas. Unlike mass tourism, birdwatchers often travel in small groups and hire local guides. However, experts warn that without proper regulation, even small groups can disturb nesting areas. Training local communities as guides and protecting key habitats are seen as essential for the activity to remain sustainable.",
+      "preguntas": [
+        {"e": "Why is Colombia attractive for birdwatchers?", "o": ["It has the largest cities in South America.", "It has more bird species than any other country.", "It has cheap flights.", "It has no rural areas."], "k": "B", "x": "Stated in the first sentence.", "comp": "Reading comprehension: literal"},
+        {"e": "How is birdwatching tourism different from mass tourism?", "o": ["It involves small groups and local guides.", "It only happens in cities.", "It is more expensive for local communities.", "It does not involve travel."], "k": "A", "x": "The text contrasts small groups with mass tourism.", "comp": "Reading comprehension: literal"},
+        {"e": "What risk do experts mention?", "o": ["That birds will become extinct immediately.", "That small groups may disturb nesting areas if there is no regulation.", "That tourists will get lost.", "That guides will charge too much."], "k": "B", "x": "Stated in the second-to-last sentence.", "comp": "Reading comprehension: literal"},
+        {"e": "The word «sustainable» suggests that the activity should", "o": ["continue over time without damaging the environment.", "grow as fast as possible.", "stop completely.", "only benefit tourists."], "k": "A", "x": "Sustainability means long-term balance.", "comp": "Reading comprehension: vocabulary in context"},
+        {"e": "What can be inferred about local communities?", "o": ["They have an important role in making birdwatching tourism work well.", "They are not interested in tourism.", "They cause the main damage.", "They are not mentioned."], "k": "A", "x": "Training them as guides is described as essential.", "comp": "Reading comprehension: inferential"}
+      ]
+    },
+    {
+      "contexto": "PART 3. Choose the best option to complete each sentence.",
+      "preguntas": [
+        {"e": "If I ______ more time, I would learn another language.", "o": ["have", "had", "will have", "having"], "k": "B", "x": "Second conditional: if + past simple, would + verb.", "comp": "Grammatical"},
+        {"e": "The report ______ by the committee next week.", "o": ["will review", "will be reviewed", "reviewed", "is reviewing"], "k": "B", "x": "Future passive voice.", "comp": "Grammatical"},
+        {"e": "By the time we arrived, the meeting ______.", "o": ["already started", "had already started", "has already started", "starts"], "k": "B", "x": "Past perfect for the earlier past action.", "comp": "Grammatical"},
+        {"e": "She suggested ______ the project into two phases.", "o": ["to divide", "dividing", "divide", "divided"], "k": "B", "x": "«Suggest» is followed by a gerund.", "comp": "Grammatical"},
+        {"e": "The company, ______ was founded in 1990, now has 500 employees.", "o": ["who", "which", "where", "what"], "k": "B", "x": "«Which» for things in non-defining relative clauses.", "comp": "Grammatical"},
+        {"e": "I wish I ______ studied harder for the exam.", "o": ["have", "had", "would", "did"], "k": "B", "x": "Regret about the past: wish + past perfect.", "comp": "Grammatical"},
+        {"e": "Neither the manager ______ the employees agreed with the decision.", "o": ["or", "nor", "and", "but"], "k": "B", "x": "Neither … nor.", "comp": "Grammatical"},
+        {"e": "The more you practice, ______ you become.", "o": ["the better", "better", "the best", "more good"], "k": "A", "x": "Comparative structure: the more…, the better…", "comp": "Grammatical"},
+        {"e": "He is used to ______ early every day.", "o": ["wake up", "waking up", "woke up", "wakes up"], "k": "B", "x": "«Be used to» + gerund.", "comp": "Grammatical"},
+        {"e": "We need to finish this ______ Friday.", "o": ["until", "by", "since", "during"], "k": "B", "x": "«By» indicates a deadline.", "comp": "Grammatical"}
+      ]
+    },
+    {
+      "contexto": "PART 4. Choose the best response.",
+      "preguntas": [
+        {"e": "A: «Could you send me the file before noon?» B: «______»", "o": ["Sure, I'll send it right away.", "Yes, it was noon.", "I sent it last year.", "No, it's a file."], "k": "A", "x": "Polite acceptance of a request.", "comp": "Pragmatic"},
+        {"e": "A: «I'm afraid the meeting has been postponed.» B: «______»", "o": ["Great, see you there now!", "Oh, do you know when it will take place?", "I'm afraid of meetings.", "Yes, I postponed my lunch."], "k": "B", "x": "Asks a relevant follow-up question.", "comp": "Pragmatic"},
+        {"e": "A: «Would you mind closing the window?» B: «______»", "o": ["Not at all.", "Yes, I mind it is closed.", "I don't have a window.", "It's sunny."], "k": "A", "x": "«Not at all» means «I don't mind doing it».", "comp": "Pragmatic"},
+        {"e": "A: «Thanks for your help with the presentation.» B: «______»", "o": ["You're welcome. It was a pleasure.", "Yes, it is a presentation.", "I'm sorry.", "See you yesterday."], "k": "A", "x": "Standard reply to thanks.", "comp": "Pragmatic"},
+        {"e": "A: «What do you think about the new policy?» B: «______»", "o": ["In my opinion, it's a step in the right direction, but it needs more funding.", "It's 3 p.m.", "I think it's Tuesday.", "Yes, please."], "k": "A", "x": "Gives an opinion with justification.", "comp": "Pragmatic"}
+      ]
+    },
+    {
+      "contexto": "PART 5. Read the email and answer the questions.\n\nDear Ms. Gómez,\nThank you for your application for the position of Junior Analyst. We were impressed by your experience with data visualization. We would like to invite you to a second interview on Thursday at 10 a.m. Please bring a short portfolio with two examples of your work. If this time is not convenient, reply to this email and we will offer an alternative.\nBest regards,\nCarlos Ruiz, Human Resources",
+      "preguntas": [
+        {"e": "Why is Carlos writing to Ms. Gómez?", "o": ["To reject her application.", "To invite her to a second interview.", "To offer her the job directly.", "To ask for her phone number."], "k": "B", "x": "He invites her to a second interview.", "comp": "Reading comprehension: global"},
+        {"e": "What should Ms. Gómez bring?", "o": ["Her ID only.", "A short portfolio with two work examples.", "A letter of recommendation.", "Her university diploma."], "k": "B", "x": "Stated in the email.", "comp": "Reading comprehension: literal"},
+        {"e": "What impressed the company?", "o": ["Her experience with data visualization.", "Her language skills.", "Her university.", "Her salary expectations."], "k": "A", "x": "Stated in the second sentence.", "comp": "Reading comprehension: literal"},
+        {"e": "What should she do if Thursday at 10 a.m. is not possible?", "o": ["Call the manager.", "Reply to the email to get another time.", "Go on Friday without notice.", "Cancel the application."], "k": "B", "x": "The email offers an alternative.", "comp": "Reading comprehension: literal"},
+        {"e": "The tone of the email is", "o": ["formal and polite.", "angry.", "informal and humorous.", "sad."], "k": "A", "x": "It uses formal expressions like «Dear» and «Best regards».", "comp": "Reading comprehension: register"}
+      ]
+    },
+    {
+      "contexto": "PART 6. Choose the word or phrase closest in meaning to the underlined word.",
+      "preguntas": [
+        {"e": "The results were «significant» for the study.", "o": ["important", "small", "boring", "hidden"], "k": "A", "x": "Significant = important.", "comp": "Lexical"},
+        {"e": "The company decided to «postpone» the launch.", "o": ["cancel", "delay", "celebrate", "speed up"], "k": "B", "x": "Postpone = delay.", "comp": "Lexical"},
+        {"e": "Her explanation was «accurate».", "o": ["correct and precise", "long", "confusing", "funny"], "k": "A", "x": "Accurate = correct.", "comp": "Lexical"},
+        {"e": "We need to «improve» our customer service.", "o": ["make better", "make worse", "stop", "forget"], "k": "A", "x": "Improve = make better.", "comp": "Lexical"},
+        {"e": "The manager will «approve» the budget tomorrow.", "o": ["reject", "officially accept", "lose", "copy"], "k": "B", "x": "Approve = officially accept.", "comp": "Lexical"},
+        {"e": "The new law will «affect» small businesses.", "o": ["have an influence on", "ignore", "build", "pay"], "k": "A", "x": "Affect = have an influence on.", "comp": "Lexical"},
+        {"e": "The «deadline» for the project is Monday.", "o": ["start date", "final date to finish", "holiday", "budget"], "k": "B", "x": "Deadline = latest date to finish.", "comp": "Lexical"},
+        {"e": "The two companies decided to «merge».", "o": ["combine into one", "compete", "close", "separate"], "k": "A", "x": "Merge = combine.", "comp": "Lexical"},
+        {"e": "The professor gave a «brief» introduction.", "o": ["short", "very long", "difficult", "loud"], "k": "A", "x": "Brief = short.", "comp": "Lexical"}
+      ]
+    }
+  ]
+}

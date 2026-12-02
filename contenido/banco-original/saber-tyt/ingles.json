@@ -1,0 +1,81 @@
+{
+  "prueba": "Saber TyT",
+  "area": "Inglés",
+  "bloques": [
+    {
+      "contexto": "PART 1. Where would you see these signs at work?",
+      "preguntas": [
+        {"e": "«Authorized personnel only.»", "o": ["On the door of a restricted area.", "On a restaurant menu.", "On a birthday cake.", "On a bus ticket."], "k": "A", "x": "It restricts access to certain people.", "comp": "Pragmatic: notices"},
+        {"e": "«Hard hats must be worn beyond this point.»", "o": ["At a construction site.", "In a library.", "In a cinema.", "At a beach."], "k": "A", "x": "Hard hats are safety equipment for construction.", "comp": "Pragmatic: notices"},
+        {"e": "«Fire exit. Keep clear.»", "o": ["Next to an emergency door.", "On a fridge.", "On a computer screen.", "On a coffee cup."], "k": "A", "x": "Emergency exits must not be blocked.", "comp": "Pragmatic: notices"},
+        {"e": "«Wash your hands before returning to work.»", "o": ["In a restaurant kitchen bathroom.", "On a highway.", "In a parking lot.", "On a bank card."], "k": "A", "x": "Typical hygiene sign in food services.", "comp": "Pragmatic: notices"},
+        {"e": "«Out of order.»", "o": ["On a machine that does not work.", "On a new product.", "On a store that is open.", "On a delivery box."], "k": "A", "x": "It means the machine is broken.", "comp": "Pragmatic: notices"}
+      ]
+    },
+    {
+      "contexto": "PART 2. Choose the correct word.",
+      "preguntas": [
+        {"e": "You use this tool to tighten screws.", "o": ["A screwdriver.", "A ladder.", "A brush.", "A bucket."], "k": "A", "x": "A screwdriver turns screws.", "comp": "Lexical"},
+        {"e": "This document shows how much a client must pay.", "o": ["An invoice.", "A recipe.", "A map.", "A passport."], "k": "A", "x": "An invoice lists the amount to pay.", "comp": "Lexical"},
+        {"e": "The person who supervises a team at work.", "o": ["A supervisor.", "A customer.", "A visitor.", "A supplier."], "k": "A", "x": "A supervisor manages a team.", "comp": "Lexical"},
+        {"e": "A company that sells materials to another company.", "o": ["A supplier.", "A patient.", "A student.", "A passenger."], "k": "A", "x": "Suppliers provide goods.", "comp": "Lexical"},
+        {"e": "The place where products are stored before delivery.", "o": ["A warehouse.", "A classroom.", "A hospital.", "A stadium."], "k": "A", "x": "Warehouses store goods.", "comp": "Lexical"},
+        {"e": "The time when a worker starts and finishes work.", "o": ["A shift.", "A holiday.", "A salary.", "A uniform."], "k": "A", "x": "A shift is a period of work.", "comp": "Lexical"}
+      ]
+    },
+    {
+      "contexto": "PART 3. Complete the conversations.",
+      "preguntas": [
+        {"e": "Customer: «Excuse me, where can I find the printers?» Employee: «______»", "o": ["They're in aisle 5, next to the computers.", "Yes, I can.", "It's five dollars.", "I'm fine, thanks."], "k": "A", "x": "Answers the location question.", "comp": "Pragmatic"},
+        {"e": "Manager: «Can you work on Saturday?» Employee: «______»", "o": ["I'm sorry, I can't. I have a family event.", "It's Saturday.", "Yes, it's a shift.", "I work in a warehouse."], "k": "A", "x": "Polite refusal with a reason.", "comp": "Pragmatic"},
+        {"e": "Client: «The machine you installed isn't working.» Technician: «______»", "o": ["I'm sorry. I'll come and check it this afternoon.", "Congratulations!", "That's great news.", "See you next year."], "k": "A", "x": "Apologizes and offers a solution.", "comp": "Pragmatic"},
+        {"e": "A: «How much does the delivery cost?» B: «______»", "o": ["It's free for orders over 100 dollars.", "It takes two days.", "It's red.", "At the warehouse."], "k": "A", "x": "Answers the price question.", "comp": "Pragmatic"},
+        {"e": "A: «When will the order arrive?» B: «______»", "o": ["It should arrive by Friday.", "It costs 20 dollars.", "It's very heavy.", "I ordered it."], "k": "A", "x": "Answers the time question.", "comp": "Pragmatic"}
+      ]
+    },
+    {
+      "contexto": "PART 4. Read the text and choose the correct word for each space.\n\nWelcome to your first day at FreshFoods! Our kitchen (1) ______ at 6:00 a.m. Before you start, you (2) ______ wear your uniform and a hair net. Yesterday we (3) ______ a new oven, so your supervisor will show you how to use it. Please (4) ______ your hands every time you return from a break. If you (5) ______ any questions, ask your team leader.",
+      "preguntas": [
+        {"e": "Space (1)", "o": ["opens", "open", "opening", "opened"], "k": "A", "x": "Present simple, third person singular.", "comp": "Grammatical"},
+        {"e": "Space (2)", "o": ["must", "mustn't", "can't", "don't"], "k": "A", "x": "Obligation.", "comp": "Grammatical"},
+        {"e": "Space (3)", "o": ["install", "installed", "installs", "installing"], "k": "B", "x": "«Yesterday» requires past simple.", "comp": "Grammatical"},
+        {"e": "Space (4)", "o": ["wash", "washes", "washed", "to washing"], "k": "A", "x": "Imperative.", "comp": "Grammatical"},
+        {"e": "Space (5)", "o": ["have", "has", "having", "had have"], "k": "A", "x": "First conditional: if you have.", "comp": "Grammatical"}
+      ]
+    },
+    {
+      "contexto": "PART 5. Read the text and answer the questions.\n\nMaría is a mechanical technician in Barranquilla. She works in a company that repairs air conditioners for hotels. Last month, a hotel called because ten machines stopped working at the same time. María discovered that the problem was not the machines, but the electrical installation of the building. She recommended changing the cables, and after the repair all the machines worked again. The hotel manager was so satisfied that he signed a one-year maintenance contract with María's company.",
+      "preguntas": [
+        {"e": "What does María do?", "o": ["She is a hotel manager.", "She repairs air conditioners.", "She sells cables.", "She is a receptionist."], "k": "B", "x": "She is a mechanical technician who repairs air conditioners.", "comp": "Reading comprehension: literal"},
+        {"e": "What was the real cause of the problem?", "o": ["The air conditioners were old.", "The electrical installation of the building.", "The hotel had too many guests.", "The weather was very hot."], "k": "B", "x": "Stated in the text.", "comp": "Reading comprehension: literal"},
+        {"e": "What happened after the repair?", "o": ["The machines stopped again.", "All the machines worked again.", "The hotel closed.", "María lost her job."], "k": "B", "x": "Stated in the text.", "comp": "Reading comprehension: literal"},
+        {"e": "Why did the manager sign a contract?", "o": ["Because he was satisfied with María's work.", "Because the law required it.", "Because María was his friend.", "Because the contract was free."], "k": "A", "x": "He was satisfied.", "comp": "Reading comprehension: inferential"},
+        {"e": "What skill does María show in the text?", "o": ["Identifying the real cause of a problem.", "Cooking for hotels.", "Selling hotel rooms.", "Teaching English."], "k": "A", "x": "She found the real cause, not just the symptom.", "comp": "Reading comprehension: inferential"}
+      ]
+    },
+    {
+      "contexto": "PART 6. Read the instructions and answer the questions.\n\nHow to use the fire extinguisher: Pull the pin. Aim the nozzle at the base of the fire. Squeeze the handle. Sweep from side to side. Do not try to fight a large fire; leave the building and call the emergency number 123.",
+      "preguntas": [
+        {"e": "What is the first step?", "o": ["Squeeze the handle.", "Pull the pin.", "Call 123.", "Sweep from side to side."], "k": "B", "x": "The list starts with «Pull the pin».", "comp": "Reading comprehension: literal"},
+        {"e": "Where should you aim?", "o": ["At the top of the flames.", "At the base of the fire.", "At the ceiling.", "At the door."], "k": "B", "x": "Stated in the instructions.", "comp": "Reading comprehension: literal"},
+        {"e": "What should you do if the fire is large?", "o": ["Use two extinguishers.", "Leave the building and call 123.", "Open the windows.", "Wait for it to stop."], "k": "B", "x": "Stated in the last sentence.", "comp": "Reading comprehension: literal"},
+        {"e": "The word «squeeze» means", "o": ["press firmly.", "throw away.", "open slowly.", "look at."], "k": "A", "x": "You press the handle.", "comp": "Reading comprehension: vocabulary in context"}
+      ]
+    },
+    {
+      "contexto": "PART 7. Choose the correct option.",
+      "preguntas": [
+        {"e": "The technician ______ the machine right now.", "o": ["is checking", "checks", "checked", "check"], "k": "A", "x": "Present continuous for an action happening now.", "comp": "Grammatical"},
+        {"e": "We ______ finish the report before 5 p.m. It's urgent.", "o": ["have to", "has to", "having to", "had to be"], "k": "A", "x": "Obligation with «we».", "comp": "Grammatical"},
+        {"e": "This tool is ______ than the old one.", "o": ["lighter", "more light", "lightest", "the light"], "k": "A", "x": "Short adjective comparative: -er.", "comp": "Grammatical"},
+        {"e": "I ______ in this company for three years.", "o": ["have worked", "work", "am work", "worked since"], "k": "A", "x": "Present perfect for duration up to now.", "comp": "Grammatical"},
+        {"e": "Choose the correct question.", "o": ["Where do you work?", "Where you work?", "Where does you work?", "Where working you?"], "k": "A", "x": "Auxiliary «do» with «you».", "comp": "Grammatical"},
+        {"e": "If the client calls, I ______ him the information.", "o": ["will send", "sent", "sending", "would sent"], "k": "A", "x": "First conditional.", "comp": "Grammatical"},
+        {"e": "There ______ three boxes in the warehouse.", "o": ["are", "is", "be", "am"], "k": "A", "x": "Plural: there are.", "comp": "Grammatical"},
+        {"e": "She didn't ______ the email yesterday.", "o": ["send", "sent", "sends", "sending"], "k": "A", "x": "After «didn't», base form.", "comp": "Grammatical"},
+        {"e": "The packages ______ every morning.", "o": ["are delivered", "delivers", "is delivering", "deliver them"], "k": "A", "x": "Present passive.", "comp": "Grammatical"},
+        {"e": "Could you ______ me with these boxes, please?", "o": ["help", "helping", "helped", "to help"], "k": "A", "x": "Modal + base verb.", "comp": "Grammatical"}
+      ]
+    }
+  ]
+}
