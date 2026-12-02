@@ -28,12 +28,15 @@ create table if not exists public.rs_ops_puntos (
   usuario uuid not null references auth.users(id) on delete cascade,
   creado timestamptz not null default now()
 );
+create index if not exists rs_ops_puntos_usuario_idx on public.rs_ops_puntos (usuario);
 
 alter table public.rs_ops_puntos enable row level security;
+revoke all on public.rs_ops_puntos from anon;
+revoke insert, update, delete, truncate on public.rs_ops_puntos from authenticated;
 
 drop policy if exists rs_ops_puntos_propias on public.rs_ops_puntos;
 create policy rs_ops_puntos_propias on public.rs_ops_puntos
-  for select using (auth.uid() = usuario);
+  for select to authenticated using ((select auth.uid()) = usuario);
 
 create or replace function public.rs_registrar_puntos(p_op uuid, p_delta integer)
 returns integer

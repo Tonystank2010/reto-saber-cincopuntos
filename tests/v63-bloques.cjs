@@ -182,7 +182,7 @@ check('v86: puntos via rpc rs_registrar_puntos (M6): idempotencia por returning,
   migracion86.includes("p_delta < 1 or p_delta > 500") &&
   migracion86.includes('1000000') &&
   migracion86.includes('enable row level security') &&
-  migracion86.includes('auth.uid() = usuario') &&
+  migracion86.includes('for select to authenticated using ((select auth.uid()) = usuario)') &&
   migracion86.includes('revoke all on function public.rs_registrar_puntos') &&
   html.includes("rpc('rs_registrar_puntos'") &&
   html.includes('function xpAdd(u,n){u.xp+=n;u.wxp+=n;RSXP.add(n)}') &&
