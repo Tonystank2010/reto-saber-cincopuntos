@@ -213,6 +213,11 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   ampliar la allowlist sin verificarla en consola/reportes. La consola y los reportes del dueño siguen
   pendientes, el CLI sin autenticación recibió SSO y no hay evidencia runtime completa. M8 permanece
   abierto hasta esa validación.
+  *Activación (2 de diciembre de 2026, decisión de la dueña):* la política pasa a obligatoria
+  (`Content-Security-Policy`) en `vercel.json` y en `tools/servidor-e2e.cjs`. La prueba
+  `tests/e2e/csp.spec.js` recorre landing, páginas legales y los flujos principales del juego sin
+  violaciones. En los deploys de preview la barra de comentarios de Vercel (`vercel.live`) queda
+  bloqueada; en producción no se inyecta. Falta revisar la consola del deploy de producción.
 
 ### Fase 3 · Frontend, pruebas y documentación (Copilot) — ramas `feat/tests-*`, `docs/*`
 
