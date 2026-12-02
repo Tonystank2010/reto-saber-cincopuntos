@@ -1,0 +1,62 @@
+[
+  {
+    "titulo": "Marketing de contenido con retos cortos en redes",
+    "donde": "fuera de la plataforma · marketing",
+    "que": "Hoy el juego se conoce sobre todo de voz a voz. Un reto diario de 1 pregunta en video corto (Reels, TikTok, Shorts) muestra el producto en 15 segundos y lleva a la app con un enlace directo a ese reto.",
+    "acciones": [
+      "Publicar 1 pregunta original por día (rotando Saber 11, TyT y Pro) con la respuesta al día siguiente.",
+      "Mostrar al final el tablero cerebro y la frase «Resuélvelo en Reto Saber» con enlace a la lección.",
+      "Testimonios de 20 segundos de estudiantes reales (con autorización) sobre su avance."
+    ],
+    "indicador": "Visitas a la app desde redes por semana y porcentaje que crea cuenta.",
+    "prompt": "Actúa como estratega de contenido para una app educativa colombiana llamada Reto Saber (marca 5puntos) que prepara las pruebas Saber 11, Saber TyT y Saber Pro con preguntas originales, un mapa en forma de cerebro y ligas semanales. Crea un calendario de 30 días de videos cortos (15 a 30 segundos) para TikTok e Instagram Reels. Para cada día da: prueba y área, gancho de los primeros 2 segundos, guion en máximo 40 palabras, texto en pantalla, llamado a la acción que lleve a la app y 3 hashtags. Usa un tono cercano para jóvenes de 15 a 25 años, sin emojis, sin usar la marca ni el logo del Icfes y sin copiar preguntas oficiales. Alterna formatos: reto, error común, dato curioso y testimonio."
+  },
+  {
+    "titulo": "Identidad visual coherente y momentos de logro",
+    "donde": "dentro de la plataforma · enganche visual",
+    "que": "El juego ya tiene un estilo de botones en cuadros redondeados y un mapa cerebro, pero los logros (subir de liga, completar una etapa, racha) se sienten iguales a cualquier otra pantalla. Un sistema visual único y animaciones breves de logro aumentan la sensación de progreso.",
+    "acciones": [
+      "Definir una guía de marca corta: 2 colores principales, 1 de acento, tipografía, iconos y tono de los textos.",
+      "Diseñar 4 animaciones de logro de menos de 1,5 segundos (etapa completa, racha, subida de liga, área dominada).",
+      "Usar el tablero cerebro como imagen de marca en la app, la tienda de aplicaciones y las redes."
+    ],
+    "indicador": "Porcentaje de estudiantes que vuelven al día siguiente después de un logro.",
+    "prompt": "Eres diseñador de producto para una app educativa web (PWA) llamada Reto Saber. La app usa botones en cuadros redondeados, tema oscuro con color de acento elegido por el usuario y un mapa de áreas en forma de cerebro de circuitos. Propón una guía de identidad visual de una página (paleta con contraste AA, tipografía, estilo de iconos, tono de los textos) y diseña 4 microanimaciones de logro (etapa completa, racha diaria, subida de liga, área dominada). Para cada animación describe duración (máximo 1,5 s), qué se mueve, el texto que aparece y una versión reducida para quien activa «reducir movimiento». Entrega el CSS de una de ellas sin librerías externas y sin emojis."
+  },
+  {
+    "titulo": "Primer uso guiado con diagnóstico de 5 minutos",
+    "donde": "dentro de la plataforma · interacción",
+    "que": "Un estudiante nuevo hoy entra directo al mapa. Un recorrido inicial que pregunte qué examen va a presentar, cuándo, y le haga un diagnóstico corto, le da una ruta personalizada desde el primer minuto y explica para qué sirve cada pestaña.",
+    "acciones": [
+      "3 preguntas de perfil (examen, fecha, meta de puntaje) y un diagnóstico de 10 preguntas mezcladas.",
+      "Resultado visual en el radar de áreas con la ruta recomendada para la primera semana.",
+      "Recorrido de 4 pasos por Camino, Repaso, Liga y Perfil que se puede saltar."
+    ],
+    "indicador": "Porcentaje de cuentas nuevas que completan su primera lección el mismo día.",
+    "prompt": "Diseña el flujo de bienvenida (onboarding) de Reto Saber, una app que prepara Saber 11, Saber TyT y Saber Pro. Debe durar menos de 5 minutos e incluir: 3 preguntas de perfil (examen, fecha del examen, meta), un diagnóstico de 10 preguntas originales repartidas por áreas del examen elegido, una pantalla de resultados con radar por área y una ruta recomendada de 7 días. Entrega: el guion de cada pantalla (título, texto de máximo 25 palabras, botones), las reglas para armar la ruta según el diagnóstico y los textos de un recorrido de 4 pasos que se pueda saltar. Escribe en español de Colombia, sin emojis y con lenguaje claro para estudiantes de 15 años en adelante."
+  },
+  {
+    "titulo": "Hábito diario: racha, metas y ligas con propósito",
+    "donde": "dentro de la plataforma · interacción y retención",
+    "que": "La racha, las ligas y el aviso diario ya existen. Falta que el estudiante sienta que cada sesión lo acerca a su examen: metas semanales visibles, un aviso de racha con el reto del día y resúmenes semanales de avance.",
+    "acciones": [
+      "Meta semanal ajustable (por ejemplo, 5 sesiones de 10 minutos) con barra de progreso en el inicio.",
+      "Aviso de racha que diga qué reto toca hoy, no solo «no pierdas tu racha».",
+      "Resumen semanal: áreas que mejoraron, errores repetidos y lección sugerida."
+    ],
+    "indicador": "Usuarios activos semanales y racha promedio.",
+    "prompt": "Eres especialista en diseño de hábitos para aplicaciones educativas. La app Reto Saber ya tiene racha diaria, ligas semanales con personas reales, notificaciones push a las 7 p. m. y un repaso de errores. Propón un sistema de metas semanales y un resumen semanal que conecten cada sesión con el examen del estudiante (Saber 11, TyT o Pro). Entrega: reglas de la meta semanal (cómo se fija y cómo se ajusta), 10 textos de notificación de racha de máximo 90 caracteres que mencionen el reto concreto del día, el contenido del resumen semanal (qué datos muestra y en qué orden) y 3 riesgos de presión excesiva con su mitigación. Sin emojis y sin culpar al estudiante."
+  },
+  {
+    "titulo": "Alianzas con colegios, docentes e instituciones técnicas",
+    "donde": "fuera de la plataforma · marketing institucional",
+    "que": "El plan educativo y el panel del profesor ya existen. Llevarlos a colegios y a instituciones técnicas (por ejemplo, programas tecnológicos y del SENA) convierte a cada docente en un canal de llegada a decenas de estudiantes.",
+    "acciones": [
+      "Kit para docentes: presentación de 10 minutos, guía de uso del panel y un simulacro listo para su grupo.",
+      "Piloto gratuito de 4 semanas en 3 colegios y 1 institución técnica, con informe de resultados.",
+      "Presencia en ferias educativas con un reto en vivo en el tablero cerebro."
+    ],
+    "indicador": "Número de grupos activos por docente y estudiantes que llegan por invitación.",
+    "prompt": "Actúa como asesor comercial de una edtech colombiana (5PUNTOS SAS, app Reto Saber) que ofrece a colegios e instituciones técnicas un plan educativo con panel para docentes, seguimiento por grupo y simulacros por área de Saber 11, Saber TyT y Saber Pro. Redacta: 1) un correo de primer contacto para un rector o coordinador académico de máximo 150 palabras; 2) la estructura de una presentación de 10 minutos (6 diapositivas con título y mensaje clave); 3) la propuesta de un piloto gratuito de 4 semanas con objetivos, compromisos de cada parte e indicadores; 4) cinco objeciones frecuentes con su respuesta. Tono profesional y cercano, sin emojis y sin mencionar ni usar la marca del Icfes."
+  }
+]

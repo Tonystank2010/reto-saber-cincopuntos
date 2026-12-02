@@ -1,0 +1,541 @@
+{
+ "prueba": "Saber Pro",
+ "area": "Lectura Crítica",
+ "bloques": [
+  {
+   "contexto": "TEXTO 1. «La inteligencia artificial no reemplazará a los profesionales; los reemplazarán los profesionales que sepan usar inteligencia artificial». Esta frase se repite en conferencias de tecnología. Sin embargo, plantea un problema: supone que todos los trabajadores tienen el mismo acceso a la formación tecnológica. En regiones con baja conectividad o en sectores donde la capacitación depende del empleador, la brecha podría ampliarse en lugar de reducirse. La pregunta entonces no es solo qué herramientas aprender, sino quién tiene la oportunidad de aprenderlas.",
+   "preguntas": [
+    {
+     "e": "¿Cuál es la tesis del autor?",
+     "o": [
+      "La inteligencia artificial reemplazará a todos los profesionales.",
+      "La frase citada ignora la desigualdad en el acceso a la formación tecnológica.",
+      "Los profesionales deben dejar de usar tecnología.",
+      "La conectividad ya es igual en todas las regiones."
+     ],
+     "k": "B",
+     "x": "El autor cuestiona el supuesto de acceso igualitario que tiene la frase.",
+     "comp": "Identificar y entender los contenidos globales"
+    },
+    {
+     "e": "El conector «Sin embargo» marca el paso de",
+     "o": [
+      "una idea aceptada a una objeción del autor.",
+      "un ejemplo a una definición.",
+      "una causa a su consecuencia.",
+      "una pregunta a su respuesta."
+     ],
+     "k": "A",
+     "x": "Presenta una frase popular y luego la cuestiona.",
+     "comp": "Comprender cómo se articulan las partes de un texto"
+    },
+    {
+     "e": "¿Qué evidencia fortalecería MÁS el argumento del autor?",
+     "o": [
+      "Datos que muestren que los programas de formación en IA se concentran en las grandes ciudades y en empresas grandes.",
+      "Una lista de herramientas de IA populares.",
+      "La biografía del creador de la frase.",
+      "El número de conferencias de tecnología al año."
+     ],
+     "k": "A",
+     "x": "Mostraría que el acceso es desigual, que es la premisa central.",
+     "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+    },
+    {
+     "e": "La pregunta final del texto busca",
+     "o": [
+      "desviar la discusión hacia el costo de los computadores.",
+      "trasladar el debate de lo técnico a lo social.",
+      "negar la importancia de aprender herramientas.",
+      "proponer una ley concreta."
+     ],
+     "k": "B",
+     "x": "Pasa de «qué aprender» a «quién puede aprender».",
+     "comp": "Comprender cómo se articulan las partes de un texto"
+    },
+    {
+     "e": "El autor probablemente estaría de acuerdo con",
+     "o": [
+      "programas públicos de formación digital en regiones apartadas.",
+      "eliminar la enseñanza de tecnología.",
+      "dejar la capacitación solo en manos de cada trabajador.",
+      "prohibir la inteligencia artificial."
+     ],
+     "k": "A",
+     "x": "Atiende la brecha de acceso que preocupa al autor.",
+     "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+    }
+   ]
+  },
+  {
+   "contexto": "TEXTO 2. Un estudio encontró que las personas que toman café todos los días viven, en promedio, dos años más que las que no lo toman. Un portal de noticias tituló: «El café alarga la vida». Los autores del estudio aclararon que su investigación era observacional y que los bebedores de café, en su muestra, también tenían mayores ingresos y mejor acceso a servicios de salud.",
+   "preguntas": [
+    {
+     "e": "El error principal del titular es",
+     "o": [
+      "presentar una correlación como si fuera causalidad.",
+      "usar datos falsos.",
+      "no mencionar la marca del café.",
+      "exagerar el número de años."
+     ],
+     "k": "A",
+     "x": "Un estudio observacional muestra asociación, no causa.",
+     "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+    },
+    {
+     "e": "Los ingresos y el acceso a salud funcionan en este caso como",
+     "o": [
+      "variables de confusión que podrían explicar la diferencia.",
+      "pruebas de que el café es saludable.",
+      "datos irrelevantes.",
+      "la conclusión del estudio."
+     ],
+     "k": "A",
+     "x": "Pueden explicar la mayor longevidad sin que el café sea la causa.",
+     "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+    },
+    {
+     "e": "¿Qué tipo de estudio permitiría acercarse a una conclusión causal?",
+     "o": [
+      "Un ensayo controlado con asignación aleatoria a tomar o no café.",
+      "Una encuesta en redes sociales.",
+      "La opinión de baristas.",
+      "Un estudio con una sola persona."
+     ],
+     "k": "A",
+     "x": "La aleatorización controla las variables de confusión.",
+     "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+    },
+    {
+     "e": "La aclaración de los autores tiene la intención de",
+     "o": [
+      "matizar la interpretación de sus resultados.",
+      "promover el consumo de café.",
+      "desmentir que hicieron el estudio.",
+      "criticar a los que no toman café."
+     ],
+     "k": "A",
+     "x": "Advierten sobre los límites del diseño.",
+     "comp": "Comprender cómo se articulan las partes de un texto"
+    }
+   ]
+  },
+  {
+   "contexto": "TEXTO 3 (fragmento de ensayo). «Llamamos “tradición” a lo que ayer fue innovación. El tiple, hoy símbolo de la música andina colombiana, fue en su momento una adaptación de instrumentos europeos. Defender la tradición no puede significar congelarla: las culturas vivas se transforman, y su fuerza está en la capacidad de incorporar lo nuevo sin perder la memoria».",
+   "preguntas": [
+    {
+     "e": "¿Qué función cumple el ejemplo del tiple?",
+     "o": [
+      "Demostrar que la música andina es europea.",
+      "Ilustrar que algo hoy tradicional fue antes una novedad.",
+      "Criticar a los músicos que tocan tiple.",
+      "Explicar cómo se fabrica un tiple."
+     ],
+     "k": "B",
+     "x": "Apoya la idea de que la tradición nace de innovaciones.",
+     "comp": "Comprender cómo se articulan las partes de un texto"
+    },
+    {
+     "e": "Según el autor, defender la tradición implica",
+     "o": [
+      "prohibir cualquier cambio.",
+      "permitir transformaciones conservando la memoria cultural.",
+      "abandonar las prácticas antiguas.",
+      "imitar las culturas extranjeras."
+     ],
+     "k": "B",
+     "x": "«Incorporar lo nuevo sin perder la memoria».",
+     "comp": "Identificar y entender los contenidos globales"
+    },
+    {
+     "e": "¿Cuál de estas posturas se opone a la del autor?",
+     "o": [
+      "«Las tradiciones deben conservarse exactamente como eran para ser auténticas».",
+      "«Las culturas cambian con el tiempo».",
+      "«La memoria es importante».",
+      "«La innovación puede enriquecer la cultura»."
+     ],
+     "k": "A",
+     "x": "Propone congelar la tradición, lo que el autor rechaza.",
+     "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+    },
+    {
+     "e": "La primera oración del fragmento es",
+     "o": [
+      "una paradoja que resume la tesis.",
+      "un dato histórico verificable.",
+      "una pregunta retórica.",
+      "una definición técnica musical."
+     ],
+     "k": "A",
+     "x": "Une dos opuestos aparentes (tradición e innovación) para condensar la idea.",
+     "comp": "Comprender cómo se articulan las partes de un texto"
+    }
+   ]
+  },
+  {
+   "contexto": "TEXTO 4. Una empresa de domicilios afirma en su informe anual: «Nuestros repartidores son socios independientes que eligen libremente sus horarios». Un sindicato responde que los repartidores no pueden fijar sus tarifas, son desactivados de la aplicación si rechazan pedidos y no tienen seguridad social, por lo que en la práctica tienen una relación de subordinación.",
+   "preguntas": [
+    {
+     "e": "El desacuerdo central entre la empresa y el sindicato es sobre",
+     "o": [
+      "el precio de los domicilios.",
+      "la naturaleza de la relación laboral de los repartidores.",
+      "la calidad de la aplicación.",
+      "el número de repartidores."
+     ],
+     "k": "B",
+     "x": "Uno dice «socios independientes»; el otro, «subordinación».",
+     "comp": "Identificar y entender los contenidos globales"
+    },
+    {
+     "e": "¿Qué argumento usa el sindicato?",
+     "o": [
+      "Que la empresa gana demasiado dinero.",
+      "Que las condiciones reales contradicen la libertad que la empresa describe.",
+      "Que los clientes se quejan.",
+      "Que los repartidores no saben usar la aplicación."
+     ],
+     "k": "B",
+     "x": "Señala hechos (tarifas, desactivación, seguridad social) que niegan la independencia.",
+     "comp": "Comprender cómo se articulan las partes de un texto"
+    },
+    {
+     "e": "La expresión «socios independientes» en el informe de la empresa cumple una función",
+     "o": [
+      "descriptiva neutral.",
+      "de enmarcar la relación de forma favorable a la empresa.",
+      "de reconocer derechos laborales.",
+      "de criticar a los repartidores."
+     ],
+     "k": "B",
+     "x": "La elección de palabras presenta la relación como libre y no laboral.",
+     "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+    },
+    {
+     "e": "Para decidir quién tiene razón, lo más pertinente sería revisar",
+     "o": [
+      "los colores de la marca.",
+      "los términos del contrato y las prácticas reales de asignación y sanción.",
+      "la cantidad de seguidores de la empresa.",
+      "las opiniones de los clientes sobre la comida."
+     ],
+     "k": "B",
+     "x": "La subordinación se evalúa con las condiciones reales del trabajo.",
+     "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+    }
+   ]
+  },
+  {
+   "contexto": "TEXTO 5. «La lectura en pantalla favorece la búsqueda rápida de información, pero algunas investigaciones sugieren que reduce la comprensión de textos largos y complejos. No se trata de elegir entre papel y pantalla, sino de saber qué tipo de lectura exige cada tarea».",
+   "preguntas": [
+    {
+     "e": "La conclusión del texto es que",
+     "o": [
+      "el papel siempre es mejor que la pantalla.",
+      "la pantalla siempre es mejor que el papel.",
+      "el formato debe elegirse según el tipo de lectura requerida.",
+      "no se debe leer en pantalla."
+     ],
+     "k": "C",
+     "x": "«Saber qué tipo de lectura exige cada tarea».",
+     "comp": "Identificar y entender los contenidos globales"
+    },
+    {
+     "e": "La palabra «sugieren» indica que el autor",
+     "o": [
+      "presenta la evidencia con cautela.",
+      "considera la evidencia definitiva.",
+      "rechaza la evidencia.",
+      "inventó los datos."
+     ],
+     "k": "A",
+     "x": "Es un verbo que matiza el grado de certeza.",
+     "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+    },
+    {
+     "e": "Según el texto, para estudiar un capítulo extenso de un libro de derecho, lo más recomendable sería",
+     "o": [
+      "un formato que favorezca la lectura profunda y sostenida.",
+      "leer solo los titulares.",
+      "usar exclusivamente la búsqueda rápida.",
+      "no leerlo."
+     ],
+     "k": "A",
+     "x": "Es un texto largo y complejo: requiere lectura profunda.",
+     "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+    }
+   ]
+  },
+  {
+   "contexto": "TEXTO 6 (poema breve). «Mi madre sembraba / en latas de galletas / albahaca y paciencia. / Nunca tuvimos jardín, / pero la ventana / olía a domingo».",
+   "preguntas": [
+    {
+     "e": "La expresión «albahaca y paciencia» combina",
+     "o": [
+      "dos plantas reales.",
+      "un elemento concreto con una cualidad abstracta.",
+      "dos sabores de galleta.",
+      "dos nombres de personas."
+     ],
+     "k": "B",
+     "x": "Une una planta con una virtud: es una figura literaria (zeugma).",
+     "comp": "Comprender cómo se articulan las partes de un texto"
+    },
+    {
+     "e": "El verso «olía a domingo» sugiere",
+     "o": [
+      "que la familia solo cocinaba los domingos.",
+      "una sensación de descanso, calidez y hogar.",
+      "que la ventana estaba sucia.",
+      "que el poema ocurre un domingo."
+     ],
+     "k": "B",
+     "x": "Asocia el olor con lo que el domingo evoca.",
+     "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+    },
+    {
+     "e": "El contraste «Nunca tuvimos jardín, / pero…» destaca",
+     "o": [
+      "la riqueza de la familia.",
+      "la capacidad de crear belleza con pocos recursos.",
+      "la tristeza de no tener casa.",
+      "el desinterés de la madre por las plantas."
+     ],
+     "k": "B",
+     "x": "Sin jardín, la madre logra un espacio vivo en latas.",
+     "comp": "Identificar y entender los contenidos globales"
+    }
+   ]
+  },
+  {
+   "contexto": "TEXTO 7. En un debate sobre el uso del espacio público, un concejal dijo: «Los vendedores informales afean la ciudad y deben ser retirados». Una investigadora respondió: «Más de la mitad de los vendedores informales de la ciudad son el único ingreso de su hogar. Retirarlos sin alternativas traslada el problema, no lo resuelve».",
+   "preguntas": [
+    {
+     "e": "La intervención de la investigadora se basa principalmente en",
+     "o": [
+      "un juicio estético.",
+      "un dato socioeconómico y sus consecuencias.",
+      "una opinión personal sin datos.",
+      "una amenaza al concejal."
+     ],
+     "k": "B",
+     "x": "Aporta una cifra sobre el ingreso de los hogares.",
+     "comp": "Comprender cómo se articulan las partes de un texto"
+    },
+    {
+     "e": "El argumento del concejal se centra en",
+     "o": [
+      "la estética urbana.",
+      "la seguridad social de los vendedores.",
+      "el costo de los arriendos.",
+      "la calidad de los productos."
+     ],
+     "k": "A",
+     "x": "«Afean la ciudad» es un criterio estético.",
+     "comp": "Identificar y entender los contenidos locales"
+    },
+    {
+     "e": "«Traslada el problema, no lo resuelve» significa que retirar a los vendedores",
+     "o": [
+      "elimina la pobreza.",
+      "mueve las consecuencias a otro lugar sin atender su causa.",
+      "aumenta los empleos formales.",
+      "mejora la estética sin efectos secundarios."
+     ],
+     "k": "B",
+     "x": "La necesidad económica persiste aunque cambie de lugar.",
+     "comp": "Identificar y entender los contenidos locales"
+    },
+    {
+     "e": "Una propuesta que integre ambas posturas sería",
+     "o": [
+      "retirar a los vendedores sin aviso.",
+      "reubicarlos en zonas organizadas con apoyo para formalizar su actividad.",
+      "ignorar el espacio público.",
+      "prohibir las ventas en toda la ciudad."
+     ],
+     "k": "B",
+     "x": "Atiende el orden del espacio y el ingreso de los hogares.",
+     "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+    }
+   ]
+  },
+  {
+   "contexto": "TEXTO 8. «Durante siglos se creyó que el cerebro adulto no podía generar nuevas conexiones. Hoy sabemos que la plasticidad neuronal continúa a lo largo de la vida: aprender un idioma a los cincuenta años modifica la estructura cerebral. Esto no significa que aprender sea igual de fácil a cualquier edad, pero sí que nunca es demasiado tarde».",
+   "preguntas": [
+    {
+     "e": "El texto contrasta",
+     "o": [
+      "una creencia antigua con un conocimiento actual.",
+      "dos idiomas diferentes.",
+      "la infancia y la vejez sin relación con el cerebro.",
+      "la opinión de dos científicos con nombre propio."
+     ],
+     "k": "A",
+     "x": "«Durante siglos se creyó… Hoy sabemos…».",
+     "comp": "Comprender cómo se articulan las partes de un texto"
+    },
+    {
+     "e": "La aclaración «Esto no significa que aprender sea igual de fácil» sirve para",
+     "o": [
+      "evitar una interpretación exagerada de la idea principal.",
+      "contradecir la plasticidad neuronal.",
+      "afirmar que los adultos no pueden aprender.",
+      "cambiar de tema."
+     ],
+     "k": "A",
+     "x": "Matiza: posible no es lo mismo que igual de fácil.",
+     "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+    },
+    {
+     "e": "El ejemplo del idioma a los cincuenta años funciona como",
+     "o": [
+      "evidencia ilustrativa de la plasticidad en adultos.",
+      "la tesis del texto.",
+      "una crítica a los profesores de idiomas.",
+      "un dato irrelevante."
+     ],
+     "k": "A",
+     "x": "Concreta la idea general.",
+     "comp": "Comprender cómo se articulan las partes de un texto"
+    }
+   ]
+  },
+  {
+   "contexto": "TEXTO 9. Un informe de una ONG señala: «El 70 % de los municipios del país no tiene una biblioteca pública con horario completo». Un funcionario responde: «Eso es falso: todos los municipios tienen biblioteca pública».",
+   "preguntas": [
+    {
+     "e": "¿Por qué las dos afirmaciones pueden ser verdaderas al mismo tiempo?",
+     "o": [
+      "Porque una habla de existencia de bibliotecas y la otra de su horario completo.",
+      "Porque ambos mienten.",
+      "Porque los porcentajes no son datos.",
+      "Porque se refieren a países distintos."
+     ],
+     "k": "A",
+     "x": "Existir y funcionar en horario completo son cosas distintas.",
+     "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+    },
+    {
+     "e": "El funcionario comete el error de",
+     "o": [
+      "responder a una afirmación distinta de la que hizo la ONG.",
+      "usar una cifra exacta.",
+      "citar una fuente.",
+      "aceptar la crítica."
+     ],
+     "k": "A",
+     "x": "Refuta algo que la ONG no dijo: es una falacia de hombre de paja.",
+     "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+    },
+    {
+     "e": "Para aclarar el debate, sería necesario conocer",
+     "o": [
+      "los horarios reales de atención de las bibliotecas municipales.",
+      "el color de las bibliotecas.",
+      "el nombre del funcionario.",
+      "la fecha de fundación de la ONG."
+     ],
+     "k": "A",
+     "x": "Es el dato que separa las dos afirmaciones.",
+     "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+    }
+   ]
+  },
+  {
+   "contexto": "TEXTO 10. «El emprendimiento se presenta como la solución al desempleo juvenil. Pero emprender requiere capital, redes de contacto y tolerancia al riesgo, recursos que no se distribuyen por igual. Cuando se celebra solo a quienes triunfaron, se olvida a la mayoría cuyos negocios cerraron antes de cumplir dos años».",
+   "preguntas": [
+    {
+     "e": "El autor critica principalmente",
+     "o": [
+      "la idea de que emprender es una solución igualmente accesible para todos.",
+      "a los emprendedores exitosos.",
+      "a los bancos.",
+      "a los jóvenes desempleados."
+     ],
+     "k": "A",
+     "x": "Señala que los recursos para emprender son desiguales.",
+     "comp": "Identificar y entender los contenidos globales"
+    },
+    {
+     "e": "La última oración alude a un sesgo conocido como",
+     "o": [
+      "sesgo de supervivencia: solo se observan los casos exitosos.",
+      "sesgo de confirmación por buscar datos favorables.",
+      "efecto placebo.",
+      "sesgo de anclaje."
+     ],
+     "k": "A",
+     "x": "Se celebran los que «sobrevivieron» y se ignoran los que cerraron.",
+     "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+    },
+    {
+     "e": "¿Cuál dato debilitaría el argumento del autor?",
+     "o": [
+      "Que la mayoría de emprendimientos juveniles con apoyo público sobreviven más de cinco años sin importar el origen de sus fundadores.",
+      "Que muchos negocios cierran antes de dos años.",
+      "Que el capital es necesario para emprender.",
+      "Que existen redes de contacto desiguales."
+     ],
+     "k": "A",
+     "x": "Contradiría la idea de que el acceso desigual determina el resultado.",
+     "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+    }
+   ]
+  },
+  {
+   "contexto": "TEXTO 11. «Las ciudades inteligentes prometen semáforos que se adaptan al tráfico, alumbrado que se enciende cuando pasa alguien y basureros que avisan cuando están llenos. Pero una ciudad no es inteligente por tener sensores, sino por usar los datos para decidir mejor y por permitir que sus habitantes sepan qué se mide y para qué».",
+   "preguntas": [
+    {
+     "e": "Según el autor, lo que hace «inteligente» a una ciudad es",
+     "o": [
+      "la cantidad de sensores instalados.",
+      "el uso de los datos para decidir mejor, con transparencia hacia los habitantes.",
+      "tener semáforos modernos.",
+      "eliminar el alumbrado público."
+     ],
+     "k": "B",
+     "x": "Lo dice la segunda oración: decidir mejor y que la gente sepa qué se mide.",
+     "comp": "Identificar y entender los contenidos globales"
+    },
+    {
+     "e": "La primera oración del texto tiene la función de",
+     "o": [
+      "presentar las promesas que luego el autor matiza.",
+      "exponer la tesis del autor.",
+      "criticar a los habitantes.",
+      "dar una cifra."
+     ],
+     "k": "A",
+     "x": "Enumera promesas que el «Pero» relativiza.",
+     "comp": "Comprender cómo se articulan las partes de un texto"
+    },
+    {
+     "e": "¿Qué preocupación está implícita en la expresión «qué se mide y para qué»?",
+     "o": [
+      "La privacidad y el control ciudadano sobre los datos recolectados.",
+      "El precio de los sensores.",
+      "La velocidad del internet.",
+      "La estética de los postes."
+     ],
+     "k": "A",
+     "x": "Saber qué se mide protege a los ciudadanos frente al uso de sus datos.",
+     "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+    },
+    {
+     "e": "Un alcalde que instala mil cámaras sin explicar su uso, según el texto,",
+     "o": [
+      "haría una ciudad más inteligente.",
+      "no cumpliría el criterio de transparencia que propone el autor.",
+      "cumpliría todos los criterios.",
+      "demostraría que los sensores no sirven."
+     ],
+     "k": "B",
+     "x": "El autor exige que los habitantes sepan qué se mide y para qué.",
+     "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+    }
+   ]
+  }
+ ]
+}

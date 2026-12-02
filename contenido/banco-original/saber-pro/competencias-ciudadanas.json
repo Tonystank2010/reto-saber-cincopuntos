@@ -1,0 +1,501 @@
+{
+ "prueba": "Saber Pro",
+ "area": "Competencias Ciudadanas",
+ "bloques": [
+  {
+   "contexto": "SITUACIÓN 1. Un concejo municipal debate un proyecto para peatonalizar el centro histórico. Los comerciantes temen perder clientes que llegan en carro; los residentes celebran la reducción del ruido; las personas con movilidad reducida piden garantías de acceso; y la alcaldía argumenta que el turismo aumentará.",
+   "preguntas": [
+    {
+     "e": "¿Qué actor plantea una preocupación relacionada con el derecho a la igualdad y la accesibilidad?",
+     "o": [
+      "Los comerciantes.",
+      "Los residentes.",
+      "Las personas con movilidad reducida.",
+      "La alcaldía."
+     ],
+     "k": "C",
+     "x": "Piden garantías para no quedar excluidas del espacio público.",
+     "comp": "Multiperspectivismo"
+    },
+    {
+     "e": "¿Cuál medida atendería simultáneamente a comerciantes y a personas con movilidad reducida?",
+     "o": [
+      "Prohibir todo vehículo sin excepciones.",
+      "Crear parqueaderos perimetrales con transporte accesible hacia el centro.",
+      "Mantener el tráfico como está.",
+      "Cobrar la entrada al centro."
+     ],
+     "k": "B",
+     "x": "Facilita la llegada de clientes y garantiza el acceso.",
+     "comp": "Pensamiento sistémico"
+    },
+    {
+     "e": "Si la alcaldía solo presenta datos de turismo, su argumentación",
+     "o": [
+      "es completa.",
+      "omite los costos para otros actores.",
+      "es ilegal.",
+      "favorece a los comerciantes."
+     ],
+     "k": "B",
+     "x": "Un análisis integral considera beneficios y costos para todos.",
+     "comp": "Multiperspectivismo"
+    },
+    {
+     "e": "Una consecuencia no prevista de la peatonalización podría ser",
+     "o": [
+      "el aumento del valor de los arriendos y el desplazamiento de residentes tradicionales.",
+      "la desaparición del centro histórico.",
+      "la eliminación del turismo.",
+      "la reducción de la población del país."
+     ],
+     "k": "A",
+     "x": "La gentrificación es un efecto frecuente de estas intervenciones.",
+     "comp": "Pensamiento sistémico"
+    }
+   ]
+  },
+  {
+   "contexto": "SITUACIÓN 2. Una universidad pública aprueba un reglamento que permite sancionar a estudiantes por publicaciones en redes sociales personales que «afecten la imagen institucional».",
+   "preguntas": [
+    {
+     "e": "¿Qué derecho fundamental podría verse afectado?",
+     "o": [
+      "El derecho a la libertad de expresión.",
+      "El derecho a la vivienda.",
+      "El derecho al trabajo.",
+      "El derecho a la propiedad."
+     ],
+     "k": "A",
+     "x": "Sancionar opiniones en espacios personales limita la expresión.",
+     "comp": "Conocimientos"
+    },
+    {
+     "e": "El problema principal de la expresión «afecten la imagen institucional» es que",
+     "o": [
+      "es tan amplia que permite sancionar críticas legítimas.",
+      "es demasiado técnica.",
+      "protege a los estudiantes.",
+      "solo aplica a los profesores."
+     ],
+     "k": "A",
+     "x": "Una norma vaga facilita arbitrariedades.",
+     "comp": "Argumentación"
+    },
+    {
+     "e": "¿Qué mecanismo puede usar un estudiante sancionado que considere vulnerado un derecho fundamental?",
+     "o": [
+      "La acción de tutela.",
+      "Un referendo.",
+      "La revocatoria del mandato.",
+      "Una consulta popular."
+     ],
+     "k": "A",
+     "x": "La tutela protege derechos fundamentales.",
+     "comp": "Conocimientos"
+    },
+    {
+     "e": "Una versión del reglamento más respetuosa de los derechos sancionaría",
+     "o": [
+      "cualquier crítica a la universidad.",
+      "solo conductas como amenazas, acoso o difusión de datos personales de otros.",
+      "todas las publicaciones de estudiantes.",
+      "a quienes no sigan las redes de la universidad."
+     ],
+     "k": "B",
+     "x": "Limita la sanción a conductas que vulneran derechos de terceros.",
+     "comp": "Argumentación"
+    }
+   ]
+  },
+  {
+   "contexto": "",
+   "preguntas": [
+    {
+     "e": "En Colombia, la rama judicial está encargada de",
+     "o": [
+      "administrar justicia y resolver conflictos conforme a la ley.",
+      "expedir las leyes.",
+      "dirigir la política económica.",
+      "elegir al presidente."
+     ],
+     "k": "A",
+     "x": "Es su función constitucional.",
+     "comp": "Conocimientos"
+    },
+    {
+     "e": "La Corte Constitucional tiene como función principal",
+     "o": [
+      "guardar la integridad y supremacía de la Constitución.",
+      "investigar delitos.",
+      "aprobar el presupuesto.",
+      "dirigir la Registraduría."
+     ],
+     "k": "A",
+     "x": "Revisa la constitucionalidad de leyes y tutelas.",
+     "comp": "Conocimientos"
+    },
+    {
+     "e": "La Fiscalía General de la Nación se encarga de",
+     "o": [
+      "investigar los delitos y acusar a los presuntos responsables ante los jueces.",
+      "dictar sentencias.",
+      "hacer las leyes penales.",
+      "vigilar la conducta de los servidores públicos."
+     ],
+     "k": "A",
+     "x": "La Procuraduría vigila a los servidores públicos; los jueces dictan sentencias.",
+     "comp": "Conocimientos"
+    },
+    {
+     "e": "La Procuraduría General de la Nación puede",
+     "o": [
+      "investigar y sancionar disciplinariamente a servidores públicos.",
+      "condenar a prisión.",
+      "modificar la Constitución.",
+      "nombrar ministros."
+     ],
+     "k": "A",
+     "x": "Ejerce la función disciplinaria.",
+     "comp": "Conocimientos"
+    },
+    {
+     "e": "La Contraloría General de la República vigila",
+     "o": [
+      "la gestión fiscal y el uso de los recursos públicos.",
+      "los delitos comunes.",
+      "las elecciones.",
+      "los derechos de los consumidores."
+     ],
+     "k": "A",
+     "x": "Hace control fiscal.",
+     "comp": "Conocimientos"
+    },
+    {
+     "e": "El derecho de petición permite a cualquier persona",
+     "o": [
+      "presentar solicitudes respetuosas a las autoridades y obtener respuesta oportuna.",
+      "cambiar una ley.",
+      "elegir a un juez.",
+      "evitar pagar impuestos."
+     ],
+     "k": "A",
+     "x": "Artículo 23 de la Constitución.",
+     "comp": "Conocimientos"
+    },
+    {
+     "e": "La acción popular sirve para",
+     "o": [
+      "proteger derechos e intereses colectivos, como el ambiente sano o el espacio público.",
+      "proteger un derecho individual urgente.",
+      "cobrar una deuda privada.",
+      "elegir alcaldes."
+     ],
+     "k": "A",
+     "x": "La tutela protege derechos fundamentales individuales; la acción popular, colectivos.",
+     "comp": "Conocimientos"
+    },
+    {
+     "e": "El principio de «igualdad ante la ley» implica que",
+     "o": [
+      "todas las personas reciben el mismo trato y protección sin discriminación, con medidas especiales para grupos vulnerables.",
+      "todos deben tener el mismo ingreso.",
+      "no puede haber diferencias de ningún tipo.",
+      "solo los ciudadanos mayores de edad tienen derechos."
+     ],
+     "k": "A",
+     "x": "La Constitución permite acciones afirmativas para lograr igualdad real.",
+     "comp": "Conocimientos"
+    },
+    {
+     "e": "Una empresa paga menos a las mujeres que a los hombres por el mismo cargo y las mismas funciones. Esto vulnera",
+     "o": [
+      "el principio de igualdad y no discriminación.",
+      "el derecho a la propiedad de la empresa.",
+      "la libertad de empresa de los hombres.",
+      "ningún derecho."
+     ],
+     "k": "A",
+     "x": "A trabajo igual, salario igual.",
+     "comp": "Conocimientos"
+    },
+    {
+     "e": "La consulta previa es un derecho de",
+     "o": [
+      "los pueblos indígenas, afrodescendientes y otras comunidades étnicas frente a medidas que los afecten directamente.",
+      "todos los ciudadanos antes de cualquier ley.",
+      "los empresarios antes de pagar impuestos.",
+      "los estudiantes antes de un examen."
+     ],
+     "k": "A",
+     "x": "Está reconocido por la Constitución y el Convenio 169 de la OIT.",
+     "comp": "Conocimientos"
+    },
+    {
+     "e": "Un candidato propone «acabar con la corrupción despidiendo a todos los funcionarios públicos». La debilidad principal es que",
+     "o": [
+      "no distingue responsabilidades individuales y afectaría el funcionamiento del Estado.",
+      "es una propuesta muy económica.",
+      "fortalece las instituciones.",
+      "ya está en la Constitución."
+     ],
+     "k": "A",
+     "x": "Generaliza y no ataca los mecanismos que permiten la corrupción.",
+     "comp": "Argumentación"
+    },
+    {
+     "e": "Para reducir la corrupción en la contratación pública, una medida con enfoque sistémico sería",
+     "o": [
+      "publicar en tiempo real todos los contratos y procesos en plataformas abiertas.",
+      "contratar solo a familiares del alcalde.",
+      "eliminar los requisitos de contratación.",
+      "prohibir los contratos."
+     ],
+     "k": "A",
+     "x": "La transparencia facilita el control ciudadano.",
+     "comp": "Pensamiento sistémico"
+    },
+    {
+     "e": "Un grupo de vecinos quiere que se recupere un parque invadido por basuras. Lo más efectivo es",
+     "o": [
+      "organizarse, documentar el problema y presentar un derecho de petición a la alcaldía.",
+      "quemar la basura.",
+      "esperar a que alguien lo arregle.",
+      "publicar insultos contra el alcalde."
+     ],
+     "k": "A",
+     "x": "La participación organizada y los mecanismos formales generan respuesta.",
+     "comp": "Pensamiento sistémico"
+    },
+    {
+     "e": "La libertad de cultos significa que",
+     "o": [
+      "toda persona puede profesar o no una religión y difundirla, sin que el Estado imponga una oficial.",
+      "solo se permite una religión.",
+      "el Estado financia todas las religiones.",
+      "las religiones pueden imponer sanciones penales."
+     ],
+     "k": "A",
+     "x": "Colombia es un Estado laico desde 1991.",
+     "comp": "Conocimientos"
+    },
+    {
+     "e": "En un conflicto entre la libertad de expresión de un medio y el derecho al buen nombre de una persona, los jueces suelen",
+     "o": [
+      "ponderar ambos derechos según el caso, considerando la veracidad y el interés público.",
+      "dar siempre la razón al medio.",
+      "dar siempre la razón a la persona.",
+      "prohibir la noticia en todos los casos."
+     ],
+     "k": "A",
+     "x": "Ningún derecho es absoluto; se ponderan.",
+     "comp": "Argumentación"
+    },
+    {
+     "e": "Un municipio quiere construir un relleno sanitario cerca de un barrio de bajos ingresos porque el terreno es barato. Un análisis de justicia ambiental advertiría que",
+     "o": [
+      "los costos ambientales se concentrarían en una población ya vulnerable.",
+      "el terreno barato siempre es la mejor opción.",
+      "los rellenos no tienen impactos.",
+      "el barrio se beneficiaría con más empleo sin costos."
+     ],
+     "k": "A",
+     "x": "Distribuir cargas ambientales de forma equitativa es un criterio de justicia.",
+     "comp": "Multiperspectivismo"
+    },
+    {
+     "e": "La revocatoria del mandato permite a los ciudadanos",
+     "o": [
+      "dar por terminado el mandato de un alcalde o gobernador que incumpla su programa.",
+      "revocar una sentencia judicial.",
+      "cambiar la Constitución.",
+      "destituir al presidente por votación."
+     ],
+     "k": "A",
+     "x": "Aplica a alcaldes y gobernadores, no al presidente.",
+     "comp": "Conocimientos"
+    },
+    {
+     "e": "Un plebiscito se usa para",
+     "o": [
+      "que el pueblo apoye o rechace una decisión del presidente.",
+      "elegir congresistas.",
+      "aprobar el presupuesto municipal.",
+      "nombrar jueces."
+     ],
+     "k": "A",
+     "x": "Es una consulta sobre una decisión del Ejecutivo.",
+     "comp": "Conocimientos"
+    },
+    {
+     "e": "Un profesional de la salud se niega a atender a un paciente por su orientación sexual. Esta conducta",
+     "o": [
+      "es discriminatoria y vulnera derechos fundamentales.",
+      "es legal por objeción de conciencia en cualquier caso.",
+      "es una decisión administrativa válida.",
+      "no afecta ningún derecho."
+     ],
+     "k": "A",
+     "x": "Viola la igualdad y el derecho a la salud.",
+     "comp": "Conocimientos"
+    },
+    {
+     "e": "En un trabajo grupal, un integrante no aporta y los demás quieren excluirlo sin hablar con él. Una actuación ciudadana adecuada sería",
+     "o": [
+      "dialogar con él, acordar tareas y plazos, y escalar al profesor solo si no cumple.",
+      "excluirlo sin aviso.",
+      "hacer el trabajo y no decir nada.",
+      "denunciarlo en redes sociales."
+     ],
+     "k": "A",
+     "x": "Privilegia el diálogo y procedimientos justos.",
+     "comp": "Multiperspectivismo"
+    },
+    {
+     "e": "Las políticas de cuotas para mujeres en cargos públicos buscan",
+     "o": [
+      "corregir desigualdades históricas en el acceso a cargos de decisión.",
+      "excluir a los hombres de la política.",
+      "reducir el número de cargos públicos.",
+      "eliminar el mérito como criterio."
+     ],
+     "k": "A",
+     "x": "Son acciones afirmativas para la igualdad real.",
+     "comp": "Conocimientos"
+    },
+    {
+     "e": "Un análisis que critica una política solo por quién la propuso, sin examinar su contenido, comete",
+     "o": [
+      "una falacia ad hominem.",
+      "un argumento estadístico.",
+      "un razonamiento deductivo válido.",
+      "una generalización justificada."
+     ],
+     "k": "A",
+     "x": "Ataca a la persona y no al argumento.",
+     "comp": "Argumentación"
+    },
+    {
+     "e": "Si un gobierno reduce el presupuesto de educación pública para financiar seguridad, un efecto de largo plazo a considerar es",
+     "o": [
+      "la posible disminución de oportunidades educativas y su impacto en la desigualdad.",
+      "la desaparición inmediata del crimen.",
+      "el aumento automático de la calidad educativa.",
+      "ninguno, porque son sectores independientes."
+     ],
+     "k": "A",
+     "x": "Las decisiones presupuestales tienen efectos interconectados.",
+     "comp": "Pensamiento sistémico"
+    },
+    {
+     "e": "La Defensoría del Pueblo tiene la función de",
+     "o": [
+      "promover y defender los derechos humanos, en especial de poblaciones vulnerables.",
+      "acusar penalmente a los congresistas.",
+      "dirigir las elecciones.",
+      "aprobar tratados internacionales."
+     ],
+     "k": "A",
+     "x": "Es parte del Ministerio Público.",
+     "comp": "Conocimientos"
+    },
+    {
+     "e": "Un ciudadano comparte una noticia falsa sobre un candidato sin verificarla. Su conducta afecta principalmente",
+     "o": [
+      "el derecho de los demás a recibir información veraz y la calidad del debate democrático.",
+      "solo al candidato.",
+      "a nadie, porque es solo una publicación.",
+      "únicamente a la red social."
+     ],
+     "k": "A",
+     "x": "La desinformación erosiona las decisiones informadas.",
+     "comp": "Pensamiento sistémico"
+    },
+    {
+     "e": "La función del Registrador Nacional del Estado Civil incluye",
+     "o": [
+      "organizar las elecciones y el registro de la identidad de las personas.",
+      "dictar sentencias electorales.",
+      "nombrar al presidente.",
+      "aprobar leyes electorales."
+     ],
+     "k": "A",
+     "x": "La Registraduría organiza elecciones e identificación.",
+     "comp": "Conocimientos"
+    },
+    {
+     "e": "Una ley que prohíbe a las personas de un grupo étnico ocupar cargos públicos sería",
+     "o": [
+      "inconstitucional por discriminatoria.",
+      "válida si la aprueba el Congreso.",
+      "válida si la firma el presidente.",
+      "una acción afirmativa."
+     ],
+     "k": "A",
+     "x": "Viola el derecho a la igualdad y el pluralismo.",
+     "comp": "Conocimientos"
+    },
+    {
+     "e": "En una asamblea de copropietarios se decide prohibir mascotas por mayoría. Un residente con perro de asistencia por discapacidad",
+     "o": [
+      "puede reclamar porque la decisión afecta un derecho fundamental que no se puede limitar por mayoría.",
+      "debe entregar su perro.",
+      "no tiene ningún recurso.",
+      "debe mudarse."
+     ],
+     "k": "A",
+     "x": "Las mayorías no pueden vulnerar derechos fundamentales.",
+     "comp": "Argumentación"
+    },
+    {
+     "e": "La deforestación en la Amazonía afecta a ciudades lejanas porque",
+     "o": [
+      "altera el ciclo del agua y el clima regional que influye en las lluvias de otras zonas.",
+      "no tiene ningún efecto fuera de la selva.",
+      "solo afecta a los animales.",
+      "aumenta la producción de oxígeno."
+     ],
+     "k": "A",
+     "x": "Los «ríos voladores» de humedad conectan regiones distantes.",
+     "comp": "Pensamiento sistémico"
+    },
+    {
+     "e": "Un periodista revela documentos que prueban corrupción en una entidad pública. La entidad lo demanda por «daño a su imagen». Desde la perspectiva constitucional",
+     "o": [
+      "la libertad de prensa protege la difusión de información veraz de interés público.",
+      "la entidad tiene derecho absoluto a su imagen.",
+      "el periodista debe pedir permiso antes de publicar.",
+      "la información pública es secreta por defecto."
+     ],
+     "k": "A",
+     "x": "El interés público y la veracidad prevalecen.",
+     "comp": "Argumentación"
+    },
+    {
+     "e": "Una universidad privada niega la matrícula a una estudiante por estar embarazada. Esta decisión",
+     "o": [
+      "vulnera los derechos a la educación y a la igualdad.",
+      "es válida por ser una entidad privada.",
+      "es una medida de protección obligatoria.",
+      "no afecta ningún derecho."
+     ],
+     "k": "A",
+     "x": "Las instituciones privadas también deben respetar los derechos fundamentales.",
+     "comp": "Conocimientos"
+    },
+    {
+     "e": "Un gobierno local presenta un presupuesto participativo en el que los barrios votan proyectos. Este mecanismo fortalece principalmente",
+     "o": [
+      "la participación ciudadana en la asignación de recursos públicos.",
+      "la concentración del poder en el alcalde.",
+      "la reducción de impuestos.",
+      "el control de la rama judicial."
+     ],
+     "k": "A",
+     "x": "Los ciudadanos inciden directamente en el gasto público.",
+     "comp": "Pensamiento sistémico"
+    }
+   ]
+  }
+ ]
+}

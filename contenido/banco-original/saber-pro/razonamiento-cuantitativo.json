@@ -1,0 +1,511 @@
+{
+ "prueba": "Saber Pro",
+ "area": "Razonamiento Cuantitativo",
+ "bloques": [
+  {
+   "contexto": "SITUACIÓN 1. Una startup registró sus usuarios activos mensuales: enero 2.000; febrero 2.500; marzo 3.125; abril 3.906 (aproximado).",
+   "preguntas": [
+    {
+     "e": "¿Qué tipo de crecimiento muestran los datos?",
+     "o": [
+      "Lineal, con aumento constante de 500.",
+      "Exponencial, con aumento de 25 % mensual.",
+      "Constante.",
+      "Decreciente."
+     ],
+     "k": "B",
+     "x": "Cada mes se multiplica por 1,25.",
+     "comp": "Interpretación y representación"
+    },
+    {
+     "e": "Si el patrón se mantiene, ¿cuántos usuarios aproximadamente habrá en mayo?",
+     "o": [
+      "4.406",
+      "4.883",
+      "5.000",
+      "4.500"
+     ],
+     "k": "B",
+     "x": "3.906 × 1,25 ≈ 4.883.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Un analista proyecta 1.000.000 de usuarios en tres años con el mismo ritmo. ¿Qué objeción es más razonable?",
+     "o": [
+      "Que el crecimiento exponencial rara vez se sostiene indefinidamente por límites del mercado.",
+      "Que el cálculo debe usar sumas en lugar de multiplicaciones.",
+      "Que los usuarios nunca crecen.",
+      "Que tres años son 30 meses."
+     ],
+     "k": "A",
+     "x": "Los modelos exponenciales tienden a saturarse.",
+     "comp": "Argumentación"
+    },
+    {
+     "e": "¿Cuál fue el aumento porcentual de enero a marzo?",
+     "o": [
+      "25 %",
+      "50 %",
+      "56,25 %",
+      "62,5 %"
+     ],
+     "k": "C",
+     "x": "3.125/2.000 = 1,5625: aumento de 56,25 %.",
+     "comp": "Formulación y ejecución"
+    }
+   ]
+  },
+  {
+   "contexto": "SITUACIÓN 2. Un crédito educativo de $10.000.000 cobra un interés simple del 1 % mensual durante 12 meses. Otro banco ofrece interés compuesto del 1 % mensual durante el mismo plazo.",
+   "preguntas": [
+    {
+     "e": "¿Cuánto interés total se paga con el interés simple?",
+     "o": [
+      "$1.000.000",
+      "$1.200.000",
+      "$120.000",
+      "$12.000.000"
+     ],
+     "k": "B",
+     "x": "10.000.000 × 0,01 × 12 = 1.200.000.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Con interés compuesto, el monto final es 10.000.000 × (1,01)¹². Comparado con el interés simple, el compuesto es",
+     "o": [
+      "menor.",
+      "igual.",
+      "mayor.",
+      "imposible de comparar."
+     ],
+     "k": "C",
+     "x": "(1,01)¹² ≈ 1,1268: monto ≈ 11.268.000, mayor que 11.200.000.",
+     "comp": "Argumentación"
+    },
+    {
+     "e": "La diferencia aproximada entre ambos montos finales es",
+     "o": [
+      "$6.800",
+      "$68.000",
+      "$680.000",
+      "$0"
+     ],
+     "k": "B",
+     "x": "11.268.000 − 11.200.000 ≈ 68.000.",
+     "comp": "Formulación y ejecución"
+    }
+   ]
+  },
+  {
+   "contexto": "SITUACIÓN 3. En una encuesta a 500 egresados: 300 trabajan en su área de estudio, 120 trabajan en otra área y 80 no trabajan.",
+   "preguntas": [
+    {
+     "e": "¿Qué porcentaje de egresados trabaja?",
+     "o": [
+      "60 %",
+      "84 %",
+      "24 %",
+      "16 %"
+     ],
+     "k": "B",
+     "x": "(300 + 120)/500 = 84 %.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "De los que trabajan, ¿qué porcentaje lo hace en su área?",
+     "o": [
+      "60 %",
+      "71,4 % aproximadamente",
+      "84 %",
+      "28,6 % aproximadamente"
+     ],
+     "k": "B",
+     "x": "300/420 ≈ 0,714.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "En un diagrama circular, ¿cuántos grados corresponden a los que no trabajan?",
+     "o": [
+      "16°",
+      "57,6°",
+      "80°",
+      "28,8°"
+     ],
+     "k": "B",
+     "x": "80/500 × 360 = 57,6°.",
+     "comp": "Interpretación y representación"
+    },
+    {
+     "e": "Una universidad publica: «6 de cada 10 egresados trabaja en su área». ¿Es una lectura correcta de los datos?",
+     "o": [
+      "Sí, porque 300 de 500 es 60 %.",
+      "No, porque son 84 de cada 100.",
+      "No, porque solo se cuentan los que trabajan.",
+      "Sí, pero solo para los que no trabajan."
+     ],
+     "k": "A",
+     "x": "300/500 = 0,6 del total de egresados.",
+     "comp": "Argumentación"
+    }
+   ]
+  },
+  {
+   "contexto": "SITUACIÓN 4. Una fábrica produce dos tipos de mesas. La mesa A requiere 2 horas de trabajo y deja $40.000 de ganancia; la mesa B requiere 3 horas y deja $54.000. Se dispone de 60 horas a la semana.",
+   "preguntas": [
+    {
+     "e": "¿Qué mesa deja más ganancia por hora de trabajo?",
+     "o": [
+      "La mesa A, con $20.000 por hora.",
+      "La mesa B, con $18.000 por hora.",
+      "Ambas dejan lo mismo.",
+      "La mesa B, con $27.000 por hora."
+     ],
+     "k": "A",
+     "x": "A: 40.000/2 = 20.000; B: 54.000/3 = 18.000.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Si solo se fabrican mesas A, ¿cuál es la ganancia semanal máxima?",
+     "o": [
+      "$1.200.000",
+      "$1.080.000",
+      "$2.400.000",
+      "$800.000"
+     ],
+     "k": "A",
+     "x": "60/2 = 30 mesas × 40.000 = 1.200.000.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Si se fabrican 15 mesas A, ¿cuántas mesas B se pueden fabricar con las horas restantes?",
+     "o": [
+      "5",
+      "10",
+      "15",
+      "20"
+     ],
+     "k": "B",
+     "x": "15 × 2 = 30 h; quedan 30 h ÷ 3 = 10 mesas B.",
+     "comp": "Formulación y ejecución"
+    }
+   ]
+  },
+  {
+   "contexto": "",
+   "preguntas": [
+    {
+     "e": "El precio de un producto subió 20 % y luego bajó 20 %. Respecto al precio original, el precio final",
+     "o": [
+      "es igual.",
+      "es 4 % menor.",
+      "es 4 % mayor.",
+      "es 20 % menor."
+     ],
+     "k": "B",
+     "x": "1,2 × 0,8 = 0,96: 4 % menos.",
+     "comp": "Argumentación"
+    },
+    {
+     "e": "En un grupo, la edad promedio de 10 personas es 30 años. Si llega una persona de 52 años, el nuevo promedio es",
+     "o": [
+      "31 años",
+      "32 años",
+      "41 años",
+      "30,2 años"
+     ],
+     "k": "B",
+     "x": "(300 + 52)/11 = 352/11 = 32.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Un conjunto de datos tiene media 50 y mediana 40. Esto sugiere que la distribución",
+     "o": [
+      "es simétrica.",
+      "tiene valores altos que elevan la media (sesgo a la derecha).",
+      "tiene valores bajos que elevan la media.",
+      "no tiene dispersión."
+     ],
+     "k": "B",
+     "x": "Media mayor que mediana indica cola hacia valores altos.",
+     "comp": "Interpretación y representación"
+    },
+    {
+     "e": "En una empresa, el salario promedio es alto, pero la mayoría gana poco. ¿Qué medida representa mejor el salario típico?",
+     "o": [
+      "La media.",
+      "La mediana.",
+      "El rango.",
+      "El máximo."
+     ],
+     "k": "B",
+     "x": "La mediana no se afecta por unos pocos salarios muy altos.",
+     "comp": "Argumentación"
+    },
+    {
+     "e": "Si 4 máquinas producen 400 piezas en 5 horas, ¿cuántas piezas producen 6 máquinas en 8 horas?",
+     "o": [
+      "600",
+      "800",
+      "960",
+      "1.200"
+     ],
+     "k": "C",
+     "x": "Cada máquina hace 20 piezas/h; 6 × 8 × 20 = 960.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "La probabilidad de que un vuelo se retrase es 0,2. Si se toman dos vuelos independientes, ¿cuál es la probabilidad de que ninguno se retrase?",
+     "o": [
+      "0,04",
+      "0,64",
+      "0,6",
+      "0,8"
+     ],
+     "k": "B",
+     "x": "0,8 × 0,8 = 0,64.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Con los mismos datos, ¿cuál es la probabilidad de que al menos uno se retrase?",
+     "o": [
+      "0,36",
+      "0,4",
+      "0,04",
+      "0,2"
+     ],
+     "k": "A",
+     "x": "1 − 0,64 = 0,36.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Una prueba médica detecta una enfermedad con 99 % de acierto, pero la enfermedad afecta a 1 de cada 1.000 personas. Un resultado positivo significa que la persona",
+     "o": [
+      "casi seguro tiene la enfermedad.",
+      "no necesariamente la tiene, porque hay muchos falsos positivos frente a pocos casos reales.",
+      "seguro no la tiene.",
+      "tiene 99 % de probabilidad exacta de tenerla."
+     ],
+     "k": "B",
+     "x": "Con baja prevalencia, los falsos positivos superan a los verdaderos positivos.",
+     "comp": "Argumentación"
+    },
+    {
+     "e": "Un tanque se llena con una llave en 6 horas y con otra en 3 horas. Si se abren ambas, ¿en cuánto tiempo se llena?",
+     "o": [
+      "4,5 horas",
+      "2 horas",
+      "9 horas",
+      "1,5 horas"
+     ],
+     "k": "B",
+     "x": "1/6 + 1/3 = 1/2 de tanque por hora: 2 horas.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "El gráfico de barras de una revista empieza el eje vertical en 90 en lugar de 0. Esto puede",
+     "o": [
+      "exagerar visualmente las diferencias entre barras.",
+      "hacer más preciso el gráfico.",
+      "reducir las diferencias.",
+      "no tener ningún efecto."
+     ],
+     "k": "A",
+     "x": "Truncar el eje amplifica las diferencias aparentes.",
+     "comp": "Interpretación y representación"
+    },
+    {
+     "e": "Una tienda ofrece «lleve 3, pague 2». ¿A qué porcentaje de descuento equivale por unidad?",
+     "o": [
+      "33,3 %",
+      "50 %",
+      "66,7 %",
+      "25 %"
+     ],
+     "k": "A",
+     "x": "Se paga 2/3 del precio: descuento de 1/3.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Si x/4 + 3 = 7, entonces x es",
+     "o": [
+      "16",
+      "40",
+      "1",
+      "28"
+     ],
+     "k": "A",
+     "x": "x/4 = 4 → x = 16.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Un auto consume 1 galón cada 40 km. Si el galón cuesta $15.000, ¿cuánto cuesta un viaje de 300 km?",
+     "o": [
+      "$112.500",
+      "$120.000",
+      "$75.000",
+      "$450.000"
+     ],
+     "k": "A",
+     "x": "300/40 = 7,5 galones × 15.000 = 112.500.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "En un torneo de 8 equipos, cada equipo juega una vez contra cada uno de los otros. ¿Cuántos partidos se juegan?",
+     "o": [
+      "16",
+      "28",
+      "56",
+      "64"
+     ],
+     "k": "B",
+     "x": "8 × 7 / 2 = 28.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "¿De cuántas formas se puede elegir un presidente y un tesorero en un grupo de 10 personas?",
+     "o": [
+      "20",
+      "45",
+      "90",
+      "100"
+     ],
+     "k": "C",
+     "x": "Importa el orden: 10 × 9 = 90.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "El área de un círculo de radio 10 cm es aproximadamente",
+     "o": [
+      "31,4 cm²",
+      "62,8 cm²",
+      "314 cm²",
+      "100 cm²"
+     ],
+     "k": "C",
+     "x": "π × 10² ≈ 314.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Una pizzería pasa de pizzas de 15 cm de radio a pizzas de 30 cm de radio. ¿Por cuánto se multiplica la cantidad de pizza (área)?",
+     "o": [
+      "Por 2",
+      "Por 4",
+      "Por 8",
+      "Por 3,14"
+     ],
+     "k": "B",
+     "x": "El área es π r²: al duplicar el radio, el área se multiplica por 2² = 4.",
+     "comp": "Argumentación"
+    },
+    {
+     "e": "Una empresa vendió $120 millones en 2023 y $150 millones en 2024. La tasa de crecimiento fue",
+     "o": [
+      "20 %",
+      "25 %",
+      "30 %",
+      "125 %"
+     ],
+     "k": "B",
+     "x": "(150 − 120)/120 = 0,25.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Un estudiante dice que como 2024 creció 25 %, en 2025 venderá exactamente $187,5 millones. Su razonamiento supone que",
+     "o": [
+      "la tasa de crecimiento se mantendrá igual.",
+      "las ventas disminuirán.",
+      "las ventas no dependen del tiempo.",
+      "el crecimiento es lineal en pesos."
+     ],
+     "k": "A",
+     "x": "150 × 1,25 = 187,5 solo si la tasa se repite.",
+     "comp": "Argumentación"
+    },
+    {
+     "e": "La expresión 3(x − 2) − 2(x + 1) es equivalente a",
+     "o": [
+      "x − 8",
+      "x − 4",
+      "5x − 8",
+      "x + 4"
+     ],
+     "k": "A",
+     "x": "3x − 6 − 2x − 2 = x − 8.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "En un mapa con escala 1 : 200.000, una distancia de 4,5 cm equivale a",
+     "o": [
+      "9 km",
+      "90 km",
+      "0,9 km",
+      "4,5 km"
+     ],
+     "k": "A",
+     "x": "4,5 × 200.000 = 900.000 cm = 9 km.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "La desviación estándar de un conjunto de datos mide",
+     "o": [
+      "el valor central.",
+      "qué tan dispersos están los datos respecto a la media.",
+      "el valor más frecuente.",
+      "la suma de los datos."
+     ],
+     "k": "B",
+     "x": "Es una medida de dispersión.",
+     "comp": "Interpretación y representación"
+    },
+    {
+     "e": "Dos grupos tienen la misma media en un examen, pero el grupo A tiene desviación estándar 0,3 y el B, 1,2. Se puede afirmar que",
+     "o": [
+      "el grupo A tiene notas más homogéneas.",
+      "el grupo B tiene mejor rendimiento.",
+      "ambos grupos son idénticos.",
+      "el grupo A tiene más estudiantes."
+     ],
+     "k": "A",
+     "x": "Menor desviación indica datos más concentrados.",
+     "comp": "Argumentación"
+    },
+    {
+     "e": "Si el 15 % de un número es 45, el número es",
+     "o": [
+      "300",
+      "6,75",
+      "450",
+      "30"
+     ],
+     "k": "A",
+     "x": "45/0,15 = 300.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Un plan A cobra $50.000 de inscripción y $10.000 por clase; el plan B cobra $15.000 por clase sin inscripción. ¿Con cuántas clases cuestan lo mismo?",
+     "o": [
+      "5",
+      "10",
+      "15",
+      "20"
+     ],
+     "k": "B",
+     "x": "50.000 + 10.000n = 15.000n → n = 10.",
+     "comp": "Formulación y ejecución"
+    },
+    {
+     "e": "Con más de 10 clases, ¿cuál plan conviene?",
+     "o": [
+      "El plan A.",
+      "El plan B.",
+      "Ambos cuestan igual.",
+      "Ninguno."
+     ],
+     "k": "A",
+     "x": "Después del punto de equilibrio, el costo por clase menor de A compensa la inscripción.",
+     "comp": "Argumentación"
+    }
+   ]
+  }
+ ]
+}
