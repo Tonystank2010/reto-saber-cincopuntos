@@ -18,4 +18,21 @@ Estado: `Pendiente`, `En curso`, `Hecho`, `Bloqueado`. Actualizar responsable y 
 | P11 | Confirmar política de acceso y titularidad del repositorio y revisar la clave de protección del simulador. | Pendiente | Equipo + administrador del archivo | La revisión sugiere validar la titularidad deseada y retirar claves expuestas antes de distribuir el simulador. No guardar claves aquí. |
 | P12 | Probar la plantilla de pregunta original y acordar el flujo de doble revisión. | Pendiente | Equipo de contenido | `contenido/PLANTILLA-PREGUNTA.md`; adaptar por prueba/módulo sin copiar preguntas oficiales. |
 
+## Entregables de código v86–v96
+
+“Hecho” acredita que el cambio está fusionado en `main`, no que se haya desplegado o que una migración se haya aplicado. La evidencia disponible en `main` identifica v86, v86.1, v86.2 y v90–v96; no hay evidencia diferenciada para v87–v89, así que no se registran como entregas.
+
+| ID | Entrega | Estado | Responsable | Evidencia / notas |
+|---|---|---|---|---|
+| v86 | Registro de puntos mediante `rs_registrar_puntos`, con una operación por evento y sin totales propuestos por el cliente. | Hecho | Mistral | PR [#87](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/87) fusionado. La migración está versionada; no se afirma que se haya aplicado en producción. |
+| v86.1 | Serialización de la cola de puntos y eliminación de operaciones confirmadas por su identificador. | Hecho | Mistral | PR [#92](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/92) fusionado; comprobaciones estáticas añadidas a `tests/v63-bloques.cjs`. |
+| v86.2 | Retención de operaciones ante errores recuperables y avance tras rechazos definitivos; lectura de liga tolerante a datos malformados. | Hecho | Mistral | PR [#93](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/93) fusionado; el PR registra pruebas Playwright y locales. |
+| v90 | Mapa de áreas con forma de cerebro de circuitos. | Hecho | Equipo | PR [#94](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/94) fusionado; el código está en `public/juego/Reto-Saber.html`. |
+| v91 | Camino de lecciones como tarjetas y persistencia de pestaña, examen, área y subpestaña de Perfil al refrescar. | Hecho | Equipo | PR [#98](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/98) fusionado; hay una comprobación estructural en `tests/v63-bloques.cjs`. |
+| v92 | Cuentos y preguntas en español para Lectura Crítica, y en inglés para Inglés. | Hecho | Equipo | PR [#102](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/102) fusionado; incluye pruebas estructurales en `tests/v63-bloques.cjs`. |
+| v93 | Landing y simulacro oficial solo en computador; modo E2E sin nube por defecto. | Hecho | Equipo | PR [#103](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/103) fusionado. La ejecución de E2E no acredita un despliegue. |
+| v94 | Botones redondeados y tarjeta de nube en Perfil › Ajustes. | Hecho | Equipo | PR [#104](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/104) fusionado; el código está en `public/juego/Reto-Saber.html`. |
+| v95 | Sustitución de emojis por iconos SVG y símbolos tipográficos permitidos en juego, landing y documentos principales. | Hecho | Equipo | PR [#104](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/104) fusionado; comprobación `v95` en `tests/v63-bloques.cjs`. |
+| v96 | Refresco automático de la tarjeta de nube cuando termina la restauración asincrónica de la sesión. | Hecho | Equipo | PR [#109](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/109) fusionado; comprobación `v96` en `tests/v63-bloques.cjs`. |
+
 La hoja `planning/business/Empresa5_Guia_ABC_y_Misiones.xlsx` contiene un tablero de gestión más amplio. Sus estados, fechas, responsables y ejemplos deben ser confirmados por el equipo antes de tratarlos como vigentes.
