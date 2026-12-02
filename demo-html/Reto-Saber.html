@@ -5188,6 +5188,11 @@ function miPerfil(){
         if(r&&r.data){
           sup59.rol=r.data.rol||'';sup59.grado=r.data.grado||'';sup59.plan=normalizarPlan79(r.data.plan);if(sup59.rol!=='estudiante'&&sup59.rol!=='profesor')sup59.rol='estudiante';
           window.RS79.rol=sup59.rol;window.RS79.plan=sup59.plan;
+          c.rpc('rs_mi_plan').then(function(rp){
+            try{if(DB.cur!==em0){limpiarSup();return}}catch(e){}
+            var p=rp&&rp.data?normalizarPlan79(rp.data):'';
+            if(p&&p!==sup59.plan){sup59.plan=p;window.RS79.plan=p;repintarSup();try{window.RS63UI&&RS63UI.inyectar&&RS63UI.inyectar()}catch(e){}}
+          }).catch(function(){});
           if(r.data.baneado)return;
           traerSup(true);repintarSup();
           try{window.RS63UI&&RS63UI.inyectar&&RS63UI.inyectar()}catch(e){}
