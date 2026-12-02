@@ -90,6 +90,28 @@ python3 -m http.server 8000 --directory public
 
 Los `src/` y `package.json` conservan la **variante React** (opcional, ver más abajo); el despliegue por defecto NO la usa.
 
+### Pruebas E2E
+
+Las pruebas Playwright sirven el artefacto de `public/` con `tools/servidor-e2e.cjs`:
+
+```bash
+npm run e2e
+```
+
+Por defecto se ejecutan sin nube: el servidor vacía la configuración `RS_NUBE` del juego servido, así que las pruebas usan datos locales y no crean cuentas remotas ni envían solicitudes a Supabase. Solo para probar deliberadamente una configuración de nube aislada, se puede conservar la configuración con `E2E_NUBE=1`:
+
+```bash
+# Bash
+E2E_NUBE=1 npm run e2e
+
+# PowerShell
+$env:E2E_NUBE = '1'
+npm run e2e
+Remove-Item Env:E2E_NUBE
+```
+
+Con esa opción las pruebas pueden comunicarse con el proyecto configurado; no usar credenciales de producción.
+
 ## Nube sin React (v27): Supabase dentro del demo
 
 Opcional. Sin configurar, el juego es 100% local (como siempre). Para activar el **modo nube**:
