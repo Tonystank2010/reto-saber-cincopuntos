@@ -317,5 +317,12 @@ check('v97: banco original 5puntos en lugar del material oficial (sin «Clave of
   bancoOriginal.startsWith('/* Reto Saber v97') && (bancoOriginal.match(/"id":"(S11|TYT|PRO)-/g) || []).length === 840 &&
   !/icfes/i.test(bancoOriginal.replace(/^\/\*[\s\S]*?\*\//, '')));
 
+// Plan del 3 de diciembre (Mistral): el plan de desarrollo del cliente se confirma con rpc rs_mi_plan; sin correo en el cliente; cache subida
+const swjs = fs.readFileSync(path.join(RAIZ, 'public/sw.js'), 'utf8').replace(/\r\n/g, '\n');
+check('3-dic: gate de desarrollo por plan del servidor confirmado con rpc rs_mi_plan, sin correo autorizado en el cliente y cache rscp-v58',
+  html.includes("c.rpc('rs_mi_plan')") && html.includes("try{if(DB.cur!==em0){limpiarSup();return}}catch(e){}") &&
+  !html.includes('RS79DEVMAIL') && !/chechoospinata/i.test(html) && !/@gmail\.com/i.test(html) &&
+  swjs.includes("const V = 'rscp-v58'"));
+
 if (fallos) { console.log('FALLOS: ' + fallos); process.exit(1); }
 console.log('v63-bloques OK');
