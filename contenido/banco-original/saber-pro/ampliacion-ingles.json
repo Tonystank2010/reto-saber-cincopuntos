@@ -1,0 +1,45 @@
+{
+ "prueba": "Saber Pro",
+ "area": "Inglés",
+ "ampliacion": "Organizado por las siete partes del módulo, con énfasis en las partes 4 a 7 (las de mayor peso).",
+ "bloques": [
+  {"contexto": "PARTE 1 (avisos). Where can you see these notices?",
+   "preguntas": [
+    {"e": "«Submissions received after the deadline will not be considered.»", "o": ["On a call for research proposals.", "On a restaurant table.", "In a gym locker room.", "On a train door."], "k": "A", "x": "Deadlines and submissions belong to academic calls.", "comp": "Parte 1"},
+    {"e": "«Quiet zone. Group study rooms are on the third floor.»", "o": ["In a university library.", "At a football stadium.", "In a bakery.", "At an airport gate."], "k": "A", "x": "Study rooms are in libraries.", "comp": "Parte 1"}
+   ]},
+  {"contexto": "PARTE 2 (vocabulario). Choose the word that matches the description.",
+   "preguntas": [
+    {"e": "A formal written study that presents original research to get a degree.", "o": ["A thesis.", "A menu.", "A receipt.", "A poster for a party."], "k": "A", "x": "A thesis is required for many degrees.", "comp": "Parte 2"},
+    {"e": "The person who checks your work and gives you feedback in a research project.", "o": ["A supervisor.", "A cashier.", "A pilot.", "A tenant."], "k": "A", "x": "Supervisors guide research.", "comp": "Parte 2"}
+   ]},
+  {"contexto": "PARTE 3 (conversaciones). Choose the best answer.",
+   "preguntas": [
+    {"e": "«Would you be able to present the results on Monday?»", "o": ["I think so, but I may need help with the graphs.", "Monday is a day.", "The results are numbers.", "I present myself."], "k": "A", "x": "A natural, polite answer to the request.", "comp": "Parte 3"},
+    {"e": "«I'm not sure I agree with your conclusion.»", "o": ["That's fair. Which part do you find unconvincing?", "Thank you for the coffee.", "My conclusion is long.", "I agree, you don't agree."], "k": "A", "x": "Invites the other person to explain.", "comp": "Parte 3"}
+   ]},
+  {"contexto": "PARTE 4 (texto incompleto). Read and choose the correct option.\n\nClimate change (1) ______ one of the most serious challenges of this century. Scientists (2) ______ that global temperatures have risen by more than one degree since the pre-industrial period. If emissions (3) ______ reduced quickly, many coastal cities (4) ______ face serious flooding.",
+   "preguntas": [
+    {"e": "Space (1)", "o": ["is", "are", "be", "being"], "k": "A", "x": "Singular subject.", "comp": "Parte 4"},
+    {"e": "Space (2)", "o": ["agree", "agrees", "agreeing", "to agree"], "k": "A", "x": "Plural subject, present simple.", "comp": "Parte 4"},
+    {"e": "Space (3)", "o": ["are not", "is not", "not are", "do not"], "k": "A", "x": "Passive with plural subject in a first conditional.", "comp": "Parte 4"},
+    {"e": "Space (4)", "o": ["will", "would have", "did", "are"], "k": "A", "x": "First conditional result: will + verb.", "comp": "Parte 4"}
+   ]},
+  {"contexto": "PARTES 5 y 6 (comprensión). Read the text.\n\nMany universities now offer «micro-credentials»: short courses that certify a specific skill, such as data analysis or project management. Supporters say they allow professionals to update their knowledge without leaving their jobs. Critics argue that employers do not always recognize them and that the quality of the courses varies widely. A recent survey found that 60% of employers had heard of micro-credentials, but only 25% had used them when hiring. Experts suggest that clear quality standards could increase their value in the job market.",
+   "preguntas": [
+    {"e": "What is a micro-credential, according to the text?", "o": ["A short course that certifies a specific skill.", "A full university degree.", "A type of loan.", "A job interview."], "k": "A", "x": "Defined in the first sentence.", "comp": "Parte 5"},
+    {"e": "What percentage of employers had used micro-credentials when hiring?", "o": ["25%", "60%", "85%", "35%"], "k": "A", "x": "Stated in the survey data.", "comp": "Parte 5"},
+    {"e": "What is one criticism mentioned?", "o": ["The quality of the courses varies widely.", "They are too long.", "They require leaving your job.", "They are only for children."], "k": "A", "x": "Stated by critics.", "comp": "Parte 5"},
+    {"e": "What can be inferred from the survey results?", "o": ["Awareness of micro-credentials is higher than their actual use in hiring.", "All employers reject micro-credentials.", "Micro-credentials are more valuable than degrees.", "Most employers have never heard of them."], "k": "A", "x": "60% know them, but only 25% use them.", "comp": "Parte 6"},
+    {"e": "What do experts think could make micro-credentials more valuable?", "o": ["Clear quality standards.", "Longer courses only.", "Lower prices only.", "Eliminating universities."], "k": "A", "x": "Stated in the last sentence.", "comp": "Parte 6"},
+    {"e": "The author's attitude toward micro-credentials is best described as", "o": ["balanced, presenting both benefits and limitations.", "completely enthusiastic.", "completely hostile.", "indifferent and uninformed."], "k": "A", "x": "It presents supporters, critics and data.", "comp": "Parte 6"}
+   ]},
+  {"contexto": "PARTE 7 (texto incompleto léxico-gramatical). Read and choose the correct option.\n\nResearchers have found that sleeping less than six hours a night can (1) ______ memory and concentration. (2) ______, many university students regularly sleep less than this amount (3) ______ of exams and deadlines. Improving sleep habits is therefore not a luxury (4) ______ a necessity.",
+   "preguntas": [
+    {"e": "Space (1)", "o": ["affect", "effect", "affection", "effective"], "k": "A", "x": "Verb «affect».", "comp": "Parte 7"},
+    {"e": "Space (2)", "o": ["However", "Because", "Unless", "Although of"], "k": "A", "x": "Introduces a contrast.", "comp": "Parte 7"},
+    {"e": "Space (3)", "o": ["because", "despite", "instead", "although"], "k": "A", "x": "«Because of» + noun phrase.", "comp": "Parte 7"},
+    {"e": "Space (4)", "o": ["but", "and", "so", "or"], "k": "A", "x": "«Not … but …».", "comp": "Parte 7"}
+   ]}
+ ]
+}

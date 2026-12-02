@@ -10,4 +10,7 @@ const destinos = [
   path.join(RAIZ, 'desktop/app/Reto-Saber.html')
 ];
 destinos.forEach(d => fs.writeFileSync(d, portableHtml));
+// v97: el banco original se carga aparte; cada copia lleva su archivo de datos
+const banco = path.join(RAIZ, 'public/juego/banco-original.js');
+if (fs.existsSync(banco)) destinos.forEach(d => fs.copyFileSync(banco, path.join(path.dirname(d), 'banco-original.js')));
 console.log('Copias sincronizadas: ' + destinos.map(d => path.relative(RAIZ, d)).join(', '));

@@ -309,5 +309,13 @@ check('M9: revoke de EXECUTE publico (linter): anon sin rs_mi_plan ni rs_tope_de
 check('v96: tarjeta de la nube se refresca al llegar la sesion',
   html.includes("var _uid28=null;") && html.includes("c.parentNode.replaceChild(n,c);"));
 
+// v97: sin preguntas copiadas del Icfes; la tarjeta de Repaso practica el banco original
+const bancoOriginal = fs.readFileSync(path.join(RAIZ, 'public/juego/banco-original.js'), 'utf8');
+check('v97: banco original 5puntos en lugar del material oficial (sin «Clave oficial del Icfes» ni módulo v56)',
+  !html.includes('Clave oficial del Icfes') && !html.includes('window.RS56') && !html.includes('v56: material oficial') &&
+  html.includes("window.RS97={cargar:cargar") && html.includes("sc.src='banco-original.js'") &&
+  bancoOriginal.startsWith('/* Reto Saber v97') && (bancoOriginal.match(/"id":"(S11|TYT|PRO)-/g) || []).length === 840 &&
+  !/icfes/i.test(bancoOriginal.replace(/^\/\*[\s\S]*?\*\//, '')));
+
 if (fallos) { console.log('FALLOS: ' + fallos); process.exit(1); }
 console.log('v63-bloques OK');

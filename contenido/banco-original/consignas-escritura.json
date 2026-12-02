@@ -1,0 +1,34 @@
+{
+ "descripcion": "Consignas originales para el módulo Comunicación Escrita de Saber TyT y Saber Pro. En el examen, la persona escribe un texto argumentativo a partir de una situación; la calificación considera tres aspectos: planteamiento, organización y forma de la expresión. Cada consigna trae una rúbrica de autoevaluación que la aplicación puede usar.",
+ "rubrica": [
+  {"aspecto": "Planteamiento", "pregunta": "¿El texto toma una postura clara frente a la pregunta y la sostiene con razones pertinentes y desarrolladas?", "niveles": ["0: no responde a la consigna o no hay postura", "1: postura ambigua o razones sin desarrollo", "2: postura clara con al menos una razón desarrollada", "3: postura clara, varias razones desarrolladas y un contraargumento atendido"]},
+  {"aspecto": "Organización", "pregunta": "¿Las ideas siguen un orden lógico (introducción, desarrollo, cierre) y están conectadas con conectores adecuados?", "niveles": ["0: ideas sueltas sin orden", "1: orden parcial, saltos temáticos", "2: estructura reconocible con conectores básicos", "3: progresión clara, párrafos con unidad y conectores variados"]},
+  {"aspecto": "Forma de la expresión", "pregunta": "¿El texto respeta la ortografía, la puntuación, la concordancia y un registro formal adecuado?", "niveles": ["0: errores que impiden entender", "1: errores frecuentes que dificultan la lectura", "2: pocos errores que no afectan el sentido", "3: escritura correcta, precisa y con vocabulario adecuado"]}
+ ],
+ "consignas": {
+  "Saber TyT": [
+   {"situacion": "La empresa donde trabaja evalúa reemplazar la capacitación presencial por cursos virtuales cortos que cada trabajador hace desde su celular.", "pregunta": "¿Debería la empresa reemplazar por completo la capacitación presencial por cursos virtuales?"},
+   {"situacion": "Un municipio propone que los talleres de mecánica se trasladen a una zona industrial a las afueras para reducir el ruido en los barrios.", "pregunta": "¿Es conveniente trasladar los talleres fuera de los barrios residenciales?"},
+   {"situacion": "Varias empresas exigen a los aspirantes experiencia mínima de dos años, incluso para cargos de entrada.", "pregunta": "¿Deberían las empresas eliminar el requisito de experiencia para cargos de entrada?"},
+   {"situacion": "Un restaurante quiere cobrar una propina obligatoria del 10 % y repartirla entre todo el personal, incluida la cocina.", "pregunta": "¿Debe ser obligatoria la propina en los restaurantes?"},
+   {"situacion": "Una cadena de tiendas planea instalar cajas de autopago y reducir el número de cajeros.", "pregunta": "¿Benefician las cajas de autopago a los clientes y a la comunidad?"},
+   {"situacion": "Algunos programas técnicos proponen que las prácticas empresariales duren un año en lugar de seis meses.", "pregunta": "¿Deberían las prácticas de los programas técnicos y tecnológicos durar un año?"},
+   {"situacion": "Un hospital evalúa permitir que el personal auxiliar use el celular durante los turnos para comunicarse con sus familias.", "pregunta": "¿Debe permitirse el uso del celular personal durante los turnos de trabajo en salud?"},
+   {"situacion": "Una ciudad discute si los domiciliarios en moto deben pasar un curso obligatorio de manejo defensivo.", "pregunta": "¿Debería ser obligatorio un curso de manejo defensivo para los domiciliarios?"},
+   {"situacion": "Una empresa de software ofrece trabajar cuatro días a la semana con jornadas más largas.", "pregunta": "¿Es mejor una semana laboral de cuatro días con jornadas más largas?"},
+   {"situacion": "Un barrio propone convertir un lote vacío en parqueadero; otros vecinos prefieren una huerta comunitaria.", "pregunta": "¿Qué uso debería darse al lote vacío del barrio y por qué?"}
+  ],
+  "Saber Pro": [
+   {"situacion": "Algunas universidades permiten usar asistentes de inteligencia artificial en los trabajos escritos si se declara su uso.", "pregunta": "¿Deberían las universidades permitir el uso declarado de inteligencia artificial en los trabajos académicos?"},
+   {"situacion": "Se propone que el servicio social obligatorio, hoy exigido en algunas profesiones de la salud, se extienda a todas las carreras.", "pregunta": "¿Debería existir un año de servicio social obligatorio para todos los profesionales?"},
+   {"situacion": "Un gobierno evalúa gravar con un impuesto especial las bebidas azucaradas para financiar programas de nutrición.", "pregunta": "¿Es justo un impuesto especial a las bebidas azucaradas?"},
+   {"situacion": "Varias ciudades discuten si permitir plataformas de alquiler de vivienda por días en zonas residenciales.", "pregunta": "¿Deberían restringirse los alquileres de vivienda por días en las zonas residenciales?"},
+   {"situacion": "Se debate si la asistencia a clase debe ser obligatoria en la universidad.", "pregunta": "¿Debe ser obligatoria la asistencia a clase en la educación superior?"},
+   {"situacion": "Una ley propone que las empresas publiquen la diferencia salarial entre hombres y mujeres en cargos equivalentes.", "pregunta": "¿Deberían las empresas publicar sus brechas salariales de género?"},
+   {"situacion": "Un municipio con poca agua debe decidir si prioriza el consumo humano o el riego agrícola durante el verano.", "pregunta": "¿Cómo debería priorizarse el uso del agua en temporada seca?"},
+   {"situacion": "Se propone que los resultados de Saber Pro sean un requisito para acceder a ciertos empleos públicos.", "pregunta": "¿Deberían los resultados de los exámenes de educación superior usarse como requisito para empleos públicos?"},
+   {"situacion": "Algunas empresas monitorean la productividad de quienes trabajan desde casa con programas que registran el uso del computador.", "pregunta": "¿Es legítimo que las empresas monitoreen a sus empleados en teletrabajo?"},
+   {"situacion": "Se discute si las universidades públicas deberían ser gratuitas para todos o solo para estudiantes de menores ingresos.", "pregunta": "¿Debe la educación superior pública ser gratuita para todos?"}
+  ]
+ }
+}

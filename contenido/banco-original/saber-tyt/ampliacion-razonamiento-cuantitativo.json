@@ -1,0 +1,36 @@
+{
+ "prueba": "Saber TyT",
+ "area": "Razonamiento Cuantitativo",
+ "ampliacion": "Distribución de la guía TyT: interpretación y representación (40 %), formulación y ejecución (40 %), argumentación (20 %).",
+ "bloques": [
+  {"contexto": "TABLA A. Consumo de energía de una pequeña fábrica (kWh por mes): enero 1.200; febrero 1.150; marzo 1.500; abril 1.480; mayo 1.100. Tarifa: $800 por kWh.",
+   "preguntas": [
+    {"e": "¿Cuánto se pagó de energía en marzo?", "o": ["$1.200.000", "$1.500.000", "$1.875", "$150.000"], "k": "A", "x": "1.500 × 800 = 1.200.000.", "comp": "Formulación y ejecución"},
+    {"e": "¿Cuál fue el consumo promedio mensual?", "o": ["1.286 kWh", "1.300 kWh", "1.480 kWh", "1.100 kWh"], "k": "A", "x": "6.430 ÷ 5 = 1.286.", "comp": "Formulación y ejecución"},
+    {"e": "¿Qué gráfico es más adecuado para mostrar la evolución mes a mes?", "o": ["Un gráfico de líneas.", "Un gráfico circular.", "Un mapa.", "Un diagrama de Venn."], "k": "A", "x": "Las líneas muestran cambios en el tiempo.", "comp": "Interpretación y representación"},
+    {"e": "¿En qué porcentaje aproximado bajó el consumo de abril a mayo?", "o": ["26 %", "38 %", "15 %", "74 %"], "k": "A", "x": "(1.480 − 1.100) / 1.480 ≈ 0,257.", "comp": "Formulación y ejecución"},
+    {"e": "El administrador dice que marzo y abril fueron meses de mayor producción. Con la tabla", "o": ["se puede confirmar que el consumo fue mayor, pero no que la producción lo fuera.", "se confirma la producción.", "se refuta la afirmación.", "no se puede saber el consumo."], "k": "A", "x": "La tabla muestra energía, no producción.", "comp": "Argumentación"}
+   ]},
+  {"contexto": "SITUACIÓN B. Un taller de motos cobra la mano de obra así: $30.000 por la primera hora y $20.000 por cada hora adicional o fracción.",
+   "preguntas": [
+    {"e": "¿Cuánto cuesta un trabajo de 3 horas?", "o": ["$60.000", "$70.000", "$90.000", "$50.000"], "k": "B", "x": "30.000 + 2 × 20.000 = 70.000.", "comp": "Formulación y ejecución"},
+    {"e": "¿Cuánto cuesta un trabajo de 2 horas y 10 minutos?", "o": ["$50.000", "$70.000", "$43.000", "$60.000"], "k": "B", "x": "La fracción cuenta como hora: 1 + 2 horas adicionales.", "comp": "Formulación y ejecución"},
+    {"e": "¿Qué tipo de gráfica representa el costo según el tiempo?", "o": ["Una gráfica escalonada.", "Una recta que pasa por el origen.", "Una parábola.", "Un círculo."], "k": "A", "x": "El costo sube por saltos en cada hora o fracción.", "comp": "Interpretación y representación"},
+    {"e": "Con $110.000, ¿cuántas horas completas de trabajo se pueden pagar?", "o": ["4", "5", "6", "3"], "k": "B", "x": "30.000 + 4 × 20.000 = 110.000: 5 horas.", "comp": "Formulación y ejecución"}
+   ]},
+  {"contexto": "",
+   "preguntas": [
+    {"e": "Un diagrama circular muestra los gastos de un restaurante: insumos 45 %, nómina 30 %, arriendo 15 %, servicios 10 %. Si el gasto total fue $20.000.000, ¿cuánto se gastó en nómina?", "o": ["$6.000.000", "$3.000.000", "$9.000.000", "$2.000.000"], "k": "A", "x": "0,30 × 20.000.000.", "comp": "Interpretación y representación"},
+    {"e": "En el mismo diagrama, ¿cuántos grados ocupa el arriendo?", "o": ["54°", "15°", "36°", "90°"], "k": "A", "x": "0,15 × 360 = 54°.", "comp": "Interpretación y representación"},
+    {"e": "Un tecnólogo afirma: «Si la producción aumenta 10 % cada mes durante 2 meses, aumenta 20 % en total». ¿Es correcto?", "o": ["No, aumenta 21 % porque el segundo 10 % se aplica sobre un valor mayor.", "Sí, porque 10 + 10 = 20.", "No, aumenta 100 %.", "No, aumenta 19 %."], "k": "A", "x": "1,1 × 1,1 = 1,21.", "comp": "Argumentación"},
+    {"e": "Un plano de una bodega tiene escala 1 : 100. Un rectángulo mide 12 cm × 8 cm. ¿Cuál es el área real?", "o": ["96 m²", "9,6 m²", "960 m²", "96 cm²"], "k": "A", "x": "12 m × 8 m = 96 m².", "comp": "Formulación y ejecución"},
+    {"e": "Un operario registra el peso de 5 bultos: 49, 50, 51, 50, 70 kg. ¿Qué medida representa mejor el peso típico?", "o": ["La mediana (50 kg).", "La media (54 kg).", "El máximo.", "El rango."], "k": "A", "x": "El dato de 70 kg es atípico y eleva la media.", "comp": "Argumentación"},
+    {"e": "Una receta industrial usa 2,5 kg de harina por cada 100 panes. ¿Cuánta harina se necesita para 1.800 panes?", "o": ["45 kg", "25 kg", "18 kg", "72 kg"], "k": "A", "x": "18 × 2,5 = 45.", "comp": "Formulación y ejecución"},
+    {"e": "Una tabla muestra la velocidad de una banda transportadora: 0,5 m/s. ¿Cuántos metros recorre un producto en 2 minutos?", "o": ["60 m", "1 m", "120 m", "30 m"], "k": "A", "x": "120 s × 0,5 m/s = 60 m.", "comp": "Formulación y ejecución"},
+    {"e": "La expresión 0,08 × P representa", "o": ["el 8 % de P.", "el 80 % de P.", "P más 8.", "P dividido 8."], "k": "A", "x": "0,08 = 8/100.", "comp": "Interpretación y representación"},
+    {"e": "Un técnico debe cortar una lámina de 2,4 m en piezas de 30 cm. ¿Cuántas piezas obtiene?", "o": ["8", "80", "7", "12"], "k": "A", "x": "240 ÷ 30 = 8.", "comp": "Formulación y ejecución"},
+    {"e": "La temperatura de un horno sube de 20 °C a 180 °C en 8 minutos a ritmo constante. ¿Qué temperatura tiene a los 5 minutos?", "o": ["120 °C", "100 °C", "112,5 °C", "140 °C"], "k": "A", "x": "Sube 20 °C por minuto: 20 + 5 × 20 = 120.", "comp": "Formulación y ejecución"},
+    {"e": "Dos proveedores ofrecen tornillos: A, 100 unidades por $12.000; B, 250 unidades por $28.000. ¿Cuál es más barato por unidad?", "o": ["B, con $112 por unidad.", "A, con $120 por unidad.", "Cuestan igual.", "A, con $100 por unidad."], "k": "A", "x": "A: 120; B: 112.", "comp": "Formulación y ejecución"}
+   ]}
+ ]
+}

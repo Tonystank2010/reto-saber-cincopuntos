@@ -1,0 +1,39 @@
+{
+ "prueba": "Saber 11",
+ "area": "Lectura Crítica",
+ "ampliacion": "Textos discontinuos (tablas, avisos, infografías descritas) y textos literarios breves.",
+ "bloques": [
+  {"contexto": "TEXTO A (tabla). Encuesta a 400 estudiantes de un colegio sobre cómo llegan a clase. A pie: 180. Bus escolar: 120. Bicicleta: 60. Carro particular: 40. Nota al pie: «Los estudiantes podían marcar una sola opción».",
+   "preguntas": [
+    {"e": "Según la tabla, ¿qué medio usa la mayoría relativa de estudiantes?", "o": ["Bus escolar.", "A pie.", "Bicicleta.", "Carro particular."], "k": "B", "x": "180 es el valor más alto.", "comp": "Identificar y entender los contenidos locales"},
+    {"e": "¿Qué porcentaje de estudiantes llega en bicicleta?", "o": ["6 %", "15 %", "60 %", "25 %"], "k": "B", "x": "60 de 400 = 15 %.", "comp": "Identificar y entender los contenidos locales"},
+    {"e": "La nota al pie es importante porque", "o": ["permite sumar los datos y obtener el total de estudiantes.", "indica que la encuesta es falsa.", "explica por qué hay pocos carros.", "muestra que algunos estudiantes no respondieron."], "k": "A", "x": "Si cada uno marcó una opción, los datos suman exactamente 400.", "comp": "Comprender cómo se articulan las partes de un texto"},
+    {"e": "El rector afirma: «Construir un parqueadero para carros es la prioridad». A partir de la tabla, esta afirmación", "o": ["está respaldada, porque el carro es el medio más usado.", "no está respaldada, porque el carro es el medio menos usado.", "está respaldada, porque el 40 % usa carro.", "no se puede evaluar con la tabla."], "k": "B", "x": "Solo 40 de 400 (10 %) usan carro.", "comp": "Reflexionar a partir de un texto y evaluar su contenido"},
+    {"e": "¿Qué pregunta NO se puede responder con la tabla?", "o": ["¿Cuántos estudiantes llegan a pie?", "¿Cuánto tiempo tarda cada estudiante en llegar?", "¿Cuántos estudiantes usan bus escolar?", "¿Cuál es el medio menos usado?"], "k": "B", "x": "La tabla no tiene información sobre tiempos.", "comp": "Reflexionar a partir de un texto y evaluar su contenido"}
+   ]},
+  {"contexto": "TEXTO B (aviso de una biblioteca comunitaria). «CLUB DE LECTURA JUVENIL. Sábados de 9:00 a 11:00 a. m. Cupo: 20 personas. Requisito: tener entre 13 y 18 años. Este mes leemos “El viejo y el mar”. Inscripciones en la recepción hasta el jueves. Trae un cuaderno: cada sesión termina con 10 minutos de escritura libre».",
+   "preguntas": [
+    {"e": "Una persona de 19 años que quiere asistir", "o": ["puede inscribirse sin problema.", "no cumple el requisito de edad.", "debe traer dos cuadernos.", "puede ir solo los jueves."], "k": "B", "x": "El rango es de 13 a 18 años.", "comp": "Identificar y entender los contenidos locales"},
+    {"e": "La información sobre el cuaderno sirve para", "o": ["anticipar una actividad que se hará en cada sesión.", "indicar que el club vende cuadernos.", "decir que la lectura es opcional.", "explicar el horario."], "k": "A", "x": "Se usará en la escritura libre de 10 minutos.", "comp": "Comprender cómo se articulan las partes de un texto"},
+    {"e": "¿Qué palabra resume mejor el propósito del aviso?", "o": ["Convocar.", "Criticar.", "Narrar.", "Comparar."], "k": "A", "x": "Invita a inscribirse en una actividad.", "comp": "Comprender cómo se articulan las partes de un texto"},
+    {"e": "Si llegan 30 jóvenes a inscribirse el miércoles, es probable que", "o": ["todos queden inscritos.", "algunos no alcancen cupo.", "el club cambie de libro.", "se cancele el club."], "k": "B", "x": "El cupo es de 20 personas.", "comp": "Reflexionar a partir de un texto y evaluar su contenido"},
+    {"e": "La duración de la escritura libre representa, respecto a cada sesión,", "o": ["la mitad del tiempo.", "una parte pequeña: 10 de 120 minutos.", "todo el tiempo.", "una hora."], "k": "B", "x": "La sesión dura 2 horas (120 minutos).", "comp": "Identificar y entender los contenidos locales"}
+   ]},
+  {"contexto": "TEXTO C (infografía descrita). Título: «¿A dónde va la basura de tu casa?». Tres columnas con íconos: «Orgánicos (55 %): cáscaras y restos de comida → compost». «Aprovechables (25 %): papel, cartón, plástico, vidrio → reciclaje». «No aprovechables (20 %): servilletas usadas, empaques sucios → relleno sanitario». Al pie: «Si separas en casa, el relleno recibe solo 1 de cada 5 bolsas».",
+   "preguntas": [
+    {"e": "Según la infografía, ¿qué tipo de residuo se produce en mayor proporción?", "o": ["Aprovechables.", "Orgánicos.", "No aprovechables.", "Vidrio."], "k": "B", "x": "55 % es el mayor porcentaje.", "comp": "Identificar y entender los contenidos locales"},
+    {"e": "La frase «1 de cada 5 bolsas» se relaciona con el dato de", "o": ["los orgánicos.", "los aprovechables.", "los no aprovechables (20 %).", "el compost."], "k": "C", "x": "1/5 = 20 %, el porcentaje de no aprovechables.", "comp": "Comprender cómo se articulan las partes de un texto"},
+    {"e": "Una servilleta usada debe ir a", "o": ["compost.", "reciclaje.", "relleno sanitario.", "cualquier columna."], "k": "C", "x": "Aparece como ejemplo de no aprovechable.", "comp": "Identificar y entender los contenidos locales"},
+    {"e": "La infografía supone que el lector", "o": ["ya separa todos sus residuos.", "puede cambiar su comportamiento separando en casa.", "trabaja en un relleno sanitario.", "no produce basura."], "k": "B", "x": "El mensaje final busca motivar la separación.", "comp": "Reflexionar a partir de un texto y evaluar su contenido"},
+    {"e": "¿Por qué la infografía usa íconos y flechas en lugar de un texto largo?", "o": ["Para que la información se entienda rápido y visualmente.", "Porque no tiene datos.", "Para ocultar información.", "Porque está dirigida solo a expertos."], "k": "A", "x": "Los textos discontinuos organizan la información de forma visual.", "comp": "Comprender cómo se articulan las partes de un texto"}
+   ]},
+  {"contexto": "TEXTO D (poema). «Mi abuelo no sabía leer / pero leía el cielo: / sabía cuándo iba a llover / por el color del cerro. / Yo sé leer y no sé / mirar hacia arriba».",
+   "preguntas": [
+    {"e": "En el poema, la palabra «leer» se usa", "o": ["solo en sentido literal.", "en sentido literal y en sentido figurado.", "solo para hablar de libros.", "como sinónimo de llover."], "k": "B", "x": "El abuelo no lee textos, pero «lee» el cielo: interpreta señales.", "comp": "Comprender cómo se articulan las partes de un texto"},
+    {"e": "Los dos últimos versos expresan", "o": ["orgullo por saber leer.", "una reflexión sobre un saber que la voz poética perdió.", "una crítica al abuelo.", "una instrucción para leer mejor."], "k": "B", "x": "Contrasta la alfabetización con la capacidad de observar la naturaleza.", "comp": "Reflexionar a partir de un texto y evaluar su contenido"},
+    {"e": "El poema contrapone", "o": ["el conocimiento escolar y el conocimiento de la experiencia.", "la ciudad y el mar.", "la noche y el día.", "dos idiomas."], "k": "A", "x": "Leer libros frente a leer la naturaleza.", "comp": "Identificar y entender los contenidos globales"},
+    {"e": "«Por el color del cerro» indica que el abuelo", "o": ["pintaba cerros.", "observaba señales de la naturaleza para predecir el clima.", "vivía lejos del cerro.", "no conocía el cerro."], "k": "B", "x": "Usa el color del cerro como indicio de lluvia.", "comp": "Identificar y entender los contenidos locales"},
+    {"e": "Un título adecuado para el poema sería", "o": ["«Alfabeto del cielo»", "«Manual de lluvia ácida»", "«El abuelo analfabeta y triste»", "«Cómo aprender a leer en un mes»"], "k": "A", "x": "Retoma la idea de «leer» el cielo.", "comp": "Identificar y entender los contenidos globales"}
+   ]}
+ ]
+}

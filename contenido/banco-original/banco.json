@@ -1,8 +1,9 @@
 {
  "titulo": "Banco original de preguntas estilo Saber",
+ "version": "2.0",
  "autores": "Samuel y Sergio",
  "titular": "5PUNTOS SAS",
- "total": 600,
+ "total": 840,
  "nota": "Preguntas originales. No provienen de los cuadernillos ni del banco del Icfes y no usan su marca.",
  "pruebas": [
   {
@@ -13,9 +14,11 @@
      "slug": "lectura-critica",
      "nombre": "Lectura Crítica",
      "nota": "",
+     "ampliacion": "Textos discontinuos (tablas, avisos, infografías descritas) y textos literarios breves.",
      "bloques": [
       {
        "contexto": "TEXTO 1. En el barrio La Esperanza, la junta de acción comunal decidió convertir un lote abandonado en una huerta. Al principio solo tres familias asistían a las jornadas de los sábados; muchos vecinos decían que era perder el tiempo porque «nadie va a cuidar lo que es de todos». Seis meses después, la huerta produce tomate, cilantro y habichuela que se reparten según las horas de trabajo de cada familia. Doña Rosalba, la coordinadora, explica que el secreto no fue el abono ni las semillas, sino un cuaderno donde cada quien anota lo que hizo: «Cuando el esfuerzo se ve, la gente confía».",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-LC-001",
@@ -86,6 +89,7 @@
       },
       {
        "contexto": "TEXTO 2. Un columnista escribió: «Los videojuegos convierten a los jóvenes en personas aisladas. Mi sobrino pasa cuatro horas diarias frente a la pantalla y ya casi no habla en las comidas familiares. Por eso los colegios deberían prohibir cualquier actividad relacionada con videojuegos».",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-LC-006",
@@ -143,6 +147,7 @@
       },
       {
        "contexto": "TEXTO 3 (fragmento de cuento). Mateo heredó de su abuelo un reloj que no funcionaba. Durante años lo guardó en un cajón, convencido de que era inútil. Una tarde, el relojero del pueblo lo abrió y encontró, doblado detrás de la maquinaria, un papel amarillento con una frase: «Para cuando tengas prisa». Mateo no lo hizo arreglar. Desde entonces lo lleva en la muñeca, detenido en las cuatro y diez, y cada vez que se siente apurado lo mira y respira.",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-LC-010",
@@ -213,6 +218,7 @@
       },
       {
        "contexto": "TEXTO 4 (infografía descrita). Una alcaldía publicó: «Consumo de agua por hogar en el municipio. 2023: 14 m³ al mes. 2024: 12 m³ al mes. Meta 2025: 10 m³ al mes. Recomendaciones: cerrar la llave al cepillarse, reutilizar el agua de la lavadora para el baño y revisar fugas cada tres meses».",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-LC-015",
@@ -270,6 +276,7 @@
       },
       {
        "contexto": "TEXTO 5. Algunos filósofos sostienen que mentir siempre es incorrecto, sin importar las consecuencias. Otros afirman que una mentira puede ser aceptable si evita un daño grave. Imagine que un vecino esconde en su casa a una persona perseguida injustamente y alguien llega a preguntar dónde está. Para los primeros, el vecino no debe mentir; para los segundos, mentir sería lo correcto.",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-LC-019",
@@ -327,6 +334,7 @@
       },
       {
        "contexto": "TEXTO 6 (aviso). «Biblioteca municipal: a partir del lunes, el préstamo de libros será de 15 días. Quien devuelva un libro con retraso no podrá pedir otro durante una semana. Los estudiantes con carné vigente pueden renovar el préstamo una sola vez por internet».",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-LC-023",
@@ -371,6 +379,7 @@
       },
       {
        "contexto": "TEXTO 7. «La ciencia no es un libro de respuestas definitivas, sino un método para corregir errores. Cuando un científico publica un resultado, otros intentan repetirlo; si no lo logran, el resultado se pone en duda. Esta desconfianza organizada es lo que hace confiable al conocimiento científico».",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-LC-026",
@@ -428,6 +437,7 @@
       },
       {
        "contexto": "TEXTO 8 (diálogo). —Profe, ¿por qué tenemos que aprender historia si ya pasó? —preguntó Laura. —Por la misma razón por la que un médico pregunta por tus enfermedades anteriores —respondió el profesor—. No para quedarse en el pasado, sino para entender lo que te pasa hoy.",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-LC-030",
@@ -498,6 +508,7 @@
       },
       {
        "contexto": "TEXTO 9 (reseña). «La película El último tren a Honda tiene una fotografía impecable: cada plano del río Magdalena parece una pintura. Sin embargo, el guion se pierde a la mitad: los personajes cambian de opinión sin motivo y el final se resuelve con una coincidencia poco creíble. Vale la pena verla por sus imágenes, no por su historia».",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-LC-035",
@@ -578,17 +589,303 @@
          "comp": "Comprender cómo se articulan las partes de un texto"
         }
        ]
+      },
+      {
+       "contexto": "TEXTO A (tabla). Encuesta a 400 estudiantes de un colegio sobre cómo llegan a clase. A pie: 180. Bus escolar: 120. Bicicleta: 60. Carro particular: 40. Nota al pie: «Los estudiantes podían marcar una sola opción».",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "S11-LC-041",
+         "e": "Según la tabla, ¿qué medio usa la mayoría relativa de estudiantes?",
+         "o": [
+          "A pie.",
+          "Bus escolar.",
+          "Carro particular.",
+          "Bicicleta."
+         ],
+         "k": "A",
+         "x": "180 es el valor más alto.",
+         "comp": "Identificar y entender los contenidos locales"
+        },
+        {
+         "id": "S11-LC-042",
+         "e": "¿Qué porcentaje de estudiantes llega en bicicleta?",
+         "o": [
+          "25 %",
+          "15 %",
+          "60 %",
+          "6 %"
+         ],
+         "k": "B",
+         "x": "60 de 400 = 15 %.",
+         "comp": "Identificar y entender los contenidos locales"
+        },
+        {
+         "id": "S11-LC-043",
+         "e": "La nota al pie es importante porque",
+         "o": [
+          "indica que la encuesta es falsa.",
+          "muestra que algunos estudiantes no respondieron.",
+          "permite sumar los datos y obtener el total de estudiantes.",
+          "explica por qué hay pocos carros."
+         ],
+         "k": "C",
+         "x": "Si cada uno marcó una opción, los datos suman exactamente 400.",
+         "comp": "Comprender cómo se articulan las partes de un texto"
+        },
+        {
+         "id": "S11-LC-044",
+         "e": "El rector afirma: «Construir un parqueadero para carros es la prioridad». A partir de la tabla, esta afirmación",
+         "o": [
+          "está respaldada, porque el carro es el medio más usado.",
+          "no se puede evaluar con la tabla.",
+          "está respaldada, porque el 40 % usa carro.",
+          "no está respaldada, porque el carro es el medio menos usado."
+         ],
+         "k": "D",
+         "x": "Solo 40 de 400 (10 %) usan carro.",
+         "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+        },
+        {
+         "id": "S11-LC-045",
+         "e": "¿Qué pregunta NO se puede responder con la tabla?",
+         "o": [
+          "¿Cuánto tiempo tarda cada estudiante en llegar?",
+          "¿Cuál es el medio menos usado?",
+          "¿Cuántos estudiantes llegan a pie?",
+          "¿Cuántos estudiantes usan bus escolar?"
+         ],
+         "k": "A",
+         "x": "La tabla no tiene información sobre tiempos.",
+         "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+        }
+       ]
+      },
+      {
+       "contexto": "TEXTO B (aviso de una biblioteca comunitaria). «CLUB DE LECTURA JUVENIL. Sábados de 9:00 a 11:00 a. m. Cupo: 20 personas. Requisito: tener entre 13 y 18 años. Este mes leemos “El viejo y el mar”. Inscripciones en la recepción hasta el jueves. Trae un cuaderno: cada sesión termina con 10 minutos de escritura libre».",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "S11-LC-046",
+         "e": "Una persona de 19 años que quiere asistir",
+         "o": [
+          "debe traer dos cuadernos.",
+          "no cumple el requisito de edad.",
+          "puede ir solo los jueves.",
+          "puede inscribirse sin problema."
+         ],
+         "k": "B",
+         "x": "El rango es de 13 a 18 años.",
+         "comp": "Identificar y entender los contenidos locales"
+        },
+        {
+         "id": "S11-LC-047",
+         "e": "La información sobre el cuaderno sirve para",
+         "o": [
+          "explicar el horario.",
+          "indicar que el club vende cuadernos.",
+          "anticipar una actividad que se hará en cada sesión.",
+          "decir que la lectura es opcional."
+         ],
+         "k": "C",
+         "x": "Se usará en la escritura libre de 10 minutos.",
+         "comp": "Comprender cómo se articulan las partes de un texto"
+        },
+        {
+         "id": "S11-LC-048",
+         "e": "¿Qué palabra resume mejor el propósito del aviso?",
+         "o": [
+          "Narrar.",
+          "Criticar.",
+          "Comparar.",
+          "Convocar."
+         ],
+         "k": "D",
+         "x": "Invita a inscribirse en una actividad.",
+         "comp": "Comprender cómo se articulan las partes de un texto"
+        },
+        {
+         "id": "S11-LC-049",
+         "e": "Si llegan 30 jóvenes a inscribirse el miércoles, es probable que",
+         "o": [
+          "algunos no alcancen cupo.",
+          "el club cambie de libro.",
+          "se cancele el club.",
+          "todos queden inscritos."
+         ],
+         "k": "A",
+         "x": "El cupo es de 20 personas.",
+         "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+        },
+        {
+         "id": "S11-LC-050",
+         "e": "La duración de la escritura libre representa, respecto a cada sesión,",
+         "o": [
+          "todo el tiempo.",
+          "una parte pequeña: 10 de 120 minutos.",
+          "una hora.",
+          "la mitad del tiempo."
+         ],
+         "k": "B",
+         "x": "La sesión dura 2 horas (120 minutos).",
+         "comp": "Identificar y entender los contenidos locales"
+        }
+       ]
+      },
+      {
+       "contexto": "TEXTO C (infografía descrita). Título: «¿A dónde va la basura de tu casa?». Tres columnas con íconos: «Orgánicos (55 %): cáscaras y restos de comida → compost». «Aprovechables (25 %): papel, cartón, plástico, vidrio → reciclaje». «No aprovechables (20 %): servilletas usadas, empaques sucios → relleno sanitario». Al pie: «Si separas en casa, el relleno recibe solo 1 de cada 5 bolsas».",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "S11-LC-051",
+         "e": "Según la infografía, ¿qué tipo de residuo se produce en mayor proporción?",
+         "o": [
+          "Aprovechables.",
+          "No aprovechables.",
+          "Orgánicos.",
+          "Vidrio."
+         ],
+         "k": "C",
+         "x": "55 % es el mayor porcentaje.",
+         "comp": "Identificar y entender los contenidos locales"
+        },
+        {
+         "id": "S11-LC-052",
+         "e": "La frase «1 de cada 5 bolsas» se relaciona con el dato de",
+         "o": [
+          "los orgánicos.",
+          "el compost.",
+          "los aprovechables.",
+          "los no aprovechables (20 %)."
+         ],
+         "k": "D",
+         "x": "1/5 = 20 %, el porcentaje de no aprovechables.",
+         "comp": "Comprender cómo se articulan las partes de un texto"
+        },
+        {
+         "id": "S11-LC-053",
+         "e": "Una servilleta usada debe ir a",
+         "o": [
+          "relleno sanitario.",
+          "cualquier columna.",
+          "compost.",
+          "reciclaje."
+         ],
+         "k": "A",
+         "x": "Aparece como ejemplo de no aprovechable.",
+         "comp": "Identificar y entender los contenidos locales"
+        },
+        {
+         "id": "S11-LC-054",
+         "e": "La infografía supone que el lector",
+         "o": [
+          "trabaja en un relleno sanitario.",
+          "puede cambiar su comportamiento separando en casa.",
+          "ya separa todos sus residuos.",
+          "no produce basura."
+         ],
+         "k": "B",
+         "x": "El mensaje final busca motivar la separación.",
+         "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+        },
+        {
+         "id": "S11-LC-055",
+         "e": "¿Por qué la infografía usa íconos y flechas en lugar de un texto largo?",
+         "o": [
+          "Porque no tiene datos.",
+          "Para ocultar información.",
+          "Para que la información se entienda rápido y visualmente.",
+          "Porque está dirigida solo a expertos."
+         ],
+         "k": "C",
+         "x": "Los textos discontinuos organizan la información de forma visual.",
+         "comp": "Comprender cómo se articulan las partes de un texto"
+        }
+       ]
+      },
+      {
+       "contexto": "TEXTO D (poema). «Mi abuelo no sabía leer / pero leía el cielo: / sabía cuándo iba a llover / por el color del cerro. / Yo sé leer y no sé / mirar hacia arriba».",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "S11-LC-056",
+         "e": "En el poema, la palabra «leer» se usa",
+         "o": [
+          "solo para hablar de libros.",
+          "como sinónimo de llover.",
+          "solo en sentido literal.",
+          "en sentido literal y en sentido figurado."
+         ],
+         "k": "D",
+         "x": "El abuelo no lee textos, pero «lee» el cielo: interpreta señales.",
+         "comp": "Comprender cómo se articulan las partes de un texto"
+        },
+        {
+         "id": "S11-LC-057",
+         "e": "Los dos últimos versos expresan",
+         "o": [
+          "una reflexión sobre un saber que la voz poética perdió.",
+          "una instrucción para leer mejor.",
+          "orgullo por saber leer.",
+          "una crítica al abuelo."
+         ],
+         "k": "A",
+         "x": "Contrasta la alfabetización con la capacidad de observar la naturaleza.",
+         "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+        },
+        {
+         "id": "S11-LC-058",
+         "e": "El poema contrapone",
+         "o": [
+          "la ciudad y el mar.",
+          "el conocimiento escolar y el conocimiento de la experiencia.",
+          "dos idiomas.",
+          "la noche y el día."
+         ],
+         "k": "B",
+         "x": "Leer libros frente a leer la naturaleza.",
+         "comp": "Identificar y entender los contenidos globales"
+        },
+        {
+         "id": "S11-LC-059",
+         "e": "«Por el color del cerro» indica que el abuelo",
+         "o": [
+          "vivía lejos del cerro.",
+          "no conocía el cerro.",
+          "observaba señales de la naturaleza para predecir el clima.",
+          "pintaba cerros."
+         ],
+         "k": "C",
+         "x": "Usa el color del cerro como indicio de lluvia.",
+         "comp": "Identificar y entender los contenidos locales"
+        },
+        {
+         "id": "S11-LC-060",
+         "e": "Un título adecuado para el poema sería",
+         "o": [
+          "«El abuelo analfabeta y triste»",
+          "«Cómo aprender a leer en un mes»",
+          "«Manual de lluvia ácida»",
+          "«Alfabeto del cielo»"
+         ],
+         "k": "D",
+         "x": "Retoma la idea de «leer» el cielo.",
+         "comp": "Identificar y entender los contenidos globales"
+        }
+       ]
       }
      ],
-     "total": 40
+     "total": 60
     },
     {
      "slug": "matematicas",
      "nombre": "Matemáticas",
      "nota": "",
+     "ampliacion": "Énfasis en argumentación: validar o refutar afirmaciones y procedimientos.",
      "bloques": [
       {
        "contexto": "SITUACIÓN 1. Una tienda escolar vende empanadas a $2.500 y jugos a $1.800. El martes vendió 40 empanadas y 30 jugos.",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-MA-001",
@@ -646,6 +943,7 @@
       },
       {
        "contexto": "SITUACIÓN 2. Un plan de datos cuesta $20.000 fijos al mes más $500 por cada gigabyte (GB) adicional usado.",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-MA-005",
@@ -703,6 +1001,7 @@
       },
       {
        "contexto": "SITUACIÓN 3. Las notas de un estudiante en cinco quices fueron: 3,0; 4,0; 4,5; 3,5 y 5,0.",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-MA-009",
@@ -760,6 +1059,7 @@
       },
       {
        "contexto": "SITUACIÓN 4. Un terreno rectangular mide 24 m de largo y 15 m de ancho. Se va a cercar y a sembrar pasto.",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-MA-013",
@@ -817,6 +1117,7 @@
       },
       {
        "contexto": "SITUACIÓN 5. En una bolsa hay 5 balotas rojas, 3 azules y 2 verdes. Se saca una al azar.",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-MA-017",
@@ -874,6 +1175,7 @@
       },
       {
        "contexto": "SITUACIÓN 6. Un bus sale de Bogotá a las 6:00 a. m. y recorre 240 km a una velocidad constante de 60 km/h.",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-MA-021",
@@ -918,6 +1220,7 @@
       },
       {
        "contexto": "",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-MA-024",
@@ -1141,17 +1444,309 @@
          "comp": "Interpretación y representación"
         }
        ]
+      },
+      {
+       "contexto": "SITUACIÓN A. Para una rifa escolar se venden 200 boletas numeradas del 001 al 200. Camila compró 10 boletas y Julián compró 5.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "S11-MA-041",
+         "e": "Julián afirma: «Camila tiene el doble de probabilidad de ganar que yo». ¿Es correcta su afirmación?",
+         "o": [
+          "Sí, porque Camila compró primero.",
+          "Sí, porque 10/200 es el doble de 5/200.",
+          "No, porque los dos tienen la misma probabilidad.",
+          "No, porque Camila tiene el triple de probabilidad."
+         ],
+         "k": "B",
+         "x": "10/200 = 0,05 y 5/200 = 0,025.",
+         "comp": "Argumentación"
+        },
+        {
+         "id": "S11-MA-042",
+         "e": "Un vendedor dice: «Si compras 100 boletas, ganarás seguro». Esta afirmación es falsa porque",
+         "o": [
+          "con 100 boletas la probabilidad es 0.",
+          "la rifa tiene 1.000 boletas.",
+          "con 100 boletas la probabilidad es 1/2, no 1.",
+          "solo se puede comprar una boleta."
+         ],
+         "k": "C",
+         "x": "100/200 = 1/2.",
+         "comp": "Argumentación"
+        },
+        {
+         "id": "S11-MA-043",
+         "e": "¿Cuántas boletas tendría que comprar alguien para tener una probabilidad del 25 % de ganar?",
+         "o": [
+          "25",
+          "50",
+          "75",
+          "100"
+         ],
+         "k": "B",
+         "x": "0,25 × 200 = 50.",
+         "comp": "Formulación y ejecución"
+        },
+        {
+         "id": "S11-MA-044",
+         "e": "Si ya se vendieron todas las boletas y se anula la 001, la probabilidad de Camila (que no tenía la 001)",
+         "o": [
+          "aumenta ligeramente.",
+          "se vuelve cero.",
+          "disminuye.",
+          "no cambia."
+         ],
+         "k": "A",
+         "x": "Pasa a 10/199, un poco mayor que 10/200.",
+         "comp": "Argumentación"
+        },
+        {
+         "id": "S11-MA-045",
+         "e": "¿Qué gráfica representa mejor la probabilidad de ganar según el número de boletas compradas?",
+         "o": [
+          "Una parábola con mínimo en 100.",
+          "Una recta que pasa por el origen y llega a 1 con 200 boletas.",
+          "Una recta horizontal.",
+          "Una curva que baja."
+         ],
+         "k": "B",
+         "x": "La probabilidad es n/200: proporcional al número de boletas.",
+         "comp": "Interpretación y representación"
+        }
+       ]
+      },
+      {
+       "contexto": "SITUACIÓN B. Un estudiante resolvió así la ecuación 2(x + 3) = 14: «Paso 1: 2x + 3 = 14. Paso 2: 2x = 11. Paso 3: x = 5,5».",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "S11-MA-046",
+         "e": "¿En qué paso cometió el error?",
+         "o": [
+          "En el paso 3, porque debió multiplicar por 2.",
+          "No hay error.",
+          "En el paso 1, porque no multiplicó el 3 por 2.",
+          "En el paso 2, porque debió sumar 3."
+         ],
+         "k": "C",
+         "x": "2(x + 3) = 2x + 6.",
+         "comp": "Argumentación"
+        },
+        {
+         "id": "S11-MA-047",
+         "e": "¿Cuál es la solución correcta?",
+         "o": [
+          "x = 10",
+          "x = 7",
+          "x = 5,5",
+          "x = 4"
+         ],
+         "k": "D",
+         "x": "2x + 6 = 14 → 2x = 8 → x = 4.",
+         "comp": "Formulación y ejecución"
+        },
+        {
+         "id": "S11-MA-048",
+         "e": "¿Cómo puede el estudiante comprobar su respuesta?",
+         "o": [
+          "Reemplazando x en la ecuación original y verificando que ambos lados den 14.",
+          "Dividiendo 14 entre 3.",
+          "Pidiéndole la respuesta a un compañero.",
+          "Repitiendo los mismos pasos."
+         ],
+         "k": "A",
+         "x": "La sustitución verifica la solución.",
+         "comp": "Argumentación"
+        }
+       ]
+      },
+      {
+       "contexto": "SITUACIÓN C. Dos tiendas venden el mismo jean a $100.000. La tienda P ofrece 30 % de descuento. La tienda Q ofrece 20 % de descuento y, sobre ese precio, otro 10 %.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "S11-MA-049",
+         "e": "Laura dice: «Las dos ofertas son iguales porque 20 % + 10 % = 30 %». ¿Tiene razón?",
+         "o": [
+          "Sí, porque ambas cobran lo mismo.",
+          "No: en Q el segundo descuento se aplica sobre un precio menor, así que el total es 28 %.",
+          "Sí, los descuentos se suman.",
+          "No: en Q el descuento total es 32 %."
+         ],
+         "k": "B",
+         "x": "100.000 × 0,8 × 0,9 = 72.000 (28 % de descuento).",
+         "comp": "Argumentación"
+        },
+        {
+         "id": "S11-MA-050",
+         "e": "¿Cuánto se paga en la tienda P?",
+         "o": [
+          "$30.000",
+          "$72.000",
+          "$70.000",
+          "$77.000"
+         ],
+         "k": "C",
+         "x": "100.000 × 0,7.",
+         "comp": "Formulación y ejecución"
+        },
+        {
+         "id": "S11-MA-051",
+         "e": "¿Cuánto más se paga en Q que en P?",
+         "o": [
+          "$8.000",
+          "$10.000",
+          "$0",
+          "$2.000"
+         ],
+         "k": "D",
+         "x": "72.000 − 70.000.",
+         "comp": "Formulación y ejecución"
+        }
+       ]
+      },
+      {
+       "contexto": "SITUACIÓN D. La tabla muestra la altura (cm) de una planta medida cada semana: semana 0: 4; semana 1: 7; semana 2: 10; semana 3: 13; semana 4: 16.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "S11-MA-052",
+         "e": "¿Qué expresión relaciona la altura h con la semana s?",
+         "o": [
+          "h = 3s + 4",
+          "h = s + 4",
+          "h = 7s",
+          "h = 4s + 3"
+         ],
+         "k": "A",
+         "x": "Empieza en 4 y crece 3 por semana.",
+         "comp": "Interpretación y representación"
+        },
+        {
+         "id": "S11-MA-053",
+         "e": "Un estudiante predice que en la semana 50 la planta medirá 154 cm. ¿Qué tan confiable es esta predicción?",
+         "o": [
+          "Imposible, porque la fórmula da 200 cm.",
+          "Poco confiable: el patrón se observó solo 4 semanas y las plantas no crecen indefinidamente igual.",
+          "Totalmente confiable, porque usa la fórmula.",
+          "Confiable, porque las plantas siempre crecen 3 cm por semana."
+         ],
+         "k": "B",
+         "x": "Extrapolar tan lejos de los datos es arriesgado.",
+         "comp": "Argumentación"
+        },
+        {
+         "id": "S11-MA-054",
+         "e": "¿En qué semana la planta alcanzaría 25 cm si sigue el mismo patrón?",
+         "o": [
+          "5",
+          "7",
+          "8",
+          "21"
+         ],
+         "k": "B",
+         "x": "3s + 4 = 25 → s = 7.",
+         "comp": "Formulación y ejecución"
+        }
+       ]
+      },
+      {
+       "contexto": "",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "S11-MA-055",
+         "e": "Un estudiante afirma: «Todo número primo es impar». ¿Qué contraejemplo muestra que es falso?",
+         "o": [
+          "9",
+          "2",
+          "15",
+          "1"
+         ],
+         "k": "B",
+         "x": "2 es primo y es par.",
+         "comp": "Argumentación"
+        },
+        {
+         "id": "S11-MA-056",
+         "e": "Afirmación: «Si un cuadrilátero tiene cuatro lados iguales, es un cuadrado». ¿Es verdadera?",
+         "o": [
+          "No, porque un rombo tiene cuatro lados iguales y no necesariamente ángulos rectos.",
+          "Sí, siempre.",
+          "No, porque los cuadrados tienen lados diferentes.",
+          "Sí, porque todos los rombos son cuadrados."
+         ],
+         "k": "A",
+         "x": "El rombo es el contraejemplo.",
+         "comp": "Argumentación"
+        },
+        {
+         "id": "S11-MA-057",
+         "e": "El promedio de 5 números es 10. Si se agrega un sexto número igual a 10, el promedio",
+         "o": [
+          "disminuye.",
+          "se mantiene en 10.",
+          "no se puede saber.",
+          "aumenta."
+         ],
+         "k": "B",
+         "x": "(50 + 10)/6 = 10.",
+         "comp": "Argumentación"
+        },
+        {
+         "id": "S11-MA-058",
+         "e": "Para comparar el rendimiento de dos cursos con distinto número de estudiantes, lo más adecuado es comparar",
+         "o": [
+          "la suma total de las notas.",
+          "el número de estudiantes.",
+          "el promedio o el porcentaje de aprobados.",
+          "la nota más alta de cada curso."
+         ],
+         "k": "C",
+         "x": "Las medidas relativas permiten comparar grupos de distinto tamaño.",
+         "comp": "Argumentación"
+        },
+        {
+         "id": "S11-MA-059",
+         "e": "Una gráfica muestra que en un pueblo aumentaron a la vez las ventas de helado y los casos de insolación. Concluir que el helado causa insolación es un error porque",
+         "o": [
+          "las gráficas no muestran datos.",
+          "el helado es frío.",
+          "las insolaciones no se pueden medir.",
+          "ambas cosas pueden deberse a una tercera causa: el calor."
+         ],
+         "k": "D",
+         "x": "Correlación no implica causalidad.",
+         "comp": "Argumentación"
+        },
+        {
+         "id": "S11-MA-060",
+         "e": "¿Cuál de estas afirmaciones sobre el número 0,333… es correcta?",
+         "o": [
+          "Es igual a 1/3.",
+          "Es un número entero.",
+          "Es irracional.",
+          "Es mayor que 1/3."
+         ],
+         "k": "A",
+         "x": "0,333… = 1/3.",
+         "comp": "Argumentación"
+        }
+       ]
       }
      ],
-     "total": 40
+     "total": 60
     },
     {
      "slug": "sociales-ciudadanas",
      "nombre": "Sociales y Ciudadanas",
      "nota": "",
+     "ampliacion": "Énfasis en pensamiento sistémico, multiperspectivismo y análisis de fuentes.",
      "bloques": [
       {
        "contexto": "SITUACIÓN 1. En un colegio, el consejo estudiantil propone instalar cámaras en los pasillos para reducir los robos. Algunos estudiantes apoyan la medida; otros dicen que afecta su privacidad.",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-SC-001",
@@ -1209,6 +1804,7 @@
       },
       {
        "contexto": "SITUACIÓN 2. Según la Constitución de 1991, Colombia es un Estado social de derecho, organizado en forma de república unitaria, descentralizada, con autonomía de sus entidades territoriales, democrática, participativa y pluralista.",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-SC-005",
@@ -1279,6 +1875,7 @@
       },
       {
        "contexto": "SITUACIÓN 3. Un municipio cafetero vio caer el precio internacional del café. Muchos jóvenes migraron a la ciudad buscando empleo y algunos campesinos empezaron a sembrar aguacate para exportar.",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-SC-010",
@@ -1336,6 +1933,7 @@
       },
       {
        "contexto": "SITUACIÓN 4. Una empresa minera quiere explotar oro cerca de un río usado por una comunidad indígena para pescar. La empresa promete empleo; la comunidad teme la contaminación del agua.",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-SC-014",
@@ -1393,6 +1991,7 @@
       },
       {
        "contexto": "",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-SC-018",
@@ -1694,17 +2293,303 @@
          "comp": "Pensamiento sistémico"
         }
        ]
+      },
+      {
+       "contexto": "SITUACIÓN A. Un municipio de la costa vive de la pesca artesanal. En los últimos años llegaron barcos industriales que pescan con redes de arrastre cerca de la orilla. Los pescadores artesanales reportan menos peces; los dueños de los barcos dicen que generan empleo en la planta de procesamiento; una bióloga advierte que las redes destruyen los arrecifes donde se reproducen los peces.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "S11-SC-041",
+         "e": "¿Qué actor aporta un argumento sobre las consecuencias de largo plazo para todos?",
+         "o": [
+          "Los pescadores artesanales.",
+          "La bióloga.",
+          "Ninguno.",
+          "Los dueños de los barcos."
+         ],
+         "k": "B",
+         "x": "Si se destruyen los arrecifes, se afecta la reproducción de los peces y, con ella, la pesca de todos.",
+         "comp": "Pensamiento sistémico"
+        },
+        {
+         "id": "S11-SC-042",
+         "e": "Si la pesca industrial continúa sin control, un efecto en cadena probable es",
+         "o": [
+          "ningún cambio.",
+          "más peces para todos.",
+          "menos peces, menos ingresos para pescadores artesanales y, después, menos producción para la planta.",
+          "aumento del turismo de buceo."
+         ],
+         "k": "C",
+         "x": "Al agotarse el recurso, se afectan todos los que dependen de él.",
+         "comp": "Pensamiento sistémico"
+        },
+        {
+         "id": "S11-SC-043",
+         "e": "Una medida que tenga en cuenta los intereses de los tres actores sería",
+         "o": [
+          "permitir el arrastre en todas partes.",
+          "prohibir toda la pesca.",
+          "cerrar la planta.",
+          "establecer una zona costera solo para pesca artesanal y regular las redes de arrastre mar adentro."
+         ],
+         "k": "D",
+         "x": "Protege el ecosistema, el sustento local y la actividad industrial.",
+         "comp": "Multiperspectivismo"
+        },
+        {
+         "id": "S11-SC-044",
+         "e": "¿Qué información adicional ayudaría MÁS a tomar una decisión?",
+         "o": [
+          "Datos de captura de los últimos diez años y el estado de los arrecifes.",
+          "El color de los barcos.",
+          "La marca de las redes.",
+          "El nombre del alcalde."
+         ],
+         "k": "A",
+         "x": "Permite ver la tendencia y el impacto ambiental.",
+         "comp": "Pensamiento sistémico"
+        },
+        {
+         "id": "S11-SC-045",
+         "e": "Los pescadores artesanales temen principalmente",
+         "o": [
+          "que lleguen turistas.",
+          "perder su fuente de ingresos y su forma de vida.",
+          "que suba el precio del pescado.",
+          "pagar más impuestos."
+         ],
+         "k": "B",
+         "x": "Reportan menos peces, su sustento.",
+         "comp": "Multiperspectivismo"
+        }
+       ]
+      },
+      {
+       "contexto": "FUENTE B. Fragmento de una carta escrita en 1950 por una maestra rural: «En la vereda no hay escuela; enseño en mi casa a 23 niños. Muchos faltan en época de cosecha porque ayudan a sus padres. No tenemos libros; escribo las lecciones en la pared con carbón».",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "S11-SC-046",
+         "e": "Esta carta es una fuente",
+         "o": [
+          "de ficción.",
+          "estadística oficial.",
+          "primaria, porque fue escrita por alguien que vivió los hechos.",
+          "secundaria, porque la escribió un historiador."
+         ],
+         "k": "C",
+         "x": "Es un testimonio directo de la época.",
+         "comp": "Pensamiento social"
+        },
+        {
+         "id": "S11-SC-047",
+         "e": "¿Qué problema educativo de la época se puede inferir?",
+         "o": [
+          "El uso de computadores.",
+          "La abundancia de libros.",
+          "El exceso de colegios en el campo.",
+          "La falta de infraestructura y materiales en zonas rurales."
+         ],
+         "k": "D",
+         "x": "No hay escuela ni libros.",
+         "comp": "Pensamiento social"
+        },
+        {
+         "id": "S11-SC-048",
+         "e": "La ausencia de niños en época de cosecha muestra una relación entre",
+         "o": [
+          "la economía familiar rural y la asistencia escolar.",
+          "el clima y los libros.",
+          "la religión y la escuela.",
+          "la política nacional y el carbón."
+         ],
+         "k": "A",
+         "x": "Los niños trabajan en la cosecha familiar.",
+         "comp": "Pensamiento sistémico"
+        },
+        {
+         "id": "S11-SC-049",
+         "e": "Para saber si la situación de la carta era común en el país, el historiador debería",
+         "o": [
+          "preguntar a un niño de hoy.",
+          "comparar con otras fuentes, como informes oficiales y otros testimonios.",
+          "leer una novela actual.",
+          "confiar solo en esta carta."
+         ],
+         "k": "B",
+         "x": "Un solo testimonio no basta para generalizar.",
+         "comp": "Pensamiento social"
+        },
+        {
+         "id": "S11-SC-050",
+         "e": "Una limitación de esta fuente es que",
+         "o": [
+          "es demasiado moderna.",
+          "no tiene autor.",
+          "refleja la experiencia de una sola vereda.",
+          "está escrita en otro idioma."
+         ],
+         "k": "C",
+         "x": "No permite generalizar a todo el país.",
+         "comp": "Pensamiento social"
+        }
+       ]
+      },
+      {
+       "contexto": "SITUACIÓN C. El concejo estudiantil de un colegio propone que el dinero de la tienda escolar se use para comprar balones. Los estudiantes de primaria piden juegos para el patio; los de bachillerato quieren un torneo de fútbol; algunos profesores sugieren comprar libros para la biblioteca.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "S11-SC-051",
+         "e": "¿Qué procedimiento es más justo para decidir?",
+         "o": [
+          "Que decida solo bachillerato.",
+          "Gastar el dinero en lo primero que se proponga.",
+          "Que decida el estudiante que más grite.",
+          "Presentar las propuestas con sus costos y votar con participación de todos los grupos."
+         ],
+         "k": "D",
+         "x": "La deliberación informada y la participación amplia son democráticas.",
+         "comp": "Multiperspectivismo"
+        },
+        {
+         "id": "S11-SC-052",
+         "e": "La propuesta de los profesores privilegia",
+         "o": [
+          "un beneficio de largo plazo para toda la comunidad.",
+          "solo a primaria.",
+          "a la tienda escolar.",
+          "solo a bachillerato."
+         ],
+         "k": "A",
+         "x": "La biblioteca sirve a todos y a futuro.",
+         "comp": "Multiperspectivismo"
+        },
+        {
+         "id": "S11-SC-053",
+         "e": "Si se decide comprar solo balones, el grupo que podría sentirse excluido es",
+         "o": [
+          "los dueños de la tienda.",
+          "primaria, que pidió juegos para el patio.",
+          "nadie.",
+          "el concejo estudiantil."
+         ],
+         "k": "B",
+         "x": "Su petición no se atiende.",
+         "comp": "Multiperspectivismo"
+        },
+        {
+         "id": "S11-SC-054",
+         "e": "Una solución que combine intereses sería",
+         "o": [
+          "no gastar el dinero nunca.",
+          "devolver el dinero a la tienda.",
+          "repartir el dinero en partes según prioridades acordadas.",
+          "dar todo a un solo grupo."
+         ],
+         "k": "C",
+         "x": "Distribuye beneficios de forma acordada.",
+         "comp": "Pensamiento sistémico"
+        },
+        {
+         "id": "S11-SC-055",
+         "e": "En esta situación, el concejo estudiantil cumple una función de",
+         "o": [
+          "sanción disciplinaria.",
+          "juzgamiento.",
+          "administración de la cafetería.",
+          "representación y participación de los estudiantes."
+         ],
+         "k": "D",
+         "x": "Es un órgano del gobierno escolar.",
+         "comp": "Conocimientos"
+        }
+       ]
+      },
+      {
+       "contexto": "",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "S11-SC-056",
+         "e": "La llegada de grandes cadenas de supermercados a un pueblo puede bajar los precios, pero también",
+         "o": [
+          "afectar a las tiendas de barrio y el empleo local.",
+          "eliminar el comercio electrónico.",
+          "aumentar la producción agrícola automáticamente.",
+          "reducir el número de consumidores."
+         ],
+         "k": "A",
+         "x": "Los cambios económicos tienen efectos múltiples.",
+         "comp": "Pensamiento sistémico"
+        },
+        {
+         "id": "S11-SC-057",
+         "e": "Un mapa de un periódico de 1900 y uno de hoy muestran fronteras distintas de un departamento. La explicación más probable es",
+         "o": [
+          "que los mapas antiguos no existían.",
+          "cambios político-administrativos a lo largo del tiempo.",
+          "errores del dibujante de hoy.",
+          "que la tierra se movió."
+         ],
+         "k": "B",
+         "x": "Las divisiones territoriales cambian por decisiones políticas.",
+         "comp": "Pensamiento social"
+        },
+        {
+         "id": "S11-SC-058",
+         "e": "Dos noticias sobre una misma protesta: una destaca los bloqueos; otra, las razones de los manifestantes. Esto muestra que",
+         "o": [
+          "las protestas no existen.",
+          "los medios no influyen en la opinión.",
+          "los medios pueden enfatizar aspectos distintos de un mismo hecho.",
+          "una de las noticias necesariamente es falsa."
+         ],
+         "k": "C",
+         "x": "El encuadre de la información varía.",
+         "comp": "Multiperspectivismo"
+        },
+        {
+         "id": "S11-SC-059",
+         "e": "Si un país reduce los aranceles a las importaciones de maíz, un efecto posible para los productores nacionales es",
+         "o": [
+          "desaparición de los consumidores.",
+          "ningún efecto.",
+          "aumento seguro de sus ganancias.",
+          "más competencia y posible caída de sus ventas."
+         ],
+         "k": "D",
+         "x": "El maíz importado compite con el local.",
+         "comp": "Pensamiento sistémico"
+        },
+        {
+         "id": "S11-SC-060",
+         "e": "¿Qué derecho se protege cuando un colegio garantiza que una estudiante embera pueda hablar su lengua en clase?",
+         "o": [
+          "El derecho a la identidad cultural y a la diversidad.",
+          "El derecho al voto.",
+          "El derecho a la propiedad.",
+          "El derecho a la libre empresa."
+         ],
+         "k": "A",
+         "x": "La Constitución reconoce la diversidad étnica y cultural.",
+         "comp": "Conocimientos"
+        }
+       ]
       }
      ],
-     "total": 40
+     "total": 60
     },
     {
      "slug": "ciencias-naturales",
      "nombre": "Ciencias Naturales",
      "nota": "",
+     "ampliacion": "Énfasis en indagación: diseño experimental, variables, lectura de datos y conclusiones.",
      "bloques": [
       {
        "contexto": "EXPERIMENTO 1. Un estudiante pone tres plantas iguales de frijol en las mismas macetas y con la misma agua. La planta A recibe luz solar 8 horas al día; la B, 4 horas; la C permanece a oscuras. Después de dos semanas mide la altura: A = 18 cm, B = 11 cm, C = 6 cm (y con hojas amarillas).",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-CN-001",
@@ -1762,6 +2647,7 @@
       },
       {
        "contexto": "EXPERIMENTO 2. Se calientan 200 g de agua desde 20 °C. La temperatura sube hasta 100 °C y, aunque se sigue calentando, se mantiene en 100 °C mientras el agua hierve.",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-CN-005",
@@ -1806,6 +2692,7 @@
       },
       {
        "contexto": "SITUACIÓN 3. En un ecosistema de páramo, el frailejón es consumido por algunos insectos; los insectos son comidos por pájaros, y los pájaros por un ave rapaz.",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-CN-008",
@@ -1863,6 +2750,7 @@
       },
       {
        "contexto": "",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-CN-012",
@@ -2242,17 +3130,303 @@
          "comp": "Uso comprensivo del conocimiento científico"
         }
        ]
+      },
+      {
+       "contexto": "EXPERIMENTO A. Un grupo quiere saber si la temperatura del agua afecta la rapidez con que se disuelve el azúcar. Usan 4 vasos con 200 mL de agua a 10 °C, 30 °C, 50 °C y 70 °C, y agregan a cada uno una cucharada de azúcar sin revolver. Tiempos de disolución: 10 °C: 9 min; 30 °C: 6 min; 50 °C: 4 min; 70 °C: 2 min.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "S11-CN-041",
+         "e": "¿Cuál es la variable dependiente?",
+         "o": [
+          "La temperatura del agua.",
+          "La cantidad de agua.",
+          "El tipo de vaso.",
+          "El tiempo de disolución."
+         ],
+         "k": "D",
+         "x": "Es lo que se mide como resultado.",
+         "comp": "Indagación"
+        },
+        {
+         "id": "S11-CN-042",
+         "e": "¿Qué variables se mantuvieron constantes?",
+         "o": [
+          "Volumen de agua, cantidad de azúcar y no revolver.",
+          "El tiempo de disolución.",
+          "Ninguna.",
+          "Solo la temperatura."
+         ],
+         "k": "A",
+         "x": "Se controlan para que solo cambie la temperatura.",
+         "comp": "Indagación"
+        },
+        {
+         "id": "S11-CN-043",
+         "e": "¿Qué conclusión apoyan los datos?",
+         "o": [
+          "La temperatura no influye.",
+          "A mayor temperatura, menor tiempo de disolución.",
+          "El azúcar no se disuelve en agua fría.",
+          "A mayor temperatura, más tiempo de disolución."
+         ],
+         "k": "B",
+         "x": "El tiempo baja de 9 a 2 minutos al subir la temperatura.",
+         "comp": "Explicación de fenómenos"
+        },
+        {
+         "id": "S11-CN-044",
+         "e": "¿Cuál explicación es más adecuada para el resultado?",
+         "o": [
+          "El azúcar se evapora con el calor.",
+          "El agua caliente tiene menos moléculas.",
+          "A mayor temperatura, las partículas de agua se mueven más rápido y separan antes las del azúcar.",
+          "El vaso caliente absorbe el azúcar."
+         ],
+         "k": "C",
+         "x": "La agitación térmica favorece la disolución.",
+         "comp": "Explicación de fenómenos"
+        },
+        {
+         "id": "S11-CN-045",
+         "e": "Si quisieran mejorar el experimento, deberían",
+         "o": [
+          "usar diferente cantidad de azúcar en cada vaso.",
+          "revolver solo algunos vasos.",
+          "medir con un reloj distinto cada vez.",
+          "repetir cada medición varias veces y promediar."
+         ],
+         "k": "D",
+         "x": "Las repeticiones aumentan la confiabilidad.",
+         "comp": "Indagación"
+        }
+       ]
+      },
+      {
+       "contexto": "EXPERIMENTO B. Se dejan caer desde la misma altura una hoja de papel extendida y otra hoja igual arrugada como una bola. La hoja arrugada llega primero al suelo.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "S11-CN-046",
+         "e": "¿Qué factor explica la diferencia?",
+         "o": [
+          "La resistencia del aire, mayor en la hoja extendida.",
+          "La gravedad actúa solo sobre la hoja arrugada.",
+          "El color del papel.",
+          "La masa, porque la hoja arrugada pesa más."
+         ],
+         "k": "A",
+         "x": "Ambas tienen la misma masa; cambia la superficie expuesta al aire.",
+         "comp": "Explicación de fenómenos"
+        },
+        {
+         "id": "S11-CN-047",
+         "e": "Si el experimento se hiciera en el vacío, lo esperado es que",
+         "o": [
+          "la hoja arrugada caiga mucho más rápido.",
+          "ambas hojas caigan al mismo tiempo.",
+          "ninguna caiga.",
+          "la hoja extendida caiga primero."
+         ],
+         "k": "B",
+         "x": "Sin aire, todos los cuerpos caen con la misma aceleración.",
+         "comp": "Uso comprensivo del conocimiento científico"
+        },
+        {
+         "id": "S11-CN-048",
+         "e": "¿Por qué es importante usar hojas iguales?",
+         "o": [
+          "No es importante.",
+          "Para que el experimento dure más.",
+          "Para que la única diferencia sea la forma.",
+          "Porque el papel es barato."
+         ],
+         "k": "C",
+         "x": "Se controla la masa y el material.",
+         "comp": "Indagación"
+        }
+       ]
+      },
+      {
+       "contexto": "DATOS C. Un estudio registró la frecuencia cardiaca (latidos por minuto) de un estudiante: en reposo 70; caminando 95; trotando 130; 5 minutos después de trotar 85.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "S11-CN-049",
+         "e": "¿Por qué aumenta la frecuencia cardiaca al trotar?",
+         "o": [
+          "El corazón se cansa y late más lento.",
+          "Los pulmones dejan de funcionar.",
+          "La sangre se vuelve más espesa.",
+          "Los músculos necesitan más oxígeno y nutrientes, y el corazón bombea más sangre."
+         ],
+         "k": "D",
+         "x": "El ejercicio aumenta la demanda de oxígeno.",
+         "comp": "Explicación de fenómenos"
+        },
+        {
+         "id": "S11-CN-050",
+         "e": "El dato de 5 minutos después muestra que",
+         "o": [
+          "el cuerpo regresa gradualmente a su estado de reposo.",
+          "la medición está equivocada.",
+          "el estudiante sigue trotando.",
+          "el corazón se detuvo."
+         ],
+         "k": "A",
+         "x": "85 está entre 130 y 70: recuperación.",
+         "comp": "Indagación"
+        },
+        {
+         "id": "S11-CN-051",
+         "e": "Para afirmar que esto ocurre en todos los jóvenes, faltaría",
+         "o": [
+          "medir otra vez al mismo estudiante en reposo.",
+          "medir a muchos jóvenes distintos.",
+          "cambiar las unidades.",
+          "nada, un caso basta."
+         ],
+         "k": "B",
+         "x": "Un solo individuo no permite generalizar.",
+         "comp": "Indagación"
+        },
+        {
+         "id": "S11-CN-052",
+         "e": "La gráfica de frecuencia contra actividad (reposo, caminar, trotar) sería",
+         "o": [
+          "constante.",
+          "decreciente.",
+          "creciente.",
+          "imposible de hacer."
+         ],
+         "k": "C",
+         "x": "70 → 95 → 130.",
+         "comp": "Indagación"
+        }
+       ]
+      },
+      {
+       "contexto": "",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "S11-CN-053",
+         "e": "Un estudiante quiere saber si la música hace crecer más las plantas. ¿Cuál es la hipótesis bien formulada?",
+         "o": [
+          "«Las plantas sienten emociones».",
+          "«La música es bonita».",
+          "«Voy a poner música a mis plantas».",
+          "«Las plantas expuestas a música 3 horas diarias crecerán más que las que no la escuchan, en las mismas condiciones»."
+         ],
+         "k": "D",
+         "x": "Es comprobable y compara dos condiciones.",
+         "comp": "Indagación"
+        },
+        {
+         "id": "S11-CN-054",
+         "e": "En un experimento, el grupo control sirve para",
+         "o": [
+          "comparar los resultados con un grupo que no recibe el tratamiento.",
+          "aumentar el número de variables.",
+          "darle más agua a las plantas.",
+          "evitar medir resultados."
+         ],
+         "k": "A",
+         "x": "Permite atribuir el efecto al tratamiento.",
+         "comp": "Indagación"
+        },
+        {
+         "id": "S11-CN-055",
+         "e": "Una investigadora mide la temperatura de un río en 5 puntos, de la montaña a la desembocadura: 12, 15, 19, 24, 27 °C. La mejor conclusión es que",
+         "o": [
+          "el río tiene 5 temperaturas aleatorias.",
+          "la temperatura del agua aumenta a medida que el río baja.",
+          "el río se enfría al bajar.",
+          "la temperatura no cambia."
+         ],
+         "k": "B",
+         "x": "Los datos crecen de forma constante.",
+         "comp": "Indagación"
+        },
+        {
+         "id": "S11-CN-056",
+         "e": "Al medir el pH de cinco jugos, un estudiante obtiene valores entre 3 y 4. Concluye que «todos los jugos de frutas son ácidos». Esta conclusión",
+         "o": [
+          "es falsa porque el pH 3 es básico.",
+          "está totalmente demostrada.",
+          "generaliza más allá de los datos: solo midió cinco jugos.",
+          "no tiene relación con los datos."
+         ],
+         "k": "C",
+         "x": "Cinco muestras no cubren todos los jugos.",
+         "comp": "Indagación"
+        },
+        {
+         "id": "S11-CN-057",
+         "e": "¿Cuál instrumento es el adecuado para medir el volumen de un líquido con precisión?",
+         "o": [
+          "Una balanza.",
+          "Una regla.",
+          "Un termómetro.",
+          "Una probeta graduada."
+         ],
+         "k": "D",
+         "x": "La probeta mide volúmenes.",
+         "comp": "Indagación"
+        },
+        {
+         "id": "S11-CN-058",
+         "e": "Un estudiante quiere comprobar si la sal acelera la oxidación de clavos de hierro. ¿Qué montaje es el adecuado?",
+         "o": [
+          "Dos frascos con clavos iguales y la misma cantidad de agua, uno con sal y otro sin sal, observados el mismo tiempo.",
+          "Un clavo en el aire y otro en aceite.",
+          "Un frasco con sal y clavos de distinto tamaño.",
+          "Dos frascos con sal."
+         ],
+         "k": "A",
+         "x": "Solo cambia la presencia de sal; lo demás se controla.",
+         "comp": "Indagación"
+        },
+        {
+         "id": "S11-CN-059",
+         "e": "Después de una semana, el clavo con agua salada tiene más óxido. La conclusión más adecuada es que",
+         "o": [
+          "el experimento no sirvió.",
+          "en estas condiciones, la sal se asoció con mayor oxidación del hierro.",
+          "el hierro no se oxida en agua dulce.",
+          "la sal es el único factor que produce óxido."
+         ],
+         "k": "B",
+         "x": "Concluye dentro de lo observado, sin generalizar en exceso.",
+         "comp": "Indagación"
+        },
+        {
+         "id": "S11-CN-060",
+         "e": "¿Por qué los barcos de hierro necesitan pintura especial y mantenimiento frecuente?",
+         "o": [
+          "Porque el hierro no se oxida.",
+          "Porque la pintura hace que floten.",
+          "Porque el agua de mar, que tiene sal, favorece la corrosión del hierro.",
+          "Porque el agua de mar es dulce."
+         ],
+         "k": "C",
+         "x": "Aplicación del resultado a una situación real.",
+         "comp": "Uso comprensivo del conocimiento científico"
+        }
+       ]
       }
      ],
-     "total": 40
+     "total": 60
     },
     {
      "slug": "ingles",
      "nombre": "Inglés",
      "nota": "",
+     "ampliacion": "",
      "bloques": [
       {
        "contexto": "PART 1. Where can you see these notices?",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-IN-001",
@@ -2323,6 +3497,7 @@
       },
       {
        "contexto": "PART 2. Choose the word that matches the description.",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-IN-006",
@@ -2393,6 +3568,7 @@
       },
       {
        "contexto": "PART 3. Complete the conversations.",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-IN-011",
@@ -2463,6 +3639,7 @@
       },
       {
        "contexto": "PART 4. Read the text and choose the correct word for each space.\n\nMy name is Daniela and I live in Pasto. Every Saturday I (1) ______ to the market with my grandmother. She (2) ______ the best fruit because she knows all the sellers. Last week we (3) ______ a new kind of fruit called «chontaduro». I didn't like it at first, but now I eat it (4) ______ week. Next month we (5) ______ visit my cousins in Popayán.",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-IN-016",
@@ -2533,6 +3710,7 @@
       },
       {
        "contexto": "PART 5. Read the text and answer the questions.\n\nThe Caño Cristales river in La Macarena, Meta, is known as «the river of five colors». Between June and November, a plant called Macarenia clavigera turns the riverbed red, pink and purple. Thousands of tourists visit every year, so the authorities have created strict rules: visitors cannot swim in some areas, sunscreen is not allowed, and every group must go with a local guide. These rules protect the plant, which is very sensitive to chemicals. Local families now earn money as guides and hotel owners, and many of them say that tourism has changed their lives.",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-IN-021",
@@ -2616,6 +3794,7 @@
       },
       {
        "contexto": "PART 6. Read the text and answer the questions.\n\nWhen Andrés started university, he thought he could study at night after playing video games all afternoon. After the first month his grades were low and he felt tired all the time. A classmate suggested the «two-hour rule»: two hours of study first, and then free time. At the beginning it was difficult, but after a few weeks Andrés noticed that he remembered more and slept better. He still plays video games, but now he says they feel like a reward, not an escape.",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-IN-027",
@@ -2699,6 +3878,7 @@
       },
       {
        "contexto": "PART 7. Choose the correct option.",
+       "amp": false,
        "preguntas": [
         {
          "id": "S11-IN-033",
@@ -2819,9 +3999,11 @@
      "slug": "lectura-critica",
      "nombre": "Lectura Crítica",
      "nota": "",
+     "ampliacion": "Textos informativos continuos (70 % en la guía), literarios y discontinuos; énfasis en articulación global y reflexión.",
      "bloques": [
       {
        "contexto": "TEXTO 1. «La inteligencia artificial no reemplazará a los profesionales; los reemplazarán los profesionales que sepan usar inteligencia artificial». Esta frase se repite en conferencias de tecnología. Sin embargo, plantea un problema: supone que todos los trabajadores tienen el mismo acceso a la formación tecnológica. En regiones con baja conectividad o en sectores donde la capacitación depende del empleador, la brecha podría ampliarse en lugar de reducirse. La pregunta entonces no es solo qué herramientas aprender, sino quién tiene la oportunidad de aprenderlas.",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-LC-001",
@@ -2892,6 +4074,7 @@
       },
       {
        "contexto": "TEXTO 2. Un estudio encontró que las personas que toman café todos los días viven, en promedio, dos años más que las que no lo toman. Un portal de noticias tituló: «El café alarga la vida». Los autores del estudio aclararon que su investigación era observacional y que los bebedores de café, en su muestra, también tenían mayores ingresos y mejor acceso a servicios de salud.",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-LC-006",
@@ -2949,6 +4132,7 @@
       },
       {
        "contexto": "TEXTO 3 (fragmento de ensayo). «Llamamos “tradición” a lo que ayer fue innovación. El tiple, hoy símbolo de la música andina colombiana, fue en su momento una adaptación de instrumentos europeos. Defender la tradición no puede significar congelarla: las culturas vivas se transforman, y su fuerza está en la capacidad de incorporar lo nuevo sin perder la memoria».",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-LC-010",
@@ -3006,6 +4190,7 @@
       },
       {
        "contexto": "TEXTO 4. Una empresa de domicilios afirma en su informe anual: «Nuestros repartidores son socios independientes que eligen libremente sus horarios». Un sindicato responde que los repartidores no pueden fijar sus tarifas, son desactivados de la aplicación si rechazan pedidos y no tienen seguridad social, por lo que en la práctica tienen una relación de subordinación.",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-LC-014",
@@ -3063,6 +4248,7 @@
       },
       {
        "contexto": "TEXTO 5. «La lectura en pantalla favorece la búsqueda rápida de información, pero algunas investigaciones sugieren que reduce la comprensión de textos largos y complejos. No se trata de elegir entre papel y pantalla, sino de saber qué tipo de lectura exige cada tarea».",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-LC-018",
@@ -3107,6 +4293,7 @@
       },
       {
        "contexto": "TEXTO 6 (poema breve). «Mi madre sembraba / en latas de galletas / albahaca y paciencia. / Nunca tuvimos jardín, / pero la ventana / olía a domingo».",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-LC-021",
@@ -3151,6 +4338,7 @@
       },
       {
        "contexto": "TEXTO 7. En un debate sobre el uso del espacio público, un concejal dijo: «Los vendedores informales afean la ciudad y deben ser retirados». Una investigadora respondió: «Más de la mitad de los vendedores informales de la ciudad son el único ingreso de su hogar. Retirarlos sin alternativas traslada el problema, no lo resuelve».",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-LC-024",
@@ -3208,6 +4396,7 @@
       },
       {
        "contexto": "TEXTO 8. «Durante siglos se creyó que el cerebro adulto no podía generar nuevas conexiones. Hoy sabemos que la plasticidad neuronal continúa a lo largo de la vida: aprender un idioma a los cincuenta años modifica la estructura cerebral. Esto no significa que aprender sea igual de fácil a cualquier edad, pero sí que nunca es demasiado tarde».",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-LC-028",
@@ -3252,6 +4441,7 @@
       },
       {
        "contexto": "TEXTO 9. Un informe de una ONG señala: «El 70 % de los municipios del país no tiene una biblioteca pública con horario completo». Un funcionario responde: «Eso es falso: todos los municipios tienen biblioteca pública».",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-LC-031",
@@ -3296,6 +4486,7 @@
       },
       {
        "contexto": "TEXTO 10. «El emprendimiento se presenta como la solución al desempleo juvenil. Pero emprender requiere capital, redes de contacto y tolerancia al riesgo, recursos que no se distribuyen por igual. Cuando se celebra solo a quienes triunfaron, se olvida a la mayoría cuyos negocios cerraron antes de cumplir dos años».",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-LC-034",
@@ -3340,6 +4531,7 @@
       },
       {
        "contexto": "TEXTO 11. «Las ciudades inteligentes prometen semáforos que se adaptan al tráfico, alumbrado que se enciende cuando pasa alguien y basureros que avisan cuando están llenos. Pero una ciudad no es inteligente por tener sensores, sino por usar los datos para decidir mejor y por permitir que sus habitantes sepan qué se mide y para qué».",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-LC-037",
@@ -3394,17 +4586,303 @@
          "comp": "Reflexionar a partir de un texto y evaluar su contenido"
         }
        ]
+      },
+      {
+       "contexto": "TEXTO A. «Las ciudades latinoamericanas crecieron más rápido que su capacidad de planificar. Mientras en Europa el tren llegó antes que los barrios, en muchas de nuestras ciudades los barrios llegaron antes que el bus. Por eso, la movilidad no es solo un problema de ingeniería de tránsito: es la huella de décadas de crecimiento informal. Ampliar vías sin intervenir el uso del suelo es como agrandar una tubería sin revisar dónde se origina la fuga».",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "PRO-LC-041",
+         "e": "La tesis del autor es que",
+         "o": [
+          "los problemas de movilidad tienen raíces en la forma en que crecieron las ciudades.",
+          "Europa tiene mejores ingenieros.",
+          "ampliar vías resuelve la movilidad.",
+          "el bus es mejor que el tren."
+         ],
+         "k": "A",
+         "x": "Vincula la movilidad con el crecimiento informal.",
+         "comp": "Identificar y entender los contenidos globales"
+        },
+        {
+         "id": "PRO-LC-042",
+         "e": "La comparación con Europa sirve para",
+         "o": [
+          "elogiar el clima europeo.",
+          "contrastar el orden en que llegaron la infraestructura y la vivienda.",
+          "demostrar que el tren es barato.",
+          "criticar a los europeos."
+         ],
+         "k": "B",
+         "x": "Allá el transporte precedió a los barrios; aquí, al revés.",
+         "comp": "Comprender cómo se articulan las partes de un texto"
+        },
+        {
+         "id": "PRO-LC-043",
+         "e": "La analogía de la tubería sugiere que",
+         "o": [
+          "las tuberías son parte de las vías.",
+          "hay que cambiar el acueducto.",
+          "las soluciones deben atender la causa del problema y no solo sus efectos.",
+          "el agua causa trancones."
+         ],
+         "k": "C",
+         "x": "Agrandar sin revisar la fuga no resuelve.",
+         "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+        },
+        {
+         "id": "PRO-LC-044",
+         "e": "¿Qué medida apoyaría el autor?",
+         "o": [
+          "Detener toda construcción de vías sin alternativa.",
+          "Construir más carriles exclusivamente.",
+          "Prohibir los buses.",
+          "Planificar el uso del suelo junto con el transporte."
+         ],
+         "k": "D",
+         "x": "Propone intervenir el uso del suelo.",
+         "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+        },
+        {
+         "id": "PRO-LC-045",
+         "e": "La expresión «la huella de décadas de crecimiento informal» presenta la movilidad como",
+         "o": [
+          "consecuencia de procesos históricos.",
+          "una cuestión estética.",
+          "un problema exclusivo de los conductores.",
+          "un fenómeno reciente sin causas."
+         ],
+         "k": "A",
+         "x": "Una huella remite a algo que dejó el pasado.",
+         "comp": "Comprender cómo se articulan las partes de un texto"
+        }
+       ]
+      },
+      {
+       "contexto": "TEXTO B (fragmento narrativo). «El día que cerraron la fábrica, mi padre siguió levantándose a las cinco. Se bañaba, se ponía la camisa planchada y salía. Volvía a las seis de la tarde y comía en silencio. Supimos después que pasaba el día en la biblioteca municipal leyendo el periódico de principio a fin, como quien cumple un turno que ya nadie le pagaba».",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "PRO-LC-046",
+         "e": "¿Por qué el padre mantiene su rutina después del cierre de la fábrica?",
+         "o": [
+          "Porque no sabía que la fábrica cerró.",
+          "Porque la rutina le da sentido e identidad pese a haber perdido el empleo.",
+          "Porque consiguió otro empleo.",
+          "Porque la biblioteca le pagaba."
+         ],
+         "k": "B",
+         "x": "Sostiene la rutina como forma de dignidad.",
+         "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+        },
+        {
+         "id": "PRO-LC-047",
+         "e": "La frase «como quien cumple un turno que ya nadie le pagaba» destaca",
+         "o": [
+          "que el padre trabajaba en la biblioteca.",
+          "que el padre era perezoso.",
+          "la persistencia del hábito laboral más allá del empleo.",
+          "que la biblioteca abría de noche."
+         ],
+         "k": "C",
+         "x": "Compara su día con un turno de trabajo.",
+         "comp": "Comprender cómo se articulan las partes de un texto"
+        },
+        {
+         "id": "PRO-LC-048",
+         "e": "El narrador del fragmento es",
+         "o": [
+          "el padre.",
+          "un narrador omnisciente sin relación con los personajes.",
+          "el dueño de la fábrica.",
+          "un hijo o hija que recuerda."
+         ],
+         "k": "D",
+         "x": "Dice «mi padre» y «supimos».",
+         "comp": "Identificar y entender los contenidos locales"
+        },
+        {
+         "id": "PRO-LC-049",
+         "e": "El silencio del padre en la comida sugiere",
+         "o": [
+          "que oculta su situación o la vive con pesar.",
+          "que estaba enfermo de la garganta.",
+          "que estaba feliz.",
+          "que no le gustaba la comida."
+         ],
+         "k": "A",
+         "x": "Se relaciona con la pérdida que no comunica.",
+         "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+        },
+        {
+         "id": "PRO-LC-050",
+         "e": "Un tema central del fragmento es",
+         "o": [
+          "la moda masculina.",
+          "la relación entre trabajo, identidad y dignidad.",
+          "la historia de la imprenta.",
+          "las bibliotecas municipales."
+         ],
+         "k": "B",
+         "x": "El empleo perdido sigue definiendo al padre.",
+         "comp": "Identificar y entender los contenidos globales"
+        }
+       ]
+      },
+      {
+       "contexto": "TEXTO C (tabla de un informe). Percepción de confianza en instituciones (porcentaje de encuestados que confía «mucho» o «algo»), 2018 y 2024: Universidades 72 % → 70 %. Medios de comunicación 41 % → 33 %. Congreso 25 % → 18 %. Bomberos 88 % → 89 %. Nota: «Muestra nacional de 2.500 personas; margen de error ± 2 puntos».",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "PRO-LC-051",
+         "e": "¿Qué institución tuvo la mayor caída en confianza?",
+         "o": [
+          "Bomberos.",
+          "Universidades (2 puntos).",
+          "Medios de comunicación (8 puntos).",
+          "Congreso (7 puntos)."
+         ],
+         "k": "C",
+         "x": "41 → 33: 8 puntos.",
+         "comp": "Identificar y entender los contenidos locales"
+        },
+        {
+         "id": "PRO-LC-052",
+         "e": "Considerando el margen de error, el cambio de las universidades (72 % a 70 %)",
+         "o": [
+          "demuestra una caída importante.",
+          "demuestra que la confianza subió.",
+          "es mayor que el de los medios.",
+          "no permite afirmar con seguridad que la confianza bajó."
+         ],
+         "k": "D",
+         "x": "Una diferencia de 2 puntos está dentro del margen de ± 2.",
+         "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+        },
+        {
+         "id": "PRO-LC-053",
+         "e": "Un titular dice: «Los colombianos ya no confían en nadie». A la luz de la tabla, el titular",
+         "o": [
+          "exagera: algunas instituciones mantienen alta confianza.",
+          "subestima la caída.",
+          "no tiene relación con la tabla.",
+          "es exacto."
+         ],
+         "k": "A",
+         "x": "Bomberos (89 %) y universidades (70 %) tienen alta confianza.",
+         "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+        },
+        {
+         "id": "PRO-LC-054",
+         "e": "La nota sobre la muestra y el margen de error permite",
+         "o": [
+          "conocer el nombre de los encuestados.",
+          "evaluar la confiabilidad de los datos.",
+          "saber la opinión del autor.",
+          "saber por qué confían."
+         ],
+         "k": "B",
+         "x": "Informa el tamaño y la precisión de la encuesta.",
+         "comp": "Comprender cómo se articulan las partes de un texto"
+        },
+        {
+         "id": "PRO-LC-055",
+         "e": "¿Qué pregunta NO se puede responder con la tabla?",
+         "o": [
+          "¿Cuánto confiaban en los bomberos en 2024?",
+          "¿Qué institución tiene menos confianza?",
+          "¿Por qué bajó la confianza en el Congreso?",
+          "¿Cuál fue el tamaño de la muestra?"
+         ],
+         "k": "C",
+         "x": "La tabla muestra porcentajes, no causas.",
+         "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+        }
+       ]
+      },
+      {
+       "contexto": "TEXTO D. «Un algoritmo de contratación fue entrenado con las hojas de vida de los empleados exitosos de una empresa durante diez años. Como la mayoría de esos empleados eran hombres, el sistema aprendió a puntuar peor las hojas de vida que mencionaban, por ejemplo, la participación en equipos deportivos femeninos. Nadie programó esa discriminación: el algoritmo simplemente aprendió el pasado».",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "PRO-LC-056",
+         "e": "La idea central es que",
+         "o": [
+          "los programadores discriminaron a propósito.",
+          "los equipos deportivos femeninos no existen.",
+          "los algoritmos son siempre neutrales.",
+          "los algoritmos pueden reproducir sesgos presentes en los datos históricos."
+         ],
+         "k": "D",
+         "x": "El sesgo vino de los datos, no de una instrucción explícita.",
+         "comp": "Identificar y entender los contenidos globales"
+        },
+        {
+         "id": "PRO-LC-057",
+         "e": "La frase «el algoritmo simplemente aprendió el pasado» implica que",
+         "o": [
+          "usar datos históricos sin revisar puede perpetuar desigualdades.",
+          "la empresa no tenía datos.",
+          "el pasado no influye en el presente.",
+          "el algoritmo predice el futuro con exactitud."
+         ],
+         "k": "A",
+         "x": "Repite patrones históricos.",
+         "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+        },
+        {
+         "id": "PRO-LC-058",
+         "e": "¿Qué medida reduciría el problema descrito?",
+         "o": [
+          "Usar más años de los mismos datos.",
+          "Auditar los datos y los resultados del algoritmo para detectar sesgos.",
+          "Eliminar a los evaluadores humanos.",
+          "Ocultar el algoritmo."
+         ],
+         "k": "B",
+         "x": "La auditoría permite identificar y corregir sesgos.",
+         "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+        },
+        {
+         "id": "PRO-LC-059",
+         "e": "El ejemplo de los equipos deportivos femeninos funciona como",
+         "o": [
+          "la tesis del texto.",
+          "un contraargumento.",
+          "una ilustración concreta del sesgo.",
+          "una estadística."
+         ],
+         "k": "C",
+         "x": "Concreta cómo opera el sesgo.",
+         "comp": "Comprender cómo se articulan las partes de un texto"
+        },
+        {
+         "id": "PRO-LC-060",
+         "e": "La afirmación «Nadie programó esa discriminación» busca",
+         "o": [
+          "negar que hubo discriminación.",
+          "culpar a los candidatos.",
+          "elogiar el algoritmo.",
+          "aclarar que la discriminación puede surgir sin intención explícita."
+         ],
+         "k": "D",
+         "x": "Distingue intención de efecto.",
+         "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+        }
+       ]
       }
      ],
-     "total": 40
+     "total": 60
     },
     {
      "slug": "razonamiento-cuantitativo",
      "nombre": "Razonamiento Cuantitativo",
      "nota": "",
+     "ampliacion": "Distribución de la guía Pro: interpretación y representación (33 %), formulación y ejecución (33 %), argumentación (34 %).",
      "bloques": [
       {
        "contexto": "SITUACIÓN 1. Una startup registró sus usuarios activos mensuales: enero 2.000; febrero 2.500; marzo 3.125; abril 3.906 (aproximado).",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-RC-001",
@@ -3462,6 +4940,7 @@
       },
       {
        "contexto": "SITUACIÓN 2. Un crédito educativo de $10.000.000 cobra un interés simple del 1 % mensual durante 12 meses. Otro banco ofrece interés compuesto del 1 % mensual durante el mismo plazo.",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-RC-005",
@@ -3506,6 +4985,7 @@
       },
       {
        "contexto": "SITUACIÓN 3. En una encuesta a 500 egresados: 300 trabajan en su área de estudio, 120 trabajan en otra área y 80 no trabajan.",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-RC-008",
@@ -3563,6 +5043,7 @@
       },
       {
        "contexto": "SITUACIÓN 4. Una fábrica produce dos tipos de mesas. La mesa A requiere 2 horas de trabajo y deja $40.000 de ganancia; la mesa B requiere 3 horas y deja $54.000. Se dispone de 60 horas a la semana.",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-RC-012",
@@ -3607,6 +5088,7 @@
       },
       {
        "contexto": "",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-RC-015",
@@ -3947,17 +5429,297 @@
          "comp": "Argumentación"
         }
        ]
+      },
+      {
+       "contexto": "SITUACIÓN A. Un estudio compara dos tratamientos para el dolor de espalda. Tratamiento X: 80 de 100 pacientes mejoraron. Tratamiento Y: 150 de 200 pacientes mejoraron.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "PRO-RC-041",
+         "e": "¿Qué tratamiento tuvo mayor porcentaje de mejoría?",
+         "o": [
+          "Y, con 75 %.",
+          "X, con 80 %.",
+          "Y, porque tiene más pacientes mejorados.",
+          "Son iguales."
+         ],
+         "k": "B",
+         "x": "80/100 = 80 %; 150/200 = 75 %.",
+         "comp": "Formulación y ejecución"
+        },
+        {
+         "id": "PRO-RC-042",
+         "e": "Un vendedor de Y afirma: «Nuestro tratamiento es mejor porque 150 pacientes mejoraron frente a solo 80». El error es",
+         "o": [
+          "que 150 es menor que 80.",
+          "no mencionar el precio.",
+          "comparar cantidades absolutas de grupos de distinto tamaño.",
+          "usar porcentajes."
+         ],
+         "k": "C",
+         "x": "Se deben comparar proporciones.",
+         "comp": "Argumentación"
+        },
+        {
+         "id": "PRO-RC-043",
+         "e": "Para concluir que X es más eficaz, sería importante saber además",
+         "o": [
+          "el nombre de los médicos.",
+          "el color de las pastillas.",
+          "la fecha del estudio solamente.",
+          "si los pacientes de ambos grupos tenían condiciones similares."
+         ],
+         "k": "D",
+         "x": "Grupos comparables evitan sesgos.",
+         "comp": "Argumentación"
+        },
+        {
+         "id": "PRO-RC-044",
+         "e": "Si se combinan ambos grupos, ¿qué porcentaje de pacientes mejoró?",
+         "o": [
+          "76,7 %",
+          "80 %",
+          "77,5 %",
+          "155 %"
+         ],
+         "k": "A",
+         "x": "230/300 ≈ 0,767.",
+         "comp": "Formulación y ejecución"
+        }
+       ]
+      },
+      {
+       "contexto": "SITUACIÓN B. La gráfica de una empresa muestra sus utilidades (en millones) por trimestre: T1: 50; T2: 55; T3: 45; T4: 70. El eje vertical empieza en 40.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "PRO-RC-045",
+         "e": "¿En qué trimestre disminuyeron las utilidades respecto al anterior?",
+         "o": [
+          "T4.",
+          "T3.",
+          "Ninguno.",
+          "T2."
+         ],
+         "k": "B",
+         "x": "De 55 a 45.",
+         "comp": "Interpretación y representación"
+        },
+        {
+         "id": "PRO-RC-046",
+         "e": "Como el eje empieza en 40, visualmente la barra de T4 parece",
+         "o": [
+          "más baja que la de T3.",
+          "igual a la de T1.",
+          "mucho más alta en proporción de lo que realmente es.",
+          "del tamaño correcto."
+         ],
+         "k": "C",
+         "x": "Truncar el eje amplifica las diferencias.",
+         "comp": "Argumentación"
+        },
+        {
+         "id": "PRO-RC-047",
+         "e": "¿Cuál fue el crecimiento porcentual de T3 a T4?",
+         "o": [
+          "25 %",
+          "35,7 %",
+          "70 %",
+          "Aproximadamente 55,6 %"
+         ],
+         "k": "D",
+         "x": "(70 − 45)/45 ≈ 0,556.",
+         "comp": "Formulación y ejecución"
+        },
+        {
+         "id": "PRO-RC-048",
+         "e": "La utilidad promedio trimestral fue",
+         "o": [
+          "55 millones.",
+          "220 millones.",
+          "50 millones.",
+          "70 millones."
+         ],
+         "k": "A",
+         "x": "220 / 4 = 55.",
+         "comp": "Formulación y ejecución"
+        }
+       ]
+      },
+      {
+       "contexto": "",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "PRO-RC-049",
+         "e": "Un candidato afirma: «Durante mi gobierno el desempleo bajó de 12 % a 9 %, una reducción del 3 %». ¿Qué precisión es correcta?",
+         "o": [
+          "Bajó exactamente 3 % relativo.",
+          "Bajó 3 puntos porcentuales, que equivale a una reducción relativa del 25 %.",
+          "Bajó 9 puntos porcentuales.",
+          "No bajó."
+         ],
+         "k": "B",
+         "x": "(12 − 9)/12 = 0,25.",
+         "comp": "Argumentación"
+        },
+        {
+         "id": "PRO-RC-050",
+         "e": "Una población crece según P = 1.000 × 2^(t/5), con t en años. ¿Cuánto tarda en duplicarse?",
+         "o": [
+          "2 años.",
+          "10 años.",
+          "5 años.",
+          "1.000 años."
+         ],
+         "k": "C",
+         "x": "Se duplica cuando t/5 = 1.",
+         "comp": "Interpretación y representación"
+        },
+        {
+         "id": "PRO-RC-051",
+         "e": "Con la misma fórmula, ¿cuál es la población a los 15 años?",
+         "o": [
+          "15.000",
+          "3.000",
+          "6.000",
+          "8.000"
+         ],
+         "k": "D",
+         "x": "2³ = 8.",
+         "comp": "Formulación y ejecución"
+        },
+        {
+         "id": "PRO-RC-052",
+         "e": "Un analista dice: «En el último año los accidentes aumentaron 100 %». Si se pasó de 2 a 4 accidentes, la afirmación es",
+         "o": [
+          "correcta en términos relativos, pero puede exagerar la gravedad porque los números son pequeños.",
+          "un aumento de 2 %.",
+          "falsa.",
+          "imposible de calcular."
+         ],
+         "k": "A",
+         "x": "Con bases pequeñas, los porcentajes engañan.",
+         "comp": "Argumentación"
+        },
+        {
+         "id": "PRO-RC-053",
+         "e": "La función C(x) = 2.000x + 50.000 representa el costo de producir x unidades. El número 50.000 representa",
+         "o": [
+          "la ganancia.",
+          "el costo fijo.",
+          "el número de unidades.",
+          "el costo por unidad."
+         ],
+         "k": "B",
+         "x": "No depende de x.",
+         "comp": "Interpretación y representación"
+        },
+        {
+         "id": "PRO-RC-054",
+         "e": "Si cada unidad se vende a $3.000, ¿cuántas unidades se deben vender para cubrir los costos?",
+         "o": [
+          "50",
+          "25",
+          "100",
+          "17"
+         ],
+         "k": "A",
+         "x": "3.000x = 2.000x + 50.000 → x = 50.",
+         "comp": "Formulación y ejecución"
+        },
+        {
+         "id": "PRO-RC-055",
+         "e": "Un banco ofrece 1 % mensual compuesto. Un cliente piensa que en un año ganará exactamente 12 %. Su cálculo",
+         "o": [
+          "sobreestima el rendimiento.",
+          "no tiene sentido.",
+          "es exacto.",
+          "subestima el rendimiento: con interés compuesto se obtiene cerca de 12,68 %."
+         ],
+         "k": "D",
+         "x": "(1,01)¹² ≈ 1,1268.",
+         "comp": "Argumentación"
+        },
+        {
+         "id": "PRO-RC-056",
+         "e": "En un examen, la media fue 60 y la desviación estándar 10. Un estudiante con 80 está",
+         "o": [
+          "2 desviaciones estándar por encima de la media.",
+          "1 desviación por debajo.",
+          "20 desviaciones por encima.",
+          "en la media."
+         ],
+         "k": "A",
+         "x": "(80 − 60)/10 = 2.",
+         "comp": "Interpretación y representación"
+        },
+        {
+         "id": "PRO-RC-057",
+         "e": "Una encuesta en línea con 10.000 respuestas voluntarias concluye que «el 80 % de los colombianos prefiere trabajar desde casa». La principal debilidad es",
+         "o": [
+          "10.000 es una muestra pequeña.",
+          "la muestra no es aleatoria: responden quienes usan internet y quieren opinar.",
+          "el porcentaje está mal calculado.",
+          "no tiene debilidades."
+         ],
+         "k": "B",
+         "x": "Sesgo de autoselección.",
+         "comp": "Argumentación"
+        },
+        {
+         "id": "PRO-RC-058",
+         "e": "Un terreno triangular tiene base 40 m y altura 25 m. Su área es",
+         "o": [
+          "1.000 m²",
+          "250 m²",
+          "500 m²",
+          "65 m²"
+         ],
+         "k": "C",
+         "x": "40 × 25 / 2.",
+         "comp": "Formulación y ejecución"
+        },
+        {
+         "id": "PRO-RC-059",
+         "e": "Si la razón entre hombres y mujeres en una facultad es 2 : 3 y hay 600 estudiantes, ¿cuántas son mujeres?",
+         "o": [
+          "360",
+          "240",
+          "400",
+          "300"
+         ],
+         "k": "A",
+         "x": "3/5 × 600.",
+         "comp": "Formulación y ejecución"
+        },
+        {
+         "id": "PRO-RC-060",
+         "e": "Un gráfico de dispersión muestra que a más horas de estudio, mejores notas, con algunos puntos alejados. La conclusión más prudente es que",
+         "o": [
+          "existe una asociación positiva, aunque no es perfecta ni demuestra causalidad por sí sola.",
+          "los puntos alejados invalidan todo.",
+          "todos los que estudian más sacan mejores notas.",
+          "estudiar no sirve."
+         ],
+         "k": "A",
+         "x": "Correlación con variabilidad.",
+         "comp": "Argumentación"
+        }
+       ]
       }
      ],
-     "total": 40
+     "total": 60
     },
     {
      "slug": "competencias-ciudadanas",
      "nombre": "Competencias Ciudadanas",
      "nota": "",
+     "ampliacion": "Las cuatro competencias de la guía: conocimientos (30 %), argumentación (20 %), multiperspectivismo (30 %) y pensamiento sistémico (20 %).",
      "bloques": [
       {
        "contexto": "SITUACIÓN 1. Un concejo municipal debate un proyecto para peatonalizar el centro histórico. Los comerciantes temen perder clientes que llegan en carro; los residentes celebran la reducción del ruido; las personas con movilidad reducida piden garantías de acceso; y la alcaldía argumenta que el turismo aumentará.",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-CC-001",
@@ -4015,6 +5777,7 @@
       },
       {
        "contexto": "SITUACIÓN 2. Una universidad pública aprueba un reglamento que permite sancionar a estudiantes por publicaciones en redes sociales personales que «afecten la imagen institucional».",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-CC-005",
@@ -4072,6 +5835,7 @@
       },
       {
        "contexto": "",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-CC-009",
@@ -4490,17 +6254,297 @@
          "comp": "Pensamiento sistémico"
         }
        ]
+      },
+      {
+       "contexto": "CASO A. Un gobierno propone una ley que obliga a las plataformas digitales a retirar en 24 horas cualquier contenido que una autoridad administrativa califique como «desinformación». Organizaciones de periodistas advierten riesgos para la libertad de prensa; asociaciones de víctimas de campañas de odio apoyan la medida; las plataformas dicen que no pueden verificar tanto contenido en ese plazo.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "PRO-CC-041",
+         "e": "¿Cuál es el principal riesgo constitucional de la propuesta?",
+         "o": [
+          "Que haya demasiados periodistas.",
+          "Que las plataformas ganen menos dinero.",
+          "Que las víctimas no puedan denunciar.",
+          "Que una autoridad administrativa, sin control judicial, decida qué información se publica."
+         ],
+         "k": "D",
+         "x": "Puede convertirse en censura previa.",
+         "comp": "Conocimientos"
+        },
+        {
+         "id": "PRO-CC-042",
+         "e": "La posición de las asociaciones de víctimas se basa en",
+         "o": [
+          "la protección frente a contenidos que vulneran su honra y su seguridad.",
+          "la libertad de empresa.",
+          "la defensa de la censura en general.",
+          "el interés económico de las plataformas."
+         ],
+         "k": "A",
+         "x": "Buscan protección frente al discurso de odio.",
+         "comp": "Multiperspectivismo"
+        },
+        {
+         "id": "PRO-CC-043",
+         "e": "El argumento de las plataformas señala un problema de",
+         "o": [
+          "constitucionalidad.",
+          "viabilidad práctica de la norma.",
+          "ética periodística.",
+          "competencia judicial."
+         ],
+         "k": "B",
+         "x": "No pueden verificar en 24 horas.",
+         "comp": "Pensamiento sistémico"
+        },
+        {
+         "id": "PRO-CC-044",
+         "e": "Un efecto no deseado posible de la ley sería",
+         "o": [
+          "que se eliminen las redes sociales.",
+          "que desaparezca la desinformación por completo.",
+          "que las plataformas retiren en exceso contenidos legítimos para evitar sanciones.",
+          "que aumente la libertad de prensa."
+         ],
+         "k": "C",
+         "x": "El sobrebloqueo es una consecuencia frecuente.",
+         "comp": "Pensamiento sistémico"
+        },
+        {
+         "id": "PRO-CC-045",
+         "e": "Una alternativa más equilibrada sería",
+         "o": [
+          "que cada usuario decida qué es falso para todos.",
+          "prohibir las plataformas.",
+          "dejar todo sin regulación.",
+          "procedimientos con control judicial, criterios precisos y derecho de réplica."
+         ],
+         "k": "D",
+         "x": "Protege a las víctimas sin censura arbitraria.",
+         "comp": "Argumentación"
+        }
+       ]
+      },
+      {
+       "contexto": "CASO B. En un municipio, una empresa minera ofrece financiar la construcción de un hospital a cambio de que el concejo apruebe la ampliación de su explotación a una zona de reserva forestal.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "PRO-CC-046",
+         "e": "¿Qué conflicto de valores plantea el caso?",
+         "o": [
+          "Entre el acceso a la salud y la protección ambiental.",
+          "Entre dos partidos políticos.",
+          "Entre la libertad de cultos y la educación.",
+          "Entre el deporte y la cultura."
+         ],
+         "k": "A",
+         "x": "El hospital frente a la reserva forestal.",
+         "comp": "Multiperspectivismo"
+        },
+        {
+         "id": "PRO-CC-047",
+         "e": "Condicionar una obra pública a una decisión del concejo favorable a la empresa",
+         "o": [
+          "es obligatorio por ley.",
+          "puede comprometer la independencia de la decisión pública.",
+          "es una práctica neutral.",
+          "garantiza el interés general."
+         ],
+         "k": "B",
+         "x": "Mezcla un beneficio con una decisión regulatoria.",
+         "comp": "Argumentación"
+        },
+        {
+         "id": "PRO-CC-048",
+         "e": "Un análisis de largo plazo debería considerar",
+         "o": [
+          "el color del hospital.",
+          "solo el costo del hospital.",
+          "los servicios ambientales de la reserva (agua, biodiversidad) frente a los beneficios del hospital.",
+          "solo las ganancias de la mina."
+         ],
+         "k": "C",
+         "x": "Integra efectos ambientales, sociales y económicos.",
+         "comp": "Pensamiento sistémico"
+        },
+        {
+         "id": "PRO-CC-049",
+         "e": "Las zonas de reserva forestal están protegidas porque",
+         "o": [
+          "son propiedad de las empresas.",
+          "solo sirven para turismo.",
+          "no tienen valor.",
+          "cumplen funciones ecológicas de interés general."
+         ],
+         "k": "D",
+         "x": "La Constitución protege el ambiente como interés colectivo.",
+         "comp": "Conocimientos"
+        },
+        {
+         "id": "PRO-CC-050",
+         "e": "Un grupo de ciudadanos que quiera impedir el daño a la reserva podría interponer",
+         "o": [
+          "una acción popular para proteger el derecho colectivo al ambiente sano.",
+          "un derecho de petición al presidente para cambiar la ley.",
+          "una acción de tutela por el derecho al voto.",
+          "un recurso de casación."
+         ],
+         "k": "A",
+         "x": "La acción popular protege derechos colectivos.",
+         "comp": "Conocimientos"
+        }
+       ]
+      },
+      {
+       "contexto": "",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "PRO-CC-051",
+         "e": "La Corte Constitucional ha reconocido a algunos ríos como sujetos de derechos. Esta decisión busca",
+         "o": [
+          "eliminar la minería en todo el país.",
+          "fortalecer la protección de ecosistemas de los que dependen comunidades.",
+          "privatizar los ríos.",
+          "otorgar a los ríos el derecho al voto."
+         ],
+         "k": "B",
+         "x": "Es una figura de protección ambiental.",
+         "comp": "Conocimientos"
+        },
+        {
+         "id": "PRO-CC-052",
+         "e": "Una política de subsidios al transporte para estudiantes universitarios de bajos ingresos busca principalmente",
+         "o": [
+          "beneficiar a las empresas de buses exclusivamente.",
+          "reemplazar las becas.",
+          "reducir barreras de acceso y permanencia en la educación superior.",
+          "aumentar el tráfico."
+         ],
+         "k": "C",
+         "x": "El costo del transporte influye en la deserción.",
+         "comp": "Pensamiento sistémico"
+        },
+        {
+         "id": "PRO-CC-053",
+         "e": "En un debate, alguien dice: «O apoyas la explotación petrolera o estás en contra del desarrollo». Este argumento",
+         "o": [
+          "es un razonamiento válido.",
+          "presenta evidencia estadística.",
+          "es una definición técnica.",
+          "plantea un falso dilema: excluye otras opciones de desarrollo."
+         ],
+         "k": "D",
+         "x": "Reduce las alternativas a dos.",
+         "comp": "Argumentación"
+        },
+        {
+         "id": "PRO-CC-054",
+         "e": "Un profesional de la salud que se niega a practicar un procedimiento por objeción de conciencia debe, según la jurisprudencia,",
+         "o": [
+          "remitir al paciente a otro profesional que pueda atenderlo, sin obstaculizar el servicio.",
+          "cerrar el servicio para todos.",
+          "imponer sus creencias al paciente.",
+          "negar la atención sin explicación."
+         ],
+         "k": "A",
+         "x": "La objeción individual no puede impedir el acceso.",
+         "comp": "Conocimientos"
+        },
+        {
+         "id": "PRO-CC-055",
+         "e": "Para analizar la migración de jóvenes rurales a las ciudades desde múltiples perspectivas, convendría escuchar a",
+         "o": [
+          "solo a los jóvenes que se quedaron.",
+          "jóvenes migrantes, sus familias, empleadores urbanos y autoridades locales.",
+          "solo a los alcaldes de las ciudades.",
+          "solo a economistas."
+         ],
+         "k": "B",
+         "x": "Incluye a los actores relevantes.",
+         "comp": "Multiperspectivismo"
+        },
+        {
+         "id": "PRO-CC-056",
+         "e": "Una empresa de alimentos dona mercados en una comunidad, pero vierte residuos al río del que esa comunidad se abastece. Un análisis crítico concluiría que",
+         "o": [
+          "los residuos no afectan el río.",
+          "la comunidad debe agradecer y callar.",
+          "la donación no compensa el daño ambiental ni exime a la empresa de cumplir la ley.",
+          "la donación resuelve el problema."
+         ],
+         "k": "C",
+         "x": "La responsabilidad social no sustituye el cumplimiento legal.",
+         "comp": "Argumentación"
+        },
+        {
+         "id": "PRO-CC-057",
+         "e": "El principio de progresividad de los derechos sociales significa que el Estado",
+         "o": [
+          "debe garantizarlos todos de inmediato y por completo.",
+          "solo los garantiza a los contribuyentes.",
+          "puede eliminarlos cuando quiera.",
+          "debe avanzar gradualmente en su garantía y no retroceder sin justificación."
+         ],
+         "k": "D",
+         "x": "Implica avance y prohibición de regresividad injustificada.",
+         "comp": "Conocimientos"
+        },
+        {
+         "id": "PRO-CC-058",
+         "e": "Si un gobierno local reduce los recursos para iluminación pública, un efecto posible que no es obvio es",
+         "o": [
+          "el aumento de la percepción de inseguridad y la reducción del uso nocturno del espacio público.",
+          "el aumento del turismo nocturno.",
+          "la reducción automática del crimen.",
+          "ninguno."
+         ],
+         "k": "A",
+         "x": "Las decisiones urbanas afectan conductas y percepciones.",
+         "comp": "Pensamiento sistémico"
+        },
+        {
+         "id": "PRO-CC-059",
+         "e": "Una persona trans solicita cambiar el componente de sexo en su documento de identidad. El derecho que se protege principalmente es",
+         "o": [
+          "el derecho a la propiedad.",
+          "el libre desarrollo de la personalidad y la identidad.",
+          "la libertad de empresa.",
+          "el derecho al trabajo."
+         ],
+         "k": "B",
+         "x": "La jurisprudencia lo reconoce como parte de la identidad.",
+         "comp": "Conocimientos"
+        },
+        {
+         "id": "PRO-CC-060",
+         "e": "En un conflicto entre un pueblo indígena y un proyecto vial, el gobierno decide sin consultarlos argumentando urgencia. Esta actuación",
+         "o": [
+          "no tiene implicaciones jurídicas.",
+          "fortalece el diálogo intercultural.",
+          "desconoce el derecho fundamental a la consulta previa.",
+          "es válida en cualquier caso urgente."
+         ],
+         "k": "C",
+         "x": "La consulta previa es obligatoria ante afectaciones directas.",
+         "comp": "Conocimientos"
+        }
+       ]
       }
      ],
-     "total": 40
+     "total": 60
     },
     {
      "slug": "comunicacion-escrita",
      "nombre": "Comunicación Escrita",
      "nota": "En la prueba oficial este módulo es un texto abierto. Estas preguntas de selección múltiple entrenan las mismas competencias: planteamiento, organización y forma de la expresión.",
+     "ampliacion": "",
      "bloques": [
       {
        "contexto": "TAREA 1. Un estudiante debe escribir un ensayo breve sobre la pregunta: «¿Debería ser obligatorio el voto en Colombia?».",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-CE-001",
@@ -4571,6 +6615,7 @@
       },
       {
        "contexto": "TAREA 2. Elija el conector que mejor une las ideas.",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-CE-006",
@@ -4654,6 +6699,7 @@
       },
       {
        "contexto": "TAREA 3. Identifique el problema de redacción o la versión correcta.",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-CE-012",
@@ -4763,6 +6809,7 @@
       },
       {
        "contexto": "TAREA 4. Organice y adecúe el texto.",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-CE-020",
@@ -4898,6 +6945,7 @@
       },
       {
        "contexto": "TAREA 5. Revise el siguiente párrafo: «El reciclaje es importante. El reciclaje reduce la basura. El reciclaje también ahorra recursos. Mucha gente no recicla porque no sabe cómo. Hay que enseñar a reciclar».",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-CE-030",
@@ -4942,6 +6990,7 @@
       },
       {
        "contexto": "",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-CE-033",
@@ -5056,9 +7105,11 @@
      "slug": "ingles",
      "nombre": "Inglés",
      "nota": "",
+     "ampliacion": "Organizado por las siete partes del módulo, con énfasis en las partes 4 a 7 (las de mayor peso).",
      "bloques": [
       {
        "contexto": "PART 1. Read the text and answer the questions.\n\nRemote work was once considered a privilege for a few technology companies. After 2020, it became common in many industries. Supporters argue that it reduces commuting time, lowers office costs and allows companies to hire talent from anywhere. Critics, however, point out that new employees may learn more slowly without daily contact with experienced colleagues, and that the boundary between work and personal life can disappear. Many organizations now choose a hybrid model, in which employees work from home some days and meet in the office on others.",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-IN-001",
@@ -5142,6 +7193,7 @@
       },
       {
        "contexto": "PART 2. Read the text and answer the questions.\n\nColombia is one of the most biodiverse countries in the world, with more species of birds than any other nation. This has created an opportunity for «birdwatching tourism», which attracts visitors who spend long periods in rural areas. Unlike mass tourism, birdwatchers often travel in small groups and hire local guides. However, experts warn that without proper regulation, even small groups can disturb nesting areas. Training local communities as guides and protecting key habitats are seen as essential for the activity to remain sustainable.",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-IN-007",
@@ -5212,6 +7264,7 @@
       },
       {
        "contexto": "PART 3. Choose the best option to complete each sentence.",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-IN-012",
@@ -5347,6 +7400,7 @@
       },
       {
        "contexto": "PART 4. Choose the best response.",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-IN-022",
@@ -5417,6 +7471,7 @@
       },
       {
        "contexto": "PART 5. Read the email and answer the questions.\n\nDear Ms. Gómez,\nThank you for your application for the position of Junior Analyst. We were impressed by your experience with data visualization. We would like to invite you to a second interview on Thursday at 10 a.m. Please bring a short portfolio with two examples of your work. If this time is not convenient, reply to this email and we will offer an alternative.\nBest regards,\nCarlos Ruiz, Human Resources",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-IN-027",
@@ -5487,6 +7542,7 @@
       },
       {
        "contexto": "PART 6. Choose the word or phrase closest in meaning to the underlined word.",
+       "amp": false,
        "preguntas": [
         {
          "id": "PRO-IN-032",
@@ -5606,9 +7662,305 @@
          "comp": "Lexical"
         }
        ]
+      },
+      {
+       "contexto": "PARTE 1 (avisos). Where can you see these notices?",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "PRO-IN-041",
+         "e": "«Submissions received after the deadline will not be considered.»",
+         "o": [
+          "On a call for research proposals.",
+          "On a restaurant table.",
+          "On a train door.",
+          "In a gym locker room."
+         ],
+         "k": "A",
+         "x": "Deadlines and submissions belong to academic calls.",
+         "comp": "Parte 1"
+        },
+        {
+         "id": "PRO-IN-042",
+         "e": "«Quiet zone. Group study rooms are on the third floor.»",
+         "o": [
+          "At an airport gate.",
+          "In a university library.",
+          "In a bakery.",
+          "At a football stadium."
+         ],
+         "k": "B",
+         "x": "Study rooms are in libraries.",
+         "comp": "Parte 1"
+        }
+       ]
+      },
+      {
+       "contexto": "PARTE 2 (vocabulario). Choose the word that matches the description.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "PRO-IN-043",
+         "e": "A formal written study that presents original research to get a degree.",
+         "o": [
+          "A menu.",
+          "A poster for a party.",
+          "A thesis.",
+          "A receipt."
+         ],
+         "k": "C",
+         "x": "A thesis is required for many degrees.",
+         "comp": "Parte 2"
+        },
+        {
+         "id": "PRO-IN-044",
+         "e": "The person who checks your work and gives you feedback in a research project.",
+         "o": [
+          "A pilot.",
+          "A cashier.",
+          "A tenant.",
+          "A supervisor."
+         ],
+         "k": "D",
+         "x": "Supervisors guide research.",
+         "comp": "Parte 2"
+        }
+       ]
+      },
+      {
+       "contexto": "PARTE 3 (conversaciones). Choose the best answer.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "PRO-IN-045",
+         "e": "«Would you be able to present the results on Monday?»",
+         "o": [
+          "I think so, but I may need help with the graphs.",
+          "The results are numbers.",
+          "I present myself.",
+          "Monday is a day."
+         ],
+         "k": "A",
+         "x": "A natural, polite answer to the request.",
+         "comp": "Parte 3"
+        },
+        {
+         "id": "PRO-IN-046",
+         "e": "«I'm not sure I agree with your conclusion.»",
+         "o": [
+          "I agree, you don't agree.",
+          "That's fair. Which part do you find unconvincing?",
+          "Thank you for the coffee.",
+          "My conclusion is long."
+         ],
+         "k": "B",
+         "x": "Invites the other person to explain.",
+         "comp": "Parte 3"
+        }
+       ]
+      },
+      {
+       "contexto": "PARTE 4 (texto incompleto). Read and choose the correct option.\n\nClimate change (1) ______ one of the most serious challenges of this century. Scientists (2) ______ that global temperatures have risen by more than one degree since the pre-industrial period. If emissions (3) ______ reduced quickly, many coastal cities (4) ______ face serious flooding.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "PRO-IN-047",
+         "e": "Space (1)",
+         "o": [
+          "be",
+          "are",
+          "is",
+          "being"
+         ],
+         "k": "C",
+         "x": "Singular subject.",
+         "comp": "Parte 4"
+        },
+        {
+         "id": "PRO-IN-048",
+         "e": "Space (2)",
+         "o": [
+          "to agree",
+          "agrees",
+          "agreeing",
+          "agree"
+         ],
+         "k": "D",
+         "x": "Plural subject, present simple.",
+         "comp": "Parte 4"
+        },
+        {
+         "id": "PRO-IN-049",
+         "e": "Space (3)",
+         "o": [
+          "are not",
+          "is not",
+          "not are",
+          "do not"
+         ],
+         "k": "A",
+         "x": "Passive with plural subject in a first conditional.",
+         "comp": "Parte 4"
+        },
+        {
+         "id": "PRO-IN-050",
+         "e": "Space (4)",
+         "o": [
+          "are",
+          "will",
+          "would have",
+          "did"
+         ],
+         "k": "B",
+         "x": "First conditional result: will + verb.",
+         "comp": "Parte 4"
+        }
+       ]
+      },
+      {
+       "contexto": "PARTES 5 y 6 (comprensión). Read the text.\n\nMany universities now offer «micro-credentials»: short courses that certify a specific skill, such as data analysis or project management. Supporters say they allow professionals to update their knowledge without leaving their jobs. Critics argue that employers do not always recognize them and that the quality of the courses varies widely. A recent survey found that 60% of employers had heard of micro-credentials, but only 25% had used them when hiring. Experts suggest that clear quality standards could increase their value in the job market.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "PRO-IN-051",
+         "e": "What is a micro-credential, according to the text?",
+         "o": [
+          "A type of loan.",
+          "A job interview.",
+          "A short course that certifies a specific skill.",
+          "A full university degree."
+         ],
+         "k": "C",
+         "x": "Defined in the first sentence.",
+         "comp": "Parte 5"
+        },
+        {
+         "id": "PRO-IN-052",
+         "e": "What percentage of employers had used micro-credentials when hiring?",
+         "o": [
+          "85%",
+          "60%",
+          "35%",
+          "25%"
+         ],
+         "k": "D",
+         "x": "Stated in the survey data.",
+         "comp": "Parte 5"
+        },
+        {
+         "id": "PRO-IN-053",
+         "e": "What is one criticism mentioned?",
+         "o": [
+          "The quality of the courses varies widely.",
+          "They are too long.",
+          "They require leaving your job.",
+          "They are only for children."
+         ],
+         "k": "A",
+         "x": "Stated by critics.",
+         "comp": "Parte 5"
+        },
+        {
+         "id": "PRO-IN-054",
+         "e": "What can be inferred from the survey results?",
+         "o": [
+          "All employers reject micro-credentials.",
+          "Awareness of micro-credentials is higher than their actual use in hiring.",
+          "Micro-credentials are more valuable than degrees.",
+          "Most employers have never heard of them."
+         ],
+         "k": "B",
+         "x": "60% know them, but only 25% use them.",
+         "comp": "Parte 6"
+        },
+        {
+         "id": "PRO-IN-055",
+         "e": "What do experts think could make micro-credentials more valuable?",
+         "o": [
+          "Eliminating universities.",
+          "Lower prices only.",
+          "Clear quality standards.",
+          "Longer courses only."
+         ],
+         "k": "C",
+         "x": "Stated in the last sentence.",
+         "comp": "Parte 6"
+        },
+        {
+         "id": "PRO-IN-056",
+         "e": "The author's attitude toward micro-credentials is best described as",
+         "o": [
+          "indifferent and uninformed.",
+          "completely hostile.",
+          "completely enthusiastic.",
+          "balanced, presenting both benefits and limitations."
+         ],
+         "k": "D",
+         "x": "It presents supporters, critics and data.",
+         "comp": "Parte 6"
+        }
+       ]
+      },
+      {
+       "contexto": "PARTE 7 (texto incompleto léxico-gramatical). Read and choose the correct option.\n\nResearchers have found that sleeping less than six hours a night can (1) ______ memory and concentration. (2) ______, many university students regularly sleep less than this amount (3) ______ of exams and deadlines. Improving sleep habits is therefore not a luxury (4) ______ a necessity.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "PRO-IN-057",
+         "e": "Space (1)",
+         "o": [
+          "affect",
+          "effective",
+          "effect",
+          "affection"
+         ],
+         "k": "A",
+         "x": "Verb «affect».",
+         "comp": "Parte 7"
+        },
+        {
+         "id": "PRO-IN-058",
+         "e": "Space (2)",
+         "o": [
+          "Although of",
+          "However",
+          "Unless",
+          "Because"
+         ],
+         "k": "B",
+         "x": "Introduces a contrast.",
+         "comp": "Parte 7"
+        },
+        {
+         "id": "PRO-IN-059",
+         "e": "Space (3)",
+         "o": [
+          "instead",
+          "although",
+          "because",
+          "despite"
+         ],
+         "k": "C",
+         "x": "«Because of» + noun phrase.",
+         "comp": "Parte 7"
+        },
+        {
+         "id": "PRO-IN-060",
+         "e": "Space (4)",
+         "o": [
+          "and",
+          "so",
+          "or",
+          "but"
+         ],
+         "k": "D",
+         "x": "«Not … but …».",
+         "comp": "Parte 7"
+        }
+       ]
       }
      ],
-     "total": 40
+     "total": 60
     }
    ]
   },
@@ -5620,9 +7972,11 @@
      "slug": "lectura-critica",
      "nombre": "Lectura Crítica",
      "nota": "",
+     "ampliacion": "Textos discontinuos e informativos propios del trabajo técnico y tecnológico.",
      "bloques": [
       {
        "contexto": "TEXTO 1 (manual de seguridad). «Antes de iniciar cualquier reparación eléctrica: 1) desconecte la fuente de energía; 2) verifique con un probador que no hay voltaje; 3) bloquee el tablero y coloque una etiqueta con su nombre; 4) use guantes dieléctricos. Nunca omita el paso 2, aunque el interruptor esté apagado: los circuitos pueden estar mal marcados».",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-LC-001",
@@ -5680,6 +8034,7 @@
       },
       {
        "contexto": "TEXTO 2 (correo interno). «Equipo: a partir del lunes, los pedidos que lleguen después de las 3:00 p. m. se despacharán al día siguiente. Esta medida busca reducir los errores de empaque que aumentaron 30 % el último mes por el afán de despachar todo el mismo día. Los clientes con contrato preferencial mantienen el despacho en el mismo día hasta las 5:00 p. m.».",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-LC-005",
@@ -5737,6 +8092,7 @@
       },
       {
        "contexto": "TEXTO 3. «Un buen técnico no es el que nunca se equivoca, sino el que documenta sus errores para que no se repitan. En nuestro taller, cada falla se registra en una bitácora con la causa y la solución. En dos años, el tiempo promedio de reparación bajó de cuatro a dos horas».",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-LC-009",
@@ -5794,6 +8150,7 @@
       },
       {
        "contexto": "TEXTO 4 (ficha técnica). «Taladro inalámbrico X20. Batería: 18 V, 2,0 Ah. Autonomía: hasta 45 minutos de uso continuo. Tiempo de carga: 60 minutos. Velocidad: 0–1.500 rpm. Garantía: 12 meses, no cubre daños por caídas ni uso de baterías de otras marcas».",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-LC-013",
@@ -5838,6 +8195,7 @@
       },
       {
        "contexto": "TEXTO 5. «En la cocina de un restaurante, el orden no es una manía: es seguridad alimentaria. Separar alimentos crudos de cocidos evita la contaminación cruzada; etiquetar con fecha permite rotar el inventario con el principio de “primero en entrar, primero en salir”; y limpiar mientras se trabaja reduce accidentes».",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-LC-016",
@@ -5895,6 +8253,7 @@
       },
       {
        "contexto": "TEXTO 6 (fragmento de cuento). «Don Ismael llevaba treinta años arreglando radios en un local de dos metros. Cuando abrieron el centro comercial con tiendas de celulares, todos pensaron que cerraría. Pero Don Ismael aprendió a cambiar pantallas y baterías, y ahora los jóvenes hacen fila en su local porque, dicen, él “explica lo que hace”».",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-LC-020",
@@ -5952,6 +8311,7 @@
       },
       {
        "contexto": "TEXTO 7 (aviso de una empresa de transporte). «Señor usuario: debido a obras en la vía, la ruta 12 tomará un desvío por la calle 50 entre el 3 y el 17 de marzo. Las paradas de las carreras 20 y 22 quedarán suspendidas temporalmente. Use la parada de la carrera 24».",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-LC-024",
@@ -5996,6 +8356,7 @@
       },
       {
        "contexto": "TEXTO 8. Un proveedor anuncia: «Nuestro software reduce los tiempos de facturación hasta en un 80 %». En letra pequeña se lee: «Resultados obtenidos en una empresa piloto con 5 empleados durante un mes».",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-LC-027",
@@ -6040,6 +8401,7 @@
       },
       {
        "contexto": "TEXTO 9. «El servicio al cliente no termina con la venta. Una llamada de seguimiento a la semana permite detectar problemas antes de que se conviertan en quejas. En nuestra ferretería, desde que hacemos esas llamadas, las devoluciones bajaron a la mitad y aumentaron las recomendaciones».",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-LC-030",
@@ -6084,6 +8446,7 @@
       },
       {
        "contexto": "TEXTO 10 (política de devoluciones). «Aceptamos devoluciones dentro de los 30 días siguientes a la compra, con factura y empaque original. Los productos en promoción solo se cambian por otra talla o color. No se aceptan devoluciones de ropa interior por razones de higiene».",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-LC-033",
@@ -6141,6 +8504,7 @@
       },
       {
        "contexto": "TEXTO 11. «Muchos emprendimientos de comida fracasan no por la calidad del producto, sino por no llevar cuentas. Quien no sabe cuánto le cuesta cada plato no sabe si gana o pierde. Anotar cada gasto, por pequeño que sea, es el primer ingrediente de un negocio sostenible».",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-LC-037",
@@ -6195,17 +8559,303 @@
          "comp": "Reflexionar a partir de un texto"
         }
        ]
+      },
+      {
+       "contexto": "TEXTO A (tabla de mantenimiento de un compresor). Cada 8 horas: drenar el agua del tanque. Cada 50 horas: limpiar el filtro de aire. Cada 500 horas: cambiar el aceite. Cada 1.000 horas: revisar válvulas y correas. Nota: «En ambientes con mucho polvo, reduzca a la mitad el intervalo de limpieza del filtro».",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-LC-041",
+         "e": "Un compresor trabaja 8 horas diarias. ¿Cada cuánto se debe drenar el tanque?",
+         "o": [
+          "Una vez al mes.",
+          "Cada 50 días.",
+          "Una vez al día.",
+          "Cada semana."
+         ],
+         "k": "C",
+         "x": "Cada 8 horas equivale a una vez por jornada de 8 horas.",
+         "comp": "Identificar y entender los contenidos locales"
+        },
+        {
+         "id": "TYT-LC-042",
+         "e": "En una carpintería con mucho polvo, el filtro de aire se debe limpiar cada",
+         "o": [
+          "8 horas.",
+          "50 horas.",
+          "100 horas.",
+          "25 horas."
+         ],
+         "k": "D",
+         "x": "La nota indica reducir el intervalo a la mitad: 50 / 2.",
+         "comp": "Comprender cómo se articulan las partes de un texto"
+        },
+        {
+         "id": "TYT-LC-043",
+         "e": "¿Qué tarea se hace con MENOS frecuencia?",
+         "o": [
+          "Revisar válvulas y correas.",
+          "Limpiar el filtro.",
+          "Cambiar el aceite.",
+          "Drenar el tanque."
+         ],
+         "k": "A",
+         "x": "Cada 1.000 horas es el intervalo más largo.",
+         "comp": "Identificar y entender los contenidos locales"
+        },
+        {
+         "id": "TYT-LC-044",
+         "e": "La nota al pie cumple la función de",
+         "o": [
+          "indicar el precio del filtro.",
+          "adaptar una instrucción general a una condición especial.",
+          "explicar cómo funciona el compresor.",
+          "contradecir toda la tabla."
+         ],
+         "k": "B",
+         "x": "Modifica un intervalo según el ambiente de trabajo.",
+         "comp": "Comprender cómo se articulan las partes de un texto"
+        },
+        {
+         "id": "TYT-LC-045",
+         "e": "Si un técnico cambia el aceite cada 1.000 horas para ahorrar, está",
+         "o": [
+          "cumpliendo la tabla.",
+          "haciendo el mantenimiento más seguido.",
+          "duplicando el intervalo recomendado, lo que puede dañar el equipo.",
+          "siguiendo la nota al pie."
+         ],
+         "k": "C",
+         "x": "La tabla indica cada 500 horas.",
+         "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+        }
+       ]
+      },
+      {
+       "contexto": "TEXTO B (gráfica descrita). Barras de «Quejas de clientes por mes» en un call center: enero 120; febrero 95; marzo 140; abril 60; mayo 55. Una flecha en marzo dice: «Cambio de sistema de facturación». Otra en abril: «Capacitación al personal».",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-LC-046",
+         "e": "¿En qué mes hubo más quejas?",
+         "o": [
+          "Febrero.",
+          "Enero.",
+          "Mayo.",
+          "Marzo."
+         ],
+         "k": "D",
+         "x": "140 es el valor más alto.",
+         "comp": "Identificar y entender los contenidos locales"
+        },
+        {
+         "id": "TYT-LC-047",
+         "e": "¿Qué relación sugiere la gráfica entre las anotaciones y los datos?",
+         "o": [
+          "El cambio de sistema coincidió con más quejas y la capacitación con una reducción.",
+          "Las anotaciones no tienen relación con los datos.",
+          "La capacitación aumentó las quejas.",
+          "El cambio de sistema eliminó las quejas."
+         ],
+         "k": "A",
+         "x": "Marzo sube a 140; abril baja a 60.",
+         "comp": "Comprender cómo se articulan las partes de un texto"
+        },
+        {
+         "id": "TYT-LC-048",
+         "e": "Un gerente concluye que «la capacitación redujo las quejas a la mitad para siempre». ¿Qué objeción es válida?",
+         "o": [
+          "Las barras no tienen números.",
+          "Solo hay dos meses posteriores; no se puede afirmar que el efecto sea permanente.",
+          "Las quejas aumentaron en abril.",
+          "La gráfica no muestra la capacitación."
+         ],
+         "k": "B",
+         "x": "Pocos datos no permiten afirmar un efecto «para siempre».",
+         "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+        },
+        {
+         "id": "TYT-LC-049",
+         "e": "¿Cuántas quejas menos hubo en mayo que en marzo?",
+         "o": [
+          "85",
+          "55",
+          "140",
+          "195"
+         ],
+         "k": "A",
+         "x": "140 − 55 = 85.",
+         "comp": "Identificar y entender los contenidos locales"
+        },
+        {
+         "id": "TYT-LC-050",
+         "e": "El propósito de las flechas con texto en la gráfica es",
+         "o": [
+          "mostrar el nombre de los clientes.",
+          "decorar la gráfica.",
+          "ocultar información.",
+          "contextualizar los cambios en los datos."
+         ],
+         "k": "D",
+         "x": "Señalan hechos que pueden explicar las variaciones.",
+         "comp": "Comprender cómo se articulan las partes de un texto"
+        }
+       ]
+      },
+      {
+       "contexto": "TEXTO C (etiqueta de un producto de limpieza). «USO: diluir 50 mL en 1 litro de agua. PRECAUCIONES: no mezclar con cloro; usar guantes; mantener fuera del alcance de los niños. PRIMEROS AUXILIOS: en caso de contacto con los ojos, lavar con abundante agua durante 15 minutos y consultar al médico. Vence: 12/2027».",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-LC-051",
+         "e": "Para preparar 4 litros de solución se necesitan",
+         "o": [
+          "200 mL de producto.",
+          "50 mL de producto.",
+          "100 mL de producto.",
+          "4 litros de producto."
+         ],
+         "k": "A",
+         "x": "50 mL por litro × 4 = 200 mL.",
+         "comp": "Identificar y entender los contenidos locales"
+        },
+        {
+         "id": "TYT-LC-052",
+         "e": "Si el producto salpica en los ojos, lo primero es",
+         "o": [
+          "ponerse guantes.",
+          "lavar con abundante agua durante 15 minutos.",
+          "esperar a que pase.",
+          "mezclarlo con cloro."
+         ],
+         "k": "B",
+         "x": "Lo indica la sección de primeros auxilios.",
+         "comp": "Identificar y entender los contenidos locales"
+        },
+        {
+         "id": "TYT-LC-053",
+         "e": "La advertencia «no mezclar con cloro» probablemente busca evitar",
+         "o": [
+          "que el agua se enfríe.",
+          "que el producto pierda el olor.",
+          "una reacción química peligrosa.",
+          "que se gaste más rápido."
+         ],
+         "k": "C",
+         "x": "Algunas mezclas de productos de limpieza liberan gases tóxicos.",
+         "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+        },
+        {
+         "id": "TYT-LC-054",
+         "e": "La etiqueta está organizada en",
+         "o": [
+          "versos.",
+          "un solo párrafo narrativo.",
+          "un diálogo.",
+          "secciones con títulos que facilitan encontrar la información."
+         ],
+         "k": "D",
+         "x": "USO, PRECAUCIONES, PRIMEROS AUXILIOS.",
+         "comp": "Comprender cómo se articulan las partes de un texto"
+        },
+        {
+         "id": "TYT-LC-055",
+         "e": "En enero de 2028, el producto",
+         "o": [
+          "está vencido.",
+          "no tiene fecha de vencimiento.",
+          "está vigente.",
+          "vence ese mes."
+         ],
+         "k": "A",
+         "x": "Vence en diciembre de 2027.",
+         "comp": "Identificar y entender los contenidos locales"
+        }
+       ]
+      },
+      {
+       "contexto": "TEXTO D (correo de recursos humanos). «Asunto: Nuevo horario. A partir del 1 de julio, la planta trabajará en dos turnos: 6:00 a. m. – 2:00 p. m. y 2:00 p. m. – 10:00 p. m. Los trabajadores que estudian pueden solicitar el turno de la mañana presentando su certificado de matrícula antes del 20 de junio. Las solicitudes se asignarán por orden de llegada».",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-LC-056",
+         "e": "Un trabajador que estudia de noche debe",
+         "o": [
+          "renunciar.",
+          "presentar su certificado de matrícula antes del 20 de junio para pedir el turno de la mañana.",
+          "trabajar en el turno de la tarde obligatoriamente.",
+          "esperar al 1 de julio para hablar con recursos humanos."
+         ],
+         "k": "B",
+         "x": "El correo establece ese procedimiento.",
+         "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+        },
+        {
+         "id": "TYT-LC-057",
+         "e": "La frase «por orden de llegada» implica que",
+         "o": [
+          "decide el jefe directo.",
+          "todos recibirán el turno que pidan.",
+          "quienes entreguen primero la solicitud tienen prioridad.",
+          "el turno se sortea."
+         ],
+         "k": "C",
+         "x": "Define el criterio de asignación.",
+         "comp": "Identificar y entender los contenidos locales"
+        },
+        {
+         "id": "TYT-LC-058",
+         "e": "¿Cuántas horas dura cada turno?",
+         "o": [
+          "6",
+          "8",
+          "10",
+          "12"
+         ],
+         "k": "B",
+         "x": "De 6 a 2 y de 2 a 10: 8 horas.",
+         "comp": "Identificar y entender los contenidos locales"
+        },
+        {
+         "id": "TYT-LC-059",
+         "e": "Una información que falta en el correo y que los trabajadores probablemente necesitan es",
+         "o": [
+          "a quién o dónde entregar el certificado.",
+          "el requisito para pedir la mañana.",
+          "los horarios de los turnos.",
+          "la fecha de inicio."
+         ],
+         "k": "A",
+         "x": "No dice dónde ni a quién entregar el documento.",
+         "comp": "Reflexionar a partir de un texto y evaluar su contenido"
+        },
+        {
+         "id": "TYT-LC-060",
+         "e": "El tono del correo es",
+         "o": [
+          "poético.",
+          "informativo e institucional.",
+          "humorístico.",
+          "agresivo."
+         ],
+         "k": "B",
+         "x": "Comunica una medida de forma formal.",
+         "comp": "Comprender cómo se articulan las partes de un texto"
+        }
+       ]
       }
      ],
-     "total": 40
+     "total": 60
     },
     {
      "slug": "razonamiento-cuantitativo",
      "nombre": "Razonamiento Cuantitativo",
      "nota": "",
+     "ampliacion": "Distribución de la guía TyT: interpretación y representación (40 %), formulación y ejecución (40 %), argumentación (20 %).",
      "bloques": [
       {
        "contexto": "SITUACIÓN 1. Un maestro de obra debe enchapar un baño cuyo piso mide 2,4 m × 1,5 m. Cada caja de baldosa cubre 1,2 m² y cuesta $48.000. Se recomienda comprar 10 % adicional por cortes y desperdicio.",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-RC-001",
@@ -6263,6 +8913,7 @@
       },
       {
        "contexto": "SITUACIÓN 2. Una panadería produce 400 panes al día. El costo de ingredientes por pan es $250, los gastos fijos diarios son $60.000 y cada pan se vende a $500.",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-RC-005",
@@ -6320,6 +8971,7 @@
       },
       {
        "contexto": "SITUACIÓN 3. Un técnico registra la temperatura de un motor cada 10 minutos: 40 °C, 46 °C, 52 °C, 58 °C, 64 °C. El motor debe apagarse si supera 80 °C.",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-RC-009",
@@ -6364,6 +9016,7 @@
       },
       {
        "contexto": "",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-RC-012",
@@ -6743,17 +9396,297 @@
          "comp": "Formulación y ejecución"
         }
        ]
+      },
+      {
+       "contexto": "TABLA A. Consumo de energía de una pequeña fábrica (kWh por mes): enero 1.200; febrero 1.150; marzo 1.500; abril 1.480; mayo 1.100. Tarifa: $800 por kWh.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-RC-041",
+         "e": "¿Cuánto se pagó de energía en marzo?",
+         "o": [
+          "$1.875",
+          "$150.000",
+          "$1.500.000",
+          "$1.200.000"
+         ],
+         "k": "D",
+         "x": "1.500 × 800 = 1.200.000.",
+         "comp": "Formulación y ejecución"
+        },
+        {
+         "id": "TYT-RC-042",
+         "e": "¿Cuál fue el consumo promedio mensual?",
+         "o": [
+          "1.286 kWh",
+          "1.300 kWh",
+          "1.100 kWh",
+          "1.480 kWh"
+         ],
+         "k": "A",
+         "x": "6.430 ÷ 5 = 1.286.",
+         "comp": "Formulación y ejecución"
+        },
+        {
+         "id": "TYT-RC-043",
+         "e": "¿Qué gráfico es más adecuado para mostrar la evolución mes a mes?",
+         "o": [
+          "Un mapa.",
+          "Un gráfico de líneas.",
+          "Un gráfico circular.",
+          "Un diagrama de Venn."
+         ],
+         "k": "B",
+         "x": "Las líneas muestran cambios en el tiempo.",
+         "comp": "Interpretación y representación"
+        },
+        {
+         "id": "TYT-RC-044",
+         "e": "¿En qué porcentaje aproximado bajó el consumo de abril a mayo?",
+         "o": [
+          "15 %",
+          "74 %",
+          "26 %",
+          "38 %"
+         ],
+         "k": "C",
+         "x": "(1.480 − 1.100) / 1.480 ≈ 0,257.",
+         "comp": "Formulación y ejecución"
+        },
+        {
+         "id": "TYT-RC-045",
+         "e": "El administrador dice que marzo y abril fueron meses de mayor producción. Con la tabla",
+         "o": [
+          "se refuta la afirmación.",
+          "no se puede saber el consumo.",
+          "se confirma la producción.",
+          "se puede confirmar que el consumo fue mayor, pero no que la producción lo fuera."
+         ],
+         "k": "D",
+         "x": "La tabla muestra energía, no producción.",
+         "comp": "Argumentación"
+        }
+       ]
+      },
+      {
+       "contexto": "SITUACIÓN B. Un taller de motos cobra la mano de obra así: $30.000 por la primera hora y $20.000 por cada hora adicional o fracción.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-RC-046",
+         "e": "¿Cuánto cuesta un trabajo de 3 horas?",
+         "o": [
+          "$70.000",
+          "$50.000",
+          "$90.000",
+          "$60.000"
+         ],
+         "k": "A",
+         "x": "30.000 + 2 × 20.000 = 70.000.",
+         "comp": "Formulación y ejecución"
+        },
+        {
+         "id": "TYT-RC-047",
+         "e": "¿Cuánto cuesta un trabajo de 2 horas y 10 minutos?",
+         "o": [
+          "$43.000",
+          "$70.000",
+          "$60.000",
+          "$50.000"
+         ],
+         "k": "B",
+         "x": "La fracción cuenta como hora: 1 + 2 horas adicionales.",
+         "comp": "Formulación y ejecución"
+        },
+        {
+         "id": "TYT-RC-048",
+         "e": "¿Qué tipo de gráfica representa el costo según el tiempo?",
+         "o": [
+          "Un círculo.",
+          "Una parábola.",
+          "Una gráfica escalonada.",
+          "Una recta que pasa por el origen."
+         ],
+         "k": "C",
+         "x": "El costo sube por saltos en cada hora o fracción.",
+         "comp": "Interpretación y representación"
+        },
+        {
+         "id": "TYT-RC-049",
+         "e": "Con $110.000, ¿cuántas horas completas de trabajo se pueden pagar?",
+         "o": [
+          "4",
+          "5",
+          "6",
+          "3"
+         ],
+         "k": "B",
+         "x": "30.000 + 4 × 20.000 = 110.000: 5 horas.",
+         "comp": "Formulación y ejecución"
+        }
+       ]
+      },
+      {
+       "contexto": "",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-RC-050",
+         "e": "Un diagrama circular muestra los gastos de un restaurante: insumos 45 %, nómina 30 %, arriendo 15 %, servicios 10 %. Si el gasto total fue $20.000.000, ¿cuánto se gastó en nómina?",
+         "o": [
+          "$6.000.000",
+          "$3.000.000",
+          "$2.000.000",
+          "$9.000.000"
+         ],
+         "k": "A",
+         "x": "0,30 × 20.000.000.",
+         "comp": "Interpretación y representación"
+        },
+        {
+         "id": "TYT-RC-051",
+         "e": "En el mismo diagrama, ¿cuántos grados ocupa el arriendo?",
+         "o": [
+          "15°",
+          "54°",
+          "90°",
+          "36°"
+         ],
+         "k": "B",
+         "x": "0,15 × 360 = 54°.",
+         "comp": "Interpretación y representación"
+        },
+        {
+         "id": "TYT-RC-052",
+         "e": "Un tecnólogo afirma: «Si la producción aumenta 10 % cada mes durante 2 meses, aumenta 20 % en total». ¿Es correcto?",
+         "o": [
+          "No, aumenta 19 %.",
+          "Sí, porque 10 + 10 = 20.",
+          "No, aumenta 21 % porque el segundo 10 % se aplica sobre un valor mayor.",
+          "No, aumenta 100 %."
+         ],
+         "k": "C",
+         "x": "1,1 × 1,1 = 1,21.",
+         "comp": "Argumentación"
+        },
+        {
+         "id": "TYT-RC-053",
+         "e": "Un plano de una bodega tiene escala 1 : 100. Un rectángulo mide 12 cm × 8 cm. ¿Cuál es el área real?",
+         "o": [
+          "96 cm²",
+          "960 m²",
+          "9,6 m²",
+          "96 m²"
+         ],
+         "k": "D",
+         "x": "12 m × 8 m = 96 m².",
+         "comp": "Formulación y ejecución"
+        },
+        {
+         "id": "TYT-RC-054",
+         "e": "Un operario registra el peso de 5 bultos: 49, 50, 51, 50, 70 kg. ¿Qué medida representa mejor el peso típico?",
+         "o": [
+          "La mediana (50 kg).",
+          "El máximo.",
+          "El rango.",
+          "La media (54 kg)."
+         ],
+         "k": "A",
+         "x": "El dato de 70 kg es atípico y eleva la media.",
+         "comp": "Argumentación"
+        },
+        {
+         "id": "TYT-RC-055",
+         "e": "Una receta industrial usa 2,5 kg de harina por cada 100 panes. ¿Cuánta harina se necesita para 1.800 panes?",
+         "o": [
+          "72 kg",
+          "45 kg",
+          "25 kg",
+          "18 kg"
+         ],
+         "k": "B",
+         "x": "18 × 2,5 = 45.",
+         "comp": "Formulación y ejecución"
+        },
+        {
+         "id": "TYT-RC-056",
+         "e": "Una tabla muestra la velocidad de una banda transportadora: 0,5 m/s. ¿Cuántos metros recorre un producto en 2 minutos?",
+         "o": [
+          "1 m",
+          "120 m",
+          "60 m",
+          "30 m"
+         ],
+         "k": "C",
+         "x": "120 s × 0,5 m/s = 60 m.",
+         "comp": "Formulación y ejecución"
+        },
+        {
+         "id": "TYT-RC-057",
+         "e": "La expresión 0,08 × P representa",
+         "o": [
+          "P más 8.",
+          "P dividido 8.",
+          "el 80 % de P.",
+          "el 8 % de P."
+         ],
+         "k": "D",
+         "x": "0,08 = 8/100.",
+         "comp": "Interpretación y representación"
+        },
+        {
+         "id": "TYT-RC-058",
+         "e": "Un técnico debe cortar una lámina de 2,4 m en piezas de 30 cm. ¿Cuántas piezas obtiene?",
+         "o": [
+          "8",
+          "80",
+          "7",
+          "12"
+         ],
+         "k": "A",
+         "x": "240 ÷ 30 = 8.",
+         "comp": "Formulación y ejecución"
+        },
+        {
+         "id": "TYT-RC-059",
+         "e": "La temperatura de un horno sube de 20 °C a 180 °C en 8 minutos a ritmo constante. ¿Qué temperatura tiene a los 5 minutos?",
+         "o": [
+          "100 °C",
+          "120 °C",
+          "140 °C",
+          "112,5 °C"
+         ],
+         "k": "B",
+         "x": "Sube 20 °C por minuto: 20 + 5 × 20 = 120.",
+         "comp": "Formulación y ejecución"
+        },
+        {
+         "id": "TYT-RC-060",
+         "e": "Dos proveedores ofrecen tornillos: A, 100 unidades por $12.000; B, 250 unidades por $28.000. ¿Cuál es más barato por unidad?",
+         "o": [
+          "A, con $120 por unidad.",
+          "A, con $100 por unidad.",
+          "B, con $112 por unidad.",
+          "Cuestan igual."
+         ],
+         "k": "C",
+         "x": "A: 120; B: 112.",
+         "comp": "Formulación y ejecución"
+        }
+       ]
       }
      ],
-     "total": 40
+     "total": 60
     },
     {
      "slug": "competencias-ciudadanas",
      "nombre": "Competencias Ciudadanas",
      "nota": "",
+     "ampliacion": "Las cuatro competencias de la guía: conocimientos (30 %), argumentación (20 %), multiperspectivismo (30 %) y pensamiento sistémico (20 %).",
      "bloques": [
       {
        "contexto": "SITUACIÓN 1. En una empresa de confecciones, la gerencia propone ampliar la jornada a 10 horas diarias sin pago adicional durante la temporada alta. Algunos operarios aceptan por miedo a perder el empleo; otros consideran que la medida es injusta.",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-CC-001",
@@ -6811,6 +9744,7 @@
       },
       {
        "contexto": "SITUACIÓN 2. En un conjunto residencial, el administrador quiere instalar un sistema de reconocimiento facial en la entrada. Algunos residentes dicen que mejora la seguridad; otros temen el uso de sus datos personales.",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-CC-005",
@@ -6855,6 +9789,7 @@
       },
       {
        "contexto": "",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-CC-008",
@@ -7286,17 +10221,297 @@
          "comp": "Pensamiento sistémico"
         }
        ]
+      },
+      {
+       "contexto": "CASO A. Una empresa de mototaxis informales opera en un municipio sin transporte público. La alcaldía quiere prohibirla por razones de seguridad vial. Los conductores dicen que es su única fuente de ingresos; los usuarios dicen que no tienen otra forma de llegar al trabajo; la Policía reporta un aumento de accidentes.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-CC-041",
+         "e": "¿Qué actor plantea principalmente un argumento de seguridad?",
+         "o": [
+          "Los conductores.",
+          "La Policía.",
+          "La empresa.",
+          "Los usuarios."
+         ],
+         "k": "B",
+         "x": "Reporta el aumento de accidentes.",
+         "comp": "Multiperspectivismo"
+        },
+        {
+         "id": "TYT-CC-042",
+         "e": "Si se prohíbe el servicio sin ofrecer alternativas, una consecuencia probable es",
+         "o": [
+          "ninguna consecuencia.",
+          "que desaparezcan los accidentes de todo el país.",
+          "que los usuarios queden sin transporte y los conductores sin ingresos.",
+          "que aumente el transporte público de inmediato."
+         ],
+         "k": "C",
+         "x": "La medida afecta a varios actores a la vez.",
+         "comp": "Pensamiento sistémico"
+        },
+        {
+         "id": "TYT-CC-043",
+         "e": "Una medida que equilibre seguridad, ingresos y movilidad sería",
+         "o": [
+          "multar a los usuarios.",
+          "prohibirlo sin aviso.",
+          "permitirlo sin reglas.",
+          "formalizar el servicio con requisitos de licencia, casco y seguro, mientras se crea transporte público."
+         ],
+         "k": "D",
+         "x": "Atiende las preocupaciones de todos los actores.",
+         "comp": "Multiperspectivismo"
+        },
+        {
+         "id": "TYT-CC-044",
+         "e": "El argumento «si permitimos un mototaxi, mañana todo el pueblo será un caos» es",
+         "o": [
+          "una exageración sin evidencia (pendiente resbaladiza).",
+          "una norma legal.",
+          "un dato estadístico.",
+          "una conclusión lógica necesaria."
+         ],
+         "k": "A",
+         "x": "Encadena consecuencias extremas sin sustento.",
+         "comp": "Argumentación"
+        },
+        {
+         "id": "TYT-CC-045",
+         "e": "El derecho que los usuarios invocan al pedir una forma de llegar al trabajo se relaciona con",
+         "o": [
+          "la propiedad intelectual.",
+          "la libre circulación y el acceso al trabajo.",
+          "la libertad de cultos.",
+          "el derecho al voto."
+         ],
+         "k": "B",
+         "x": "La movilidad condiciona el acceso al empleo.",
+         "comp": "Conocimientos"
+        }
+       ]
+      },
+      {
+       "contexto": "CASO B. En una empresa de software, el jefe pide a una tecnóloga que acceda a los correos personales de un compañero para averiguar si está buscando otro empleo.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-CC-046",
+         "e": "¿Qué derecho del compañero estaría en riesgo?",
+         "o": [
+          "El derecho a la educación.",
+          "El derecho a la salud.",
+          "La intimidad y la inviolabilidad de la correspondencia.",
+          "La libertad de cultos."
+         ],
+         "k": "C",
+         "x": "La correspondencia privada está protegida por la Constitución.",
+         "comp": "Conocimientos"
+        },
+        {
+         "id": "TYT-CC-047",
+         "e": "La actuación más ética de la tecnóloga es",
+         "o": [
+          "hacerlo porque se lo ordena el jefe.",
+          "hacerlo y contarle al compañero.",
+          "renunciar sin decir nada.",
+          "negarse, explicar el problema y, si hay presión, acudir a los canales internos o a la autoridad."
+         ],
+         "k": "D",
+         "x": "Una orden ilegal no debe cumplirse.",
+         "comp": "Argumentación"
+        },
+        {
+         "id": "TYT-CC-048",
+         "e": "Desde la perspectiva del jefe, su preocupación es",
+         "o": [
+          "perder a un trabajador valioso.",
+          "reducir impuestos.",
+          "cumplir la ley de datos.",
+          "proteger la intimidad del compañero."
+         ],
+         "k": "A",
+         "x": "Busca anticipar una renuncia.",
+         "comp": "Multiperspectivismo"
+        },
+        {
+         "id": "TYT-CC-049",
+         "e": "Una alternativa legítima para el jefe sería",
+         "o": [
+          "leer sus mensajes del celular.",
+          "conversar con el trabajador sobre su desarrollo y sus condiciones laborales.",
+          "despedirlo preventivamente.",
+          "instalar un programa espía."
+         ],
+         "k": "B",
+         "x": "El diálogo respeta los derechos.",
+         "comp": "Multiperspectivismo"
+        },
+        {
+         "id": "TYT-CC-050",
+         "e": "Si la empresa normaliza estas prácticas, un efecto en el ambiente laboral sería",
+         "o": [
+          "más contratos indefinidos.",
+          "más productividad automáticamente.",
+          "pérdida de confianza y aumento de la rotación de personal.",
+          "ningún efecto."
+         ],
+         "k": "C",
+         "x": "La vigilancia abusiva deteriora la confianza.",
+         "comp": "Pensamiento sistémico"
+        }
+       ]
+      },
+      {
+       "contexto": "",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-CC-051",
+         "e": "Un técnico en salud observa que en su centro solo se atiende en español a una comunidad que habla wayuunaiki. Una medida que respeta la diversidad sería",
+         "o": [
+          "atender solo a quienes hablen español.",
+          "exigir que todos aprendan español antes de ser atendidos.",
+          "cobrar más a quienes no hablen español.",
+          "contar con intérpretes o personal que hable la lengua de la comunidad."
+         ],
+         "k": "D",
+         "x": "Garantiza el acceso a la salud en condiciones de igualdad.",
+         "comp": "Multiperspectivismo"
+        },
+        {
+         "id": "TYT-CC-052",
+         "e": "Una persona con discapacidad visual no puede usar la página web de un trámite público. Esto vulnera principalmente",
+         "o": [
+          "el derecho a la igualdad y la accesibilidad.",
+          "el derecho al descanso.",
+          "la libertad de prensa.",
+          "el derecho a la propiedad."
+         ],
+         "k": "A",
+         "x": "Los servicios públicos deben ser accesibles.",
+         "comp": "Conocimientos"
+        },
+        {
+         "id": "TYT-CC-053",
+         "e": "Una fábrica reduce costos contratando por prestación de servicios a trabajadores que cumplen horario y reciben órdenes. Desde la ley laboral, esto puede ser",
+         "o": [
+          "una forma de cooperativa.",
+          "un contrato realidad: en la práctica existe relación laboral.",
+          "siempre legal.",
+          "una práctica obligatoria."
+         ],
+         "k": "B",
+         "x": "La subordinación y el horario indican una relación laboral.",
+         "comp": "Conocimientos"
+        },
+        {
+         "id": "TYT-CC-054",
+         "e": "En una discusión sobre el uso del agua de un río, un campesino, una empresa de flores y un acueducto municipal tienen intereses distintos. Analizar el problema solo desde la empresa",
+         "o": [
+          "es suficiente.",
+          "resuelve el conflicto.",
+          "deja por fuera necesidades legítimas de los otros actores.",
+          "es lo que exige la ley."
+         ],
+         "k": "C",
+         "x": "El multiperspectivismo exige considerar a todos.",
+         "comp": "Multiperspectivismo"
+        },
+        {
+         "id": "TYT-CC-055",
+         "e": "Si una alcaldía sube mucho el impuesto a los pequeños negocios, un efecto posible es",
+         "o": [
+          "que desaparezca el comercio electrónico.",
+          "que bajen los precios de todo.",
+          "que todos los negocios crezcan.",
+          "que algunos cierren o pasen a la informalidad."
+         ],
+         "k": "D",
+         "x": "Las decisiones fiscales tienen efectos en cadena.",
+         "comp": "Pensamiento sistémico"
+        },
+        {
+         "id": "TYT-CC-056",
+         "e": "Un argumento que dice «esa ley es mala porque la propuso un congresista que no me cae bien»",
+         "o": [
+          "ataca a la persona y no al contenido de la ley.",
+          "analiza los efectos de la ley.",
+          "presenta datos.",
+          "es un argumento técnico."
+         ],
+         "k": "A",
+         "x": "Es una falacia ad hominem.",
+         "comp": "Argumentación"
+        },
+        {
+         "id": "TYT-CC-057",
+         "e": "La jornada laboral máxima en Colombia se está reduciendo gradualmente por ley. Esto busca principalmente",
+         "o": [
+          "reducir el empleo formal.",
+          "mejorar el equilibrio entre trabajo, descanso y vida familiar.",
+          "eliminar los salarios.",
+          "aumentar las horas de trabajo."
+         ],
+         "k": "B",
+         "x": "Es una medida de bienestar laboral.",
+         "comp": "Conocimientos"
+        },
+        {
+         "id": "TYT-CC-058",
+         "e": "En un equipo de mantenimiento, un compañero propone ignorar un protocolo de seguridad para terminar más rápido. Un buen argumento en contra es",
+         "o": [
+          "el jefe no está mirando.",
+          "siempre se ha hecho así.",
+          "el protocolo previene accidentes cuyos costos humanos y económicos superan el tiempo ahorrado.",
+          "los protocolos son aburridos."
+         ],
+         "k": "C",
+         "x": "Pondera riesgos y beneficios.",
+         "comp": "Argumentación"
+        },
+        {
+         "id": "TYT-CC-059",
+         "e": "Una empresa de reciclaje genera empleo pero sus camiones causan ruido en un barrio residencial a las 4:00 a. m. Una solución sistémica sería",
+         "o": [
+          "cerrar la empresa.",
+          "ignorar las quejas.",
+          "prohibir el reciclaje.",
+          "acordar horarios y rutas que reduzcan el impacto sin frenar la operación."
+         ],
+         "k": "D",
+         "x": "Concilia la actividad económica con la convivencia.",
+         "comp": "Pensamiento sistémico"
+        },
+        {
+         "id": "TYT-CC-060",
+         "e": "¿Cuál mecanismo permite a un grupo de ciudadanos proponer un proyecto de ley al Congreso?",
+         "o": [
+          "La iniciativa popular legislativa.",
+          "La acción de tutela.",
+          "El derecho de petición.",
+          "La consulta previa."
+         ],
+         "k": "A",
+         "x": "Es un mecanismo de participación ciudadana.",
+         "comp": "Conocimientos"
+        }
+       ]
       }
      ],
-     "total": 40
+     "total": 60
     },
     {
      "slug": "comunicacion-escrita",
      "nombre": "Comunicación Escrita",
      "nota": "En la prueba oficial este módulo es un texto abierto. Estas preguntas de selección múltiple entrenan las mismas competencias con textos del mundo laboral.",
+     "ampliacion": "",
      "bloques": [
       {
        "contexto": "TAREA 1. Un técnico debe escribir un informe para su jefe sobre la falla de una máquina empacadora que detuvo la producción dos horas.",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-CE-001",
@@ -7354,6 +10569,7 @@
       },
       {
        "contexto": "TAREA 2. Elija la mejor versión de cada mensaje laboral.",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-CE-005",
@@ -7411,6 +10627,7 @@
       },
       {
        "contexto": "TAREA 3. Identifique y corrija errores frecuentes.",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-CE-009",
@@ -7520,6 +10737,7 @@
       },
       {
        "contexto": "TAREA 4. Organización y claridad.",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-CE-017",
@@ -7655,6 +10873,7 @@
       },
       {
        "contexto": "TAREA 5. Lea el borrador: «Buenas, les escribo pa decirles q la entrega del material se va a demorar xq el camion se vararon en la vía, mañana les aviso».",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-CE-027",
@@ -7699,6 +10918,7 @@
       },
       {
        "contexto": "",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-CE-030",
@@ -7852,9 +11072,11 @@
      "slug": "ingles",
      "nombre": "Inglés",
      "nota": "",
+     "ampliacion": "Organizado por las siete partes del módulo (avisos, vocabulario, conversaciones, texto incompleto, comprensión literal, comprensión inferencial y texto incompleto léxico-gramatical).",
      "bloques": [
       {
        "contexto": "PART 1. Where would you see these signs at work?",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-IN-001",
@@ -7925,6 +11147,7 @@
       },
       {
        "contexto": "PART 2. Choose the correct word.",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-IN-006",
@@ -8008,6 +11231,7 @@
       },
       {
        "contexto": "PART 3. Complete the conversations.",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-IN-012",
@@ -8078,6 +11302,7 @@
       },
       {
        "contexto": "PART 4. Read the text and choose the correct word for each space.\n\nWelcome to your first day at FreshFoods! Our kitchen (1) ______ at 6:00 a.m. Before you start, you (2) ______ wear your uniform and a hair net. Yesterday we (3) ______ a new oven, so your supervisor will show you how to use it. Please (4) ______ your hands every time you return from a break. If you (5) ______ any questions, ask your team leader.",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-IN-017",
@@ -8148,6 +11373,7 @@
       },
       {
        "contexto": "PART 5. Read the text and answer the questions.\n\nMaría is a mechanical technician in Barranquilla. She works in a company that repairs air conditioners for hotels. Last month, a hotel called because ten machines stopped working at the same time. María discovered that the problem was not the machines, but the electrical installation of the building. She recommended changing the cables, and after the repair all the machines worked again. The hotel manager was so satisfied that he signed a one-year maintenance contract with María's company.",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-IN-022",
@@ -8218,6 +11444,7 @@
       },
       {
        "contexto": "PART 6. Read the instructions and answer the questions.\n\nHow to use the fire extinguisher: Pull the pin. Aim the nozzle at the base of the fire. Squeeze the handle. Sweep from side to side. Do not try to fight a large fire; leave the building and call the emergency number 123.",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-IN-027",
@@ -8275,6 +11502,7 @@
       },
       {
        "contexto": "PART 7. Choose the correct option.",
+       "amp": false,
        "preguntas": [
         {
          "id": "TYT-IN-031",
@@ -8407,9 +11635,305 @@
          "comp": "Grammatical"
         }
        ]
+      },
+      {
+       "contexto": "PARTE 1 (avisos). Where can you see these notices?",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-IN-041",
+         "e": "«Please scan your badge to enter.»",
+         "o": [
+          "On a pizza box.",
+          "In a park.",
+          "At the entrance of an office building.",
+          "On a bus seat."
+         ],
+         "k": "C",
+         "x": "Badges are used to access workplaces.",
+         "comp": "Parte 1"
+        },
+        {
+         "id": "TYT-IN-042",
+         "e": "«Lift capacity: 8 people or 600 kg.»",
+         "o": [
+          "On a book.",
+          "In a swimming pool.",
+          "On a bicycle.",
+          "Inside an elevator."
+         ],
+         "k": "D",
+         "x": "«Lift» means elevator in British English.",
+         "comp": "Parte 1"
+        },
+        {
+         "id": "TYT-IN-043",
+         "e": "«Self-checkout. Card payments only.»",
+         "o": [
+          "At a supermarket.",
+          "In a classroom.",
+          "At a hospital bed.",
+          "On a highway."
+         ],
+         "k": "A",
+         "x": "Self-checkout machines are in shops.",
+         "comp": "Parte 1"
+        }
+       ]
+      },
+      {
+       "contexto": "PARTE 2 (vocabulario). Choose the word that matches the description.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-IN-044",
+         "e": "A written list of the steps to follow to do a task safely.",
+         "o": [
+          "A menu.",
+          "A procedure.",
+          "A ticket.",
+          "A receipt."
+         ],
+         "k": "B",
+         "x": "A procedure describes steps.",
+         "comp": "Parte 2"
+        },
+        {
+         "id": "TYT-IN-045",
+         "e": "The money a worker receives every month.",
+         "o": [
+          "Tip only.",
+          "Discount.",
+          "Salary.",
+          "Tax refund."
+         ],
+         "k": "C",
+         "x": "Salary is regular payment.",
+         "comp": "Parte 2"
+        },
+        {
+         "id": "TYT-IN-046",
+         "e": "A machine part that has broken and must be replaced.",
+         "o": [
+          "A meeting room.",
+          "A new client.",
+          "A warranty card.",
+          "A faulty part."
+         ],
+         "k": "D",
+         "x": "Faulty means defective.",
+         "comp": "Parte 2"
+        }
+       ]
+      },
+      {
+       "contexto": "PARTE 3 (conversaciones). Choose the best answer.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-IN-047",
+         "e": "«Has the technician fixed the printer yet?»",
+         "o": [
+          "Not yet. He's coming this afternoon.",
+          "Yes, it's a printer.",
+          "I print every day.",
+          "He is a technician."
+         ],
+         "k": "A",
+         "x": "Answers about the state of the repair.",
+         "comp": "Parte 3"
+        },
+        {
+         "id": "TYT-IN-048",
+         "e": "«Could you tell me where the meeting room is?»",
+         "o": [
+          "Yes, I could.",
+          "Of course. It's on the second floor, on the left.",
+          "At 3 p.m.",
+          "The meeting is boring."
+         ],
+         "k": "B",
+         "x": "Gives the location requested.",
+         "comp": "Parte 3"
+        },
+        {
+         "id": "TYT-IN-049",
+         "e": "«I'm sorry, I'm going to be late for my shift.»",
+         "o": [
+          "I don't work here.",
+          "Congratulations!",
+          "No problem. Thanks for letting me know.",
+          "It's a long shift."
+         ],
+         "k": "C",
+         "x": "Appropriate response to an apology.",
+         "comp": "Parte 3"
+        }
+       ]
+      },
+      {
+       "contexto": "PARTE 4 (texto incompleto). Read and choose the correct word.\n\nOur company (1) ______ solar panels for homes. Last year we (2) ______ more than 300 systems. Our technicians (3) ______ trained every six months, and they always (4) ______ safety equipment when they work on roofs.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-IN-050",
+         "e": "Space (1)",
+         "o": [
+          "installed it",
+          "install",
+          "installing",
+          "installs"
+         ],
+         "k": "D",
+         "x": "Present simple, third person singular.",
+         "comp": "Parte 4"
+        },
+        {
+         "id": "TYT-IN-051",
+         "e": "Space (2)",
+         "o": [
+          "installed",
+          "installs",
+          "install",
+          "are installing"
+         ],
+         "k": "A",
+         "x": "«Last year» requires past simple.",
+         "comp": "Parte 4"
+        },
+        {
+         "id": "TYT-IN-052",
+         "e": "Space (3)",
+         "o": [
+          "was",
+          "are",
+          "is",
+          "be"
+         ],
+         "k": "B",
+         "x": "Passive voice with plural subject.",
+         "comp": "Parte 4"
+        },
+        {
+         "id": "TYT-IN-053",
+         "e": "Space (4)",
+         "o": [
+          "wearing",
+          "wore",
+          "wear",
+          "wears"
+         ],
+         "k": "C",
+         "x": "Present simple with «they» after «always».",
+         "comp": "Parte 4"
+        }
+       ]
+      },
+      {
+       "contexto": "PARTES 5 y 6 (comprensión). Read the text.\n\nJuan Pablo started a small business repairing cell phones in Pereira. At first, he worked alone from his house and received about five phones a week. He created a social media page where he posted short videos explaining common problems, like broken screens and batteries that discharge too fast. Customers liked the videos because they could understand what was wrong before paying. Two years later, he rented a small shop and hired two assistants. He says the videos were not about selling: they were about building trust.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-IN-054",
+         "e": "Where did Juan Pablo work at first?",
+         "o": [
+          "In a factory.",
+          "In another city.",
+          "In a big shop.",
+          "From his house."
+         ],
+         "k": "D",
+         "x": "Stated in the text.",
+         "comp": "Parte 5"
+        },
+        {
+         "id": "TYT-IN-055",
+         "e": "What did his videos explain?",
+         "o": [
+          "Common phone problems.",
+          "Football matches.",
+          "How to open a shop.",
+          "How to cook."
+         ],
+         "k": "A",
+         "x": "Broken screens and batteries.",
+         "comp": "Parte 5"
+        },
+        {
+         "id": "TYT-IN-056",
+         "e": "How many assistants did he hire?",
+         "o": [
+          "Three hundred.",
+          "Two.",
+          "None.",
+          "Five."
+         ],
+         "k": "B",
+         "x": "Stated in the text.",
+         "comp": "Parte 5"
+        },
+        {
+         "id": "TYT-IN-057",
+         "e": "Why did customers like the videos?",
+         "o": [
+          "The videos were very long.",
+          "They showed famous people.",
+          "They could understand the problem before paying.",
+          "The videos were free phones."
+         ],
+         "k": "C",
+         "x": "Stated in the text.",
+         "comp": "Parte 6"
+        },
+        {
+         "id": "TYT-IN-058",
+         "e": "What does Juan Pablo mean when he says the videos «were about building trust»?",
+         "o": [
+          "He wanted to sell more phones.",
+          "He wanted to become an actor.",
+          "He did not like social media.",
+          "Explaining openly made customers believe in his work."
+         ],
+         "k": "D",
+         "x": "Transparency generated confidence.",
+         "comp": "Parte 6"
+        }
+       ]
+      },
+      {
+       "contexto": "PARTE 7 (texto incompleto léxico-gramatical). Read and choose the correct option.\n\nWorking in a team is not always easy. Each person has (1) ______ own way of doing things. However, when people listen to (2) ______ other, the results are much better than when everyone works alone.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-IN-059",
+         "e": "Space (1)",
+         "o": [
+          "their",
+          "they're",
+          "there",
+          "them"
+         ],
+         "k": "A",
+         "x": "Possessive adjective.",
+         "comp": "Parte 7"
+        },
+        {
+         "id": "TYT-IN-060",
+         "e": "Space (2)",
+         "o": [
+          "some",
+          "each",
+          "every",
+          "all"
+         ],
+         "k": "B",
+         "x": "«Each other» expresses reciprocity.",
+         "comp": "Parte 7"
+        }
+       ]
       }
      ],
-     "total": 40
+     "total": 60
     }
    ]
   }
