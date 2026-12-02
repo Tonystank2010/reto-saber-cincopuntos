@@ -148,7 +148,11 @@ check('v83: planes en lugar de roles (basico/educativo/pro/premium/desarrollador
   schema.includes("plan in ('basico','educativo','pro','premium','desarrollador')") &&
   schema.includes("rol in ('estudiante','profesor')") &&
   schema.includes("public.rs_mi_plan() = 'desarrollador'") === false &&
-  schema.includes("lower(u.email) = 'chechoospinataborda@gmail.com'") &&
+  !schema.includes('chechoospinataborda@gmail.com') &&
+  schema.includes("rs_correo_autorizado") &&
+  !schema.includes('if not public.rs_baneado(auth.uid())') &&
+  schema.includes("if public.rs_baneado(auth.uid())") &&
+  schema.includes("coalesce((select plan from public.perfiles where id = auth.uid()), '') <> 'desarrollador'") &&
   schema.includes("update public.perfiles set plan = 'basico' where plan = 'gratis' or plan is null or plan = '';") &&
   schema.includes("update public.perfiles set plan = 'premium' where plan = 'premium_plus';"));
 
@@ -176,6 +180,8 @@ check('v83.3: respaldo cliente para planes viejos (gratis/premium_plus) mientras
 
 const migracion84 = fs.readFileSync(path.join(RAIZ, 'supabase/migraciones/v84-puntos-servidor.sql'), 'utf8');
 const migracion86 = fs.readFileSync(path.join(RAIZ, 'supabase/migrations/20261130137000_puntos_servidor.sql'), 'utf8').replace(/\r\n/g, '\n');
+const migracionLiga = fs.readFileSync(path.join(RAIZ, 'supabase/migrations/20261130136000_liga_publica.sql'), 'utf8').replace(/\r\n/g, '\n');
+const ligasSql = fs.readFileSync(path.join(RAIZ, 'supabase/ligas.sql'), 'utf8').replace(/\r\n/g, '\n');
 check('v86: puntos via rpc rs_registrar_puntos (M6): idempotencia por returning, delta 1..500, sin total propuesto por el cliente',
   migracion86.includes('on conflict (op) do nothing\n  returning op into nueva') &&
   migracion86.includes("p_delta < 1 or p_delta > 500") &&
@@ -196,6 +202,15 @@ check('v86.1: cola de puntos sin carreras (issue #89 punto 2): un solo envio en 
   html.includes("this.q=this.q.filter(x=>x.op!==op.op)") &&
   !/\bq\.shift\(\)/.test(html) &&
   !html.includes('q.shift();this.guardar'));
+
+check('liga_publica: privacidad del nombre (revision de supervision): usa el nombre elegido del jsonb, nunca pf.nombre que viene del correo',
+  migracionLiga.includes("coalesce(nullif(left(trim(j.usuario->>'name'), 40), ''), 'Estudiante') as nombre") &&
+  ligasSql.includes("coalesce(nullif(left(trim(j.usuario->>'name'), 40), ''), 'Estudiante') as nombre") &&
+  !migracionLiga.includes('pf.nombre') &&
+  !ligasSql.includes('pf.nombre') &&
+  migracionLiga.includes("split_part(au.email, '@', 1) = l.nombre") &&
+  migracionLiga.includes('coalesce(pf.baneado, false) = false') &&
+  ligasSql.includes('coalesce(pf.baneado, false) = false'));
 
 check('v86.2: la cola de puntos solo quita la operacion si el servidor la confirmo o la rechazo definitivamente (supabase-js resuelve con {error}, no rechaza)',
   html.includes('Promise.resolve(c.rpc(\'rs_registrar_puntos\'') &&
@@ -281,3 +296,7 @@ check('edge function de push con VAPID, CORS, filtro de rol y limpieza de caduca
 
 if (fallos) { console.log('FALLOS: ' + fallos); process.exit(1); }
 console.log('v63-bloques OK');
+
+// v96: la tarjeta de la nube se actualiza cuando la sesion termina de restaurarse
+check('v96: tarjeta de la nube se refresca al llegar la sesion',
+  html.includes("var _uid28=null;") && html.includes("c.parentNode.replaceChild(n,c);"));

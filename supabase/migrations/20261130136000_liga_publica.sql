@@ -15,6 +15,13 @@
 -- Reemplaza la vista previa (ligas.sql, v41), que exponia user_id y updated_at
 -- y concedia lectura a anon.
 
+-- PRIVACIDAD DEL NOMBRE (revision de supervision): perfiles.nombre lo llena
+-- handle_new_user() con split_part(email,'@',1), asi que mostrar la columna de
+-- perfiles expondria la parte local del correo de cada persona. El nombre visible es el
+-- que el jugador eligio (datos->'users'->clave->>'name'), recortado a 40
+-- caracteres; sin nombre elegido se muestra "Estudiante". El join a perfiles
+-- SOLO sirve para excluir baneados.
+
 drop view if exists public.liga_publica;
 
 -- Los valores llegan del jsonb escrito por el cliente: un usuario con
@@ -23,7 +30,7 @@ drop view if exists public.liga_publica;
 -- hasta 9 digitos; lo demas cuenta como 0 (issue #89, punto 4).
 create view public.liga_publica as
 select
-  coalesce(nullif(trim(pf.nombre), ''), nullif(trim(j.usuario->>'name'), ''), 'Estudiante') as nombre,
+  coalesce(nullif(left(trim(j.usuario->>'name'), 40), ''), 'Estudiante') as nombre,
   coalesce(case when (j.usuario->>'liga') ~ '^-?[0-9]{1,9}$' then (j.usuario->>'liga')::int else 0 end, 0)  as liga,
   coalesce(case when (j.usuario->>'wk')   ~ '^-?[0-9]{1,9}$' then (j.usuario->>'wk')::int   else 0 end, 0)  as wk,
   coalesce(case when (j.usuario->>'wxp')  ~ '^-?[0-9]{1,9}$' then (j.usuario->>'wxp')::int  else 0 end, 0)  as wxp,
@@ -60,6 +67,12 @@ grant select on public.liga_publica to authenticated;
 --     select count(*) from liga_publica;  -> consulta completa sin error
 --   Baneados excluidos (coalesce(pf.baneado,false)): los perfiles con
 --     baneado = true no aparecen en la liga.
+--   Privacidad del nombre: la vista NUNCA usa la columna nombre de perfiles
+--     (viene de split_part(email,'@',1)); ninguna fila puede coincidir con la parte
+--     local de un correo (consulta con permisos del dueno):
+--     select count(*) from public.liga_publica l
+--       join auth.users au on split_part(au.email, '@', 1) = l.nombre;
+--       -> 0 filas (ningun nombre de la liga es la parte local de un correo)
 --   Con sesion:  select * from liga_publica limit 5;   -> filas de la liga
 --   Sin sesion:  select * from liga_publica limit 5;   -> permission denied
 -- =====================================================================

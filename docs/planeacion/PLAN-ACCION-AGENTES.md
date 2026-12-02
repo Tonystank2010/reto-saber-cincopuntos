@@ -243,7 +243,7 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   y aclarar que T3 sigue sin validación runtime.
 
 ### Pruebas de base de datos
-- [ ] **T3.** Mistral redacta `supabase/tests/rls.sql` con pgTAP y fixtures sintéticos: estudiante no
+- [x] **T3.** Mistral redacta `supabase/tests/rls.sql` con pgTAP y fixtures sintéticos: estudiante no
   lee progreso ajeno, profesor solo ve su grado, baneado no lee datos protegidos, nadie cambia su
   propio `plan` ni supera +500 puntos; anon no lee los perfiles ni el progreso sintéticos. Ejecutar
   exclusivamente contra Supabase local o una instancia temporal desechable y confirmada, nunca
@@ -267,12 +267,13 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   `rs_guardia_perfiles()` de las migraciones baseline/M4; es una causa probable/pericial y requiere
   revisión y corrección productiva separada por su alcance de seguridad. T3 permanece abierto como gate
   y no debe marcarse superado. Esta tarea no cambia lógica productiva, no aplica SQL remoto ni toca producción.
-  **Estado verificado en el PR #97 (draft):** el workflow de GitHub Actions inició Supabase local
-  efímero, reconstruyó la base desde las migraciones del repositorio y pgTAP pasó 18/18 pruebas
+  **Estado verificado en el PR #97 (fusionado en main):** el workflow de GitHub Actions inició Supabase
+  local efímero, reconstruyó la base desde las migraciones del repositorio y pgTAP pasó 18/18 pruebas
   ([run 46543741815](https://github.com/Tonystank2010/reto-saber-cincopuntos/actions/runs/46543741815)).
-  Esta evidencia corresponde a la rama del PR y queda sujeta a revisión e integración; no marcar
-  T3 cerrada en `main` hasta que la corrección se integre. No se ejecutó SQL remoto ni se aplicaron
-  migraciones en producción.
+  Evidencia posterior a la integración: el mismo workflow corre en `main` tras el merge y pasa
+  ([run 46546114824](https://github.com/Tonystank2010/reto-saber-cincopuntos/actions/runs/46546114824),
+  success 2026-12-01). El workflow queda como gate automático en cada cambio de `supabase/**`.
+  No se ejecutó SQL remoto ni se aplicaron migraciones en producción.
   *Integración con main (2026-12-01):* el falso negativo de T12 lo causaba el `current_user` dentro
   de `rs_guardia_perfiles()` (`SECURITY DEFINER`, dueño `postgres`). En producción se corrigió con el
   hotfix `supabase/hotfix/20261130_guardia_y_puntos.sql` y en el repo con el PR #90 (M1 y M4 deciden
@@ -292,6 +293,19 @@ dueño humano.
 - C2 depende de evidencia de los estados que registra y de decisiones confirmadas en H4/H5. C7
   depende de los PRs de Mistral que describe. C3-C5 son independientes entre sí.
 - Ninguna persona o agente cambia el estado de H4/H5 ni cierra versiones/tareas por inferencia.
+
+### Fase 4 · Automatización (Mistral)
+
+- [x] **A1. Ejecutor automático del plan diario.** Agente gestionado de Mistral (Agents SDK /
+  Workflows) en `automatizacion/plan-diario/`: cada ejecución programada busca el issue abierto más
+  nuevo con la etiqueta `plan-diario` (publicado por Claude), ejecuta SOLO las tareas pendientes
+  asignadas a Mistral respetando las reglas 1, 3, 5 y 6 del plan, corre la batería, abre un draft
+  PR en rama `vibe/plan-diario-<fecha>` y comenta el issue. Nunca empuja a `main`, no aplica SQL
+  remoto y no pregunta: las dudas se saltan y se documentan.
+  *Estado de entrega:* entregado en PR (rama `vibe/plan-diario-bot-0b8ff6`); contrato y puesta en
+  marcha (secret `rs-github-token`, reglas de Sandbox Proxy, horario) en
+  `automatizacion/plan-diario/README.md`. El despliegue queda sujeto al límite de managed
+  deployments del plan del workspace.
 
 ## 4. Prompts listos para copiar
 
