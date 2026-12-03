@@ -236,6 +236,11 @@ check('3-dic: la liga muestra el XP semanal real de las cuentas de la nube (sin 
   !modLigasDemo.includes("from('liga_publica')") &&
   Number((sw.match(/rscp-v(\d+)/) || [])[1]) >= 67);
 
+check('banco curado por examen: Saber 11 solo usa las suyas; Saber Pro y Saber TyT usan las de su examen mas las de Saber Pro (areas compartidas), asi las curadas de TyT si aparecen',
+  html.includes("BANK.filter(q=>q.examen===S.exam||q.examen==='Saber Pro')") &&
+  html.includes("BANK.filter(q=>q.examen==='Saber 11')") &&
+  !html.includes("BANK.filter(q=>q.area===a&&q.examen==='Saber Pro')"));
+
 check('v86.2: la cola de puntos solo quita la operacion si el servidor la confirmo o la rechazo definitivamente (supabase-js resuelve con {error}, no rechaza)',
   html.includes('Promise.resolve(c.rpc(\'rs_registrar_puntos\'') &&
   html.includes('.then(r=>{const e=r&&r.error;') &&
@@ -336,7 +341,7 @@ const bancoOriginal = fs.readFileSync(path.join(RAIZ, 'public/juego/banco-origin
 check('v97: banco original 5puntos en lugar del material oficial (sin «Clave oficial del Icfes» ni módulo v56)',
   !html.includes('Clave oficial del Icfes') && !html.includes('window.RS56') && !html.includes('v56: material oficial') &&
   html.includes("window.RS97={cargar:cargar") && html.includes("sc.src='banco-original.js'") &&
-  bancoOriginal.startsWith('/* Reto 5aber v97') && (bancoOriginal.match(/"id":"(S11|TYT|PRO)-/g) || []).length === 880 &&
+  bancoOriginal.startsWith('/* Reto 5aber v97') && (bancoOriginal.match(/"id":"(S11|TYT|PRO)-/g) || []).length === 900 &&
   !/icfes/i.test(bancoOriginal.replace(/^\/\*[\s\S]*?\*\//, '')));
 
 // Plan del 3 de diciembre (Mistral): el plan de desarrollo del cliente se confirma con rpc rs_mi_plan; sin correo en el cliente; cache subida
