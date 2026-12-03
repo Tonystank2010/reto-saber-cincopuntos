@@ -122,33 +122,45 @@ Detalle en `PLAN-2026-12-03.md`.
   [#143](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/143) y
   [#147](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/147); aplicación y verificación
   en producción según `supabase/README.md`.
-- [ ] **Revisión de `enviar-push`** con la semana 1 de datos: limitar reintentos, borrar
+- [x] **Revisión de `enviar-push`** con la semana 1 de datos: limitar reintentos, borrar
   suscripciones vencidas (404/410) y registrar en la respuesta cuántas se borraron.
+  *Hecho (código, sin desplegar):* PR [#157](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/157). Falta desplegar la función con OK de la dueña.
 
 ### Contenido (dueña y docentes, con apoyo de Claude)
-- [ ] **Hoja de revisión del banco:** Claude genera una hoja con una muestra de 120 preguntas
+- [x] **Hoja de revisión del banco:** Claude genera una hoja con una muestra de 120 preguntas
   originales (20 por área, mezcla de niveles) con columnas para "correcta / ambigua / error" y
   comentario, siguiendo `contenido/PLANTILLA-PREGUNTA.md`.
+  *Hecho:* `docs/planeacion/HOJA-REVISION-BANCO.md`, PR [#155](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/155). Mistral la regenera
+  con las preguntas curadas de Saber Pro y TyT (issue #149).
 - [ ] **Dos docentes revisan la muestra** (P09 y P12). Claude corrige en el banco lo que marquen
   y el test `v21-unicidad` sigue en verde.
 
 ### Producto (Copilot y Claude)
-- [ ] **Accesibilidad:** corregir lo que salga de la auditoría del fin de semana (contraste,
+- [x] **Accesibilidad:** corregir lo que salga de la auditoría del fin de semana (contraste,
   etiquetas de botones, tamaño de toque en celular) con una prueba por cada arreglo.
-- [ ] **Liga con personas reales:** E2E con la nube simulada que compruebe que la Liga muestra
+  *Hecho:* auditoría axe (WCAG 2.1 A/AA) en inicio, juego, lección y Perfil sin infracciones serias
+  ni críticas; dos arreglos de contraste. `docs/ACCESIBILIDAD.md` y `tests/e2e/accesibilidad.spec.js`,
+  PR [#152](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/152).
+- [x] **Liga con personas reales:** E2E con la nube simulada que compruebe que la Liga muestra
   nombres de la nube y nunca un identificador de usuario.
-- [ ] **Accesos directos del ícono (Claude):** al mantener presionado el ícono de la app
+  *Hecho:* `tests/e2e/liga-real.spec.js` (marca "· nube", XP semanal real, sin repetir la cuenta
+  local, filtra liga y semana, nunca muestra ids) y `tests/e2e/ligas.spec.js` (nube simulada con
+  XP real sin duplicar y aviso cuando falla la nube, PR [#158](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/158)).
+- [x] **Accesos directos del ícono (Claude):** al mantener presionado el ícono de la app
   instalada deben salir **Lección de hoy**, **Repaso** y **Liga**. Hoy `public/manifest.json`
   ya tiene dos accesos (Repaso y Simulacro), pero apuntan a `./?ir=...`, que Vercel envía a
   `landing.html` y no al juego: no funcionan. Arreglo: URLs a `./juego/Reto-Saber.html?ir=...`,
   cambiar Simulacro por Liga, agregar Lección de hoy (abre la lección sugerida) y atender
   `ir=liga` e `ir=leccion` en el juego. Hecho cuando un E2E abre cada URL con sesión y llega a
   la pantalla correcta, y otro comprueba que las URLs del manifiesto no caen en la landing.
-- [ ] **Número sobre el ícono (Claude):** con la Badging API (`navigator.setAppBadge`), mostrar
+- [x] **Número sobre el ícono (Claude):** con la Badging API (`navigator.setAppBadge`), mostrar
   un 1 si hoy no se ha hecho ninguna lección y borrarlo al terminar la primera; también desde
   el service worker al llegar un aviso de racha. Sin efecto en navegadores que no la tienen.
   Hecho cuando una prueba unitaria cubre la regla (pendiente/no pendiente) y un E2E simula
   la API y comprueba que se llama y se borra.
+  *Hecho (con un ajuste):* el número muestra las preguntas de repaso pendientes para hoy (criterio
+  del issue #149) en lugar de un 1 por la lección; E2E en `tests/e2e/pwa-atajos.spec.js`, PR
+  [#152](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/152). Accesos directos: Lección de hoy, Repaso y Liga con un E2E por cada uno.
 - [x] **Copilot:** `TAREAS.md` y `DECISIONES.md` al día (C2) con las decisiones del 2 de
   diciembre (CSP obligatoria, simulacro a medida también en celular, sin correo en el juego,
   3 recordatorios al día). Evidencia: PRs [#128](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/128),
@@ -173,10 +185,14 @@ Detalle en `PLAN-2026-12-03.md`.
   preguntas que nadie entiende. Definir cómo se miden sin datos personales.
 
 ### Preparación (Claude, Copilot y Mistral)
-- [ ] **Claude:** borrador de consentimiento y de la nota de privacidad para acudientes en
+- [x] **Claude:** borrador de consentimiento y de la nota de privacidad para acudientes en
   `docs/`, en lenguaje sencillo, para revisión de la dueña (no es asesoría legal).
-- [ ] **Copilot:** guía de una página para estudiantes ("cómo instalar la app en el celular,
+  *Hecho (borrador):* `docs/piloto/CONSENTIMIENTO-ACUDIENTES.md`. Falta que la dueña complete los
+  campos, defina el correo de contacto y lo revise una persona con conocimiento jurídico.
+- [x] **Copilot:** guía de una página para estudiantes ("cómo instalar la app en el celular,
   activar avisos y no perder la racha") y otra para docentes.
+  *Hecho (por Claude en lugar de Copilot):* `docs/piloto/GUIA-ESTUDIANTES.md` y
+  `docs/piloto/GUIA-DOCENTES.md`.
 - [ ] **Mistral:** vista agregada de uso para la dueña (sin nombres ni correos): personas
   activas por día y respuestas por día, solo lectura para el rol desarrollador. Migración con
   `-- VERIFICACION` y prueba pgTAP.

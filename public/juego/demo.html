@@ -436,9 +436,11 @@ const A={
  out:()=>{try{window.RS27&&RS27.salir&&RS27.salir()}catch(e){}DB.cur=null;S.view='auth';S.at='in';S.L=null;save();render()},
  del:()=>{if(confirm('¿Eliminar esta cuenta y todo su progreso en este dispositivo?')){delete DB.users[DB.cur];A.out()}}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
-/* v66: atajo PWA (?ir=repaso o ?ir=simulacro) cuando ya hay sesion activa */
+/* v66: atajo PWA (?ir=repaso o ?ir=simulacro) cuando ya hay sesion activa.
+   3-dic: tambien ?ir=liga y ?ir=leccion (abre la leccion de hoy del camino) */
+function irLeccion(){try{if(S.tab!=='camino')A.tab('camino');let d=document.querySelector('.node.rs67h .dot');if(!d){const ar=document.querySelector('.rs77mapa button[data-a="area"]:not([data-v=""])');if(ar){ar.click();d=document.querySelector('.node.rs67h .dot')}}if(d&&!d.disabled)d.click()}catch(e){}}
 const IR=(()=>{try{return (window.location&&window.location.search?new URLSearchParams(window.location.search).get('ir'):'')||''}catch(e){return ''}})();
-if(IR){const t=setInterval(()=>{try{const u=DB.cur&&DB.users[DB.cur];if(u&&S.view==='app'&&(u.onb|0)&&!S.L&&!S.R){clearInterval(t);if(IR==='repaso'&&u.rev&&u.rev.length)A.rev();else if(IR==='simulacro')A.sim();try{history.replaceState(null,'',window.location.pathname)}catch(e){}}}catch(e){clearInterval(t)}},800);setTimeout(()=>{try{clearInterval(t)}catch(e){}},20000)}
+if(IR){const t=setInterval(()=>{try{const u=DB.cur&&DB.users[DB.cur];if(u&&S.view==='app'&&(u.onb|0)&&!S.L&&!S.R){clearInterval(t);if(IR==='repaso'&&u.rev&&u.rev.length)A.rev();else if(IR==='simulacro')A.sim();else if(IR==='liga')A.tab('liga');else if(IR==='leccion')irLeccion();try{history.replaceState(null,'',window.location.pathname)}catch(e){}}}catch(e){clearInterval(t)}},800);setTimeout(()=>{try{clearInterval(t)}catch(e){}},20000)}
 /* v66: atajos de teclado en lecciones (1 a 4 responden, Enter o Espacio continuan) */
 document.addEventListener('keydown',e=>{
   try{
