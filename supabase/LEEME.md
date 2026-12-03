@@ -85,6 +85,8 @@ tiempo-constante): riesgo teórico bajo, revisable si se endurece el endpoint.
 - La versión desplegada (v6, activa desde la noche del 2 de diciembre de 2026 según el plan de ese
 día; incluye `reglas.js` y el origen `reto-5aber.vercel.app`) debe contrastarse con este código con
 evidencia de la dueña: `supabase functions list` / descarga del artefacto desplegado.
-- Revisión de semana 2 (plan `PLAN-SEMANAS-2026-12.md`), pendiente: limitar reintentos y borrar las
-suscripciones vencidas (404/410) registrando en la respuesta cuántas se borraron.
+- Revisión de semana 2 (plan `PLAN-SEMANAS-2026-12.md`), atendida en el código (rama de la semana 2,
+pendiente de fusionar y desplegar por la dueña): reintentos acotados (solo 429/5xx, máximo 1 reintento,
+con Retry-After y tope de 30 s) y borrado de suscripciones vencidas (404/410) con el conteo `borradas`
+en las respuestas.
 
