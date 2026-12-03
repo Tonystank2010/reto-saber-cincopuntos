@@ -20,7 +20,7 @@
 --     Para una instancia temporal, confirmar primero que es aislada y usar
 --     su conexion temporal, nunca una variable generica que pueda apuntar a
 --     produccion.
---   - Resultado esperado: 18 pruebas, todas "ok" (0 fallos).
+--   - Resultado esperado: 27 pruebas, todas "ok" (0 fallos).
 --
 -- Nota: usa el correo del Vault rs_correo_autorizado via privado.rs_es_admin()
 -- (M4). Si el secreto no existe, rs_es_admin() devuelve false y las pruebas
@@ -32,7 +32,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('search_path', 'public, extensions', true);
 
-select plan(18);
+select plan(27);
 
 -- ---------------------------------------------------------------------
 -- FIXTURES (5 cuentas + 2 filas de progreso; el trigger handle_new_user
@@ -231,6 +231,83 @@ update public.perfiles set puntos = 600 where id = (select uid from _fij where e
 select is(
   (select puntos from public.perfiles where id = (select uid from _fij where email = 'est-a@rs-test.local')),
   500::bigint, 'T16 tope de puntos: pedir +600 queda en +500 (guardia de puntos)');
+
+-- ---------------------------------------------------------------------
+-- 6) LIGA (M9): funcion public.rs_liga en lugar de la vista liga_publica
+--    (solo 7 columnas publicas, nunca user_id ni datos personales;
+--     anon sin acceso H4; baneados excluidos; tope de filas en SQL)
+-- ---------------------------------------------------------------------
+reset role;
+select set_config('request.jwt.claims', '{}', true);
+select set_config('request.jwt.claim.sub', '', true);
+select set_config('request.jwt.claim.role', '', true);
+
+select is(to_regclass('public.liga_publica'), NULL::regclass,
+  'L1 la vista liga_publica ya no existe (reemplazada por rs_liga)');
+
+select is(
+  (select array_agg(x order by o)
+     from pg_proc p
+     join pg_namespace n on n.oid = p.pronamespace
+     cross join lateral unnest(p.proargnames) with ordinality as u(x, o)
+    where n.nspname = 'public' and p.proname = 'rs_liga'),
+  array['nombre','liga','wk','wxp','xp','ok','tot']::text[],
+  'L2 rs_liga devuelve exactamente las 7 columnas permitidas (sin user_id)');
+
+select is(
+  has_function_privilege('anon', 'public.rs_liga()', 'EXECUTE'),
+  false, 'L3 anon NO puede ejecutar rs_liga (H4: liga solo con sesion)');
+
+select is(
+  has_function_privilege('authenticated', 'public.rs_liga()', 'EXECUTE'),
+  true, 'L4 authenticated SI puede ejecutar rs_liga');
+
+select is(
+  (select prosecdef from pg_proc p
+    join pg_namespace n on n.oid = p.pronamespace
+   where n.nspname = 'public' and p.proname = 'rs_liga'),
+  false, 'L5 el envoltorio public.rs_liga NO es SECURITY DEFINER (linter sin ERROR)');
+
+select is(
+  has_function_privilege('anon', 'privado.rs_liga_datos()', 'EXECUTE'),
+  false, 'L6 anon NO puede ejecutar la funcion interna privado.rs_liga_datos()');
+
+select is(
+  (select position('limit 500' in pg_get_functiondef('privado.rs_liga_datos()'::regproc)) > 0),
+  true, 'L7 la lectura protegida tiene tope de filas en SQL (limit 500)');
+
+-- Runtime: fixtures de liga (dentro de la transaccion; rollback al final).
+-- La fila del baneado y el dato no numerico NO deben filtrarse a la salida.
+update public.progreso set datos = jsonb_build_object(
+  'users', jsonb_build_object(
+    'ua', jsonb_build_object('name', 'Est de Prueba A', 'liga', '1', 'wk', '50', 'wxp', '30', 'xp', '120', 'ok', '7', 'tot', '10'),
+    'ub', jsonb_build_object('name', 'Liga Rara', 'liga', 'abc', 'wk', '50', 'wxp', '5', 'xp', '9', 'ok', '1', 'tot', '2')))
+ where user_id = (select uid from _fij where email = 'est-a@rs-test.local');
+
+insert into public.progreso (user_id, datos)
+values ((select uid from _fij where email = 'ban@rs-test.local'),
+        jsonb_build_object('users', jsonb_build_object(
+          'ub', jsonb_build_object('name', 'Deberia No Aparecer', 'liga', '1', 'wk', '50', 'wxp', '99', 'xp', '999', 'ok', '9', 'tot', '9'))));
+
+select set_config(
+  'request.jwt.claims',
+  json_build_object('sub', (select uid::text from _fij where email = 'est-a@rs-test.local'), 'role', 'authenticated')::text,
+  true);
+select set_config('request.jwt.claim.sub', (select uid::text from _fij where email = 'est-a@rs-test.local'), true);
+select set_config('request.jwt.claim.role', 'authenticated', true);
+select set_config('role', 'authenticated', true);
+
+select is(
+  (select count(*) from public.rs_liga()),
+  2::bigint, 'L8 la liga devuelve solo las cuentas validas (baneado excluido)');
+
+select is_empty(
+  'select 1 from public.rs_liga() where nombre = ''Deberia No Aparecer''',
+  'L9 la liga nunca muestra la fila de un baneado');
+
+select is(
+  (select liga from public.rs_liga() where nombre = 'Liga Rara'),
+  0, 'L10 un valor no numerico escrito por el cliente cuenta como 0 y no rompe la liga');
 
 -- ---------------------------------------------------------------------
 select * from finish();
