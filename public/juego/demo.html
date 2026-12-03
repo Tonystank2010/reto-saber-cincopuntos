@@ -3558,8 +3558,13 @@ function instalarTablero(){
   window.board=function(w,l,fr,me){
     var mi=(me&&me.length)?me[me.length-1]:null;
     var nomMe=(mi&&mi.me)?mi.n:null;
-    var extra=reales(w,l,nomMe).map(function(r){return{n:r.n,xp:Math.round(r.wxp*Math.max(0,fr)),rs:1}});
-    return board0(w,l,fr,extra.concat(me||[]));
+    /* las cuentas reales muestran su XP semanal tal cual (fr solo simula a
+       los rivales de ejemplo) */
+    var extra=reales(w,l,nomMe).map(function(r){return{n:r.n,xp:Math.max(0,r.wxp|0),rs:1}});
+    /* una cuenta local que ya llega de la nube con el mismo nombre no se repite */
+    var enNube={};extra.forEach(function(r){enNube[r.n]=1});
+    var locales=(me||[]).filter(function(x){return x.me||!enNube[x.n]});
+    return board0(w,l,fr,extra.concat(locales));
   };
   window.board.__rs41=1;
 }

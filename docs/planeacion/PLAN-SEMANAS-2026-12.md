@@ -25,6 +25,56 @@ cambian: los agentes no aplican SQL remoto, no guardan secretos y un PR por tare
 
 El martes 8 de diciembre es festivo en Colombia: ese día solo hay supervisión.
 
+## Ritmo acelerado (decidido el 3 de diciembre): todo listo el 15 de enero
+
+La dueña pidió terminar a mitad de enero o antes. El tablero "Avance Reto 5aber" marcaba 57 % el
+3 de diciembre; lo que más pesa en lo que falta depende de personas (docentes y decisiones), así
+que el cambio principal es **adelantar todo lo que espera a alguien** y hacer en paralelo lo que
+antes iba en fila. Lo de abajo manda sobre las semanas 2 y 3 cuando se contradigan.
+
+| Hito | Antes | Ahora | Quién destraba |
+|---|---|---|---|
+| Docentes revisores elegidos | semana 2 | **viernes 5 dic** | Dueña |
+| Hoja de revisión (120 preguntas originales) | semana 2 | **viernes 5 dic** | Claude |
+| Accesos directos y número sobre el ícono | semana 2 | **4 y 5 dic** | Claude |
+| M9 (Liga sin `SECURITY DEFINER`) en PR | semana 2 | **sábado 6 dic**; la dueña la aplica el lunes 7 | Mistral, dueña |
+| Decisión del piloto (P03/P04) y consentimiento | semana 3 | **viernes 12 dic** | Dueña; Claude deja el borrador el 9 |
+| Piloto pequeño de Saber 11 | después del 20 | **lunes 15 dic** | Dueña |
+| Banco curado de Saber Pro y TyT (unas 500 preguntas con explicación de cada opción, áreas compartidas) | sin fecha | **Claude redacta 100 por día del 4 al 10 dic**; revisión docente del 11 dic al 9 ene | Claude, docentes |
+| 20 preguntas originales de Comunicación Escrita y 20 de Inglés (Saber 11) | sin fecha | **6 dic** | Claude |
+| Saber Pro y TyT abiertos al piloto | sin fecha | **lunes 12 ene** | Dueña |
+| Cierre: batería completa, Lighthouse y lista "listo / no listo" | 20 dic | **15 ene** | Claude |
+
+### Meta del 31 de diciembre: 85 % en todos los pilares del tablero
+
+Decidida por la dueña el 3 de diciembre. Cada pilar es el promedio de sus criterios en el tablero
+"Avance Reto 5aber" (`tools/metricas-avance.cjs`); esto es lo mínimo que debe cumplirse:
+
+| Pilar | Hoy | Lo que lo lleva a 85 % o más |
+|---|---|---|
+| Saber 11 | 66 % | Revisión docente del banco (P09) **y** fase y prioridad definidas (P03); 20 preguntas originales de Inglés |
+| Saber Pro | 49 % | P09 y P03, 20 originales de Comunicación Escrita y al menos 100 preguntas curadas con explicación de cada opción |
+| Saber TyT | 49 % | Lo mismo que Saber Pro (comparten áreas y banco) |
+| Interfaz | 54 % | Accesos directos, número sobre el ícono, accesibilidad revisada y 30 pruebas E2E |
+| Seguridad | 50 % | M9 aplicada, backup y recuperación (H3) **y** protección de contraseñas filtradas (H2). Con 6 criterios, 5 de 6 da 83 %: sin H2 no llega |
+| Pruebas | 100 % | Mantenerlo |
+| Plan de trabajo | 30 % | 21 de 22 tareas del plan de agentes y 14 de 18 del plan de tres semanas |
+
+H2 solo existe en el plan pago de Supabase. Si la dueña no lo contrata, Seguridad se queda en 83 %
+y hay que decidir si se acepta o si se reemplaza H2 por otra protección medible.
+
+Reglas para sostener el ritmo:
+- Cada noche el plan diario toma de esta tabla; lo que se atrase un día se vuelve la primera tarea
+  del siguiente y aparece en el resumen nocturno.
+- Mistral y Copilot reciben una tarea por día como mínimo; si un agente pasa un día sin entregar,
+  Claude toma la tarea (salvo SQL, que sigue siendo de Mistral y lo aplica la dueña).
+- La revisión docente se hace por lotes de 50 preguntas por docente y día hábil, con la hoja que
+  prepara Claude; lo marcado se corrige al día siguiente.
+- Riesgo conocido: vacaciones de fin de año (24 dic a 6 ene). Conviene acordar con los docentes
+  cuántos lotes pueden revisar en esas fechas; si no pueden, la fecha de Saber Pro y TyT pasa a
+  depender de ellos, no del desarrollo.
+- Fuera del alcance de esta fecha: protección de contraseñas filtradas (plan pago de Supabase).
+
 ---
 
 ## Semana 1 · jueves 3 a domingo 6 de diciembre
