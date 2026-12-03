@@ -226,6 +226,16 @@ check('M9: liga por rpc rs_liga sin vista SECURITY DEFINER: lectura protegida en
   html.includes("sb.rpc('rs_liga')") &&
   !html.includes("from('liga_publica')"));
 
+const modLigasDemo = fs.readFileSync(path.join(RAIZ, 'demo-html/modulos/v41-ligas.js'), 'utf8');
+check('3-dic: la liga muestra el XP semanal real de las cuentas de la nube (sin escalar por el dia) y no repite una cuenta local que ya llega de la nube; el modulo de la demo lee rpc rs_liga; cache rscp-v67 o posterior',
+  [html, modLigasDemo].every(t =>
+    t.includes('xp:Math.max(0,r.wxp|0),rs:1') &&
+    !t.includes('xp:Math.round(r.wxp*Math.max(0,fr)),rs:1') &&
+    t.includes('return x.me||!enNube[x.n]')) &&
+  modLigasDemo.includes("sb.rpc('rs_liga')") &&
+  !modLigasDemo.includes("from('liga_publica')") &&
+  Number((sw.match(/rscp-v(\d+)/) || [])[1]) >= 67);
+
 check('v86.2: la cola de puntos solo quita la operacion si el servidor la confirmo o la rechazo definitivamente (supabase-js resuelve con {error}, no rechaza)',
   html.includes('Promise.resolve(c.rpc(\'rs_registrar_puntos\'') &&
   html.includes('.then(r=>{const e=r&&r.error;') &&
