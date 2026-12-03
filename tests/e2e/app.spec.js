@@ -8,7 +8,7 @@ import { test, expect } from '@playwright/test'
 test('la landing publica carga en la raiz y enlaza al juego', async ({ page }) => {
   await page.goto('/')
   await expect(page).toHaveTitle(/Reto Saber/)
-  await expect(page.locator('h1')).toContainText('Saber')
+  await expect(page.locator('h1')).toContainText('pruebas académicas del Estado')
   const cta = page.locator('a.cta', { hasText: 'Empezar ahora' })
   const href = await cta.getAttribute('href')
   expect(new URL(href, page.url()).pathname).toBe('/juego/Reto-Saber.html')
