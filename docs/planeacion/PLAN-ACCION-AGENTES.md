@@ -126,7 +126,7 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   *Cierre (2 de diciembre de 2026):* el workflow "Supabase local RLS" reconstruye la base desde
   las migraciones con `supabase db reset` y pasa en cada PR; producción tiene aplicadas 131–136,
   141000 y 142000 (ver `supabase/README.md`).
-- [ ] **M2. Vista de ligas segura.** Depende de M1 y de la decisión humana H4. Elegir explícitamente
+- [x] **M2. Vista de ligas segura.** Depende de M1 y de la decisión humana H4. Elegir explícitamente
   una vista `security_invoker = on` sobre una política de lectura mínima, o una función
   `SECURITY DEFINER` en esquema privado no expuesto por PostgREST; fijar `search_path`, aplicar
   grants mínimos y evitar que el objeto omita RLS sin justificación. Exponer únicamente
@@ -138,9 +138,12 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   *Estado de entrega:* migración `20261130136000_liga_publica.sql` y `ligas.sql` actualizado,
   entregados en PR #85 (decisión H4 aplicada: vista con columnas mínimas, sin `user_id`, lectura
   solo para `authenticated`). Pendiente: T3 antes/después y aplicación por el dueño.
-  *Estado 2 de diciembre de 2026 (lecturas de Claude, sin cambios):* la vista existe en producción, solo `authenticated` tiene SELECT y T3 pasa en
-  local. El linter marca ERROR `security_definer_view`, que la migración justifica; se elimina con
-  M9. M2 queda abierta hasta M9.
+  *Cierre 3 de diciembre de 2026:* M9 reemplazó la vista y se aplicó y verificó en producción; la
+  función solo devuelve las siete columnas permitidas y `authenticated` conserva el acceso exclusivo.
+  Evidencia: PRs [#141](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/141),
+  [#143](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/143) y
+  [#147](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/147); estado y verificaciones
+  de solo lectura en `supabase/README.md`.
 - [x] **M3. Secciones 15, 16 y 17.** El repo ya contiene migraciones para estas secciones; comprobar
   su contenido y la secuencia después de M1. Antes de proponer/activar cada pieza, comprobar
   disponibilidad, permisos, esquema y límites del proveedor para `pg_cron`, `pg_net` y Vault; usar
@@ -209,13 +212,16 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   Pendiente: T3 antes/después, aplicar la migración y desplegar el juego (orden en el PR).
   *Cierre 2 de diciembre de 2026 (lecturas de Claude, sin cambios):* `rs_registrar_puntos` existe en producción (vía el hotfix
   `supabase/hotfix/20261130_guardia_y_puntos.sql`), T3 pasa en local y el juego desplegado la usa.
-- [ ] **M7. Edge Function `enviar-push`.** Depende de M3 para validar el flujo de cron/Vault.
+- [x] **M7. Edge Function `enviar-push`.** Depende de M3 para validar el flujo de cron/Vault.
   GLM Flash. Comparar el código del repo con la versión
   desplegada (v1); documentar en `supabase/LEEME.md` los secretos que necesita (`VAPID_PUBLICA`,
   `VAPID_PRIVADA`, `VAPID_ASUNTO`) y cómo probarla a mano. Verificar autorización por modo: el flujo
   cron/notificación directa solo acepta service role; el flujo de tareas solo acepta docentes o
   desarrolladores autenticados y limita el envío a su propio grado, sin aceptar cualquier usuario
   autenticado ni grados arbitrarios. Documentar los checks ausentes o fallidos por modo.
+  *Cierre:* contraste de `supabase/LEEME.md` con el código y versión v6 desplegada; PR
+  [#144](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/144). Los reintentos y limpieza
+  de suscripciones vencidas siguen anotados como revisión posterior, no como parte de M7.
 - [ ] **M8. Cabeceras de seguridad en Vercel.** Large 4. Rama `feat/backend-csp`. Agregar
   `Content-Security-Policy` a `vercel.json` compatible con el juego (scripts inline, `vendor/supabase.js`,
   conexiones a `*.supabase.co`) y replicarla en `tools/servidor-e2e.cjs`. Empezar en modo
@@ -234,22 +240,37 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   (`Content-Security-Policy`) en `vercel.json` y en `tools/servidor-e2e.cjs`. La prueba
   `tests/e2e/csp.spec.js` recorre landing, páginas legales y los flujos principales del juego sin
   violaciones. En los deploys de preview la barra de comentarios de Vercel (`vercel.live`) queda
-  bloqueada; en producción no se inyecta. Falta revisar la consola del deploy de producción.
-- [ ] **M9. Liga sin vista `SECURITY DEFINER`.** Large 4. Rama `feat/db-liga-funcion`. Depende de M2.
+  bloqueada; en producción no se inyecta. PR
+  [#128](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/128) y sus pruebas E2E acreditan
+  el cambio; falta revisar la consola del deploy de producción, por lo que M8 permanece abierta.
+  *Verificación parcial en producción (3 de diciembre de 2026, solo lectura):* landing y juego
+  respondieron 200 con `Content-Security-Policy`; cargaron `banco-rs68.js` y `vendor/supabase.js`, y
+  el formulario Entrar/Crear cuenta funcionó. Un listener `securitypolicyviolation` instalado
+  después de cargar capturó cero eventos al cambiar a Crear cuenta. La canvas no expone consola ni
+  conserva eventos anteriores al listener, por lo que esto no verifica que la consola estuviera
+  limpia al cargar. M8 sigue abierta hasta la inspección directa requerida.
+- [x] **M9. Liga sin vista `SECURITY DEFINER`.** Large 4. Rama `feat/db-liga-funcion`. Depende de M2.
   Reemplazar `public.liga_publica` por `rpc('rs_liga')` (función en esquema no expuesto con
   envoltorio público, o `security invoker` con política mínima) que devuelva solo
   `nombre, liga, wk, wxp, xp, ok, tot`, con límite de filas y solo para `authenticated`; cambiar la
   lectura del juego y ampliar `supabase/tests/rls.sql`.
   *Hecho:* RLS local y E2E de ligas en verde y, tras aplicarla la dueña, el linter de seguridad sin
-  ERROR. Calendario en `PLAN-SEMANAS-2026-12.md` (semana 2).
+  ERROR. Evidencia: PRs [#141](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/141) y
+  [#143](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/143); aplicada y verificada en
+  producción el 3 de diciembre según `supabase/README.md` y PR
+  [#147](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/147).
 
 ### Fase 3 · Frontend, pruebas y documentación (Copilot) — ramas `feat/tests-*`, `docs/*`
 
-- [ ] **C1. README.** Depende de M1-M3 ya contrastadas. Corregir la tabla "Scripts SQL por variante" según M1 a M3 (la vista de ligas,
+- [x] **C1. README.** Depende de M1-M3 ya contrastadas. Corregir la tabla "Scripts SQL por variante" según M1 a M3 (la vista de ligas,
   nueva carpeta `supabase/migrations/`), y dejar claro qué está aplicado en producción y qué no.
-- [ ] **C2. TAREAS.md y DECISIONES.md.** Depende de evidencia verificable para cada versión/entrega y
+- [x] **C2. TAREAS.md y DECISIONES.md.** Depende de evidencia verificable para cada versión/entrega y
   de la confirmación humana de H4/H5. No marcar v27-v85 ni despliegues como "Hecho" por inferencia o
   por este diagnóstico; registrar solo lo comprobado y decisiones expresamente confirmadas.
+  *Cierre:* TAREAS registra v97/v98 y la corrección de la liga en PRs
+  [#138](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/138) y
+  [#147](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/147); DECISIONES incorpora los
+  acuerdos confirmados del 2 de diciembre. Evidencia de producción M9: `supabase/README.md`.
 - [x] **C3. Prueba E2E de ligas sin nube.** En `tests/e2e/`, verificar que sin Supabase la pantalla
   de ligas carga con bots y no muestra errores en consola.
   *Evidencia:* PR #76 (fusionado en `main`) valida la carga con bots sin Supabase y la consola sin errores.

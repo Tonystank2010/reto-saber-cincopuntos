@@ -37,4 +37,15 @@ Estado: `Pendiente`, `En curso`, `Hecho`, `Bloqueado`. Actualizar responsable y 
 | v97 | CSP obligatoria y resumen en una línea de las lecciones bloqueadas del camino. | Hecho | Equipo | PR [#128](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/128) fusionado; incluye pruebas E2E para CSP y lecciones bloqueadas. |
 | v98 | Estado de notificaciones push persistente, hasta 3 recordatorios diarios sin hostigar y retiro de la caja de herramientas Icfes. | Hecho | Equipo | PR [#129](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/129) fusionado; incluye pruebas de estado push y reglas de recordatorios. |
 
+## Cambios confirmados el 2 y 3 de diciembre
+
+- **2 de diciembre:** se decidió mantener el simulacro a medida también en celular, exigir la CSP
+  obligatoria, no incluir el correo autorizado en el juego y limitar los recordatorios push a un
+  máximo de tres al día. PRs [#128](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/128)
+  y [#129](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/129); decisiones registradas
+  en `DECISIONES.md`.
+- **3 de diciembre:** PR [#147](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/147)
+  corrigió la XP semanal mostrada para cuentas de nube y evitó duplicar una cuenta local con el mismo
+  nombre. El mismo PR registra la aplicación y verificación de M9 descritas en `supabase/README.md`.
+
 La hoja `planning/business/Empresa5_Guia_ABC_y_Misiones.xlsx` contiene un tablero de gestión más amplio. Sus estados, fechas, responsables y ejemplos deben ser confirmados por el equipo antes de tratarlos como vigentes.
