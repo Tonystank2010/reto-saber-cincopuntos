@@ -83,6 +83,18 @@ Detalle en `PLAN-2026-12-03.md`.
   etiquetas de botones, tamaño de toque en celular) con una prueba por cada arreglo.
 - [ ] **Liga con personas reales:** E2E con la nube simulada que compruebe que la Liga muestra
   nombres de la nube y nunca un identificador de usuario.
+- [ ] **Accesos directos del ícono (Claude):** al mantener presionado el ícono de la app
+  instalada deben salir **Lección de hoy**, **Repaso** y **Liga**. Hoy `public/manifest.json`
+  ya tiene dos accesos (Repaso y Simulacro), pero apuntan a `./?ir=...`, que Vercel envía a
+  `landing.html` y no al juego: no funcionan. Arreglo: URLs a `./juego/Reto-Saber.html?ir=...`,
+  cambiar Simulacro por Liga, agregar Lección de hoy (abre la lección sugerida) y atender
+  `ir=liga` e `ir=leccion` en el juego. Hecho cuando un E2E abre cada URL con sesión y llega a
+  la pantalla correcta, y otro comprueba que las URLs del manifiesto no caen en la landing.
+- [ ] **Número sobre el ícono (Claude):** con la Badging API (`navigator.setAppBadge`), mostrar
+  un 1 si hoy no se ha hecho ninguna lección y borrarlo al terminar la primera; también desde
+  el service worker al llegar un aviso de racha. Sin efecto en navegadores que no la tienen.
+  Hecho cuando una prueba unitaria cubre la regla (pendiente/no pendiente) y un E2E simula
+  la API y comprueba que se llama y se borra.
 - [ ] **Copilot:** `TAREAS.md` y `DECISIONES.md` al día (C2) con las decisiones del 2 de
   diciembre (CSP obligatoria, simulacro a medida también en celular, sin correo en el juego,
   3 recordatorios al día).
