@@ -56,12 +56,8 @@ check('v72: documentos legales publicados (terminos, privacidad, cookies) con Le
   html.includes('/legal/privacidad.html') && html.includes('Acepto los') &&
   sw.includes("'legal/terminos.html'") && sw.includes("'legal/cookies.html'"));
 
-check('v75: caja de herramientas Icfes (PreIcfes, cajas TyT y Pro, enlaces seguros)',
-  html.includes('data-rs75caja') && html.includes('cajaInyectar') &&
-  html.includes('https://demoplexi.icfes.gov.co/preIcfes') &&
-  html.includes('https://www.icfes.gov.co/evaluaciones-icfes/examen-saber-tyt/caja-de-herramientas-saber-tyt/') &&
-  html.includes('https://www.icfes.gov.co/caja-de-herramientas-saber-pro/') &&
-  html.includes('rel="noopener noreferrer"'));
+check('v75 retirada en v98: sin tarjeta de caja de herramientas ni enlaces al Icfes',
+  !html.includes('Caja de herramientas') && !html.includes('demoplexi.icfes.gov.co') && !html.includes('caja-de-herramientas'));
 
 check('v76: simulacro oficial por bloques (cronometro por prueba, guardado y reanudable)',
   html.includes('data-rs76sm') && html.includes('simbInyectar') &&

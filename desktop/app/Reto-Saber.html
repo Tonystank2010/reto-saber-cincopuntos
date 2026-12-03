@@ -918,7 +918,7 @@ const _imp=impCuenta;impCuenta=function(d){const r=_imp(d);if(String(r).startsWi
   if(u.ses!==undefined)u.ses=Array.isArray(u.ses)?u.ses.filter(isO).slice(0,40):undefined;if(u.tmp!==undefined)u.tmp=Array.isArray(u.tmp)?u.tmp.filter(isO).slice(0,8):undefined;if(u.ses===undefined)delete u.ses;if(u.tmp===undefined)delete u.tmp;
   if(isO(u.mrk))Object.keys(u.mrk).forEach(k=>{const m=u.mrk[k];if(!isO(m)||!isO(m.q)||typeof m.q.id!=='string'||!Array.isArray(m.q.opciones)||m.q.opciones.length!==4||typeof m.q.enunciado!=='string')delete u.mrk[k];else m.n=String(m.n||'').slice(0,400)});
   if(d&&isO(d.pref)){const p=d.pref;DB.pref=DB.pref||{};if(['','light','dark'].includes(p.th))DB.pref.th=p.th;if([0,1,2].includes(p.fs))DB.pref.fs=p.fs;if(p.lf===0||p.lf===1)DB.pref.lf=p.lf;if([.8,1,1.3].includes(p.rate))DB.pref.rate=p.rate;if(p.tts===0||p.tts===1)DB.pref.tts=p.tts;ap()}save()}return r};
-KP.push('mis','ses','mrk','pst','pstc','duel','con','flk','tmp','bd2','fl');
+KP.push('mis','ses','mrk','pst','pstc','duel','con','flk','tmp','bd2','fl','pf');
 /* tarjetas de la interfaz */
 window.misionesCard=function(u){if(!u.onb)return'';misInit(u);const m=u.mis,sz=[8,15,25];
  const rows=m.m.map(id=>{const d=MIS.find(x=>x.id===id),p=Math.min(m.p[id]||0,d.n),ok=m.ok.includes(id);return`<div class="lg" style="padding:4px 0"><span>${ok?'⟦check⟧':'⟦casilla⟧'} ${esc(d.t)}</span>${p}/${d.n}${ok?' · +15 monedas':''}</div><div class="bar"><i style="width:${p/d.n*100}%"></i></div>`}).join('');
@@ -5989,48 +5989,8 @@ try{
   }
 }catch(e){}
 setInterval(function(){try{if(typeof S!=='undefined'&&S&&S.view==='app'&&typeof render==='function'&&(S.tab==='liga'||S.tab==='camino'||S.tab==='perfil')&&!S.L)inyectar()}catch(e){}},4000);
-/* ============ (i) CAJA DE HERRAMIENTAS ICFES (v75) ============ */
-var CAJA=[
-  {n:'PreIcfes (practica en linea, simulador oficial del Icfes)',u:'https://demoplexi.icfes.gov.co/preIcfes',d:'Responde preguntas de los modulos del examen en el simulador oficial. Requiere internet.'},
-  {n:'Caja de herramientas Saber TyT',u:'https://www.icfes.gov.co/evaluaciones-icfes/examen-saber-tyt/caja-de-herramientas-saber-tyt/',d:'Cuadernillos de practica, ejemplos de preguntas explicadas, marcos de referencia e infografias.'},
-  {n:'Caja de herramientas Saber Pro',u:'https://www.icfes.gov.co/caja-de-herramientas-saber-pro/',d:'Los mismos materiales oficiales para el examen Saber Pro.'},
-  {n:'Guia de orientacion Saber TyT, modulos genericos (PDF)',u:'https://www.icfes.gov.co/wp-content/uploads/2025/01/02-Diciembre_Guia-de-Orientacion-Modulos-Genericos-Saber-TyT-2025-1.pdf',d:'Estructura, competencias, afirmaciones y evidencias de cada modulo.'},
-  {n:'Cuadernillo de Razonamiento Cuantitativo (Saber Pro, PDF)',u:'https://www.icfes.gov.co/wp-content/uploads/2024/12/02_02_Cuadernillo_de_preguntas_razonamiento_cuantitativo_saber_pro_2018.pdf',d:'25 preguntas usadas en aplicaciones anteriores, con respuestas.'},
-  {n:'Cuadernillo de Comunicacion Escrita (Saber Pro, PDF)',u:'https://www.icfes.gov.co/wp-content/uploads/2025/01/04_02_Cuadernillo_de_preguntas_comunicacion_escrita_Saber_Pro_2018.pdf',d:'Preguntas de practica del modulo de texto argumentativo.'}
-];
-var MODULOS_TYT=[
-  ['Lectura Critica','Comprender, interpretar y evaluar textos continuos y discontinuos de hasta 500 palabras.'],
-  ['Comunicacion Escrita','Escribir un texto argumentativo a partir de 3 documentos de apoyo.'],
-  ['Razonamiento Cuantitativo','Interpretar, representar y resolver situaciones con datos, formas y variaciones.'],
-  ['Competencias Ciudadanas','Convivir, participar democraticamente y valorar el pluralismo.'],
-  ['Ingles','Leer y usar el ingles segun los niveles A1 a B2 del marco internacional.']
-];
-function cajaHtml(){
-  var enl=function(l){return '<a href="'+l.u+'" target="_blank" rel="noopener noreferrer">'+esc0(l.n)+'</a>'};
-  var filas=CAJA.map(function(l,i){
-    return '<div style="margin:8px 0">'+enl(l)+'<p class="mu" style="margin:2px 0 0">'+esc0(l.d)+'</p></div>';
-  }).join('');
-  var mods=MODULOS_TYT.map(function(m){
-    return '<div style="margin:6px 0"><b>'+esc0(m[0])+'</b><p class="mu" style="margin:2px 0 0">'+esc0(m[1])+'</p></div>';
-  }).join('');
-  return '<section class="card" data-rs75caja="1">'
-    +'<b>Caja de herramientas Icfes</b>'
-    +'<p class="mu">Materiales oficiales y gratuitos del Icfes para familiarizarte con los examenes Saber 11, Saber TyT y Saber Pro. Los enlaces se abren en una pestana nueva; los documentos se descargan para practicar sin internet.</p>'
-    +'<div style="margin:10px 0 4px"><b>1. Practica</b></div>'+filas
-    +'<div style="margin:10px 0 4px"><b>2. Explora</b><p class="mu" style="margin:4px 0">El examen Saber TyT y el Saber Pro evaluan 5 modulos genericos en todos los evaluados, ademas de modulos especificos segun el programa:</p>'+mods+'</div>'
-    +'<div style="margin:10px 0 4px"><b>3. Conoce tus resultados</b><p class="mu" style="margin:4px 0">Los resultados se reportan en puntajes de 0 a 300 por modulo y en niveles de desempeno. En cada caja oficial hay documentos para saber la importancia de los resultados y entender tu reporte de resultados.</p></div>'
-    +'<p class="mu" style="margin-top:8px">Reto Saber no esta afiliado al Icfes; estos materiales pertenecen a sus autores.</p>'
-    +'</section>';
-}
-function cajaInyectar(){
-  try{
-    if(typeof S==='undefined'||!S||S.view!=='app'||S.tab!=='perfil'||S.L||S.R){quitar('data-rs75caja');return}
-    if(S.ptab!=='ajus'){quitar('data-rs75caja');return}
-    montar('data-rs75caja',cajaHtml(),function(main){
-      return main.querySelector('[data-rs63rec]')||main.querySelector('[data-a="pol"]')||main.querySelector('.rs41pc')||null;
-    });
-  }catch(e){}
-}
+/* (i) La caja de herramientas Icfes (v75) se retiró en v98 a pedido de la dueña. */
+function cajaInyectar(){try{quitar('data-rs75caja')}catch(e){}}
 
 /* ============ (j) SIMULACRO OFICIAL POR BLOQUES (v76) ============ */
 var SIMB=[['Lectura Cr\u00edtica',41,75],['Matem\u00e1ticas',50,90],['Sociales y Ciudadanas',50,90],['Ciencias Naturales',58,100],['Ingl\u00e9s',55,95]];
@@ -6245,6 +6205,22 @@ async function alinear(){
  }catch(e){}
 }
 setTimeout(alinear,8000);
+// v98: el boton refleja la suscripcion real del navegador (antes se perdia al refrescar)
+let ON68=null;
+async function estado(){
+ try{
+  let on=0;
+  if(soportado()&&typeof Notification!=='undefined'&&Notification.permission==='granted'){
+   const reg=await swReg();
+   const sub=reg?await reg.pushManager.getSubscription():null;
+   on=sub?1:0;
+  }
+  const antes=ON68;ON68=on;S.pushOn=on;
+  if(antes!==on){try{render()}catch(e){}}
+ }catch(e){}
+}
+setTimeout(estado,600);
+try{navigator.serviceWorker&&navigator.serviceWorker.ready.then(estado)}catch(e){}
 async function suscribir(){
  try{
   if(!soportado())return{ok:false,msg:'Tu navegador no soporta notificaciones.'};
@@ -6257,7 +6233,7 @@ async function suscribir(){
   let sub=await reg.pushManager.getSubscription();
   if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:VAPID_PUB});
   const enNube=await guardar(sub);
-  S.pushOn=1;save();render();
+  ON68=1;S.pushOn=1;save();render();
   return{ok:true,msg:enNube?'Notificaciones push activadas y guardadas en la nube.':'Notificaciones push activadas en este dispositivo (sin nube).'};
  }catch(e){return{ok:false,msg:'No se pudo activar el push: '+e.message}}
 }
@@ -6269,20 +6245,24 @@ async function cancelar(){
    try{const api=(window.RS27&&RS27.cliente&&RS27.cliente())||null;if(api&&RS27.sesion())await api.from('push_suscripciones').delete().eq('endpoint',sub.endpoint)}catch(e){}
    await sub.unsubscribe();
   }
-  S.pushOn=0;save();render();
+  ON68=0;S.pushOn=0;save();render();
   return{ok:true,msg:'Notificaciones push desactivadas.'};
  }catch(e){return{ok:false,msg:'No se pudo desactivar: '+e.message}}
 }
 function tarjeta(u){
- const activo=(S.pushOn|0)===1;
+ if(ON68===null)setTimeout(estado,0);
+ const activo=(ON68===null?(S.pushOn|0):ON68)===1;
  if(!soportado())return `<div class="card" data-rs68="push"><b>Permitir notificaciones</b><p class="mu">Tu navegador no soporta notificaciones.</p></div>`;
- return `<div class="card" data-rs68="push"><b>Permitir notificaciones</b>${S.t68m?`<p class="mu">${esc(S.t68m)}</p>`:''}<div class="row">${activo?'<button class="g" data-a="pushoff">Desactivar</button>':'<button data-a="pushon">Permitir</button>'}</div></div>`;
+ const pf=(u&&u.pf)==='pocas'?'pocas':'normal';
+ const frec=activo?`<p class="mu" style="margin:8px 0 4px">¿Cuántos avisos quieres?</p><div class="row" style="flex-wrap:wrap;gap:6px"><button class="chip${pf==='normal'?' on':''}" data-a="pushf" data-v="normal" aria-pressed="${pf==='normal'}">Hasta 3 al día</button><button class="chip${pf==='pocas'?' on':''}" data-a="pushf" data-v="pocas" aria-pressed="${pf==='pocas'}">Solo si mi racha está en peligro</button></div><p class="mu" style="margin-top:6px">Los avisos llegan entre las 9 a. m. y las 5:30 p. m. Si ya estudiaste hoy no recibes ninguno, y si dejas de entrar llegan cada vez menos.</p>`:'';
+ return `<div class="card" data-rs68="push"><b>Permitir notificaciones</b>${activo?'<p class="mu">Activadas en este dispositivo.</p>':''}${S.t68m?`<p class="mu">${esc(S.t68m)}</p>`:''}<div class="row">${activo?'<button class="g" data-a="pushoff">Desactivar</button>':'<button data-a="pushon">Permitir</button>'}</div>${frec}</div>`;
 }
 try{Object.assign(A,{
  pushon:async()=>{const r=await suscribir();S.t68m=r.msg;render()},
- pushoff:async()=>{const r=await cancelar();S.t68m=r.msg;render()}
+ pushoff:async()=>{const r=await cancelar();S.t68m=r.msg;render()},
+ pushf:v=>{const u=U();if(!u)return;u.pf=v==='pocas'?'pocas':'normal';S.t68m=u.pf==='pocas'?'Solo te avisaremos cuando tu racha esté en peligro.':'Recibirás hasta 3 avisos al día.';save();render()}
 })}catch(e){}
-window.RS68={suscribir,cancelar,tarjeta,soportado,alinear};
+window.RS68={suscribir,cancelar,tarjeta,soportado,alinear,estado};
 })();
 </script>
 <style id="rs94btn">
