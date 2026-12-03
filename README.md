@@ -1,4 +1,4 @@
-# Reto Saber · Cinco Puntos
+# Reto 5aber · Cinco Puntos
 
 Juego de práctica para las pruebas **Saber 11, Saber Pro y TyT**, con lecciones, simulacros,
 duelos, misiones diarias, insignias, ligas y más. Este repositorio adapta el clásico
@@ -305,7 +305,7 @@ progreso es demasiado grande para un código, la app sugiere usar el archivo.
 **Opción 1 · archivo único (recomendado):**
 - En el juego: **Perfil → «Descargar el juego» → «Descargar el juego (un solo archivo)»**.
 - Descarga `Reto-Saber.html` (~1,1 MB). Se abre con **doble clic**, sin internet; el progreso se guarda en el navegador del archivo (en Chromium/Edge, cada archivo local comparte almacenamiento; en Firefox, por ruta).
-- Alternativa sin abrir el juego: descargar el archivo directamente desde la [app en línea](https://reto-saber-cincopuntos.vercel.app/juego/Reto-Saber.html) (Ctrl/Cmd+S o botón derecho → Guardar como).
+- Alternativa sin abrir el juego: descargar el archivo directamente desde la [app en línea](https://reto-5aber.vercel.app/juego/Reto-Saber.html) (Ctrl/Cmd+S o botón derecho → Guardar como).
 
 **Opción 2 · app de escritorio (Electron):**
 ```bash
@@ -847,7 +847,7 @@ Las versiones históricas, demos y prototipos del proyecto viven en el repositor
 - **La descarga de v25 sigue produciendo un solo archivo offline**: ahora, adem\u00e1s del HTML, descarga `banco-rs68.js` y lo re-inserta inline antes de guardar.
 
 **Landing p\u00fablica con SEO:**
-- Nueva p\u00e1gina de entrada en la ra\u00edz (`/` sirve `landing.html`): explica qu\u00e9 es Reto Saber, las 7 \u00e1reas, c\u00f3mo funciona y enlaza al juego. Meta description, Open Graph y datos estructurados (JSON-LD WebApplication). Iconos SVG inline (cero emojis) y bot\u00f3n de instalar con `beforeinstallprompt`.
+- Nueva p\u00e1gina de entrada en la ra\u00edz (`/` sirve `landing.html`): explica qu\u00e9 es Reto 5aber, las 7 \u00e1reas, c\u00f3mo funciona y enlaza al juego. Meta description, Open Graph y datos estructurados (JSON-LD WebApplication). Iconos SVG inline (cero emojis) y bot\u00f3n de instalar con `beforeinstallprompt`.
 
 **Push real (notificaciones del navegador):**
 - Nueva tabla `push_suscripciones` en Supabase con RLS (secci\u00f3n 13 del schema: guardar, leer y borrar solo lo propio).
@@ -965,7 +965,7 @@ Hasta ahora el push exist\u00eda pero nadie lo disparaba. La v71 lo pone a funci
   - 2. Explora: que evalua cada uno de los 5 modulos genericos (Lectura Critica, Comunicacion Escrita, Razonamiento Cuantitativo, Competencias Ciudadanas e Ingles).
   - 3. Conoce tus resultados: como leer los puntajes y los niveles de desempeno.
 - Los enlaces apuntan solo a dominios oficiales (icfes.gov.co y demoplexi.icfes.gov.co) y se abren con target _blank y rel noopener noreferrer.
-- Nota de no afiliacion: Reto Saber no pertenece al Icfes; los materiales son de sus autores.
+- Nota de no afiliacion: Reto 5aber no pertenece al Icfes; los materiales son de sus autores.
 - Verificacion: v63-bloques (ampliada con check de v75), v21-unicidad, contraste AA, build y E2E Playwright 2/2.
 ## v76 - Simulacro oficial por bloques (cronometrado y reanudable)
 

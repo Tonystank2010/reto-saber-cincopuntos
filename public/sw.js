@@ -1,7 +1,7 @@
-// Service worker de Reto Saber · Cinco Puntos: guarda la app para abrirla sin conexión.
+// Service worker de Reto 5aber · Cinco Puntos: guarda la app para abrirla sin conexión.
 // Requiere HTTPS y se actualiza al cambiar el cache name.
 // Las navegaciones son network-first: el usuario siempre recibe la versión nueva si hay internet.
-const V = 'rscp-v62'
+const V = 'rscp-v63'
 const BASE = new URL('./', self.location.href).pathname
 const ARCH = ['', 'index.html', 'landing.html', 'juego/Reto-Saber.html', 'juego/banco-rs68.js', 'manifest.json', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'vendor/supabase.js', 'legal/terminos.html', 'legal/privacidad.html', 'legal/cookies.html']
 self.addEventListener('install', e => e.waitUntil(
@@ -33,7 +33,7 @@ self.addEventListener('fetch', e => {
 self.addEventListener('push', e => {
   let datos = {}
   try { datos = e.data ? e.data.json() : {} } catch (_) { datos = { cuerpo: e.data && e.data.text() } }
-  const titulo = datos.titulo || 'Reto Saber · Cinco Puntos'
+  const titulo = datos.titulo || 'Reto 5aber · Cinco Puntos'
   const opciones = {
     body: datos.cuerpo || 'Tienes novedades en tu camino.',
     icon: BASE + 'icon-192.png',

@@ -1,7 +1,7 @@
 {
   "name": "reto-saber-cinco-puntos-desktop",
   "version": "1.0.0",
-  "description": "App de escritorio de Reto Saber · Cinco Puntos (demo single-file con Electron)",
+  "description": "App de escritorio de Reto 5aber · Cinco Puntos (demo single-file con Electron)",
   "main": "main.js",
   "scripts": {
     "sincronizar": "node sincronizar.js",
@@ -14,7 +14,7 @@
   },
   "build": {
     "appId": "co.retosaber.cincopuntos",
-    "productName": "Reto Saber Cinco Puntos",
+    "productName": "Reto 5aber Cinco Puntos",
     "directories": { "output": "dist" },
     "files": ["main.js", "app/**"],
     "win": { "target": ["nsis"] },

@@ -1,4 +1,4 @@
-/* Reto Saber · Cinco Puntos — app de escritorio (Electron)
+/* Reto 5aber · Cinco Puntos — app de escritorio (Electron)
    Carga el demo single-file local y guarda el progreso en el disco del usuario
    (localStorage de la ventana, persistente entre sesiones). */
 const {app,BrowserWindow,Menu,shell}=require('electron');
@@ -7,7 +7,7 @@ let win=null;
 function crear(){
  win=new BrowserWindow({
   width:1080,height:800,minWidth:380,minHeight:560,
-  title:'Reto Saber · Cinco Puntos',
+  title:'Reto 5aber · Cinco Puntos',
   autoHideMenuBar:false,
   webPreferences:{contextIsolation:true,nodeIntegration:false,sandbox:true}
  });
@@ -19,7 +19,7 @@ function crear(){
    {label:'Salir',accelerator:'Ctrl+Q',role:'quit'}]},
   {label:'Ver',submenu:[{role:'zoomIn'},{role:'zoomOut'},{role:'resetZoom'}]},
   {label:'Ayuda',submenu:[
-   {label:'Juego en línea',click:()=>shell.openExternal('https://reto-saber-cincopuntos.vercel.app/')},
+   {label:'Juego en línea',click:()=>shell.openExternal('https://reto-5aber.vercel.app/')},
    {label:'Sobre el proyecto',click:()=>shell.openExternal('https://github.com/Tonystank2010/reto-saber-cincopuntos')}]}
  ]));
  win.loadFile(path.join(__dirname,'app','Reto-Saber.html'));

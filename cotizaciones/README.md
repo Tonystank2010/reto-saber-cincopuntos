@@ -1,4 +1,4 @@
-# Cotización de servicios · Reto Saber Cincopuntos
+# Cotización de servicios · Reto 5aber Cincopuntos
 
 Fecha de la cotización: 1 de diciembre de 2026.
 Todos los precios están en dólares (USD), **sin impuestos**. Los cobros son con tarjeta de crédito,

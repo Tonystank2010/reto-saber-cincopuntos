@@ -1,4 +1,4 @@
-# Demo HTML de Reto Saber
+# Demo HTML de Reto 5aber
 
 Un solo archivo, `Reto-Saber.html`. Se abre con doble clic en un navegador reciente, sin internet, sin terminal y sin instalar nada. Es independiente del demo con React de `src/`.
 

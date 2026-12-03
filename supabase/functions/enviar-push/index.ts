@@ -1,5 +1,5 @@
 // Edge Function (v68, ampliada en v71): envia notificaciones push Web Push
-// a los suscriptores de un usuario de Reto Saber, usando web-push (npm en Deno).
+// a los suscriptores de un usuario de Reto 5aber, usando web-push (npm en Deno).
 //
 // Requisitos (una sola vez):
 //   1. Genera el par de claves VAPID:   npx web-push generate-vapid-keys
@@ -45,6 +45,7 @@ const LIMITE = 500 // techo de envios por invocacion (seguridad)
 // CORS (v71.1): solo el navegador del profesor llama a esta funcion (modo tarea).
 // Lista de origenes permitidos; peticiones de otros origenes se rechazan.
 const ORIGENES = [
+  'https://reto-5aber.vercel.app',
   'https://reto-saber-cincopuntos.vercel.app',
   'http://localhost:4173',
   'http://127.0.0.1:4173'

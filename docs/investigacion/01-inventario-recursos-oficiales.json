@@ -1,5 +1,5 @@
 {
-  "proyecto": "Reto Saber · Cinco Puntos",
+  "proyecto": "Reto 5aber · Cinco Puntos",
   "tarea": "Tarea 1 — Inventario de recursos oficiales ICFES",
   "nota_metodologica": "Durante la sesión de investigación, icfes.gov.co devolvió 403 a agentes automáticos (protección anti-bot). Las URLs se verificaron mediante índices de búsqueda; los campos título/año/número de preguntas provienen de fragmentos indexados de los documentos oficiales. Campos no confirmables: 'pendiente de verificación'. Re-verificar en navegador antes de extraer contenido.",
   "aviso": "Esta aplicación es una herramienta de estudio independiente. No está afiliada, respaldada ni administrada por el ICFES. El contenido oficial proviene de publicaciones públicas del ICFES.",

@@ -191,7 +191,7 @@ regs = [fila(i + 1, r) for i, r in enumerate(R)]
 
 with open(os.path.join(DIR, "01-inventario-recursos-oficiales.json"), "w", encoding="utf-8") as f:
     json.dump({
-        "proyecto": "Reto Saber · Cinco Puntos",
+        "proyecto": "Reto 5aber · Cinco Puntos",
         "tarea": "Tarea 1 — Inventario de recursos oficiales ICFES",
         "nota_metodologica": ("Durante la sesión de investigación, icfes.gov.co devolvió 403 a agentes "
                               "automáticos (protección anti-bot). Las URLs se verificaron mediante índices de "

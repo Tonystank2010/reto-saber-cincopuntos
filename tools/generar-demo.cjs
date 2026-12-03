@@ -43,7 +43,7 @@ function demo(html) {
     .replace("indexedDB.open('retosaber',", "indexedDB.open('retosaberdemo',")
     // 3. No se instala como app ni aparece en buscadores.
     .replace('<link rel="manifest" href="../manifest.json">', '<meta name="robots" content="noindex,nofollow">')
-    .replace(/<title>Reto Saber[^<]*<\/title>/, '<title>Reto Saber · Demostración</title>')
+    .replace(/<title>Reto 5aber[^<]*<\/title>/, '<title>Reto 5aber · Demostración</title>')
 
   if (out.includes('sb_publishable_')) falla('la clave quedo dentro del juego de la demo')
   if (/'retosaber\.|Item\(KS?\b|clave:K,|indexedDB\.open\('retosaber'/.test(out)) falla('quedaron claves de almacenamiento del juego real')

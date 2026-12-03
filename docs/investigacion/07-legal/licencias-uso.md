@@ -28,7 +28,7 @@ comercial requiere revisar los términos y solicitar autorización expresa al IC
 ## 3. Textos legales listos para la app
 
 ### 3.1 Pantalla de créditos / fuentes
-> Reto Saber · Cinco Puntos es una herramienta de estudio independiente para las
+> Reto 5aber · Cinco Puntos es una herramienta de estudio independiente para las
 > pruebas Saber 11.°, Saber TyT y Saber Pro. Las preguntas, guías y marcos de
 > referencia oficiales provienen de publicaciones públicas del ICFES
 > (https://www.icfes.gov.co). — Fuente: Instituto Colombiano para la Evaluación de

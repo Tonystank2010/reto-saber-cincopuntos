@@ -1,6 +1,6 @@
 {
-  "name": "Reto Saber · Cinco Puntos",
-  "short_name": "Reto Saber",
+  "name": "Reto 5aber · Cinco Puntos",
+  "short_name": "Reto 5aber",
   "start_url": "./juego/Reto-Saber.html",
   "scope": "./",
   "display": "standalone",

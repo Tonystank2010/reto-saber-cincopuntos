@@ -11,5 +11,5 @@ test.use({
 test('la raíz redirige al juego desde un dispositivo móvil', async ({ page }) => {
   await page.goto('/')
   await expect.poll(() => new URL(page.url()).pathname).toBe('/juego/Reto-Saber.html')
-  await expect(page).toHaveTitle(/Reto Saber/)
+  await expect(page).toHaveTitle(/Reto 5aber/)
 })

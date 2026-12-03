@@ -1,4 +1,4 @@
-/* Reto Saber v68: banco de preguntas (datos puros, sin logica).
+/* Reto 5aber v68: banco de preguntas (datos puros, sin logica).
    Cargado aparte para acelerar el arranque: el HTML ya no arrastra
    ~720 KB de datos inline. El nombre lleva version: al cambiar el
    banco, sube la version del archivo y la cache del navegador y del

@@ -11,7 +11,7 @@ async function waitForServiceWorkerControl(page) {
 }
 
 async function waitForGame(page) {
-  await expect(page).toHaveTitle(/Reto Saber/)
+  await expect(page).toHaveTitle(/Reto 5aber/)
   await page.waitForFunction(() => typeof S !== 'undefined' && !!document.querySelector('#app > *'))
 }
 

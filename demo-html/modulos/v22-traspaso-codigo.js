@@ -30,7 +30,7 @@ function codigo() {
 }
 function decodifica(crudo){
  crudo=String(crudo==null?'':crudo).trim().replace(/\s+/g,'');
- if(crudo.indexOf(P+'.')!==0)return{err:'El código no tiene el formato de traspaso de Reto Saber (debe empezar por «'+P+'.»).'};
+ if(crudo.indexOf(P+'.')!==0)return{err:'El código no tiene el formato de traspaso de Reto 5aber (debe empezar por «'+P+'.»).'};
  const p=crudo.split('.');if(p.length!==3||!p[1])return{err:'El código está incompleto: revisa que se haya copiado completo.'};
  let b=p[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';
  let bytes;try{bytes=window.atob?atob(b):Buffer.from(b,'base64').toString('binary')}catch(e){return{err:'El código está dañado (no se pudo leer). Vuelve a generarlo.'}}
@@ -39,7 +39,7 @@ function decodifica(crudo){
  const t=lzwD(cs);if(t===null)return{err:'El código está dañado (no se pudo descomprimir). Vuelve a generarlo.'};
  if(chk(t)!==p[2])return{err:'El código alteró su contenido o está incompleto. No lo reescribas a mano: pulsa «Generar mi código» otra vez y usa el botón «Copiar código» o el enlace.'};
  let o=null;try{o=JSON.parse(t)}catch(e){}
- if(!o||o.reto_saber!=='cuenta'||!o.cuenta)return{err:'El código no contiene una cuenta de Reto Saber válida.'};
+ if(!o||o.reto_saber!=='cuenta'||!o.cuenta)return{err:'El código no contiene una cuenta de Reto 5aber válida.'};
  return{cuenta:o.cuenta};
 }
 function aplicarTexto(txt,sinConfirm){

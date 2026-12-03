@@ -32,7 +32,7 @@ test('la demo guarda todo con claves propias', () => {
 test('la demo no se instala como app ni se indexa', () => {
   assert.doesNotMatch(DEMO, /rel="manifest"/)
   assert.match(DEMO, /<meta name="robots" content="noindex,nofollow">/)
-  assert.match(DEMO, /<title>Reto Saber · Demostración<\/title>/)
+  assert.match(DEMO, /<title>Reto 5aber · Demostración<\/title>/)
 })
 
 test('el generador rechaza claves que no sean publicables o una URL extrana', () => {

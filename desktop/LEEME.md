@@ -1,4 +1,4 @@
-# App de escritorio (sin navegador) — Reto Saber · Cinco Puntos
+# App de escritorio (sin navegador) — Reto 5aber · Cinco Puntos
 
 El demo es un único archivo HTML autocontenido; esta carpeta lo empaqueta como
 aplicación de escritorio con **Electron** para Windows, macOS y Linux.
@@ -18,7 +18,7 @@ npm start            # abre la ventana del juego
 npm run dist         # genera installer en desktop/dist
 ```
 
-- **Windows:** `dist/Reto Saber Cinco Puntos Setup .exe` (NSIS)
+- **Windows:** `dist/Reto 5aber Cinco Puntos Setup .exe` (NSIS)
 - **macOS:** `dist/*.dmg`
 - **Linux:** `dist/*.AppImage`
 
