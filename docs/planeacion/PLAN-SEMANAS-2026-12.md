@@ -25,6 +25,38 @@ cambian: los agentes no aplican SQL remoto, no guardan secretos y un PR por tare
 
 El martes 8 de diciembre es festivo en Colombia: ese día solo hay supervisión.
 
+## Ritmo acelerado (decidido el 3 de diciembre): todo listo el 15 de enero
+
+La dueña pidió terminar a mitad de enero o antes. El tablero "Avance Reto 5aber" marcaba 57 % el
+3 de diciembre; lo que más pesa en lo que falta depende de personas (docentes y decisiones), así
+que el cambio principal es **adelantar todo lo que espera a alguien** y hacer en paralelo lo que
+antes iba en fila. Lo de abajo manda sobre las semanas 2 y 3 cuando se contradigan.
+
+| Hito | Antes | Ahora | Quién destraba |
+|---|---|---|---|
+| Docentes revisores elegidos | semana 2 | **viernes 5 dic** | Dueña |
+| Hoja de revisión (120 preguntas originales) | semana 2 | **viernes 5 dic** | Claude |
+| Accesos directos y número sobre el ícono | semana 2 | **4 y 5 dic** | Claude |
+| M9 (Liga sin `SECURITY DEFINER`) en PR | semana 2 | **sábado 6 dic**; la dueña la aplica el lunes 7 | Mistral, dueña |
+| Decisión del piloto (P03/P04) y consentimiento | semana 3 | **viernes 12 dic** | Dueña; Claude deja el borrador el 9 |
+| Piloto pequeño de Saber 11 | después del 20 | **lunes 15 dic** | Dueña |
+| Banco curado de Saber Pro y TyT (unas 500 preguntas con explicación de cada opción, áreas compartidas) | sin fecha | **Claude redacta 100 por día del 4 al 10 dic**; revisión docente del 11 dic al 9 ene | Claude, docentes |
+| 20 preguntas originales de Comunicación Escrita y 20 de Inglés (Saber 11) | sin fecha | **6 dic** | Claude |
+| Saber Pro y TyT abiertos al piloto | sin fecha | **lunes 12 ene** | Dueña |
+| Cierre: batería completa, Lighthouse y lista "listo / no listo" | 20 dic | **15 ene** | Claude |
+
+Reglas para sostener el ritmo:
+- Cada noche el plan diario toma de esta tabla; lo que se atrase un día se vuelve la primera tarea
+  del siguiente y aparece en el resumen nocturno.
+- Mistral y Copilot reciben una tarea por día como mínimo; si un agente pasa un día sin entregar,
+  Claude toma la tarea (salvo SQL, que sigue siendo de Mistral y lo aplica la dueña).
+- La revisión docente se hace por lotes de 50 preguntas por docente y día hábil, con la hoja que
+  prepara Claude; lo marcado se corrige al día siguiente.
+- Riesgo conocido: vacaciones de fin de año (24 dic a 6 ene). Conviene acordar con los docentes
+  cuántos lotes pueden revisar en esas fechas; si no pueden, la fecha de Saber Pro y TyT pasa a
+  depender de ellos, no del desarrollo.
+- Fuera del alcance de esta fecha: protección de contraseñas filtradas (plan pago de Supabase).
+
 ---
 
 ## Semana 1 · jueves 3 a domingo 6 de diciembre
