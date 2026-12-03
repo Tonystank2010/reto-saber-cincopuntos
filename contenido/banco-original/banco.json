@@ -3,7 +3,7 @@
  "version": "2.0",
  "autores": "Samuel y Sergio",
  "titular": "5PUNTOS SAS",
- "total": 840,
+ "total": 860,
  "nota": "Preguntas originales. No provienen de los cuadernillos ni del banco del Icfes y no usan su marca.",
  "pruebas": [
   {
@@ -6540,7 +6540,7 @@
      "slug": "comunicacion-escrita",
      "nombre": "Comunicación Escrita",
      "nota": "En la prueba oficial este módulo es un texto abierto. Estas preguntas de selección múltiple entrenan las mismas competencias: planteamiento, organización y forma de la expresión.",
-     "ampliacion": "",
+     "ampliacion": "Ensayo argumentativo sobre escritura y herramientas digitales; cohesión y conectores; revisión de redacción (concordancia, ambigüedad, puntuación y registro); organización global del texto.",
      "bloques": [
       {
        "contexto": "TAREA 1. Un estudiante debe escribir un ensayo breve sobre la pregunta: «¿Debería ser obligatorio el voto en Colombia?».",
@@ -7097,9 +7097,293 @@
          "comp": "Forma de la expresión"
         }
        ]
+      },
+      {
+       "contexto": "TAREA 6. Un estudiante universitario debe escribir un ensayo breve para responder la pregunta: «¿Deberían las universidades establecer límites al uso de herramientas de escritura automática en los trabajos académicos?».",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "PRO-CE-041",
+         "e": "¿Cuál enunciado funciona mejor como tesis de este ensayo?",
+         "o": [
+          "«Las herramientas digitales fueron creadas por empresas de tecnología».",
+          "«Este tema es muy discutido en las universidades de hoy en día».",
+          "«Las universidades deben exigir que el estudiante redacte y sustente personalmente sus textos, y permitir la ayuda automática solo como apoyo de corrección, no como autor».",
+          "«Escribir a mano es una tradición que debería conservarse en las aulas»."
+         ],
+         "k": "C",
+         "x": "La tesis toma una postura clara y anuncia los términos en que la defenderá.",
+         "comp": "Planteamiento"
+        },
+        {
+         "id": "PRO-CE-042",
+         "e": "Si el estudiante quiere respaldar su tesis con un argumento de autoridad académica, la opción más adecuada es",
+         "o": [
+          "«Mi compañero de apartamento opina lo mismo».",
+          "«Todo el mundo sabe que estas herramientas arruinan la escritura».",
+          "«Un tuit viral que se queja de que los ensayos suenan iguales».",
+          "«Un estudio publicado por la facultad muestra que quienes entregan textos generados automáticamente tienen más dificultad para explicarlos en sustentación»."
+         ],
+         "k": "D",
+         "x": "Apela a una fuente verificable y relevante para la discusión académica.",
+         "comp": "Planteamiento"
+        },
+        {
+         "id": "PRO-CE-043",
+         "e": "¿Cuál contraargumento obligaría al autor a matizar su tesis?",
+         "o": [
+          "«Algunos correctores automáticos ayudan a estudiantes con dislexia a revisar la ortografía sin sustituir su redacción».",
+          "«Los computadores son costosos».",
+          "«Muchas universidades tienen bibliotecas antiguas».",
+          "«Los ensayos largos cansan al lector»."
+         ],
+         "k": "A",
+         "x": "Muestra un caso legítimo de la herramienta como apoyo, lo que exige distinguir corrección de autoría.",
+         "comp": "Planteamiento"
+        },
+        {
+         "id": "PRO-CE-044",
+         "e": "Para responder el contraargumento anterior sin contradecirse, la mejor estrategia es",
+         "o": [
+          "concluir que el ensayo no tiene respuesta.",
+          "precisar que la tesis prohíbe la autoría automática, no el uso de correctores ortográficos.",
+          "eliminar toda mención a la tecnología en el ensayo.",
+          "afirmar que el contraargumento es falso sin explicarlo."
+         ],
+         "k": "B",
+         "x": "Delimita el alcance de la tesis y responde el contraargumento con precisión.",
+         "comp": "Planteamiento"
+        },
+        {
+         "id": "PRO-CE-045",
+         "e": "¿Cuál párrafo de cierre es el más adecuado para este ensayo?",
+         "o": [
+          "«No tengo una opinión formada sobre este tema».",
+          "«En resumen, las herramientas digitales existen y hay que saber usarlas».",
+          "«Al exigir que la voz del texto sea del estudiante y delimitar la ayuda automática a la corrección, las universidades protegen la honestidad académica sin renunciar a la tecnología».",
+          "«Como concluyo, en mi opinión personal, creo que tal vez las universidades deberían quizás pensar en regulaciones»."
+         ],
+         "k": "C",
+         "x": "Recupera la tesis, la precisa y cierra sin dudas innecesarias ni imprecisiones.",
+         "comp": "Organización"
+        }
+       ]
+      },
+      {
+       "contexto": "TAREA 7. Elija el conector o el recurso de cohesión que mejor une las ideas.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "PRO-CE-046",
+         "e": "«El teletrabajo redujo los tiempos de desplazamiento; ______, aumentó la jornada frente a la pantalla».",
+         "o": [
+          "por ejemplo",
+          "por lo tanto",
+          "así como",
+          "sin embargo"
+         ],
+         "k": "D",
+         "x": "Las dos ideas se contraponen: una ganancia y un costo.",
+         "comp": "Organización"
+        },
+        {
+         "id": "PRO-CE-047",
+         "e": "«La municipalidad amplió los carriles de bici; ______, el número de ciclistas urbanos creció un 30 %».",
+         "o": [
+          "en consecuencia",
+          "a pesar de que",
+          "no obstante",
+          "si bien"
+         ],
+         "k": "A",
+         "x": "El crecimiento es efecto de la ampliación: relación causa-consecuencia.",
+         "comp": "Organización"
+        },
+        {
+         "id": "PRO-CE-048",
+         "e": "«______ el servicio de acueducto mejoró, la tarifa también subió».",
+         "o": [
+          "Es decir",
+          "Si bien",
+          "Por tanto",
+          "Debido a"
+         ],
+         "k": "B",
+         "x": "Concede un punto favorable para oponerle la desventaja.",
+         "comp": "Organización"
+        },
+        {
+         "id": "PRO-CE-049",
+         "e": "«El camello, la mula y el oso de anteojos habitan el mismo páramo; ______, todos enfrentan la pérdida de su hábitat».",
+         "o": [
+          "sin embargo",
+          "en cambio",
+          "además",
+          "en primer lugar"
+         ],
+         "k": "C",
+         "x": "Agrega una idea en el mismo sentido, no la contrasta.",
+         "comp": "Organización"
+        },
+        {
+         "id": "PRO-CE-050",
+         "e": "«La deforestación avanza en la cuenca. ______, los sedimentos llegan al río y afectan el tratamiento del agua».",
+         "o": [
+          "Aun así",
+          "En cambio",
+          "No obstante",
+          "Es decir"
+         ],
+         "k": "D",
+         "x": "Reformula y precisa la consecuencia del hecho anterior.",
+         "comp": "Organización"
+        }
+       ]
+      },
+      {
+       "contexto": "TAREA 8. Identifique el problema de redacción o la versión correcta.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "PRO-CE-051",
+         "e": "¿Cuál oración no tiene problemas de redacción?",
+         "o": [
+          "«Entregado el informe, el comité procedió a analizarlo».",
+          "«Habiendo sido entregado el informe por el comité, se procedió a su análisis por parte del mismo».",
+          "«El informe, que lo escribió el comité, se analizó por él».",
+          "«Procedió el comité, el informe entregado, a su análisis»."
+         ],
+         "k": "A",
+         "x": "Es directa y sin ambigüedades; las demás repiten o desordenan los elementos.",
+         "comp": "Forma de la expresión"
+        },
+        {
+         "id": "PRO-CE-052",
+         "e": "En la oración «La directora le comunicó a la representante que había sido elegida», la ambigüedad se corrige así:",
+         "o": [
+          "«La directora le comunicó a la representante de que fue elegida».",
+          "«La directora comunicó a la representante que la representante había sido elegida».",
+          "«Fue elegida, y la directora le comunicó a la representante».",
+          "«La directora comunicó haber sido elegida a la representante»."
+         ],
+         "k": "B",
+         "x": "Repite el nombre para aclarar quién fue elegida: la representante.",
+         "comp": "Forma de la expresión"
+        },
+        {
+         "id": "PRO-CE-053",
+         "e": "¿Cuál oración está escrita correctamente?",
+         "o": [
+          "«Los criterios de la evaluación fue publicando ayer».",
+          "«Los criterios de evaluación fue publicado ayer».",
+          "«Los criterios de evaluación fueron publicados ayer».",
+          "«El criterio de evaluación fueron publicados ayer»."
+         ],
+         "k": "C",
+         "x": "Sujeto plural («los criterios») con verbo plural («fueron»).",
+         "comp": "Forma de la expresión"
+        },
+        {
+         "id": "PRO-CE-054",
+         "e": "¿Cuál opción puntúa correctamente la serie?",
+         "o": [
+          "«Compró cuadernos lápices y, borradores».",
+          "«Compró cuadernos, lápices, borradores».",
+          "«Compró, cuadernos, lápices, y borradores».",
+          "«Compró cuadernos, lápices y borradores»."
+         ],
+         "k": "D",
+         "x": "Comas entre elementos y «y» sin coma antes del último.",
+         "comp": "Forma de la expresión"
+        },
+        {
+         "id": "PRO-CE-055",
+         "e": "Para una carta formal dirigida a la secretaría académica, el inicio más apropiado es",
+         "o": [
+          "«Estimados señores de la Secretaría Académica: me permito solicitar formalmente una revisión de mi situación académica».",
+          "«Buenas, necesito que me respondan ya».",
+          "«Qué pena molestar, pero necesito un favor».",
+          "«Hola, ¿qué más? Les escribo por lo del semestre»."
+         ],
+         "k": "A",
+         "x": "El registro formal exige saludo cortés, destinatario explícito y petición precisa.",
+         "comp": "Forma de la expresión"
+        }
+       ]
+      },
+      {
+       "contexto": "TAREA 9. Organice y precise el texto.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "PRO-CE-056",
+         "e": "Ordene las ideas para formar un párrafo coherente: (1) Esa hoja seca almacena agua y permite a la planta sobrevivir la sequía. (2) En los desiertos, algunas plantas transforman sus hojas. (3) Esta transformación se llama adaptación xerófila. (4) Sus hojas se vuelven espinas y una sola hoja queda como bolsa.",
+         "o": [
+          "3 - 1 - 4 - 2",
+          "2 - 4 - 1 - 3",
+          "4 - 3 - 2 - 1",
+          "1 - 2 - 3 - 4"
+         ],
+         "k": "B",
+         "x": "Parte del hecho general (2), describe el caso (4), explica su función (1) y nombra el concepto (3).",
+         "comp": "Organización"
+        },
+        {
+         "id": "PRO-CE-057",
+         "e": "En un artículo sobre alimentación escolar, ¿cuál oración rompe la unidad del párrafo?",
+         "o": [
+          "«Los docentes reportan mejor atención en clase después del refrigerio».",
+          "«El programa entrega refrigerios balanceados cada mañana».",
+          "«El presupuesto del programa se aprobó con el voto unánime del concejo».",
+          "«Las familias de la zona participaron en el diseño del menú»."
+         ],
+         "k": "C",
+         "x": "El voto del concejo es un dato administrativo ajeno al hilo alimentación-resultados.",
+         "comp": "Organización"
+        },
+        {
+         "id": "PRO-CE-058",
+         "e": "¿Cuál título resume mejor un texto que compara el costo, la duración y el impacto ambiental de tres materiales de construcción?",
+         "o": [
+          "«La historia del concreto»",
+          "«El ladrillo, enemigo del planeta»",
+          "«Cómo fabricar ladrillos en casa»",
+          "«Tres materiales, una decisión: costo, duración y ambiente»"
+         ],
+         "k": "D",
+         "x": "Anuncia la comparación y los tres criterios del texto.",
+         "comp": "Planteamiento"
+        },
+        {
+         "id": "PRO-CE-059",
+         "e": "En un informe sobre desperdicio de alimentos, la frase «se botó un montón de comida» puede reemplazarse, en registro técnico, por",
+         "o": [
+          "«se arrojaron cantidades considerables de alimentos a la basura».",
+          "«la comida se fue al descancho».",
+          "«hubo comida que no la comió nadie».",
+          "«mucha comida se perdió por ahí»."
+         ],
+         "k": "A",
+         "x": "Sustituye el coloquialismo por una expresión precisa y adecuada al informe.",
+         "comp": "Forma de la expresión"
+        },
+        {
+         "id": "PRO-CE-060",
+         "e": "Un ensayo de seis párrafos desarrolla un solo argumento en los párrafos 2 a 5. La introducción debería",
+         "o": [
+          "presentar solo la bibliografía.",
+          "adelantar el argumento y el orden en que se presentará.",
+          "contener todo el desarrollo argumental.",
+          "dar la conclusión sin contexto."
+         ],
+         "k": "B",
+         "x": "La introducción anticipa la tesis y el mapa del ensayo.",
+         "comp": "Organización"
+        }
+       ]
       }
      ],
-     "total": 40
+     "total": 60
     },
     {
      "slug": "ingles",
