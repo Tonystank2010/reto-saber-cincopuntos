@@ -83,7 +83,7 @@
     verificando: ['Abriendo la demostración', 'Estamos comprobando que la demostración esté disponible.'],
     'sin-verificar': ['La demostración necesita internet', 'Conéctate a internet para abrirla. Después funciona unos días sin conexión.'],
     apagada: ['Demostración no disponible', 'Esta demostración está pausada en este momento.'],
-    vencida: ['La demostración terminó', 'Gracias por probar Reto Saber.']
+    vencida: ['La demostración terminó', 'Gracias por probar Reto 5aber.']
   }
   function pintarCierre () {
     var app = document.getElementById('app')

@@ -21,7 +21,7 @@ export default function Login({ supa }) {
   return (
     <div className="login">
       <img src="/icon.svg" alt="" width="72" height="72" />
-      <h1>Reto Saber · Cinco Puntos</h1>
+      <h1>Reto 5aber · Cinco Puntos</h1>
       <p className="muted">Crea tu cuenta o entra para guardar tu progreso en la nube.</p>
       <input type="email" placeholder="Correo" value={email} onChange={e => setEmail(e.target.value)} />
       <input type="password" placeholder="Contraseña (mín. 6 caracteres)" value={pass}

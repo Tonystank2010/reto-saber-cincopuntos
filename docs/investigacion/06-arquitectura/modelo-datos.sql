@@ -1,5 +1,5 @@
 -- Tarea 6 — Modelo de datos mínimo (PostgreSQL)
--- Proyecto: Reto Saber · Cinco Puntos
+-- Proyecto: Reto 5aber · Cinco Puntos
 -- Nota: complementa supabase/progreso.sql (ya en producción para el demo).
 -- Convención: todas las tablas tienen created_at/updated_at vía triggers estándar.
 

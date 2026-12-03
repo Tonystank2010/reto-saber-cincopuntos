@@ -1,4 +1,4 @@
--- Reto Saber · Cinco Puntos — Ligas y duelos con personas reales (v41, actualizada por M2).
+-- Reto 5aber · Cinco Puntos — Ligas y duelos con personas reales (v41, actualizada por M2).
 -- Ejecutar en el SQL Editor de Supabase DESPUES de progreso.sql.
 -- Crea la vista liga_publica: expone SOLO lo minimo para las ligas y duelos
 -- (nombre visible, liga, semana y XP/aciertos agregados). No expone user_id,

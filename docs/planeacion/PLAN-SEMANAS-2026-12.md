@@ -53,7 +53,7 @@ Detalle en `PLAN-2026-12-03.md`.
   semana 2.
 - **Copilot:** cerrar en `PLAN-ACCION-AGENTES.md` las tareas que ya tienen evidencia (Claude deja
   los enlaces) y actualizar la tabla de scripts SQL del README (C1).
-- **Entregable del fin de semana:** informe corto "Cómo está Reto Saber" con lo que funciona, lo
+- **Entregable del fin de semana:** informe corto "Cómo está Reto 5aber" con lo que funciona, lo
   que falta y los números de uso de los avisos.
 
 ---

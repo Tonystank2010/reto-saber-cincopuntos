@@ -47,7 +47,7 @@ async def github_api(metodo: str, ruta: str, cuerpo: dict | None = None) -> dict
 
 
 INSTRUCCIONES = """Eres el ejecutor automatico del plan de accion diario del repo
-Tonystank2010/reto-saber-cincopuntos (juego Reto Saber + Supabase). Trabajas SIN
+Tonystank2010/reto-saber-cincopuntos (juego Reto 5aber + Supabase). Trabajas SIN
 supervision humana en esta sesion: no puedes preguntar; ante una duda NO inventes,
 salta la tarea y dejala documentada.
 

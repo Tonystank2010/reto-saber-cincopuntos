@@ -1,4 +1,4 @@
-# Reto Saber · Generador del banco de preguntas (borradores originales a partir de plantillas).
+# Reto 5aber · Generador del banco de preguntas (borradores originales a partir de plantillas).
 # Uso: python3 generar_banco.py [--forzar] [carpeta_contenido]  ->  banco-preguntas.db y banco-preguntas.json
 # Si la base ya existe, no la reemplaza salvo con --forzar (perdería los estados de revisión).
 # Todas las preguntas salen como 'borrador' y requieren doble revisión humana antes de publicarse.

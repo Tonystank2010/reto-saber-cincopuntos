@@ -1,4 +1,4 @@
-# Investigación ICFES — Reto Saber · Cinco Puntos
+# Investigación ICFES — Reto 5aber · Cinco Puntos
 
 Carpeta de trabajo para la propuesta de investigación y construcción de la app,
 basada **exclusivamente en material oficial, gratuito y verificable del ICFES**.

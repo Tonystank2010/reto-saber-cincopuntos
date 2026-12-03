@@ -1,4 +1,4 @@
--- Reto Saber · Cinco Puntos — Tablas mínimas para guardar el progreso por usuario.
+-- Reto 5aber · Cinco Puntos — Tablas mínimas para guardar el progreso por usuario.
 -- Ejecutar en el SQL Editor de Supabase. Complementa (no reemplaza) esquema-inicial.sql.
 
 create table if not exists public.perfiles (

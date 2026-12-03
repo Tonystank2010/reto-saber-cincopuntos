@@ -35,7 +35,7 @@ function descargarJuego(){
  }catch(e){mal('⚠️ No se pudo generar el archivo en este navegador. Usa «Guardar página como…» (Ctrl/Cmd+S).')}
 }
 try{Object.assign(A,{'t25d':descargarJuego})}catch(e){}
-function tarjeta(){return `<div class="card" data-v25="1"><b>💾 Descargar el juego</b><p class="mu">Guarda Reto Saber como un solo archivo HTML para jugar sin internet en cualquier computador o tablet: doble clic y listo, ni siquiera necesita navegador en línea. Para computador con app propia (Windows/Mac/Linux), mira la carpeta «desktop» del repositorio.</p>${S.t25m?`<p class="${S.t25e?'err':'mu'}">${esc(S.t25m)}</p>`:''}<div class="row"><button class="g" data-a="t25d">Descargar el juego (un solo archivo)</button></div></div>`}
+function tarjeta(){return `<div class="card" data-v25="1"><b>💾 Descargar el juego</b><p class="mu">Guarda Reto 5aber como un solo archivo HTML para jugar sin internet en cualquier computador o tablet: doble clic y listo, ni siquiera necesita navegador en línea. Para computador con app propia (Windows/Mac/Linux), mira la carpeta «desktop» del repositorio.</p>${S.t25m?`<p class="${S.t25e?'err':'mu'}">${esc(S.t25m)}</p>`:''}<div class="row"><button class="g" data-a="t25d">Descargar el juego (un solo archivo)</button></div></div>`}
 function instalar(){try{
  if(!S||S.view!=='app'||S.tab!=='perfil')return;
  if(document.querySelector('[data-v25]'))return;

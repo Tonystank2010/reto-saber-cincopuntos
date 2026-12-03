@@ -116,7 +116,7 @@ const paraJuego = [];
 for (const p of pruebas) for (const a of p.areas) for (const b of a.bloques) for (const q of b.preguntas)
   paraJuego.push({ id: q.id, p: p.nombre, a: a.nombre, c: q.comp, ctx: b.contexto || undefined, e: q.e, o: q.o, k: q.k, x: q.x });
 fs.writeFileSync(path.join(RAIZ, 'public', 'juego', 'banco-original.js'),
-  '/* Reto Saber v97: banco original de 5PUNTOS SAS (generado por contenido/banco-original/construir.cjs; no editar a mano).\n' +
+  '/* Reto 5aber v97: banco original de 5PUNTOS SAS (generado por contenido/banco-original/construir.cjs; no editar a mano).\n' +
   '   Preguntas originales estilo Saber, sin preguntas ni marca del Icfes. Se carga solo al abrir la práctica. */\n' +
   'window.RS97BANCO=' + JSON.stringify(paraJuego) + ';\n');
 
@@ -149,7 +149,7 @@ const porPrueba = c => pruebas.find(x => x.carpeta === c).areas.reduce((s, a) =>
 h += `<section class="port"><h1>Banco original de preguntas<br>estilo Saber</h1>
 <div class="sub">${todas.length} preguntas de selección múltiple con única respuesta, clave y explicación,<br>más 20 consignas de escritura con rúbrica · Saber 11 · Saber TyT · Saber Pro</div>
 <table><tr><td><b>Autores</b></td><td>Samuel y Sergio</td></tr><tr><td><b>Titular</b></td><td>5PUNTOS SAS</td></tr>
-<tr><td><b>Proyecto</b></td><td>Reto Saber · 5puntos</td></tr><tr><td><b>Fecha</b></td><td>${FECHA}</td></tr><tr><td><b>Versión</b></td><td>2.0</td></tr></table>
+<tr><td><b>Proyecto</b></td><td>Reto 5aber · 5puntos</td></tr><tr><td><b>Fecha</b></td><td>${FECHA}</td></tr><tr><td><b>Versión</b></td><td>2.0</td></tr></table>
 <div class="sello">Declaración de originalidad: las ${todas.length} preguntas y las 20 consignas de este documento fueron redactadas para el proyecto. Siguen el formato y la estructura de competencias de las pruebas Saber, pero no reproducen, adaptan ni parafrasean preguntas, textos, gráficas o claves de los cuadernillos, guías o bancos del Icfes, y no usan su marca. La verificación automática contra 153 documentos oficiales se resume en la sección 2. Guarde el certificado de registro de esta obra como prueba de propiedad.</div></section>`;
 
 h += `<h2>1. Cambios de esta versión</h2>

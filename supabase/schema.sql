@@ -1,5 +1,5 @@
 -- =====================================================================
--- Reto Saber · Cinco Puntos — Script SQL completo para Supabase (plan Free)
+-- Reto 5aber · Cinco Puntos — Script SQL completo para Supabase (plan Free)
 -- Ejecutar TODO este archivo en el SQL Editor de Supabase, de una sola vez.
 -- Es idempotente: se puede volver a ejecutar sin romper nada (usa IF NOT
 -- EXISTS / DROP POLICY IF EXISTS antes de crear).

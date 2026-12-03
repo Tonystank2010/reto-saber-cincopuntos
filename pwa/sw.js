@@ -1,4 +1,4 @@
-// Service worker de Reto Saber: guarda el juego para abrirlo sin conexión. Solo funciona con HTTPS.
+// Service worker de Reto 5aber: guarda el juego para abrirlo sin conexión. Solo funciona con HTTPS.
 const V='reto-saber-v37',ARCH=['./Reto-Saber.html','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(ARCH))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x))))));

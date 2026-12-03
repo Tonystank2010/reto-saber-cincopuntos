@@ -1,5 +1,5 @@
 -- =====================================================================
--- Reto Saber · BORRADOR de esquema inicial (Módulo 1: registro de datos)
+-- Reto 5aber · BORRADOR de esquema inicial (Módulo 1: registro de datos)
 -- Motor objetivo: PostgreSQL 15 o superior.
 -- ESTADO: propuesta para revisar con Danny y el equipo. No es una
 -- decisión confirmada y NO se ha ejecutado. No usar con datos reales.
