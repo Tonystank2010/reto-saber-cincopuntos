@@ -82,6 +82,9 @@ con ese usuario y verificar que llega la notificación.
 - La comparación del bearer contra el service role es de igualdad exacta de cadenas (no
 tiempo-constante): riesgo teórico bajo, revisable si se endurece el endpoint.
 - No hay límite de frecuencia por profesor en el modo B (solo el techo global de 500 por llamada).
-- La versión desplegada en el proyecto (v1, `verify_jwt`) debe contrastarse con este código con
-  evidencia del dueño: `supabase functions list` / descarga del artefacto desplegado.
+- La versión desplegada (v6, activa desde la noche del 2 de diciembre de 2026 según el plan de ese
+día; incluye `reglas.js` y el origen `reto-5aber.vercel.app`) debe contrastarse con este código con
+evidencia de la dueña: `supabase functions list` / descarga del artefacto desplegado.
+- Revisión de semana 2 (plan `PLAN-SEMANAS-2026-12.md`), pendiente: limitar reintentos y borrar las
+suscripciones vencidas (404/410) registrando en la respuesta cuántas se borraron.
 
