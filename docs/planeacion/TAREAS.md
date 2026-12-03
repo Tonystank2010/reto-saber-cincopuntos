@@ -18,9 +18,9 @@ Estado: `Pendiente`, `En curso`, `Hecho`, `Bloqueado`. Actualizar responsable y 
 | P11 | Confirmar política de acceso y titularidad del repositorio y revisar la clave de protección del simulador. | Pendiente | Equipo + administrador del archivo | La revisión sugiere validar la titularidad deseada y retirar claves expuestas antes de distribuir el simulador. No guardar claves aquí. |
 | P12 | Probar la plantilla de pregunta original y acordar el flujo de doble revisión. | Pendiente | Equipo de contenido | `contenido/PLANTILLA-PREGUNTA.md`; adaptar por prueba/módulo sin copiar preguntas oficiales. |
 
-## Entregables de código v86–v96
+## Entregables de código v86–v98
 
-“Hecho” acredita que el cambio está fusionado en `main`, no que se haya desplegado o que una migración se haya aplicado. La evidencia disponible en `main` identifica v86, v86.1, v86.2 y v90–v96; no hay evidencia diferenciada para v87–v89, así que no se registran como entregas.
+“Hecho” acredita que el cambio está fusionado en `main`, no que se haya desplegado o que una migración se haya aplicado. La evidencia disponible en `main` identifica v86, v86.1, v86.2 y v90–v98; no hay evidencia diferenciada para v87–v89, así que no se registran como entregas.
 
 | ID | Entrega | Estado | Responsable | Evidencia / notas |
 |---|---|---|---|---|
@@ -34,5 +34,7 @@ Estado: `Pendiente`, `En curso`, `Hecho`, `Bloqueado`. Actualizar responsable y 
 | v94 | Botones redondeados y tarjeta de nube en Perfil › Ajustes. | Hecho | Equipo | PR [#104](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/104) fusionado; el código está en `public/juego/Reto-Saber.html`. |
 | v95 | Sustitución de emojis por iconos SVG y símbolos tipográficos permitidos en juego, landing y documentos principales. | Hecho | Equipo | PR [#104](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/104) fusionado; comprobación `v95` en `tests/v63-bloques.cjs`. |
 | v96 | Refresco automático de la tarjeta de nube cuando termina la restauración asincrónica de la sesión. | Hecho | Equipo | PR [#109](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/109) fusionado; comprobación `v96` en `tests/v63-bloques.cjs`. |
+| v97 | CSP obligatoria y resumen en una línea de las lecciones bloqueadas del camino. | Hecho | Equipo | PR [#128](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/128) fusionado; incluye pruebas E2E para CSP y lecciones bloqueadas. |
+| v98 | Estado de notificaciones push persistente, hasta 3 recordatorios diarios sin hostigar y retiro de la caja de herramientas Icfes. | Hecho | Equipo | PR [#129](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/129) fusionado; incluye pruebas de estado push y reglas de recordatorios. |
 
 La hoja `planning/business/Empresa5_Guia_ABC_y_Misiones.xlsx` contiene un tablero de gestión más amplio. Sus estados, fechas, responsables y ejemplos deben ser confirmados por el equipo antes de tratarlos como vigentes.
