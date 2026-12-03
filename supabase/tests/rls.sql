@@ -11,6 +11,8 @@
 --   6. Nadie gana mas de +500 puntos por actualizacion (guardia de puntos).
 --   7. Las funciones de push existen, no son ejecutables por usuarios y
 --      rechazan franjas invalidas.
+--   8. La liga es la funcion rs_liga(): existe, la vista liga_publica ya no
+--      esta, anon no la ejecuta y authenticated si.
 --
 -- COMO CORRERLA (persona duena; correr ANTES y DESPUES de aplicar
 -- M4 y M5, regla del plan):
@@ -22,7 +24,7 @@
 --     Para una instancia temporal, confirmar primero que es aislada y usar
 --     su conexion temporal, nunca una variable generica que pueda apuntar a
 --     produccion.
---   - Resultado esperado: 25 pruebas, todas "ok" (0 fallos).
+--   - Resultado esperado: 29 pruebas, todas "ok" (0 fallos).
 --
 -- Nota: usa el correo del Vault rs_correo_autorizado via privado.rs_es_admin()
 -- (M4). Si el secreto no existe, rs_es_admin() devuelve false y las pruebas
@@ -34,7 +36,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('search_path', 'public, extensions', true);
 
-select plan(25);
+select plan(29);
 
 -- ---------------------------------------------------------------------
 -- 0) FUNCIONES PUSH: existen, no son publicas y validan la franja
@@ -67,6 +69,32 @@ select throws_ok(
   'select public.rs_push_franja(''otra'')',
   'P0001', 'franja no valida: otra',
   'P7 rs_push_franja rechaza una franja desconocida');
+
+-- ---------------------------------------------------------------------
+-- 0b) LIGA POR FUNCION (M9): rs_liga existe y solo la ejecuta quien
+--     tiene sesion (decision H4); la vista liga_publica ya no existe.
+-- ---------------------------------------------------------------------
+select ok(
+  to_regprocedure('public.rs_liga()') is not null,
+  'P8 existe public.rs_liga()');
+
+select ok(
+  not exists (
+    select 1 from information_schema.views
+    where table_schema = 'public' and table_name = 'liga_publica'),
+  'P9 la vista liga_publica ya no existe (reemplazada por rs_liga)');
+
+select ok(
+  not has_function_privilege('anon', 'public.rs_liga()', 'EXECUTE'),
+  'P10 anon no puede ejecutar rs_liga()');
+
+select ok(
+  has_function_privilege('authenticated', 'public.rs_liga()', 'EXECUTE'),
+  'P11 authenticated puede ejecutar rs_liga()');
+
+select lives_ok(
+  'select nombre, liga, wk, wxp, xp, ok, tot from public.rs_liga() limit 3',
+  'P12 rs_liga() devuelve exactamente las 7 columnas minimas');
 
 -- ---------------------------------------------------------------------
 -- FIXTURES (5 cuentas + 2 filas de progreso; el trigger handle_new_user

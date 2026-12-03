@@ -4,7 +4,7 @@
    (c) refuerzo de las pestañas internas del perfil: Personalizar / Progreso / Ajustes
        (la barra y la acción viven en el código base; aquí se oculta/muestra el editor),
    (d) ligas y duelos con personas reales: si la nube está activa y el proyecto
-       ejecutó supabase/ligas.sql, se leen filas reales de la vista liga_publica
+       ejecutó la migración de la liga, se leen filas reales de la función rs_liga
        y se puede duelar contra ellas; sin nube, todo queda como antes (cuentas locales). */
 (function(){
 'use strict';
@@ -35,7 +35,7 @@ function css(){
   ].join('');document.head.appendChild(est);
 }
 
-/* ---------- (d) personas reales de la nube (vista liga_publica) ---------- */
+/* ---------- (d) personas reales de la nube (funci00f3n rs_liga) ---------- */
 var REM=[],fetched=false,fetching=false,cuando=0;
 var STANDALONE=true;
 try{STANDALONE=window.self===window.parent}catch(e){}
@@ -51,7 +51,7 @@ function traerNube(forzar){
   try{
     var c=cfgNube();
     var sb=window.supabase.createClient(c.url,c.clave);
-    sb.from('liga_publica').select('nombre,liga,wk,wxp,xp,ok,tot').limit(200)
+    sb.rpc('rs_liga')
       .then(function(r){
         fetching=false;fetched=true;cuando=Date.now();
         var d=(r&&r.data)||[];

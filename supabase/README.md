@@ -21,7 +21,7 @@ La configuracion de nube del juego vive en `window.RS_NUBE` (bloque b10 del HTML
 ## Variante React (src/) — laboratorio, NO se publica
 
 - `progreso.sql` — tablas minimas que la app React usa hoy: `perfiles` y `progreso` con RLS.
-- `ligas.sql` — vista publica `liga_publica` para ligas y duelos. Ejecutar despues de `progreso.sql`.
+- `ligas.sql` — funcion `rs_liga()` para ligas y duelos (M9; ya no hay vista `liga_publica`, el linter ya no marca el ERROR `security_definer_view`). Ejecutar despues de `progreso.sql`; el juego la lee con `rpc('rs_liga')`.
 - `esquema-inicial.sql` — propuesta de esquema general (nucleo, auditoria, reportes). Opcional.
 
 La variante React toma `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` del entorno al compilar.
