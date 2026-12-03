@@ -5,15 +5,16 @@ Preparado el 2 de diciembre de 2026 (hora de Colombia). Es la guía para los pla
 siguiente y lleva lo que haya quedado pendiente. Las reglas de `PLAN-ACCION-AGENTES.md` no
 cambian: los agentes no aplican SQL remoto, no guardan secretos y un PR por tarea.
 
-## Punto de partida (verificado el 2 de diciembre)
+## Punto de partida (actualizado el 3 de diciembre)
 
 - **Juego:** v98 en producción en Vercel. CI, E2E (18/18) y pruebas RLS locales en verde.
-- **Supabase:** migraciones 131–136, 141000 y 142000 aplicadas; `rs-purga` y
-  `rs-racha-diaria` corren a diario. Falta aplicar los recordatorios del día (`20261203100000`)
-  y redesplegar `enviar-push`.
-- **Pendientes de fondo:** el deploy a GitHub Pages falla en cada push; queda un ERROR del linter
-  (`liga_publica` como vista `SECURITY DEFINER`); nadie revisó aún las 840 preguntas originales
-  del banco; el piloto (quién, cuándo, con qué permisos) no está decidido.
+- **Supabase:** migraciones 131–136, 141000, 142000 y `20261203100000` registradas como aplicadas;
+  M9 (`20261204100000_liga_funcion.sql`) aplicada y verificada por la dueña el 3 de diciembre.
+  `enviar-push` v6 está desplegada; las fechas exactas de 142000 y `20261203100000` siguen pendientes
+  de confirmación de la dueña.
+- **Pendientes de fondo:** el deploy a GitHub Pages falla en cada push; falta revisar la consola de
+  producción con la CSP obligatoria; nadie revisó aún las 840 preguntas originales del banco; el
+  piloto (quién, cuándo, con qué permisos) no está decidido.
 
 ## Objetivo de cada semana
 
@@ -37,7 +38,7 @@ antes iba en fila. Lo de abajo manda sobre las semanas 2 y 3 cuando se contradig
 | Docentes revisores elegidos | semana 2 | **viernes 5 dic** | Dueña |
 | Hoja de revisión (120 preguntas originales) | semana 2 | **viernes 5 dic** | Claude |
 | Accesos directos y número sobre el ícono | semana 2 | **4 y 5 dic** | Claude |
-| M9 (Liga sin `SECURITY DEFINER`) en PR | semana 2 | **sábado 6 dic**; la dueña la aplica el lunes 7 | Mistral, dueña |
+| M9 (Liga sin `SECURITY DEFINER`) | semana 2 | **Hecho el 3 dic**; aplicada y verificada en producción | Mistral, dueña |
 | Decisión del piloto (P03/P04) y consentimiento | semana 3 | **viernes 12 dic** | Dueña; Claude deja el borrador el 9 |
 | Piloto pequeño de Saber 11 | después del 20 | **lunes 15 dic** | Dueña |
 | Banco curado de Saber Pro y TyT (unas 500 preguntas con explicación de cada opción, áreas compartidas) | sin fecha | **Claude redacta 100 por día del 4 al 10 dic**; revisión docente del 11 dic al 9 ene | Claude, docentes |
@@ -111,13 +112,16 @@ Detalle en `PLAN-2026-12-03.md`.
 ## Semana 2 · lunes 7 a domingo 13 de diciembre
 
 ### Seguridad (Mistral, revisión de Claude)
-- [ ] **M9. Liga sin vista `SECURITY DEFINER`.** Reemplazar `public.liga_publica` por la función
+- [x] **M9. Liga sin vista `SECURITY DEFINER`.** Reemplazar `public.liga_publica` por la función
   `public.rs_liga()` (`SECURITY DEFINER` en un esquema no expuesto con un envoltorio público, o
   `security invoker` con una política de lectura mínima), que devuelva solo
   `nombre, liga, wk, wxp, xp, ok, tot`, con límite de filas y solo para `authenticated`. Cambiar
   la lectura del juego a `rpc('rs_liga')` (sincronizar copias y subir `CACHE_NAME`) y ampliar
   `supabase/tests/rls.sql`. *Hecho:* RLS local en verde, E2E de ligas en verde y, tras aplicarla
-  la dueña, el linter de seguridad sin ERROR.
+  la dueña, el linter de seguridad sin ERROR. PRs [#141](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/141),
+  [#143](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/143) y
+  [#147](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/147); aplicación y verificación
+  en producción según `supabase/README.md`.
 - [ ] **Revisión de `enviar-push`** con la semana 1 de datos: limitar reintentos, borrar
   suscripciones vencidas (404/410) y registrar en la respuesta cuántas se borraron.
 
@@ -145,12 +149,15 @@ Detalle en `PLAN-2026-12-03.md`.
   el service worker al llegar un aviso de racha. Sin efecto en navegadores que no la tienen.
   Hecho cuando una prueba unitaria cubre la regla (pendiente/no pendiente) y un E2E simula
   la API y comprueba que se llama y se borra.
-- [ ] **Copilot:** `TAREAS.md` y `DECISIONES.md` al día (C2) con las decisiones del 2 de
+- [x] **Copilot:** `TAREAS.md` y `DECISIONES.md` al día (C2) con las decisiones del 2 de
   diciembre (CSP obligatoria, simulacro a medida también en celular, sin correo en el juego,
-  3 recordatorios al día).
+  3 recordatorios al día). Evidencia: PRs [#128](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/128),
+  [#129](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/129) y
+  [#138](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/138).
 
 ### Dueña
-- [ ] Aplicar M9 cuando esté revisada (backup antes).
+- [x] Aplicar M9 cuando esté revisada (backup antes). Aplicada y verificada el 3 de diciembre; ver
+  `supabase/README.md` y PR [#147](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/147).
 - [ ] Elegir a los dos docentes revisores.
 
 ---
