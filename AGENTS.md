@@ -1,5 +1,18 @@
 # Instrucciones para agentes (Vibe / Mistral)
 
+## Autor de los commits (antes de cualquier commit)
+
+Configura el autor del repositorio con la cuenta de la duena para que Vercel pueda
+crear las vistas previas de los PR (con el autor `mistral-vibe` el despliegue se bloquea).
+Es el correo privado `noreply` de GitHub, no un correo personal:
+
+```bash
+git config user.name "Tonystank2010"
+git config user.email "200130703+Tonystank2010@users.noreply.github.com"
+```
+
+Comprueba con `git config user.email` antes del primer commit de cada sesion.
+
 ## Protocolo del plan diario (ejecutar sin pedir confirmación)
 
 Al iniciar una sesión en este repositorio —manual o programada—, ANTES de esperar
