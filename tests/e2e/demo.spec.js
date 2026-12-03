@@ -112,3 +112,30 @@ test('el interruptor no puede subir el limite de lecciones por encima del archiv
   await page.goto(DEMO)
   await expect(page.locator('#rsdemo-marca')).toContainText('5 lecciones por área')
 })
+
+test('en la demo solo hay lecciones: los cuentos quedan bloqueados', async ({ page }) => {
+  await interruptor(page, fila())
+  await page.goto(DEMO)
+  await crearCuenta(page)
+
+  // Los cuentos estan en el mapa de Lectura Critica: se ven atenuados y no abren.
+  await page.evaluate(() => { S.tab = 'camino'; S.area = 'Lectura Crítica'; render() })
+  const cuento = page.locator('#app [data-a="ro"]').first()
+  await expect(cuento).toHaveAttribute('aria-disabled', 'true')
+  await cuento.dispatchEvent('click')
+  await expect(page.locator('#rsdemo-aviso')).toContainText('solo están las lecciones')
+  expect(await page.evaluate(() => S.R || null)).toBeNull()
+
+  // Si se fuerza la pestana Cuentos, vuelve al Camino.
+  await page.evaluate(() => { S.tab = 'cuentos'; render() })
+  await expect.poll(() => page.evaluate(() => S.tab)).toBe('camino')
+
+  // Ni abriendo el lector directamente.
+  await page.evaluate(() => { S.R = { e: 0, t: {}, c: 0, i: -1, l: 'es' }; render() })
+  await expect.poll(() => page.evaluate(() => S.R || null)).toBeNull()
+
+  // Las lecciones siguen abriendo.
+  const leccion = page.locator('#app [data-a="les"]:not([disabled]):not([aria-disabled])').first()
+  await leccion.click()
+  await expect.poll(() => page.evaluate(() => S.L && S.L.kind)).toBe('les')
+})

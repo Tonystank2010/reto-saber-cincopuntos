@@ -6297,7 +6297,9 @@ window.RS68={suscribir,cancelar,tarjeta,soportado,alinear,estado};
   'use strict'
   var C = window.RS_DEMO || {}
   var CK = 'retosaberdemo.control'
-  var BLOQ = { sim: 1, simc: 1, simb: 1, duel: 1, ficha: 1, rs61nube: 1, pushon: 1, rs79banco: 1 }
+  var BLOQ = { sim: 1, simc: 1, simb: 1, duel: 1, ficha: 1, rs61nube: 1, pushon: 1, rs79banco: 1, ro: 1 }
+  // En la demo solo hay lecciones: los cuentos (accion ro y pestana Cuentos) quedan fuera.
+  function esCuentos (a, b) { return a === 'ro' || (a === 'tab' && b.getAttribute('data-v') === 'cuentos') }
   var estado = null
   var bloqueo = 'verificando'
 
@@ -6454,6 +6456,7 @@ window.RS68={suscribir,cancelar,tarjeta,soportado,alinear,estado};
     var a = b.getAttribute('data-a')
     var no = null
     if (bloqueo) no = 'La demostración no está disponible.'
+    else if (esCuentos(a, b)) no = 'En la demostración solo están las lecciones; los cuentos vienen en la versión completa.'
     else if (BLOQ[a]) no = 'Esta función no está en la demostración.'
     else if (a === 'les' && gi(b) >= limite()) no = 'En la demostración puedes jugar las primeras ' + limite() + ' lecciones de cada área.'
     if (no) { ev.stopImmediatePropagation(); ev.preventDefault(); aviso(no) }
@@ -6462,11 +6465,14 @@ window.RS68={suscribir,cancelar,tarjeta,soportado,alinear,estado};
   function marcar () {
     var app = document.getElementById('app')
     if (!app) return
+    // Si por cualquier camino se llega a la pestana Cuentos o al lector de un cuento (S.R, que solo
+    // abre la accion ro), se vuelve al Camino.
+    try { if (typeof S !== 'undefined' && (S.tab === 'cuentos' || S.R)) { if (S.tab === 'cuentos') S.tab = 'camino'; S.R = null; render(); return } } catch (e) {}
     var nodos = app.querySelectorAll('[data-a]')
     for (var i = 0; i < nodos.length; i++) {
       var b = nodos[i]
       var a = b.getAttribute('data-a')
-      var fuera = !!BLOQ[a] || (a === 'les' && gi(b) >= limite())
+      var fuera = !!BLOQ[a] || esCuentos(a, b) || (a === 'les' && gi(b) >= limite())
       if (fuera && !b.classList.contains('rsdemo-lk')) { b.classList.add('rsdemo-lk'); b.setAttribute('aria-disabled', 'true') }
       if (!fuera && b.classList.contains('rsdemo-lk')) { b.classList.remove('rsdemo-lk'); b.removeAttribute('aria-disabled') }
     }
