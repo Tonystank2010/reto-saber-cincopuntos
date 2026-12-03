@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { createLocalAccount } from './local-account.js'
 
 test('las ligas cargan con bots y sin errores de consola cuando no hay Supabase', async ({ page }) => {
   const errores = []
@@ -98,4 +99,101 @@ test('las ligas muestran práctica cuando falla la lectura de la nube', async ({
     .toHaveText('Liga sin conexión, mostrando práctica')
   await expect(page.locator('.lg').filter({ hasText: 'Luna_88' })).toBeVisible()
   await expect(page.locator('.lg').filter({ hasText: 'E2E liga sin conexión (tú)' })).toBeVisible()
+})
+
+test('la liga muestra personas de nube con XP semanal real y sin duplicar cuentas locales', async ({ page }) => {
+  const llamadasRpc = []
+  const solicitudesNubeLocal = []
+  const solicitudesNubeReal = []
+  let filasNube = []
+
+  page.on('request', request => {
+    const url = new URL(request.url())
+    if (url.hostname.endsWith('.supabase.co')) solicitudesNubeReal.push(request.url())
+  })
+  await page.route('http://localhost:4173/__e2e-supabase/**', async ruta => {
+    const url = new URL(ruta.request().url())
+    solicitudesNubeLocal.push(ruta.request().url())
+    if (url.pathname.endsWith('/rest/v1/rpc/rs_liga')) {
+      llamadasRpc.push(ruta.request().url())
+      await ruta.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify(filasNube)
+      })
+      return
+    }
+    await ruta.fulfill({
+      status: 400,
+      contentType: 'application/json',
+      body: JSON.stringify({ message: 'E2E: nube simulada' })
+    })
+  })
+  await page.addInitScript(() => {
+    window.__e2eRSNube = { url: '', clave: '' }
+    const api = {
+      createClient: url => ({
+        rpc: nombre => ({
+          limit: limite => fetch(`${url}/rest/v1/rpc/${nombre}?limit=${limite}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: '{}'
+          }).then(async respuesta => {
+            const data = await respuesta.json()
+            return respuesta.ok ? { data, error: null } : { data: null, error: data }
+          })
+        })
+      })
+    }
+    Object.defineProperty(window, 'RS_NUBE', {
+      configurable: false,
+      get: () => window.__e2eRSNube,
+      set: () => {}
+    })
+    Object.defineProperty(window, 'supabase', {
+      configurable: false,
+      get: () => api,
+      set: () => {}
+    })
+  })
+
+  await createLocalAccount(page, 'E2E liga nube')
+  const cuentaLocal = await page.evaluate(() => {
+    const usuario = U()
+    const nombre = 'Coincidencia E2E'
+    DB.users['e2e-cuenta-local-duplicada'] = {
+      ...usuario,
+      name: nombre,
+      wxp: 999,
+      wk: usuario.wk,
+      liga: usuario.liga
+    }
+    save()
+    window.__e2eRSNube.url = 'http://localhost:4173/__e2e-supabase'
+    window.__e2eRSNube.clave = 'e2e-only-key'
+    return { wk: usuario.wk, liga: usuario.liga }
+  })
+  filasNube = [{
+    nombre: 'Coincidencia E2E',
+    liga: cuentaLocal.liga,
+    wk: cuentaLocal.wk,
+    wxp: 73,
+    xp: 9000,
+    ok: 12,
+    tot: 15
+  }]
+
+  await page.locator('nav button[data-a="tab"][data-v="liga"]').click()
+
+  await expect.poll(() => llamadasRpc.length).toBe(1)
+  await expect.poll(() => page.evaluate(() => RS41.estado().rem)).toBe(1)
+  const filaCompartida = page.locator('.lg').filter({ hasText: 'Coincidencia E2E' })
+  await expect(filaCompartida).toHaveCount(1)
+  await expect(filaCompartida).toContainText('Coincidencia E2E · nube')
+  await expect(filaCompartida).toContainText('73 XP')
+  expect(await filaCompartida.textContent()).not.toContain('9000 XP')
+  expect(solicitudesNubeLocal).toHaveLength(1)
+  expect(new URL(solicitudesNubeLocal[0]).origin).toBe('http://localhost:4173')
+  expect(new URL(llamadasRpc[0]).pathname).toBe('/__e2e-supabase/rest/v1/rpc/rs_liga')
+  expect(solicitudesNubeReal).toEqual([])
 })
