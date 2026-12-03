@@ -7,10 +7,10 @@ Autores: Samuel y Sergio · Titular: 5PUNTOS SAS · Versión 2.0 (2 de diciembre
 
 ## Qué contiene
 
-- **840 preguntas originales** de selección múltiple con única respuesta, cada una con clave,
-  explicación y competencia: 280 por prueba (Saber 11, Saber TyT y Saber Pro).
+- **900 preguntas originales** de selección múltiple con única respuesta, cada una con clave,
+  explicación y competencia: 300 por prueba (Saber 11, Saber TyT y Saber Pro).
   - 600 del banco base (40 por área).
-  - 240 de ampliación (80 por prueba) diseñadas según las guías de orientación: textos
+  - 300 de ampliación (100 por prueba; 20 por área) diseñadas según las guías de orientación: textos
     discontinuos, reparto por competencias y las siete partes del módulo de Inglés.
 - **20 consignas de Comunicación Escrita** (10 TyT y 10 Pro) con rúbrica de planteamiento,
   organización y forma de la expresión.
