@@ -22,7 +22,7 @@
 --     Para una instancia temporal, confirmar primero que es aislada y usar
 --     su conexion temporal, nunca una variable generica que pueda apuntar a
 --     produccion.
---   - Resultado esperado: 34 pruebas, todas "ok" (0 fallos).
+--   - Resultado esperado: 35 pruebas, todas "ok" (0 fallos).
 --
 -- Nota: usa el correo del Vault rs_correo_autorizado via privado.rs_es_admin()
 -- (M4). Si el secreto no existe, rs_es_admin() devuelve false y las pruebas
@@ -34,7 +34,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('search_path', 'public, extensions', true);
 
-select plan(34);
+select plan(35);
 
 -- ---------------------------------------------------------------------
 -- 0) FUNCIONES PUSH: existen, no son publicas y validan la franja
