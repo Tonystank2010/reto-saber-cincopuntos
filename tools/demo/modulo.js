@@ -131,7 +131,9 @@
     if (enCurso) return
     if (!c.url || !c.clave || typeof fetch !== 'function') { sinRed(); return }
     enCurso = true
-    fetch(c.url + '/rest/v1/demo_control?select=activa,vence,lecciones,mensaje&id=eq.1', {
+    // Sin filtro por id: anon solo puede leer estas cuatro columnas (filtrar por id da 401) y la
+    // tabla admite una sola fila. tests/unit/demo.test.cjs comprueba que no se use otra columna.
+    fetch(c.url + '/rest/v1/demo_control?select=activa,vence,lecciones,mensaje&limit=1', {
       headers: { apikey: c.clave, Accept: 'application/json' },
       cache: 'no-store'
     }).then(function (r) {

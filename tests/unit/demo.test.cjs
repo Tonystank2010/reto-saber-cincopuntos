@@ -85,3 +85,18 @@ test('fechaLarga escribe la fecha en espanol', () => {
   assert.equal(P.fechaLarga('2027-03-31'), '31 de marzo de 2027')
   assert.equal(P.fechaLarga('2027-01-05'), '5 de enero de 2027')
 })
+
+test('la consulta del interruptor solo usa columnas que anon puede leer', () => {
+  const mod = fs.readFileSync(path.join(__dirname, '../../tools/demo/modulo.js'), 'utf8')
+  const url = mod.match(/'\/rest\/v1\/demo_control\?([^']*)'/)
+  assert.ok(url, 'no se encontro la consulta a demo_control')
+  const sql = fs.readFileSync(path.join(__dirname, '../../supabase/migrations/20261203110000_demo_control.sql'), 'utf8')
+  const permitidas = sql.match(/grant select \(([^)]*)\) on public\.demo_control to anon/)[1].split(',').map(s => s.trim())
+  const usadas = []
+  for (const par of url[1].split('&')) {
+    const [k, v] = par.split('=')
+    if (k === 'select') usadas.push(...v.split(','))
+    else if (!['limit', 'order', 'offset'].includes(k)) usadas.push(k) // cualquier otro parametro es un filtro por columna
+  }
+  for (const c of usadas) assert.ok(permitidas.includes(c), `la demo consulta la columna "${c}", que anon no puede leer`)
+})
