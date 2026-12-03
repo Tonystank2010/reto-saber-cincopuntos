@@ -9,6 +9,12 @@
 <meta property="og:title" content="Reto Saber · Cinco Puntos">
 <meta property="og:description" content="Prepárate para el Saber 11 y Saber Pro/TyT jugando: banco rotativo de 10.003 preguntas, ligas semanales, duelos en vivo y modo offline.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://reto-saber-cincopuntos.vercel.app/">
+<meta property="og:image" content="https://reto-saber-cincopuntos.vercel.app/img/og-reto-saber.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Celular con el camino de lecciones de Reto Saber">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
 <script type="application/ld+json">
@@ -19,7 +25,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--tinta);background:var(--fondo);line-height:1.6;-webkit-font-smoothing:antialiased}
 main{max-width:980px;margin:0 auto;padding:0 20px}
-header{background:linear-gradient(135deg,#1d4ed8 0%,#2563eb 100%);color:#fff;padding:64px 0 72px}
+header{background:linear-gradient(135deg,#1d4ed8 0%,#2563eb 100%);color:#fff;overflow:hidden;padding:64px 0 72px}
 header .marca{display:flex;align-items:center;gap:12px;font-weight:800;font-size:15px;letter-spacing:.5px;margin-bottom:40px}
 header .marca svg{width:30px;height:30px}
 h1{font-size:clamp(30px,5.5vw,50px);line-height:1.12;letter-spacing:-.02em;max-width:760px}
@@ -30,6 +36,9 @@ h1{font-size:clamp(30px,5.5vw,50px);line-height:1.12;letter-spacing:-.02em;max-w
 .cta.sec{background:rgba(255,255,255,.14);color:#fff;box-shadow:none;border:2px solid rgba(255,255,255,.5)}
 .cta.sec:active{transform:translateY(1px)}
 .hero .fila{display:flex;gap:12px;flex-wrap:wrap}
+.hero{display:grid;gap:24px;align-items:center}
+.hero .ilus{display:none;width:100%;height:auto}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px}.hero .ilus{display:block;transform:scale(1.3);transform-origin:20% 50%}}
 section{padding:56px 0}
 h2{font-size:clamp(22px,3.4vw,30px);letter-spacing:-.01em;margin-bottom:8px}
 .intro{color:var(--gris);max-width:640px;margin-bottom:32px}
@@ -57,13 +66,18 @@ footer a{color:var(--azul)}
       <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 4 2 10l10 6 10-6z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
       RETO SABER · CINCO PUNTOS
     </div>
-    <h1>Prepárate para el Saber 11 y el Saber Pro jugando</h1>
+    <div class="hero">
+    <div>
+    <h1>Prepárate para las pruebas académicas del Estado jugando</h1>
     <p>Un camino de lecciones por etapas, un banco rotativo de 10.003 preguntas de práctica, simulacros, ligas semanales y duelos en vivo. Gratis, sin instalar nada y con modo offline.</p>
     <div class="fila">
       <a class="cta" href="juego/Reto-Saber.html">Empezar ahora</a>
       <a class="cta sec" href="#como">Conocer cómo funciona</a>
     </div>
     <p id="instalar" style="display:none;margin-top:20px"><button id="bInstalar" class="cta" style="font-size:15px;padding:12px 24px">Instalar la app en tu dispositivo</button></p>
+    </div>
+    <img class="ilus" src="img/hero-estudiantes.webp" width="760" height="550" alt="Dos estudiantes celebran mientras practican en el celular" fetchpriority="high">
+    </div>
   </main>
 </header>
 
