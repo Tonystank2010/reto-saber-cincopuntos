@@ -118,6 +118,57 @@ Remove-Item Env:E2E_NUBE
 
 Con esa opción las pruebas pueden comunicarse con el proyecto configurado; no usar credenciales de producción.
 
+### Pruebas unitarias y de vulnerabilidades (v99)
+
+```bash
+npm test                 # todo lo rápido: banco, bloques, unitarias, seguridad y demo al día
+npm run test:unit        # node --test tests/unit/*.test.cjs
+npm run test:seguridad   # tests/seguridad.cjs + npm audit
+```
+
+- **Unitarias** (`tests/unit/`): funciones puras del juego extraídas del HTML (escape de HTML,
+  fechas, barajado, contraseñas con PBKDF2), el generador y las reglas de la demo, la copia
+  portable y el servidor E2E (incluido el intento de leer archivos fuera de `public/`).
+- **Vulnerabilidades** (`tests/seguridad.cjs`): secretos en el repositorio (claves privadas,
+  service role, tokens), que el cliente solo use la clave publicable y no lleve correos
+  personales ni `eval`, la CSP y las demás cabeceras de `vercel.json`, que toda función
+  `SECURITY DEFINER` fije `search_path`, que toda tabla tenga RLS y que `anon` no pueda
+  escribir, y las reglas de autorización de `enviar-push`. Además, `npm audit`.
+- **E2E de seguridad** (`tests/e2e/xss.spec.js`): un nombre de usuario con HTML y JavaScript no
+  se ejecuta en ninguna pantalla, ni en el juego ni en la demo.
+
+El flujo **Calidad y seguridad** (`.github/workflows/calidad-seguridad.yml`) corre todo esto en
+cada push y PR y cada noche a las 4:17 a. m. Si la corrida nocturna falla, abre o actualiza un
+issue con la etiqueta `alerta-ci`.
+
+## Versión de demostración (v99)
+
+`/juego/demo.html` es el mismo juego, limitado para mostrarlo a colegios o probadores:
+
+- Sin cuentas en la nube: todo queda en el dispositivo y con claves propias
+  (`retosaberdemo.*`), sin mezclarse con el progreso del juego real.
+- Solo las primeras lecciones de cada área, y sin simulacro, duelos, ficha, nube ni avisos.
+- Un aviso fijo arriba: "Demostración · N lecciones por área · hasta el <fecha>".
+- No se instala como app ni aparece en buscadores.
+
+**Cómo se controla (dueña):** en Supabase, **Table Editor → `demo_control`** (una sola fila):
+
+| Columna | Qué hace |
+|---|---|
+| `activa` | `false` cierra la demo en todos los equipos (se comprueba al abrir y cada 30 min) |
+| `vence` | Último día de uso |
+| `lecciones` | Lecciones por área, de 1 a 5 |
+| `mensaje` | Texto que se muestra cuando la demo está cerrada |
+
+Además, el archivo trae un tope fijo (31 de marzo de 2027) que el interruptor no puede ampliar.
+Sin internet, la demo usa la última respuesta durante 72 horas como máximo; la primera vez
+necesita conexión. Requiere aplicar `supabase/migrations/20261203110000_demo_control.sql`;
+mientras no esté aplicada, la demo queda cerrada.
+
+La demo se genera desde el juego: `node tools/sincronizar-copias.cjs` (o `npm run demo`). No se
+edita a mano; la CI falla si queda desactualizada. Los límites y el tope están en
+`tools/generar-demo.cjs` y el comportamiento en `tools/demo/modulo.js`.
+
 ## Nube sin React (v27): Supabase dentro del demo
 
 Opcional. Sin configurar, el juego es 100% local (como siempre). Para activar el **modo nube**:

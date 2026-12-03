@@ -1,0 +1,92 @@
+name: Calidad y seguridad
+
+# v99: flujo de tareas automatico. Corre en cada push y PR, y cada noche
+# (4:17 a. m. de Colombia). Si la corrida nocturna falla, abre (o actualiza)
+# un issue con la etiqueta "alerta-ci" para que el plan diario lo recoja.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: calidad-seguridad-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unitarias:
+    name: Pruebas unitarias
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Funciones del juego, demo, servidor y copia portable
+        run: npm run test:unit
+      - name: Reglas de los recordatorios push
+        run: node tests/push-reglas.cjs
+      - name: La demo esta al dia con el juego
+        run: node tools/generar-demo.cjs --check
+
+  seguridad:
+    name: Pruebas de vulnerabilidades
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Secretos, cliente, cabeceras, SQL y Edge Functions
+        run: node tests/seguridad.cjs
+      - name: Dependencias con vulnerabilidades conocidas (npm audit)
+        run: npm audit --audit-level=moderate
+
+  e2e-seguridad:
+    name: E2E de seguridad y demo
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: XSS, cabeceras y demo
+        run: npx playwright test tests/e2e/xss.spec.js tests/e2e/demo.spec.js tests/e2e/csp.spec.js
+
+  alerta:
+    name: Avisar si falla la corrida nocturna
+    needs: [unitarias, seguridad, e2e-seguridad]
+    if: failure() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Abrir o actualizar el issue alerta-ci
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh api -X POST "repos/$REPO/labels" -f name=alerta-ci -f color=B60205 -f description="Falla de la corrida nocturna de calidad y seguridad" >/dev/null 2>&1 || true
+          N=$(gh api "repos/$REPO/issues?state=open&labels=alerta-ci&per_page=1" --jq '.[0].number // empty')
+          CUERPO="La corrida nocturna de **Calidad y seguridad** falló el $(date -u +%Y-%m-%d). Detalle: $RUN"
+          if [ -n "$N" ]; then
+            gh api -X POST "repos/$REPO/issues/$N/comments" -f body="$CUERPO" >/dev/null
+          else
+            gh api -X POST "repos/$REPO/issues" -f title="Alerta: falló la revisión nocturna de calidad y seguridad" -f body="$CUERPO" -f "labels[]=alerta-ci" >/dev/null
+          fi
