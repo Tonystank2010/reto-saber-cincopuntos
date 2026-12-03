@@ -236,6 +236,16 @@ check('3-dic: la liga muestra el XP semanal real de las cuentas de la nube (sin 
   !modLigasDemo.includes("from('liga_publica')") &&
   Number((sw.match(/rscp-v(\d+)/) || [])[1]) >= 67);
 
+const manifestPwa = JSON.parse(fs.readFileSync(path.join(RAIZ, 'public/manifest.json'), 'utf8'));
+const landingPwa = fs.readFileSync(path.join(RAIZ, 'public/index.html'), 'utf8');
+check('3-dic: accesos directos del icono abren el juego (no la portada), numero sobre el icono con los repasos pendientes, insignias bloqueadas legibles y gris de la portada con contraste AA; cache rscp-v72 o posterior',
+  JSON.stringify((manifestPwa.shortcuts || []).map(s => s.url)) === JSON.stringify(['./juego/Reto-Saber.html?ir=repaso', './juego/Reto-Saber.html?ir=simulacro']) &&
+  html.includes("function insignia(){try{if(!('setAppBadge' in navigator))return;") && html.includes('navigator.clearAppBadge()') && html.includes(';insignia()}') &&
+  !html.includes("'':'opacity:.5'}") && html.includes('.chip.rsbq{') &&
+  landingPwa.includes('--gris:#5b6b80') && !landingPwa.includes('--gris:#64748b') &&
+  fs.existsSync(path.join(RAIZ, 'docs/ACCESIBILIDAD.md')) && fs.existsSync(path.join(RAIZ, 'tests/e2e/accesibilidad.spec.js')) &&
+  Number((sw.match(/rscp-v(\d+)/) || [])[1]) >= 72);
+
 check('banco curado por examen: Saber 11 solo usa las suyas; Saber Pro y Saber TyT usan las de su examen mas las de Saber Pro (areas compartidas), asi las curadas de TyT si aparecen',
   html.includes("BANK.filter(q=>q.examen===S.exam||q.examen==='Saber Pro')") &&
   html.includes("BANK.filter(q=>q.examen==='Saber 11')") &&
@@ -341,7 +351,7 @@ const bancoOriginal = fs.readFileSync(path.join(RAIZ, 'public/juego/banco-origin
 check('v97: banco original 5puntos en lugar del material oficial (sin «Clave oficial del Icfes» ni módulo v56)',
   !html.includes('Clave oficial del Icfes') && !html.includes('window.RS56') && !html.includes('v56: material oficial') &&
   html.includes("window.RS97={cargar:cargar") && html.includes("sc.src='banco-original.js'") &&
-  bancoOriginal.startsWith('/* Reto 5aber v97') && (bancoOriginal.match(/"id":"(S11|TYT|PRO)-/g) || []).length === 860 &&
+  bancoOriginal.startsWith('/* Reto 5aber v97') && (bancoOriginal.match(/"id":"(S11|TYT|PRO)-/g) || []).length === 900 &&
   !/icfes/i.test(bancoOriginal.replace(/^\/\*[\s\S]*?\*\//, '')));
 
 // Plan del 3 de diciembre (Mistral): el plan de desarrollo del cliente se confirma con rpc rs_mi_plan; sin correo en el cliente; cache subida

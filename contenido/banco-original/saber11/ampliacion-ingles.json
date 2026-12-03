@@ -1,0 +1,304 @@
+{
+ "prueba": "Saber 11",
+ "area": "Inglés",
+ "ampliacion": "Avisos, mensajes, textos cortos y conversaciones de la vida escolar y comunitaria: comprensión literal e inferencial, vocabulario en contexto y gramática.",
+ "bloques": [
+  {
+   "contexto": "NOTICE\nThe Riverside Science Fair opens on Saturday, 14 June, from 10:00 a.m. to 4:00 p.m. Visitors may enter through the east gate. The robotics demonstration begins at noon.",
+   "preguntas": [
+    {
+     "e": "When does the science fair open?",
+     "o": [
+      "At noon on Saturday.",
+      "At 10:00 a.m. on Saturday.",
+      "At 4:00 p.m. on Sunday.",
+      "At 10:00 a.m. on Friday."
+     ],
+     "k": "B",
+     "x": "The notice states that the fair opens at 10:00 a.m. on Saturday, 14 June.",
+     "comp": "Reading comprehension: literal"
+    }
+   ]
+  },
+  {
+   "contexto": "Mia: The morning bicycle-repair class is full, but there are still places in the afternoon group.\nLeo: That works for me. I can bring the old bike after lunch.",
+   "preguntas": [
+    {
+     "e": "What can we infer about Leo?",
+     "o": [
+      "He has decided not to repair his bike.",
+      "He prefers to teach the morning class.",
+      "He can attend the afternoon class.",
+      "He has already sold his bicycle."
+     ],
+     "k": "C",
+     "x": "Leo accepts the available afternoon group and plans to bring his bike after lunch.",
+     "comp": "Reading comprehension: inferential"
+    }
+   ]
+  },
+  {
+   "contexto": "At a small community library, visitors can reserve a desk for two hours using a board near the entrance. The system was introduced because students often arrived to find every seat occupied. Now they can plan their study time, while people who do not need a desk can still use the reading area.",
+   "preguntas": [
+    {
+     "e": "What is the main purpose of the text?",
+     "o": [
+      "To describe a simple way the library manages study desks.",
+      "To explain why the library will stop lending books.",
+      "To compare the library with a nearby school.",
+      "To announce that visitors must pay to enter."
+     ],
+     "k": "A",
+     "x": "The passage explains the desk-reservation system and why the library introduced it.",
+     "comp": "Reading comprehension: global"
+    }
+   ]
+  },
+  {
+   "contexto": "The town's new bus app is reliable: it showed the correct arrival time on every trip we checked this week.",
+   "preguntas": [
+    {
+     "e": "The word «reliable» is closest in meaning to",
+     "o": [
+      "expensive.",
+      "easy to forget.",
+      "dependable.",
+      "crowded."
+     ],
+     "k": "C",
+     "x": "The app consistently gives correct information, so it can be trusted.",
+     "comp": "Reading comprehension: vocabulary in context"
+    }
+   ]
+  },
+  {
+   "preguntas": [
+    {
+     "e": "A: «I left my notebook on the classroom table.»\nB: «______»",
+     "o": [
+      "You should have bought a smaller one.",
+      "I can check the room with you after class.",
+      "Notebooks are made of paper.",
+      "The table is next to the window."
+     ],
+     "k": "B",
+     "x": "The response offers relevant help with the missing notebook.",
+     "comp": "Pragmatic: communicative exchanges"
+    },
+    {
+     "e": "A: «Would you mind sending me the meeting notes?»\nB: «______»",
+     "o": [
+      "Not at all. I will send them this afternoon.",
+      "Yes, the meeting was on Tuesday.",
+      "I do not mind the weather.",
+      "The notes are usually blue."
+     ],
+     "k": "A",
+     "x": "«Not at all» politely accepts the request and gives a time.",
+     "comp": "Pragmatic: communicative exchanges"
+    },
+    {
+     "e": "Last weekend, our class ______ a small garden behind the school.",
+     "o": [
+      "build",
+      "builds",
+      "built",
+      "building"
+     ],
+     "k": "C",
+     "x": "«Last weekend» signals the past simple; the past form of «build» is «built».",
+     "comp": "Grammatical"
+    },
+    {
+     "e": "The woman ______ runs the repair shop taught us how to fix a flat tire.",
+     "o": [
+      "who",
+      "where",
+      "whose",
+      "when"
+     ],
+     "k": "A",
+     "x": "«Who» introduces a relative clause referring to a person.",
+     "comp": "Grammatical"
+    },
+    {
+     "e": "There isn't ______ milk left, so we need to buy some.",
+     "o": [
+      "many",
+      "a few",
+      "much",
+      "several"
+     ],
+     "k": "C",
+     "x": "«Milk» is uncountable, so «much» fits a negative sentence.",
+     "comp": "Grammatical"
+    },
+    {
+     "e": "The sign says that the museum ______ at nine tomorrow.",
+     "o": [
+      "open",
+      "opens",
+      "opening",
+      "opened"
+     ],
+     "k": "B",
+     "x": "The present simple is commonly used for a fixed schedule.",
+     "comp": "Grammatical"
+    }
+   ]
+  },
+  {
+   "contexto": "Hello, Nina,\nThe music club will meet in Room 12 this Thursday instead of the courtyard because the sound equipment is being repaired. Please bring the song list you prepared. We will choose the final set before 3:30.\n— Sam",
+   "preguntas": [
+    {
+     "e": "Why will the club meet in Room 12?",
+     "o": [
+      "The courtyard is being cleaned.",
+      "The equipment is being repaired.",
+      "The song list was lost.",
+      "Room 12 has a concert."
+     ],
+     "k": "B",
+     "x": "Sam explicitly says the venue changed because the sound equipment is being repaired.",
+     "comp": "Reading comprehension: literal"
+    }
+   ]
+  },
+  {
+   "contexto": "A café placed two labeled containers beside its counter. Customers put used coffee grounds in one, and a nearby gardening group collects them every Friday to enrich compost. After a month, the café had fewer bags of waste to discard.",
+   "preguntas": [
+    {
+     "e": "What is one likely result of this arrangement?",
+     "o": [
+      "The café can reuse some of its coffee waste.",
+      "The gardening group has stopped making compost.",
+      "Customers must bring their own coffee.",
+      "The café no longer needs a counter."
+     ],
+     "k": "A",
+     "x": "The grounds are collected for compost, reducing the amount of waste the café throws away.",
+     "comp": "Reading comprehension: inferential"
+    }
+   ]
+  },
+  {
+   "contexto": "The school radio team used to record every program in one long session. When a microphone failed, they had to start again. They now record short segments, check each one, and combine them later. The change has made production less stressful and helped new students participate.",
+   "preguntas": [
+    {
+     "e": "Which title best expresses the text's main idea?",
+     "o": [
+      "A New Way to Make School Radio Programs",
+      "Why Students Should Avoid Microphones",
+      "The History of Local Radio Stations",
+      "How to Repair Every Kind of Camera"
+     ],
+     "k": "A",
+     "x": "The passage focuses on the team's improved recording process and its benefits.",
+     "comp": "Reading comprehension: global"
+    }
+   ]
+  },
+  {
+   "contexto": "The guide gave a brief introduction to the trail, then pointed out the two places where hikers could refill their water bottles.",
+   "preguntas": [
+    {
+     "e": "The word «brief» is closest in meaning to",
+     "o": [
+      "short.",
+      "confusing.",
+      "silent.",
+      "expensive."
+     ],
+     "k": "A",
+     "x": "A brief introduction is a short one.",
+     "comp": "Reading comprehension: vocabulary in context"
+    }
+   ]
+  },
+  {
+   "preguntas": [
+    {
+     "e": "______ the heavy rain, the outdoor film screening continued under a covered stage.",
+     "o": [
+      "Because",
+      "Despite",
+      "Unless",
+      "During"
+     ],
+     "k": "B",
+     "x": "«Despite» introduces a contrast between the rain and the event continuing.",
+     "comp": "Grammatical"
+    },
+    {
+     "e": "The paintings ______ by local students for the town's spring festival.",
+     "o": [
+      "made",
+      "were made",
+      "are making",
+      "has made"
+     ],
+     "k": "B",
+     "x": "The past passive form is «were made»; the paintings receive the action.",
+     "comp": "Grammatical"
+    },
+    {
+     "e": "Choose the correct sentence.",
+     "o": [
+      "My brother has visited the coast last year.",
+      "My brother visited the coast last year.",
+      "My brother visiting the coast last year.",
+      "My brother visit the coast last year."
+     ],
+     "k": "B",
+     "x": "A finished time expression such as «last year» takes the simple past.",
+     "comp": "Grammatical"
+    }
+   ]
+  },
+  {
+   "contexto": "Community pool schedule:\nTuesday: 7:00–8:00 a.m. — adults\nTuesday: 4:00–5:00 p.m. — beginners\nThursday: 4:00–5:00 p.m. — beginners\nThe beginner session is available twice a week.",
+   "preguntas": [
+    {
+     "e": "When can a beginner attend a session?",
+     "o": [
+      "Tuesday morning only.",
+      "Wednesday afternoon.",
+      "Tuesday or Thursday afternoon.",
+      "Thursday morning only."
+     ],
+     "k": "C",
+     "x": "The schedule lists beginner sessions on Tuesday and Thursday from 4:00 to 5:00 p.m.",
+     "comp": "Reading comprehension: literal"
+    }
+   ]
+  },
+  {
+   "preguntas": [
+    {
+     "e": "If the train ______ late, we will wait inside the station café.",
+     "o": [
+      "arrive",
+      "arrives",
+      "arrived",
+      "arriving"
+     ],
+     "k": "B",
+     "x": "In the first conditional, the if-clause uses the present simple.",
+     "comp": "Grammatical"
+    },
+    {
+     "e": "A: «I have never used this map app before.»\nB: «______»",
+     "o": [
+      "I can show you how to find the walking route.",
+      "The map was printed yesterday.",
+      "You have used a different word.",
+      "No, the route is not a question."
+     ],
+     "k": "A",
+     "x": "The reply responds helpfully to the speaker's unfamiliarity with the app.",
+     "comp": "Pragmatic: communicative exchanges"
+    }
+   ]
+  }
+ ]
+}

@@ -3,7 +3,7 @@
  "version": "2.0",
  "autores": "Samuel y Sergio",
  "titular": "5PUNTOS SAS",
- "total": 860,
+ "total": 900,
  "nota": "Preguntas originales. No provienen de los cuadernillos ni del banco del Icfes y no usan su marca.",
  "pruebas": [
   {
@@ -3422,7 +3422,7 @@
      "slug": "ingles",
      "nombre": "Inglés",
      "nota": "",
-     "ampliacion": "",
+     "ampliacion": "Avisos, mensajes, textos cortos y conversaciones de la vida escolar y comunitaria: comprensión literal e inferencial, vocabulario en contexto y gramática.",
      "bloques": [
       {
        "contexto": "PART 1. Where can you see these notices?",
@@ -3985,9 +3985,341 @@
          "comp": "Grammatical"
         }
        ]
+      },
+      {
+       "contexto": "NOTICE\nThe Riverside Science Fair opens on Saturday, 14 June, from 10:00 a.m. to 4:00 p.m. Visitors may enter through the east gate. The robotics demonstration begins at noon.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "S11-IN-041",
+         "e": "When does the science fair open?",
+         "o": [
+          "At 10:00 a.m. on Saturday.",
+          "At noon on Saturday.",
+          "At 10:00 a.m. on Friday.",
+          "At 4:00 p.m. on Sunday."
+         ],
+         "k": "A",
+         "x": "The notice states that the fair opens at 10:00 a.m. on Saturday, 14 June.",
+         "comp": "Reading comprehension: literal"
+        }
+       ]
+      },
+      {
+       "contexto": "Mia: The morning bicycle-repair class is full, but there are still places in the afternoon group.\nLeo: That works for me. I can bring the old bike after lunch.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "S11-IN-042",
+         "e": "What can we infer about Leo?",
+         "o": [
+          "He has already sold his bicycle.",
+          "He can attend the afternoon class.",
+          "He prefers to teach the morning class.",
+          "He has decided not to repair his bike."
+         ],
+         "k": "B",
+         "x": "Leo accepts the available afternoon group and plans to bring his bike after lunch.",
+         "comp": "Reading comprehension: inferential"
+        }
+       ]
+      },
+      {
+       "contexto": "At a small community library, visitors can reserve a desk for two hours using a board near the entrance. The system was introduced because students often arrived to find every seat occupied. Now they can plan their study time, while people who do not need a desk can still use the reading area.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "S11-IN-043",
+         "e": "What is the main purpose of the text?",
+         "o": [
+          "To compare the library with a nearby school.",
+          "To explain why the library will stop lending books.",
+          "To describe a simple way the library manages study desks.",
+          "To announce that visitors must pay to enter."
+         ],
+         "k": "C",
+         "x": "The passage explains the desk-reservation system and why the library introduced it.",
+         "comp": "Reading comprehension: global"
+        }
+       ]
+      },
+      {
+       "contexto": "The town's new bus app is reliable: it showed the correct arrival time on every trip we checked this week.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "S11-IN-044",
+         "e": "The word «reliable» is closest in meaning to",
+         "o": [
+          "easy to forget.",
+          "expensive.",
+          "crowded.",
+          "dependable."
+         ],
+         "k": "D",
+         "x": "The app consistently gives correct information, so it can be trusted.",
+         "comp": "Reading comprehension: vocabulary in context"
+        }
+       ]
+      },
+      {
+       "contexto": "",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "S11-IN-045",
+         "e": "A: «I left my notebook on the classroom table.»\nB: «______»",
+         "o": [
+          "I can check the room with you after class.",
+          "Notebooks are made of paper.",
+          "You should have bought a smaller one.",
+          "The table is next to the window."
+         ],
+         "k": "A",
+         "x": "The response offers relevant help with the missing notebook.",
+         "comp": "Pragmatic: communicative exchanges"
+        },
+        {
+         "id": "S11-IN-046",
+         "e": "A: «Would you mind sending me the meeting notes?»\nB: «______»",
+         "o": [
+          "The notes are usually blue.",
+          "Not at all. I will send them this afternoon.",
+          "Yes, the meeting was on Tuesday.",
+          "I do not mind the weather."
+         ],
+         "k": "B",
+         "x": "«Not at all» politely accepts the request and gives a time.",
+         "comp": "Pragmatic: communicative exchanges"
+        },
+        {
+         "id": "S11-IN-047",
+         "e": "Last weekend, our class ______ a small garden behind the school.",
+         "o": [
+          "building",
+          "builds",
+          "built",
+          "build"
+         ],
+         "k": "C",
+         "x": "«Last weekend» signals the past simple; the past form of «build» is «built».",
+         "comp": "Grammatical"
+        },
+        {
+         "id": "S11-IN-048",
+         "e": "The woman ______ runs the repair shop taught us how to fix a flat tire.",
+         "o": [
+          "where",
+          "whose",
+          "when",
+          "who"
+         ],
+         "k": "D",
+         "x": "«Who» introduces a relative clause referring to a person.",
+         "comp": "Grammatical"
+        },
+        {
+         "id": "S11-IN-049",
+         "e": "There isn't ______ milk left, so we need to buy some.",
+         "o": [
+          "much",
+          "several",
+          "a few",
+          "many"
+         ],
+         "k": "A",
+         "x": "«Milk» is uncountable, so «much» fits a negative sentence.",
+         "comp": "Grammatical"
+        },
+        {
+         "id": "S11-IN-050",
+         "e": "The sign says that the museum ______ at nine tomorrow.",
+         "o": [
+          "opening",
+          "opens",
+          "opened",
+          "open"
+         ],
+         "k": "B",
+         "x": "The present simple is commonly used for a fixed schedule.",
+         "comp": "Grammatical"
+        }
+       ]
+      },
+      {
+       "contexto": "Hello, Nina,\nThe music club will meet in Room 12 this Thursday instead of the courtyard because the sound equipment is being repaired. Please bring the song list you prepared. We will choose the final set before 3:30.\n— Sam",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "S11-IN-051",
+         "e": "Why will the club meet in Room 12?",
+         "o": [
+          "Room 12 has a concert.",
+          "The courtyard is being cleaned.",
+          "The equipment is being repaired.",
+          "The song list was lost."
+         ],
+         "k": "C",
+         "x": "Sam explicitly says the venue changed because the sound equipment is being repaired.",
+         "comp": "Reading comprehension: literal"
+        }
+       ]
+      },
+      {
+       "contexto": "A café placed two labeled containers beside its counter. Customers put used coffee grounds in one, and a nearby gardening group collects them every Friday to enrich compost. After a month, the café had fewer bags of waste to discard.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "S11-IN-052",
+         "e": "What is one likely result of this arrangement?",
+         "o": [
+          "Customers must bring their own coffee.",
+          "The café no longer needs a counter.",
+          "The gardening group has stopped making compost.",
+          "The café can reuse some of its coffee waste."
+         ],
+         "k": "D",
+         "x": "The grounds are collected for compost, reducing the amount of waste the café throws away.",
+         "comp": "Reading comprehension: inferential"
+        }
+       ]
+      },
+      {
+       "contexto": "The school radio team used to record every program in one long session. When a microphone failed, they had to start again. They now record short segments, check each one, and combine them later. The change has made production less stressful and helped new students participate.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "S11-IN-053",
+         "e": "Which title best expresses the text's main idea?",
+         "o": [
+          "A New Way to Make School Radio Programs",
+          "Why Students Should Avoid Microphones",
+          "How to Repair Every Kind of Camera",
+          "The History of Local Radio Stations"
+         ],
+         "k": "A",
+         "x": "The passage focuses on the team's improved recording process and its benefits.",
+         "comp": "Reading comprehension: global"
+        }
+       ]
+      },
+      {
+       "contexto": "The guide gave a brief introduction to the trail, then pointed out the two places where hikers could refill their water bottles.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "S11-IN-054",
+         "e": "The word «brief» is closest in meaning to",
+         "o": [
+          "expensive.",
+          "short.",
+          "confusing.",
+          "silent."
+         ],
+         "k": "B",
+         "x": "A brief introduction is a short one.",
+         "comp": "Reading comprehension: vocabulary in context"
+        }
+       ]
+      },
+      {
+       "contexto": "",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "S11-IN-055",
+         "e": "______ the heavy rain, the outdoor film screening continued under a covered stage.",
+         "o": [
+          "During",
+          "Because",
+          "Despite",
+          "Unless"
+         ],
+         "k": "C",
+         "x": "«Despite» introduces a contrast between the rain and the event continuing.",
+         "comp": "Grammatical"
+        },
+        {
+         "id": "S11-IN-056",
+         "e": "The paintings ______ by local students for the town's spring festival.",
+         "o": [
+          "are making",
+          "made",
+          "has made",
+          "were made"
+         ],
+         "k": "D",
+         "x": "The past passive form is «were made»; the paintings receive the action.",
+         "comp": "Grammatical"
+        },
+        {
+         "id": "S11-IN-057",
+         "e": "Choose the correct sentence.",
+         "o": [
+          "My brother visited the coast last year.",
+          "My brother has visited the coast last year.",
+          "My brother visiting the coast last year.",
+          "My brother visit the coast last year."
+         ],
+         "k": "A",
+         "x": "A finished time expression such as «last year» takes the simple past.",
+         "comp": "Grammatical"
+        }
+       ]
+      },
+      {
+       "contexto": "Community pool schedule:\nTuesday: 7:00–8:00 a.m. — adults\nTuesday: 4:00–5:00 p.m. — beginners\nThursday: 4:00–5:00 p.m. — beginners\nThe beginner session is available twice a week.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "S11-IN-058",
+         "e": "When can a beginner attend a session?",
+         "o": [
+          "Tuesday morning only.",
+          "Tuesday or Thursday afternoon.",
+          "Wednesday afternoon.",
+          "Thursday morning only."
+         ],
+         "k": "B",
+         "x": "The schedule lists beginner sessions on Tuesday and Thursday from 4:00 to 5:00 p.m.",
+         "comp": "Reading comprehension: literal"
+        }
+       ]
+      },
+      {
+       "contexto": "",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "S11-IN-059",
+         "e": "If the train ______ late, we will wait inside the station café.",
+         "o": [
+          "arriving",
+          "arrived",
+          "arrives",
+          "arrive"
+         ],
+         "k": "C",
+         "x": "In the first conditional, the if-clause uses the present simple.",
+         "comp": "Grammatical"
+        },
+        {
+         "id": "S11-IN-060",
+         "e": "A: «I have never used this map app before.»\nB: «______»",
+         "o": [
+          "The map was printed yesterday.",
+          "You have used a different word.",
+          "No, the route is not a question.",
+          "I can show you how to find the walking route."
+         ],
+         "k": "D",
+         "x": "The reply responds helpfully to the speaker's unfamiliarity with the app.",
+         "comp": "Pragmatic: communicative exchanges"
+        }
+       ]
       }
      ],
-     "total": 40
+     "total": 60
     }
    ]
   },
@@ -10791,7 +11123,7 @@
      "slug": "comunicacion-escrita",
      "nombre": "Comunicación Escrita",
      "nota": "En la prueba oficial este módulo es un texto abierto. Estas preguntas de selección múltiple entrenan las mismas competencias con textos del mundo laboral.",
-     "ampliacion": "",
+     "ampliacion": "Textos del trabajo técnico y tecnológico (informes, correos, instructivos, bitácoras y reportes): planteamiento, organización y forma de la expresión.",
      "bloques": [
       {
        "contexto": "TAREA 1. Un técnico debe escribir un informe para su jefe sobre la falla de una máquina empacadora que detuvo la producción dos horas.",
@@ -11348,9 +11680,389 @@
          "comp": "Forma de la expresión"
         }
        ]
+      },
+      {
+       "contexto": "Una auxiliar debe informar a la coordinación que el inventario del laboratorio quedó incompleto: faltan tres cables de conexión y la revisión se realizó el 12 de agosto.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-CE-041",
+         "e": "¿Cuál inicio presenta con mayor precisión el propósito del informe?",
+         "o": [
+          "«El 12 de agosto se revisó el inventario del laboratorio y se identificó la ausencia de tres cables de conexión; este informe registra el hallazgo y las acciones sugeridas».",
+          "«Los cables son importantes en muchos lugares de trabajo». ",
+          "«Hola, quería contarles varias cosas que pasaron hace unos días».",
+          "«El laboratorio siempre tiene problemas y alguien debería hacer algo pronto»."
+         ],
+         "k": "A",
+         "x": "El inicio identifica cuándo se revisó, qué se encontró y qué contiene el informe.",
+         "comp": "Planteamiento"
+        }
+       ]
+      },
+      {
+       "contexto": "Para reportar una solicitud de mantenimiento, una asistente tiene estos datos: el ascensor se detuvo el martes a las 2:15 p. m.; se notificó al proveedor; el proveedor programó una visita para el miércoles; el área quedó señalizada.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-CE-042",
+         "e": "¿Qué secuencia organiza mejor el reporte?",
+         "o": [
+          "Notificación, opinión personal, respuesta, saludo.",
+          "Falla y hora, medida inmediata, notificación, respuesta del proveedor.",
+          "Visita programada, antecedentes, señalización, falla.",
+          "Señalización, cierre, título, falla."
+         ],
+         "k": "B",
+         "x": "La secuencia va del hecho inicial a la respuesta y las acciones tomadas.",
+         "comp": "Organización"
+        }
+       ]
+      },
+      {
+       "contexto": "Una empresa instalará un nuevo sistema de turnos y necesita avisar a sus usuarios qué cambia y desde cuándo.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-CE-043",
+         "e": "¿Qué información debe priorizar el aviso?",
+         "o": [
+          "La opinión de cada empleado sobre el sistema.",
+          "El nombre del proveedor y su trayectoria.",
+          "La fecha de inicio, el modo de solicitar turno y el canal de ayuda.",
+          "La historia completa de la empresa."
+         ],
+         "k": "C",
+         "x": "Esos datos permiten que los usuarios entiendan y utilicen el cambio.",
+         "comp": "Planteamiento"
+        }
+       ]
+      },
+      {
+       "contexto": "En una bitácora se escribió: «El técnico revisó el tablero y él estaba suelto».",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-CE-044",
+         "e": "¿Qué ajuste evita la ambigüedad de «él»?",
+         "o": [
+          "«El técnico revisó el tablero y el técnico estaba suelto».",
+          "«El tablero revisó al técnico y estaba suelto».",
+          "«El técnico revisó el tablero y estaba suelto».",
+          "«El técnico revisó el tablero, que estaba suelto»."
+         ],
+         "k": "D",
+         "x": "La oración deja claro que lo suelto era el tablero, no el técnico.",
+         "comp": "Forma de la expresión"
+        }
+       ]
+      },
+      {
+       "contexto": "En un reporte de consumo eléctrico se afirma que el nuevo horario redujo el gasto. Para sustentar la conclusión, se comparan las facturas de los dos meses anteriores y los dos posteriores a la medida.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-CE-045",
+         "e": "¿Qué elemento fortalece más la afirmación?",
+         "o": [
+          "La comparación de consumos con periodos y condiciones equivalentes.",
+          "Una lista de los aparatos favoritos del equipo.",
+          "Un comentario sin fecha de un visitante.",
+          "Una impresión de que el edificio se ve más oscuro."
+         ],
+         "k": "A",
+         "x": "Datos comparables permiten evaluar si el gasto cambió tras la medida.",
+         "comp": "Planteamiento"
+        }
+       ]
+      },
+      {
+       "contexto": "Un instructivo está dirigido a personas nuevas en el área y explica cómo registrar una devolución.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-CE-046",
+         "e": "¿Qué redacción facilita más la ejecución del paso?",
+         "o": [
+          "«La devolución, que es algo bastante común, puede pasar».",
+          "«Registre el número de la factura en el campo “Documento”».",
+          "«Se procede a la realización de la anotación pertinente».",
+          "«Como todos saben, haga lo de siempre»."
+         ],
+         "k": "B",
+         "x": "La instrucción usa un verbo directo y señala con precisión dónde ingresar el dato.",
+         "comp": "Forma de la expresión"
+        }
+       ]
+      },
+      {
+       "contexto": "El informe describe que cuatro luminarias del pasillo no encendieron durante la inspección del lunes y que el área de mantenimiento ya recibió el reporte.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-CE-047",
+         "e": "¿Cuál título representa mejor el contenido?",
+         "o": [
+          "«Problemas de todo tipo en la empresa».",
+          "«Opiniones sobre el trabajo del lunes».",
+          "«Inspección de luminarias del pasillo: cuatro fallas reportadas».",
+          "«La iluminación en el mundo moderno»."
+         ],
+         "k": "C",
+         "x": "El título delimita el lugar, el objeto inspeccionado y el hallazgo.",
+         "comp": "Planteamiento"
+        }
+       ]
+      },
+      {
+       "contexto": "Un borrador de correo sobre una capacitación contiene estos párrafos: (1) cómo inscribirse; (2) fecha, horario y lugar; (3) objetivo y público convocado.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-CE-048",
+         "e": "¿En qué orden se entiende mejor la información?",
+         "o": [
+          "1, 2, 3.",
+          "1, 3, 2.",
+          "2, 3, 1.",
+          "3, 2, 1."
+         ],
+         "k": "D",
+         "x": "Primero se explica para qué y para quién es, luego cuándo y dónde, y al final cómo participar.",
+         "comp": "Organización"
+        }
+       ]
+      },
+      {
+       "contexto": "Un equipo debe mostrar cuánto tarda cada etapa de un trámite y señalar en cuál se concentra la mayor demora.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-CE-049",
+         "e": "¿Qué recurso ayuda más a cumplir ese propósito?",
+         "o": [
+          "Un gráfico de barras con una barra por etapa y la duración indicada.",
+          "Un párrafo con adjetivos sobre cada etapa.",
+          "Una fotografía del edificio donde se hace el trámite.",
+          "Una lista de nombres del personal sin datos de duración."
+         ],
+         "k": "A",
+         "x": "El gráfico permite comparar rápidamente los tiempos de las etapas.",
+         "comp": "Planteamiento"
+        }
+       ]
+      },
+      {
+       "contexto": "Una inspección encontró que varias cajas bloqueaban la salida de emergencia. La recomendación debe indicar una acción verificable.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-CE-050",
+         "e": "¿Cuál recomendación es más útil?",
+         "o": [
+          "«El pasillo es importante para todos».",
+          "«Retirar hoy las cajas de la salida y mantener libre el paso en cada cierre de turno».",
+          "«Se debería mejorar la situación cuando sea posible».",
+          "«Las cajas probablemente llegaron por descuido»."
+         ],
+         "k": "B",
+         "x": "La recomendación precisa la acción, el plazo y el control posterior.",
+         "comp": "Planteamiento"
+        }
+       ]
+      },
+      {
+       "contexto": "Un reporte contiene 18 páginas de observaciones, pero la gerencia necesita conocer primero el hallazgo, su efecto y la decisión requerida.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-CE-051",
+         "e": "¿Qué debe incluir el resumen inicial?",
+         "o": [
+          "Una explicación extensa de cada anexo.",
+          "Solo los nombres de quienes redactaron el documento.",
+          "Los hallazgos principales, sus efectos y la decisión solicitada.",
+          "Todas las observaciones en el mismo orden y con el mismo detalle."
+         ],
+         "k": "C",
+         "x": "Un resumen ejecutivo adelanta los resultados relevantes y la acción que se requiere.",
+         "comp": "Organización"
+        }
+       ]
+      },
+      {
+       "contexto": "Tras instalar una aplicación, el equipo recibió menos solicitudes de ayuda. Sin embargo, también se cambió el horario de atención durante el mismo periodo.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-CE-052",
+         "e": "¿Cómo debería presentar el informe la relación entre la aplicación y la reducción?",
+         "o": [
+          "Omitir el dato porque hay más de una explicación posible.",
+          "Atribuir el resultado a la aplicación sin comparar periodos.",
+          "Afirmar que la aplicación causó toda la reducción.",
+          "Indicar el cambio observado y advertir que el cambio de horario también pudo influir."
+         ],
+         "k": "D",
+         "x": "Reconoce la observación y evita una conclusión causal que los datos no aíslan.",
+         "comp": "Planteamiento"
+        }
+       ]
+      },
+      {
+       "contexto": "Una coordinadora solicita materiales para una práctica que comienza el lunes. Se requieren seis guantes de protección y dos marcadores permanentes.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-CE-053",
+         "e": "¿Cuál mensaje permite atender la solicitud sin pedir aclaraciones?",
+         "o": [
+          "«Solicito seis guantes de protección y dos marcadores permanentes antes del viernes, para la práctica del lunes».",
+          "«Por favor, entregar los materiales pronto».",
+          "«Necesito algunas cosas para la actividad».",
+          "«La práctica será el lunes y los materiales son importantes»."
+         ],
+         "k": "A",
+         "x": "Incluye cantidades, descripción de los materiales y fecha límite.",
+         "comp": "Forma de la expresión"
+        }
+       ]
+      },
+      {
+       "contexto": "Una tabla de un informe presenta cifras de solicitudes recibidas, atendidas y pendientes, pero su encabezado dice únicamente «Resultados».",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-CE-054",
+         "e": "¿Qué encabezado mejora más la interpretación?",
+         "o": [
+          "«Resultados que vale la pena mirar».",
+          "«Solicitudes por estado de atención durante octubre».",
+          "«Información general».",
+          "«Tabla número uno»."
+         ],
+         "k": "B",
+         "x": "El nuevo encabezado identifica el tema, la clasificación y el periodo.",
+         "comp": "Organización"
+        }
+       ]
+      },
+      {
+       "contexto": "En una evaluación de servicio, el borrador dice: «El equipo respondió 32 de 40 solicitudes dentro del plazo. El servicio fue excelente».",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-CE-055",
+         "e": "¿Qué cambio hace más objetiva la conclusión?",
+         "o": [
+          "Conservar «excelente» porque resume cualquier resultado.",
+          "Eliminar el dato numérico y agregar «todos quedaron satisfechos».",
+          "Reemplazar la valoración por «32 de 40 solicitudes se atendieron dentro del plazo» y precisar el criterio usado.",
+          "Afirmar que el servicio fue perfecto."
+         ],
+         "k": "C",
+         "x": "La cifra verificable y un criterio explícito sustituyen una valoración sin sustento.",
+         "comp": "Planteamiento"
+        }
+       ]
+      },
+      {
+       "contexto": "Un cliente escribe porque su pedido llegó después de la fecha anunciada. El área debe responder con cortesía y explicar qué hará.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-CE-056",
+         "e": "¿Cuál respuesta mantiene un tono profesional y útil?",
+         "o": [
+          "«No se preocupe, seguro aparece».",
+          "«Eso no depende de nosotros; revise bien la fecha».",
+          "«Su pedido llegó tarde, pero esas cosas pasan».",
+          "«Lamentamos la demora. Estamos verificando el envío y le confirmaremos una nueva fecha hoy antes de las 4:00 p. m.»."
+         ],
+         "k": "D",
+         "x": "Reconoce el inconveniente y ofrece una acción concreta con plazo.",
+         "comp": "Forma de la expresión"
+        }
+       ]
+      },
+      {
+       "contexto": "Una nota de seguimiento dice: «Se hizo una revisión previa antes del inicio de la jornada».",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-CE-057",
+         "e": "¿Qué edición elimina la redundancia sin cambiar el sentido?",
+         "o": [
+          "«Se hizo una revisión antes del inicio de la jornada».",
+          "«Antes de la jornada se hizo una revisión previa antes».",
+          "«Se hizo previamente una revisión previa».",
+          "«Se hizo una revisión previa antes del inicio de la jornada»."
+         ],
+         "k": "A",
+         "x": "«Previa» y «antes» expresan la misma idea; basta con una de las dos.",
+         "comp": "Forma de la expresión"
+        }
+       ]
+      },
+      {
+       "contexto": "Un procedimiento indica: «Ajuste la válvula antes de abrirla»; el equipo tiene dos válvulas, una de entrada y otra de salida.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-CE-058",
+         "e": "¿Qué revisión debe hacerse antes de publicar el procedimiento?",
+         "o": [
+          "Eliminar la instrucción y esperar que cada persona la interprete.",
+          "Añadir cuál válvula debe ajustarse y cuál abrirse, y verificar el orden con el equipo técnico.",
+          "Cambiar «válvula» por «pieza» en todo el documento.",
+          "Agregar una frase que diga que el proceso es sencillo."
+         ],
+         "k": "B",
+         "x": "La referencia ambigua podría causar una acción incorrecta; debe precisarse y validarse.",
+         "comp": "Forma de la expresión"
+        }
+       ]
+      },
+      {
+       "contexto": "Durante una semana se registraron interrupciones breves de internet en una sede. El informe no incluye mediciones del mes siguiente ni datos de otras sedes.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-CE-059",
+         "e": "¿Cuál conclusión se ajusta a la evidencia?",
+         "o": [
+          "«La conexión fallará en todas las sedes el próximo mes».",
+          "«Las interrupciones no tuvieron ninguna consecuencia».",
+          "«Se registraron interrupciones breves en esta sede durante la semana observada; se requieren más mediciones para establecer una tendencia».",
+          "«El proveedor nunca ofrece un servicio adecuado»."
+         ],
+         "k": "C",
+         "x": "Limita la conclusión al lugar y periodo medidos e identifica qué evidencia falta.",
+         "comp": "Planteamiento"
+        }
+       ]
+      },
+      {
+       "contexto": "Un informe cita datos de una encuesta interna aplicada en septiembre a 48 personas. El documento se compartirá con otras áreas.",
+       "amp": true,
+       "preguntas": [
+        {
+         "id": "TYT-CE-060",
+         "e": "¿Qué dato metodológico ayuda más a interpretar los resultados?",
+         "o": [
+          "La lista de nombres de cada participante.",
+          "El cargo de quien diseñó el logotipo.",
+          "El color de la carpeta donde se guardó el informe.",
+          "La fecha y el tamaño de la muestra, junto con quiénes fueron invitados a responder."
+         ],
+         "k": "D",
+         "x": "La fecha, el tamaño y la selección de participantes dan contexto sin divulgar identidades.",
+         "comp": "Planteamiento"
+        }
+       ]
       }
      ],
-     "total": 40
+     "total": 60
     },
     {
      "slug": "ingles",
