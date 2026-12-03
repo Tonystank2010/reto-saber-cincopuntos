@@ -273,7 +273,7 @@ select is(
   false, 'L6 anon NO puede ejecutar la funcion interna privado.rs_liga_datos()');
 
 select is(
-  (select position('limit 500' in pg_get_functiondef('privado.rs_liga_datos()'::regproc)) > 0),
+  (select position('limit 500' in pg_get_functiondef('privado.rs_liga_datos()'::regprocedure)) > 0),
   true, 'L7 la lectura protegida tiene tope de filas en SQL (limit 500)');
 
 -- Runtime: fixtures de liga (dentro de la transaccion; rollback al final).
