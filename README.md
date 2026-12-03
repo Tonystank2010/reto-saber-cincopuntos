@@ -147,7 +147,7 @@ issue con la etiqueta `alerta-ci`.
 
 - Sin cuentas en la nube: todo queda en el dispositivo y con claves propias
   (`retosaberdemo.*`), sin mezclarse con el progreso del juego real.
-- Solo las primeras lecciones de cada área, y sin simulacro, duelos, ficha, nube ni avisos.
+- Solo lecciones: las primeras de cada área, sin cuentos, simulacro, duelos, ficha, nube ni avisos.
 - Un aviso fijo arriba: "Demostración · N lecciones por área · hasta el <fecha>".
 - No se instala como app ni aparece en buscadores.
 
