@@ -73,7 +73,7 @@ function I(n){try{return(window.RS35&&RS35.ico(n))||''}catch(e){return''}}
 function pool(){if(!DB.pref)DB.pref={};if(!DB.pref.avit)DB.pref.avit={};return DB.pref.avit}
 function tengo(llave){return !!(DB.pref&&DB.pref.avit&&DB.pref.avit[llave])}
 
-var PRECIO={'pr':250,'vi':350,'a:7':900,'a:8':800,'a:9':2500,'a:10':2000,'a:11':1250,'a:12':1600,'c:#f5c542':600,'c:#22d3ee':600,'c:#e879f9':600};
+var PRECIO={'pr':250,'vi':350,'a:7':900,'a:8':800,'a:9':2500,'a:10':2000,'a:11':1250,'a:12':1600,'a:13':2400,'a:14':2200,'a:15':1100,'a:16':800,'a:17':1500,'a:18':1300,'dx':1200,'ch':300,'tt':400,'g:caribe':900,'g:paramo':1200,'g:plaza':1400,'g:estadio':1800,'c:#f5c542':600,'c:#22d3ee':600,'c:#e879f9':600};
 var DOW=['L','Ma','Mi','J','V','S','D'];/* dow() 0 = lunes */
 var NCOLOR={'#f5c542':'Oro real','#22d3ee':'Cian hielo','#e879f9':'Lila neon'};
 
@@ -92,6 +92,24 @@ function items(u){
   lista.push({k:'a:10',ico:'bufanda',n:'Bufanda sabia',d:'Articulo de avatar premium: para las noches de estudio.',p:PRECIO['a:10'],on:!tengo('f')});
   lista.push({k:'a:11',ico:'mochila',n:'Mochila escolar',d:'Articulo de avatar premium: tu maleta de estudio.',p:PRECIO['a:11'],on:!tengo('b')});
   lista.push({k:'a:12',ico:'corbata',n:'Corbata de honor',d:'Articulo de avatar premium: para dias grandes.',p:PRECIO['a:12'],on:!tengo('t')});
+  lista.push({k:'a:13',ico:'birrete',n:'Birrete de graduacion',d:'Articulo de avatar premium: la meta final, con borla dorada.',p:PRECIO['a:13'],on:!tengo('e')});
+  lista.push({k:'a:14',ico:'ruana',n:'Ruana tejida',d:'Articulo de avatar premium: abrigo andino con franjas.',p:PRECIO['a:14'],on:!tengo('r')});
+  lista.push({k:'a:15',ico:'relojb',n:'Reloj de bolsillo',d:'Articulo de avatar premium: para quien cronometra su estudio.',p:PRECIO['a:15'],on:!tengo('h')});
+  lista.push({k:'a:16',ico:'cachucha',n:'Cachucha plana',d:'Articulo de avatar premium: estilo de barrio con visera larga.',p:PRECIO['a:16'],on:!tengo('p')});
+  lista.push({k:'a:17',ico:'titere',n:'Titere de mano',d:'Articulo de avatar premium: un companero que sale a saludar.',p:PRECIO['a:17'],on:!tengo('j')});
+  lista.push({k:'a:18',ico:'credencial',n:'Credencial de examen',d:'Articulo de avatar premium: tu pase a la sala de prueba.',p:PRECIO['a:18'],on:!tengo('n')});
+  /* consumibles: se usan al jugar (no se guardan como articulos) */
+  lista.push({k:'dx',ico:'moneda',n:'Boleto doble monedas (24 h)',d:'Tus ganancias de juego valen doble durante un dia. Tienes activo: '+(u.x2>Date.now()?Math.ceil(Math.max(0,u.x2-Date.now())/3600000)+' h':'nada'),p:PRECIO.dx,on:true});
+  lista.push({k:'ch',ico:'escudo',n:'Chaleco anti-error',d:'El proximo error de una leccion no quita vida. Tienes: '+(u.ch|0),p:PRECIO.ch,on:true});
+  lista.push({k:'tt',ico:'reloj',n:'Pase contrarreloj',d:'Tu proxima contrarreloj dura 30% mas; se usa sola. Tienes: '+(u.pase|0),p:PRECIO.tt,on:true});
+  try{
+    var FON=(window.RS37&&[]&&(window.RS37&&[]))||null;void FON;
+  }catch(e){}
+  var FONDOS41=[['caribe','Atardecer caribe',900,'Sol bajo, mar plano y aire tibio.'],['paramo','Paramo con frailejones',1200,'Cerros frios y velos de neblina.'],['plaza','Plaza con palmas',1400,'Cielo claro y palmas del pueblo.'],['estadio','Estadio nocturno',1800,'Luces encendidas para noches grandes.']];
+  FONDOS41.forEach(function(f){
+    var activo=DB.pref&&DB.pref.avbg===f[0];
+    lista.push({k:'g:'+f[0],ico:'paleta',n:'Fondillo: '+f[1],d:'Fondo de escena para tu avatar. '+f[3]+(activo?' (en uso)':''),p:f[2],on:!tengo('g'+f[0])});
+  });
   return lista;
 }
 
@@ -167,6 +185,16 @@ function comprar(k){
   else if(k==='a:10'){pool().f=1;say('Bufanda sabia comprada. Ponla en Perfil, Personalizar.')}
   else if(k==='a:11'){pool().b=1;say('Mochila escolar comprada. Ponla en Perfil, Personalizar.')}
   else if(k==='a:12'){pool().t=1;say('Corbata de honor comprada. Ponla en Perfil, Personalizar.')}
+  else if(k==='a:13'){pool().e=1;say('Birrete de graduacion comprado. Ponlo en Perfil, Personalizar.')}
+  else if(k==='a:14'){pool().r=1;say('Ruana tejida comprada. Ponlo en Perfil, Personalizar.')}
+  else if(k==='a:15'){pool().h=1;say('Reloj de bolsillo comprado. Ponlo en Perfil, Personalizar.')}
+  else if(k==='a:16'){pool().p=1;say('Cachucha plana comprada. Ponlo en Perfil, Personalizar.')}
+  else if(k==='a:17'){pool().j=1;say('Titere de mano comprado. Ponlo en Perfil, Personalizar.')}
+  else if(k==='a:18'){pool().n=1;say('Credencial de examen comprada. Ponlo en Perfil, Personalizar.')}
+  else if(k==='dx'){u.x2=Date.now()+86400000;say('Boleto activo: un dia entero con ganancias dobles.')}
+  else if(k==='ch'){u.ch=(u.ch|0)+1;say('Chaleco listo: el proximo error de leccion no cobra vida.')}
+  else if(k==='tt'){u.pase=(u.pase|0)+1;say('Pase listo: tu proxima contrarreloj dura 30% mas.')}
+  else if(k.indexOf('g:')===0){var idg=k.slice(2);pool()['g'+idg]=1;say('Fondillo comprado. Seleccionalo en Perfil, Personalizar, Fondillo.')}
   else if(k.indexOf('c:')===0){pool()['c'+k.slice(2)]=1;say('Color premium comprado. Usalo en Perfil, Personalizar.')}
   save();S.rs42='tienda';render();
 }

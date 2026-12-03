@@ -69,7 +69,13 @@ const P={
  vueltiao:'<path d="M3.5 16.5h17"/><path d="M7 16.5q0-7 5-7t5 7"/><path d="M7.8 13.2q4.2-2.6 8.4 0"/><path d="M7 16.5q5-3.4 10 0"/>',
  mochila:'<rect x="5" y="7.5" width="14" height="12.5" rx="3.5"/><path d="M9.5 7.5v-1a2.5 2.5 0 0 1 5 0v1"/><path d="M9 13.5h6M9 17h3.5"/>',
  corbata:'<path d="M9 3.5h6l-1.4 3.5h-3.2z"/><path d="M9.6 7l-2.1 9 4.5 4 4.5-4-2.1-9z"/><path d="M12 12v5"/>',
- bufanda:'<path d="M6 8.5h12M6 8.5v4.5h12V8.5"/><path d="M9 13v7M11.5 13v7M14 13v7"/><path d="M6 8.5q6-4 12 0"/>'
+ bufanda:'<path d="M6 8.5h12M6 8.5v4.5h12V8.5"/><path d="M9 13v7M11.5 13v7M14 13v7"/><path d="M6 8.5q6-4 12 0"/>',
+ birrete:'<path d="M2.5 10.5 12 6.5l9.5 4-9.5 4z"/><path d="M6.5 13v4.2q5.5 3 11 0V13"/><path d="M20.5 10.5v6"/><circle cx="20.5" cy="17.2" r="1.1"/>',
+ ruana:'<circle cx="12" cy="8" r="3.2"/><path d="M5 20q0-8 7-8t7 8"/><path d="M7 16.5h10M7.5 19h9"/>',
+ relojb:'<circle cx="12" cy="13.5" r="6.5"/><path d="M12 13.5V10M12 13.5l2.6 1.6"/><path d="M9.5 3.5h5M10 3.5v3.6M14 3.5v3.6"/>',
+ cachucha:'<path d="M6 14a6 6 0 0 1 12 0"/><path d="M3 14h15.5q2.4 0 2.4 2.2-6.5 2.6-12.6 1.6"/><path d="M18 8.5L21 6"/>',
+ titere:'<circle cx="12" cy="7" r="3.6"/><path d="M7 21q0-6.5 5-6.5t5 6.5"/><path d="M9.5 5.5q2.5-2.4 5 0"/><path d="M4 18.5q2-2.2 4-1"/><path d="M20 18.5q-2-2.2-4-1"/>',
+ credencial:'<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><circle cx="12" cy="9" r="2.4"/><path d="M8 14.5h8M8 17.5h5"/><path d="M10 3.5v-1h4v1"/>'
 };
 const LLENOS=',corazon,fuego,estrella,gema,medalla,corazonroto,estrella0,reproducir,';
 

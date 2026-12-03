@@ -185,7 +185,7 @@ function fin(){const u=U(),L=S.L;touch(u);let xp=0,st=0;
   L.bad.forEach(b=>{if(!u.rev.some(x=>x.q.id===b.q.id))u.rev.push({q:b.q,pk:b.pick,cf:b.cf,box:0,due:Date.now()})})}else xp=L.ok*5;u.xp+=xp;u.wxp+=xp}
  L.end={xp,st};cuenta(L);save()}
 function answer(sel,to){const L=S.L,q=L.qs[L.i],u=U(),ok=sel===q.respuesta;L.chk=1;L.sel=sel;L.to=to;u.tot++;est(q,ok);say(ok?'Respuesta correcta.':sel==='?'?'Marcaste no lo sé.':sel===null?'Se acabó el tiempo.':'Respuesta incorrecta.');
- if(ok){L.ok++;u.ok++;fcn(q,1)}else{L.bad.push({q,pick:sel,cf:L.cf});fcn(q,0);if(L.kind==='les'){u.v=Math.max(0,u.v-1);if(!u.v){u.vt=Date.now();L.dead=1}}}
+ if(ok){L.ok++;u.ok++;fcn(q,1)}else{L.bad.push({q,pick:sel,cf:L.cf});fcn(q,0);if(L.kind==='les'){if((u.ch|0)>0){u.ch=(u.ch|0)-1}else{u.v=Math.max(0,u.v-1);if(!u.v){u.vt=Date.now();L.dead=1}}}}
  if(L.kind==='diag')L.hist.push({a:q.area,ok:ok?1:0});if(L.kind==='rev')revUp(u,q.id,ok);save()}
 setInterval(()=>{const L=S.L;if(!L||L.end||L.chk||!L.t0||L.intro||L.kind==='rev')return;const s=TL()-(Date.now()-L.t0)/1000,b=document.getElementById('tm');
  if(b){b.style.width=Math.max(0,s/TL()*100)+'%';document.getElementById('ts').textContent=Math.ceil(Math.max(0,s))+' s'}if(s<=0){answer(null,1);render()}},250);
@@ -266,7 +266,7 @@ function diagRes(d,h){const c=sc(d),pv=h&&h.length>1?h[h.length-2].s:null,tot=AR
  return`<div class="row" style="justify-content:center">${radar(c,pv)}</div>`+AR.map(a=>{const x=d[a]||{ok:0,tot:1};return`<div class="lg"><span>${esc(a)}</span>${c[a]}/100 · ${NIV[rec(x.ok/x.tot)]}</div>`}).join('')+`<p><b>Puntaje de la plataforma: ${tot} / 500</b> (suma de las cinco áreas).<br><span class="mu">Resultado provisional: se actualiza con cada evaluación.${pv?' La línea punteada es tu evaluación anterior.':''} ${S.exam==='Saber 11'?`Estimado tipo ICFES (ponderado, no oficial ni predictivo): ${ic} / 500.`:''}</span></p>`}
 function canPlay(u){if(!u.reto)return 1;if(u.v<=0&&Date.now()>=u.vt+864e5){u.v=5;save()}if(u.v>0)return 1;const m=Math.ceil((u.vt+864e5-Date.now())/6e4);alert(`Te quedaste sin vidas. Vuelven en ${Math.floor(m/60)} h ${m%60} min.`)}
 function answer(sel,to){const L=S.L,q=L.qs[L.i],u=U(),ok=sel===q.respuesta;L.chk=1;L.sel=sel;L.to=to;u.tot++;est(q,ok);say(ok?'Respuesta correcta.':sel==='?'?'Marcaste no lo sé.':sel===null?'Se acabó el tiempo.':'Respuesta incorrecta.');
- if(ok){L.ok++;u.ok++;fcn(q,1)}else{L.bad.push({q,pick:sel,cf:L.cf});fcn(q,0);if(L.kind==='les'&&sel!=='?'){u.v=Math.max(0,u.v-1);if(!u.v){if(!u.vt)u.vt=Date.now();L.dead=1}}}
+ if(ok){L.ok++;u.ok++;fcn(q,1)}else{L.bad.push({q,pick:sel,cf:L.cf});fcn(q,0);if(L.kind==='les'&&sel!=='?'){if((u.ch|0)>0){u.ch=(u.ch|0)-1}else{u.v=Math.max(0,u.v-1);if(!u.v){if(!u.vt)u.vt=Date.now();L.dead=1}}}}
  if(L.kind==='diag')L.hist.push({a:q.area,ok:ok?1:0});if(L.kind==='rev')revUp(u,q.id,ok);save()}
 function fin(){const u=U(),L=S.L;touch(u);let xp=0,st=0;
  if(L.kind==='diag'){const d={};L.hist.forEach(h=>{d[h.a]=d[h.a]||{ok:0,tot:0};d[h.a].tot++;d[h.a].ok+=h.ok});ST(u).diag=d;ST(u).dg=null;ST(u).hist.push({t:Date.now(),s:sc(d)})}
@@ -2105,7 +2105,13 @@ const P={
  vueltiao:'<path d="M3.5 16.5h17"/><path d="M7 16.5q0-7 5-7t5 7"/><path d="M7.8 13.2q4.2-2.6 8.4 0"/><path d="M7 16.5q5-3.4 10 0"/>',
  mochila:'<rect x="5" y="7.5" width="14" height="12.5" rx="3.5"/><path d="M9.5 7.5v-1a2.5 2.5 0 0 1 5 0v1"/><path d="M9 13.5h6M9 17h3.5"/>',
  corbata:'<path d="M9 3.5h6l-1.4 3.5h-3.2z"/><path d="M9.6 7l-2.1 9 4.5 4 4.5-4-2.1-9z"/><path d="M12 12v5"/>',
- bufanda:'<path d="M6 8.5h12M6 8.5v4.5h12V8.5"/><path d="M9 13v7M11.5 13v7M14 13v7"/><path d="M6 8.5q6-4 12 0"/>'
+ bufanda:'<path d="M6 8.5h12M6 8.5v4.5h12V8.5"/><path d="M9 13v7M11.5 13v7M14 13v7"/><path d="M6 8.5q6-4 12 0"/>',
+ birrete:'<path d="M2.5 10.5 12 6.5l9.5 4-9.5 4z"/><path d="M6.5 13v4.2q5.5 3 11 0V13"/><path d="M20.5 10.5v6"/><circle cx="20.5" cy="17.2" r="1.1"/>',
+ ruana:'<circle cx="12" cy="8" r="3.2"/><path d="M5 20q0-8 7-8t7 8"/><path d="M7 16.5h10M7.5 19h9"/>',
+ relojb:'<circle cx="12" cy="13.5" r="6.5"/><path d="M12 13.5V10M12 13.5l2.6 1.6"/><path d="M9.5 3.5h5M10 3.5v3.6M14 3.5v3.6"/>',
+ cachucha:'<path d="M6 14a6 6 0 0 1 12 0"/><path d="M3 14h15.5q2.4 0 2.4 2.2-6.5 2.6-12.6 1.6"/><path d="M18 8.5L21 6"/>',
+ titere:'<circle cx="12" cy="7" r="3.6"/><path d="M7 21q0-6.5 5-6.5t5 6.5"/><path d="M9.5 5.5q2.5-2.4 5 0"/><path d="M4 18.5q2-2.2 4-1"/><path d="M20 18.5q-2-2.2-4-1"/>',
+ credencial:'<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><circle cx="12" cy="9" r="2.4"/><path d="M8 14.5h8M8 17.5h5"/><path d="M10 3.5v-1h4v1"/>'
 };
 const LLENOS=',corazon,fuego,estrella,gema,medalla,corazonroto,estrella0,reproducir,';
 
@@ -2269,9 +2275,6 @@ window.RS35={ico:ico,colorDe:colorDe,pase:paseFull,iconificar:iconificar,pintar:
   colorLectura:colorDe('Lectura Cr\u00edtica'),colorMat:colorDe('Matem\u00e1ticas'),
   colorIngles:colorDe('Ingl\u00e9s'),colorPro:colorDe('Ciencias de la salud')};
 })();
-
-
-
 </script>
 <script>
 /* ---- v37: renace del ecosistema de mascota Cinco Puntos ----
@@ -2287,7 +2290,7 @@ window.RS35={ico:ico,colorDe:colorDe,pase:paseFull,iconificar:iconificar,pintar:
 'use strict';
 
 const FORMAS=['punto','chiguiro','zorro','robot','tucan','perezoso','gato','buho'];
-const OJOS=4,BOCAS=4,ACCS=13;/* 7=bigote, 8=diadema de estrella, 9=sombrero vueltiao, 10=bufanda sabia, 11=mochila escolar, 12=corbata de honor (articulos de la tienda) */
+const OJOS=4,BOCAS=4,ACCS=19;/* 7=bigote, 8=diadema de estrella, 9=sombrero vueltiao, 10=bufanda sabia, 11=mochila escolar, 12=corbata de honor, 13=birrete, 14=ruana, 15=reloj de bolsillo, 16=cachucha plana, 17=titere de mano, 18=credencial (articulos de la tienda) */
 const COLORES=['','#f59e0b','#ef4444','#8b5cf6','#3b82f6','#10b981','#ec4899','#14b8a6','#f97316','#64748b','#0ea5e9','#84cc16','#a855f7'];
 
 /* anclas por forma: altura de ojos (ey), tope de la cabeza (ty),
@@ -2306,7 +2309,7 @@ const NOMF={punto:'Punto',chiguiro:'Chigüiro',zorro:'Zorro',robot:'Robot',tucan
 const NOMC=['Automático','Miel','Coral rojo','Violeta','Azul cielo','Esmeralda','Rosa fucsia','Turquesa','Naranja','Gris pizarra','Celeste','Lima','Orquídea'];
 const NOMO=['Normales','Brillo de estrellas','Guiño','Felices (∧)'];
 const NOMB=['Sonrisa','Asombro (o)','Lengua fuera','Seria'];
-const NOMA=['Ninguno','Gorra','Gafas','Moño lateral','Corona','Lentes de sol','Auriculares' ,'Bigote','Diadema de estrella','Sombrero vueltiao','Bufanda sabia','Mochila escolar','Corbata de honor'];const PREMC=['#f5c542','#22d3ee','#e879f9'];const PREMN=['Oro real','Cian hielo','Lila neon'];
+const NOMA=['Ninguno','Gorra','Gafas','Moño lateral','Corona','Lentes de sol','Auriculares' ,'Bigote','Diadema de estrella','Sombrero vueltiao','Bufanda sabia','Mochila escolar','Corbata de honor','Birrete de graduacion','Ruana tejida','Reloj de bolsillo','Cachucha plana','Títere de mano','Credencial de examen'];const PREMC=['#f5c542','#22d3ee','#e879f9'];const PREMN=['Oro real','Cian hielo','Lila neon'];
 
 
 function cfg(){
@@ -2332,6 +2335,10 @@ function delta(k,v){
       else{const x=+v;if(x>=0&&x<FORMAS.length)c.f=FORMAS[x]}
     }
     else if(k==='c'&&(v===''||/^#[0-9a-fA-F]{6}$/.test(v))){if(esPremium('c',v)&&!tengo('c'+v))return;c.c=v}
+    else if(k==='g'){
+      if(v!==''&&!FONDOS.some(x=>x.id===v))return;
+      DB.pref=DB.pref||{};DB.pref.avbg=v;save();render();return;
+    }
     else{
       const n=+v;
       if(k==='o'&&n>=0&&n<OJOS)c.o=n;
@@ -2452,6 +2459,44 @@ function accesorio(tipo,f,colBase){
       +`<path d="M50 ${y+2.5}L45.8 ${y+16.5}L50 ${y+21}L54.2 ${y+16.5}z" style="fill:#1d4ed8;stroke:rgba(0,0,0,.18);stroke-width:1"/>`
       +`<path d="M47.6 ${y+13}L50 ${y+19.5}" style="fill:none;stroke:rgba(255,255,255,.30);stroke-width:1.6;stroke-linecap:round"/>`;
   }
+  if(tipo===13){ /* birrete de graduacion: placa oscura + borla dorada colgando */
+    const w=cw*0.56,l=50-w/2,yb=ty-2,bx=50+w/2;
+    return`<path d="M${l} ${yb}L50 ${yb-8}L50+w/2 ${yb}L50 ${yb+8}z" style="fill:#1e293b;stroke:rgba(0,0,0,.22);stroke-width:1"/>`
+      +`<rect x="${l}" y="${yb-1.5}" width="${w}" height="3" rx="1.5" style="fill:#0f172a"/>`
+      +`<path d="M${bx} ${yb}q3 6 -1 11" style="fill:none;stroke:#f5c542;stroke-width:1.8;stroke-linecap:round"/>`
+      +`<circle cx="${bx-1}" cy="${yb+13}" r="2.2" style="fill:#f5c542"/>`;
+  }
+  if(tipo===14){ /* ruana tejida: manto redondeado con franjas */
+    const y=Math.max(60,g.ey+14);
+    return`<path d="M${28} ${y+22}q-2-22 22-22t22 22q-22 6-44 0z" style="fill:#b91c1c;stroke:rgba(0,0,0,.20);stroke-width:1.2"/>`
+      +`<path d="M30 ${y+13}h40M31 ${y+18}h38" style="stroke:#fde68a;stroke-width:2.2;stroke-linecap:round"/>`
+      +`<circle cx="50" cy="${y-1}" r="8.5" style="fill:none;stroke:#7f1d1d;stroke-width:3.4"/>`;
+  }
+  if(tipo===15){ /* reloj de bolsillo: cadena y reloj con corona */
+    const yb=Math.min(80,g.ey+22),x=50+cw/2-2;
+    return`<path d="M${x-2} ${ty+6}q8 4 6 ${yb-14}" style="fill:none;stroke:#d4a017;stroke-width:1.6;stroke-linecap:round"/>`
+      +`<circle cx="${x+2}" cy="${yb}" r="7" style="fill:#f8fafc;stroke:#d4a017;stroke-width:2.4"/>`
+      +`<path d="M${x+2} ${yb}v-4M${x+2} ${yb}l2.6 1.4" style="fill:none;stroke:#1f2430;stroke-width:1.4;stroke-linecap:round"/>`
+      +`<rect x="${x+0.8}" y="${yb-10.5}" width="2.4" height="3" rx="1" style="fill:#d4a017"/>`;
+  }
+  if(tipo===16){ /* cachucha plana: copa baja + visera larga a un lado */
+    return`<path d="M${x0+2} ${ty+4}q2-9 ${cw-4} 0z" style="fill:#0f766e"/>`
+      +`<path d="M${x0+1} ${ty+4}h${cw-2}q10 1 8 5q-14 3-24 1z" style="fill:#115e59"/>`
+      +`<circle cx="50" cy="${ty-3}" r="2" style="fill:#5eead4"/>`;
+  }
+  if(tipo===17){ /* titere de mano: sale por un costado saludando */
+    const x=50+cw/2+7,y=g.ey+6;
+    return`<circle cx="${x}" cy="${y-8}" r="4.6" style="fill:#c2410c;stroke:rgba(0,0,0,.18);stroke-width:1"/>`
+      +`<path d="M${x} ${y-4}v8q0 3-2.5 3" style="fill:none;stroke:#c2410c;stroke-width:3.2;stroke-linecap:round"/>`
+      +`<circle cx="${x-1.6}" cy="${y-9}" r=".9" style="fill:#fff"/><circle cx="${x+1.6}" cy="${y-9}" r=".9" style="fill:#fff"/>`
+      +`<path d="M${x-1.6} ${y-6.4}q1.6 1.4 3.2 0" style="fill:none;stroke:rgba(255,255,255,.8);stroke-width:1;stroke-linecap:round"/>`;
+  }
+  if(tipo===18){ /* credencial: cinto y carneta con linea */
+    const y=Math.max(63,g.ey+16);
+    return`<path d="M46 ${ty+10}q6 5 8 0q4 3 3 9" style="fill:none;stroke:#1e293b;stroke-width:2.2;stroke-linecap:round"/>`
+      +`<rect x="55" y="${y-1}" width="11" height="15" rx="2.4" style="fill:#eef2ff;stroke:#4f46e5;stroke-width:1.8"/>`
+      +`<path d="M57.5 ${y+3.5}h6M57.5 ${y+7}h6M57.5 ${y+10.5}h4" style="stroke:#4f46e5;stroke-width:1.4;stroke-linecap:round"/>`;
+  }
   return'';
 }
 
@@ -2517,6 +2562,42 @@ function baseForma(f,c){
   return p+s+l;
 }
 
+/* fondillos de escena (v56): fondos de articulo de la tienda detras de la mascota */
+const FONDOS=[
+  {id:'caribe',n:'Atardecer caribe',p:900,d:'Sol bajo, mar plano y aire tibio.'},
+  {id:'paramo',n:'Paramo con frailejones',p:1200,d:'Cerros frios y velos de neblina.'},
+  {id:'plaza',n:'Plaza con palmas',p:1400,d:'Cielo claro y palmas del pueblo.'},
+  {id:'estadio',n:'Estadio nocturno',p:1800,d:'Luces encendidas para noches grandes.'}
+];
+function fondoActivo(){try{const id=DB.pref&&DB.pref.avbg;if(!id||!FONDOS.some(x=>x.id===id))return'';if(!tengo('g'+id))return'';return id}catch(e){return''}}
+function fondo(id){
+  if(!id)return'';
+  const R=(x,y,w,h,c,o)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:${c};opacity:${o==null?1:o}"/>`;
+  if(id==='caribe')return R(0,0,100,96,'#fde1b7')
+   +`<circle cx="50" cy="52" r="15" style="fill:#f59e0b;opacity:.85"/>`
+   +`<circle cx="50" cy="52" r="21" style="fill:#fbbf24;opacity:.35"/>`
+   +R(0,62,100,34,'#7dd3fc',.55)+R(0,62,100,3,'#fb923c',.6)
+   +`<path d="M6 74q9 3 18 0M36 80q9 3 18 0M66 74q9 3 18 0" style="fill:none;stroke:rgba(255,255,255,.55);stroke-width:2;stroke-linecap:round"/>`;
+  if(id==='paramo')return R(0,0,100,96,'#e0f2fe')
+   +R(0,38,100,10,'#fffbf2',.7)
+   +`<path d="M0 66q26-16 52-8t48-4v42H0z" style="fill:#bbf7d0;opacity:.9"/>`
+   +`<path d="M0 74q30-10 56-2t44-3v27H0z" style="fill:#4ade80;opacity:.55"/>`
+   +`<g style="stroke:#65a30d;stroke-width:2;stroke-linecap:round"><path d="M24 70V58M31 72V62M70 68V57"/></g>`
+   +`<g style="fill:#84cc16"><circle cx="24" cy="56" r="3.4"/><circle cx="31" cy="60" r="3"/><circle cx="70" cy="55" r="3.4"/></g>`;
+  if(id==='plaza')return R(0,0,100,96,'#dbeafe')
+   +`<circle cx="78" cy="18" r="7" style="fill:#fbbf24;opacity:.8"/>`
+   +`<path d="M20 96V58q0-6-6-8M20 84V64q0-6 6-8" style="fill:none;stroke:#a16207;stroke-width:3.4;stroke-linecap:round"/>`
+   +`<g style="fill:#16a34a"><path d="M14 48q6-6 12 0-6 3-12 0z"/><path d="M26 54q6-6 12 0-6 3-12 0z"/></g>`
+   +`<g style="stroke:#22c55e;stroke-width:2;stroke-linecap:round;fill:none"><path d="M14 48q-7-4-9 -9M14 48q-2-8 2-12M26 54q-8-3-10-9M26 54q0-8 3-11"/></g>`;
+  if(id==='estadio')return R(0,0,100,96,'#0f172a')
+   +`<g style="stroke:rgba(255,255,255,.14);stroke-width:16;stroke-linecap:round"><path d="M8 8 34 66M92 8 66 66"/></g>`
+   +R(0,66,100,30,'#1e293b')
+   +`<g style="fill:rgba(148,163,184,.5)"><circle cx="12" cy="74" r="1.6"/><circle cx="24" cy="78" r="1.6"/><circle cx="38" cy="73" r="1.6"/><circle cx="52" cy="77" r="1.6"/><circle cx="66" cy="73" r="1.6"/><circle cx="80" cy="78" r="1.6"/><circle cx="92" cy="74" r="1.6"/></g>`
+   +`<path d="M0 88h100" style="stroke:rgba(255,255,255,.25);stroke-width:2"/>`
+   +`<g style="fill:#fbbf24"><circle cx="8" cy="6" r="2.6"/><circle cx="92" cy="6" r="2.6"/></g>`;
+  return'';
+}
+
 /* escena: linea de piso y destellos para celebrar */
 function escena(happy){
   const sombra=`<ellipse cx="50" cy="89" rx="26" ry="4.5" style="fill:rgba(15,23,42,.10)"/>`;
@@ -2535,7 +2616,7 @@ function avatarSVG(c,mood){
   const bocT=(mood==='animo')?1:(mood==='happy'?0:c.b);
   const col2='rgba(0,0,0,.72)';
   let evo='';try{if(window.RS45&&RS45.capa)evo=window.RS45.capa(c,mood)}catch(e){}
-  return`<svg viewBox="0 0 100 96" role="img" aria-label="Tu avatar Cinco Puntos"><g>${escena(mood==='happy')}${baseForma(f,c)}<g class="rs37blink">${ojos(f,ojoT,col2)}${boca(f,bocT)}</g>${accesorio(c.a,f,c.c)}${evo}</g></svg>`;
+  return`<svg viewBox="0 0 100 96" role="img" aria-label="Tu avatar Cinco Puntos"><g>${fondo(fondoActivo())}${escena(mood==='happy')}${baseForma(f,c)}<g class="rs37blink">${ojos(f,ojoT,col2)}${boca(f,bocT)}</g>${accesorio(c.a,f,c.c)}${evo}</g></svg>`;
 }
 function miniAvatar(){return avatarSVG(cfg(),'neutro')}
 
@@ -2571,7 +2652,7 @@ function css(){
 
 /* ---------- editor v40: consola de creacion (preview grande a la izquierda, categorias en columna y rejilla de opciones a la derecha) ---------- */
 var RSCAT='f';
-var CATS=[['f','forma','forma'],['c','paleta','color'],['o','ojo','ojos'],['b','boca','boca'],['a','gorra','accesorio']];
+var CATS=[['f','forma','forma'],['c','paleta','color'],['o','ojo','ojos'],['b','boca','boca'],['a','gorra','accesorio'],['g','paleta','fondillo']];
 function ic40(n){try{return(window.RS35&&RS35.ico)?RS35.ico(n):''}catch(e){return''}}
 function nombreCat(k){for(var i=0;i<CATS.length;i++)if(CATS[i][0]===k)return CATS[i][2];return'forma'}
 function tilesDe(k,actual){
@@ -2580,7 +2661,17 @@ function tilesDe(k,actual){
   else if(k==='c'){return tilesColor(actual)}
   else if(k==='o'){vals=[0,1,2,3];nombres=NOMO}
   else if(k==='b'){vals=[0,1,2,3];nombres=NOMB}
-  else{vals=[0,1,2,3,4,5,6,7,8,9,10,11,12];nombres=NOMA}
+  else if(k==='g'){
+    return[{v:'',n:'Ninguno'}].concat(FONDOS.map(x=>({v:x.id,n:x.n,pg:x.p,d:x.d}))).map(function(o){
+      var on=String((DB.pref&&DB.pref.avbg)||'')===o.v?' on':'';
+      var c2={};try{c2=Object.assign({},cfg())}catch(e){}
+      var deuda=o.pg&&!tengo('g'+o.v);
+      var interno=deuda?`<button class="rs40t lb" data-a="rs40buy" data-v="g:${o.v}" title="${o.n} · articulo de la tienda" aria-label="${o.n} (compralo en la tienda)"><span class="rs40mv" aria-hidden="true"><svg viewBox="0 0 100 96" style="width:100%;height:100%">${fondo(o.v)}</svg></span><span class="rs40lb" aria-hidden="true">${ic40('candado')}</span></button>`
+        :`<button class="rs40t${on}" data-a="rs37v" data-v="g:${o.v}" title="${o.n}" aria-label="Fondo: ${o.n}" aria-pressed="${on?'true':'false'}"><span class="rs40mv" aria-hidden="true"><svg viewBox="0 0 100 96" style="width:100%;height:100%">${fondo(o.v)}</svg></span></button>`;
+      return interno;
+    }).join('');
+  }
+  else{vals=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18];nombres=NOMA}
   return vals.map(function(v,i){
     var valor=String(v);
     var on=valor===String(actual)?' on':'';
@@ -2603,6 +2694,12 @@ function esPremium(k,v){
   if(k==='a'&&+v===10)return'f';
   if(k==='a'&&+v===11)return'b';
   if(k==='a'&&+v===12)return't';
+  if(k==='a'&&+v===13)return'e';
+  if(k==='a'&&+v===14)return'r';
+  if(k==='a'&&+v===15)return'h';
+  if(k==='a'&&+v===16)return'p';
+  if(k==='a'&&+v===17)return'j';
+  if(k==='a'&&+v===18)return'n';
   if(k==='c'&&(v==='#f5c542'||v==='#22d3ee'||v==='#e879f9'))return'c'+v;
   return null;
 }
@@ -2749,14 +2846,6 @@ try{Object.assign(A,{rs37v:function(v){const p=String(v).split(':');delta(p[0],p
 window.RS37={cfg:cfg,random:random,svg:avatarSVG,mini:miniAvatar,inyectar:inyectarTodo,inyectarFB:inyectarFBp,FORMAS:FORMAS,COLORES:COLORES};
 window.RS36=window.RS37;
 })();
-
-
-
-
-
-
-
-
 </script>
 <script>
 /* ---- v39: consola de estudio (barra lateral con tiles de icono, marca propia y banner de seccion) ----
@@ -3145,7 +3234,7 @@ function I(n){try{return(window.RS35&&RS35.ico(n))||''}catch(e){return''}}
 function pool(){if(!DB.pref)DB.pref={};if(!DB.pref.avit)DB.pref.avit={};return DB.pref.avit}
 function tengo(llave){return !!(DB.pref&&DB.pref.avit&&DB.pref.avit[llave])}
 
-var PRECIO={'pr':250,'vi':350,'a:7':900,'a:8':800,'a:9':2500,'a:10':2000,'a:11':1250,'a:12':1600,'c:#f5c542':600,'c:#22d3ee':600,'c:#e879f9':600};
+var PRECIO={'pr':250,'vi':350,'a:7':900,'a:8':800,'a:9':2500,'a:10':2000,'a:11':1250,'a:12':1600,'a:13':2400,'a:14':2200,'a:15':1100,'a:16':800,'a:17':1500,'a:18':1300,'dx':1200,'ch':300,'tt':400,'g:caribe':900,'g:paramo':1200,'g:plaza':1400,'g:estadio':1800,'c:#f5c542':600,'c:#22d3ee':600,'c:#e879f9':600};
 var DOW=['L','Ma','Mi','J','V','S','D'];/* dow() 0 = lunes */
 var NCOLOR={'#f5c542':'Oro real','#22d3ee':'Cian hielo','#e879f9':'Lila neon'};
 
@@ -3164,6 +3253,24 @@ function items(u){
   lista.push({k:'a:10',ico:'bufanda',n:'Bufanda sabia',d:'Articulo de avatar premium: para las noches de estudio.',p:PRECIO['a:10'],on:!tengo('f')});
   lista.push({k:'a:11',ico:'mochila',n:'Mochila escolar',d:'Articulo de avatar premium: tu maleta de estudio.',p:PRECIO['a:11'],on:!tengo('b')});
   lista.push({k:'a:12',ico:'corbata',n:'Corbata de honor',d:'Articulo de avatar premium: para dias grandes.',p:PRECIO['a:12'],on:!tengo('t')});
+  lista.push({k:'a:13',ico:'birrete',n:'Birrete de graduacion',d:'Articulo de avatar premium: la meta final, con borla dorada.',p:PRECIO['a:13'],on:!tengo('e')});
+  lista.push({k:'a:14',ico:'ruana',n:'Ruana tejida',d:'Articulo de avatar premium: abrigo andino con franjas.',p:PRECIO['a:14'],on:!tengo('r')});
+  lista.push({k:'a:15',ico:'relojb',n:'Reloj de bolsillo',d:'Articulo de avatar premium: para quien cronometra su estudio.',p:PRECIO['a:15'],on:!tengo('h')});
+  lista.push({k:'a:16',ico:'cachucha',n:'Cachucha plana',d:'Articulo de avatar premium: estilo de barrio con visera larga.',p:PRECIO['a:16'],on:!tengo('p')});
+  lista.push({k:'a:17',ico:'titere',n:'Titere de mano',d:'Articulo de avatar premium: un companero que sale a saludar.',p:PRECIO['a:17'],on:!tengo('j')});
+  lista.push({k:'a:18',ico:'credencial',n:'Credencial de examen',d:'Articulo de avatar premium: tu pase a la sala de prueba.',p:PRECIO['a:18'],on:!tengo('n')});
+  /* consumibles: se usan al jugar (no se guardan como articulos) */
+  lista.push({k:'dx',ico:'moneda',n:'Boleto doble monedas (24 h)',d:'Tus ganancias de juego valen doble durante un dia. Tienes activo: '+(u.x2>Date.now()?Math.ceil(Math.max(0,u.x2-Date.now())/3600000)+' h':'nada'),p:PRECIO.dx,on:true});
+  lista.push({k:'ch',ico:'escudo',n:'Chaleco anti-error',d:'El proximo error de una leccion no quita vida. Tienes: '+(u.ch|0),p:PRECIO.ch,on:true});
+  lista.push({k:'tt',ico:'reloj',n:'Pase contrarreloj',d:'Tu proxima contrarreloj dura 30% mas; se usa sola. Tienes: '+(u.pase|0),p:PRECIO.tt,on:true});
+  try{
+    var FON=(window.RS37&&[]&&(window.RS37&&[]))||null;void FON;
+  }catch(e){}
+  var FONDOS41=[['caribe','Atardecer caribe',900,'Sol bajo, mar plano y aire tibio.'],['paramo','Paramo con frailejones',1200,'Cerros frios y velos de neblina.'],['plaza','Plaza con palmas',1400,'Cielo claro y palmas del pueblo.'],['estadio','Estadio nocturno',1800,'Luces encendidas para noches grandes.']];
+  FONDOS41.forEach(function(f){
+    var activo=DB.pref&&DB.pref.avbg===f[0];
+    lista.push({k:'g:'+f[0],ico:'paleta',n:'Fondillo: '+f[1],d:'Fondo de escena para tu avatar. '+f[3]+(activo?' (en uso)':''),p:f[2],on:!tengo('g'+f[0])});
+  });
   return lista;
 }
 
@@ -3239,6 +3346,16 @@ function comprar(k){
   else if(k==='a:10'){pool().f=1;say('Bufanda sabia comprada. Ponla en Perfil, Personalizar.')}
   else if(k==='a:11'){pool().b=1;say('Mochila escolar comprada. Ponla en Perfil, Personalizar.')}
   else if(k==='a:12'){pool().t=1;say('Corbata de honor comprada. Ponla en Perfil, Personalizar.')}
+  else if(k==='a:13'){pool().e=1;say('Birrete de graduacion comprado. Ponlo en Perfil, Personalizar.')}
+  else if(k==='a:14'){pool().r=1;say('Ruana tejida comprada. Ponlo en Perfil, Personalizar.')}
+  else if(k==='a:15'){pool().h=1;say('Reloj de bolsillo comprado. Ponlo en Perfil, Personalizar.')}
+  else if(k==='a:16'){pool().p=1;say('Cachucha plana comprada. Ponlo en Perfil, Personalizar.')}
+  else if(k==='a:17'){pool().j=1;say('Titere de mano comprado. Ponlo en Perfil, Personalizar.')}
+  else if(k==='a:18'){pool().n=1;say('Credencial de examen comprada. Ponlo en Perfil, Personalizar.')}
+  else if(k==='dx'){u.x2=Date.now()+86400000;say('Boleto activo: un dia entero con ganancias dobles.')}
+  else if(k==='ch'){u.ch=(u.ch|0)+1;say('Chaleco listo: el proximo error de leccion no cobra vida.')}
+  else if(k==='tt'){u.pase=(u.pase|0)+1;say('Pase listo: tu proxima contrarreloj dura 30% mas.')}
+  else if(k.indexOf('g:')===0){var idg=k.slice(2);pool()['g'+idg]=1;say('Fondillo comprado. Seleccionalo en Perfil, Personalizar, Fondillo.')}
   else if(k.indexOf('c:')===0){pool()['c'+k.slice(2)]=1;say('Color premium comprado. Usalo en Perfil, Personalizar.')}
   save();S.rs42='tienda';render();
 }
@@ -3967,7 +4084,7 @@ window.RS52={cards:CARDS,abrir:abrir,revisar:revisar,estado:function(){return {p
 })();
 </script>
 <script>
-/* ---- v54: coleccion de 15 cuentos con progreso por cuento y voz en ingles ----
+/* ---- v54: coleccion de 25 cuentos con progreso por cuento y voz en ingles ----
    Datos originales de practica (no oficiales). Cada cuento trae:
    t: titulo / s: 6 oraciones en espanol / en: 6 oraciones en ingles (una por oracion)
    Q: 4 preguntas {c competencia, e enunciado, o opciones[[texto,why]x4], r respuesta, ex explicacion, p pista}.
@@ -4376,6 +4493,257 @@ var RAW=[
     {c:'Propósito del texto',e:'¿Cuál es la mejor moraleja del cuento?',
      o:[['Hay que dar entrevistas siempre.','Damari no las da y aun así la gente la respeta.'],['El valor está en terminar lo que empieza, no solo en ganar.','Termina herida la pista completa, y al año gana de nuevo.'],['Los estadios deben ser más grandes.','El tamaño del estadio no aparece.'],['Contar metros es una superstición.','Para Damari es su forma de correr, no superstición.']],
      r:'B',ex:'Damari gana primero; en la caída muestra que el valor es terminar la pista.',p:'Compara el cuarto campeonato con el quinto.'}]}
+,
+{t:'El farolero de Punta Corbera',
+ s:['En cabo Corbera, el faro de la punta encendía su luz cada tarde con un movimiento lento, como si despertara.',
+    'Don Eusebio, el farolero, subía una escalera de cien peldaños y limpiaba el vidrio aunque la brisa no lo dejara.',
+    'Los pescadores decían que ninguna tormenta había apagado esa luz en cuarenta años.',
+    'Un invierno, la electricidad falló en todo el cabo y el faro quedó a oscuras por primera vez.',
+    'Don Eusebio encendió una lámpara de queroseno, la colocó en lo alto de la torre y la avivaba con un pedazo de cartón toda la noche.',
+    'Al amanecer, los barcos del pueblo saludaron con tres pitidos: la luz había estado allí, aunque viniera de una lámpara.'],
+ en:['At Punta Corbera, the lighthouse at the tip lit its beam every evening with a slow, waking motion.',
+     'Don Eusebio, the lamp keeper, climbed a hundred steps and cleaned the glass even when the wind fought him.',
+     'The fishermen said no storm had ever put out that light in forty years.',
+     'One winter the electricity failed across the cape, and the lighthouse went dark for the first time.',
+     'Don Eusebio lit a kerosene lamp, set it high in the tower, and kept the flame alive with a piece of cardboard all night.',
+     'At dawn, the boats of the village greeted him with three horn blasts: the light had been there, even if it came from a lamp.'],
+ Q:[{c:'Lectura literal',e:'¿Cuánto tiempo decían los pescadores que la luz del faro no se había apagado?',
+     o:[['Cuarenta años.','Esa cifra aparece en el texto.'],['Diez años.','El relato no menciona diez años.'],['Cien años.','Cien son los peldaños de la escalera, no los años.'],['Veinte años.','No aparece en el relato.']],
+     r:'A',ex:'Los pescadores decían que ninguna tormenta había apagado la luz en cuarenta años.',p:'Busca la tercera oración.'},
+    {c:'Inferencia',e:'¿Por qué Don Eusebio avivaba la lámpara con un pedazo de cartón?',
+     o:[['Porque se divertía en la oscuridad.','El relato muestra preocupación, no diversión.'],['Porque hacía calor en la torre.','La escena es de invierno: el problema era mantener la luz.'],['Porque la lámpara de queroseno podía apagarse y él debía sostener el fuego.','Sostener la luz encendida era su deber; la brisa amenazaba el fuego del queroseno.'],['Porque quería llamar la atención de los barcos.','Los barcos saludan al amanecer, no durante la noche.']],
+     r:'C',ex:'Su oficio era sostener la luz: avivaba la llama para que durara toda la noche.',p:'Piensa en qué le pasa a un fuego pequeño con el viento.'},
+    {c:'Vocabulario',e:'En el cuento, ¿qué significa que el faro "despertara" cuando encendía su luz?',
+     o:[['Que la torre estaba dormida.','Es una imagen, no un hecho literal.'],['Que la luz encendía con un movimiento lento, como quien abre los ojos.','La comparación de la primera oración describe ese encendido lento.'],['Que los pescadores lo cargaban.','Nadie carga el faro en el texto.'],['Que se hundió en el mar.','No sucede.']],
+     r:'B',ex:'Se dice que la luz despertaba para describir su encendido lento de cada tarde.',p:'Relee la primera oración.'},
+    {c:'Propósito del texto',e:'¿Cuál es la idea principal del cuento?',
+     o:[['Hay que comprar lámparas de queroseno.','La lámpara es una solución puntual, no el mensaje del texto.'],['Lo que importa es sostener el deber, aunque cambien las herramientas.','El farolero cuida la luz con un medio distinto: el valor estaba en cumplir la tarea.'],['Los barcos deben pitar tres veces.','Es el saludo del final, no la idea central.'],['La electricidad falla en invierno.','Es el problema de ese año, no el tema general.']],
+     r:'B',ex:'La historia muestra a un hombre que sostiene su deber con lo que tiene a mano.',p:'Piensa qué enseña el gesto de Eusebio.'}]},
+{t:'La feria del libro de barrio',
+ s:['Cada año, en el patio del colegio Nuevo Horizonte, se armaba la feria del libro con mesas prestadas de las casas.',
+    'Paola pedía a los vecinos libros usados durante semanas y los clasificaba por tamaño y color.',
+    'Algunos niños iban por cuentos de aventuras; otros, por atlas para conocer lugares que nunca habían visitado.',
+    'Paola tenía una regla: cada niño se llevaba un libro y dejaba otro, aunque ese otro ya lo hubiera leído.',
+    'Cuando la feria acabó, la mesa tenía la misma cantidad de libros que al inicio, pero eran una colección distinta.',
+    'Año tras año, el intercambio se volvió tradición: nadie guardaba los libros, todos los movían.'],
+ en:['Every year, at the New Horizon school yard, the neighborhood book fair was set up with tables borrowed from the houses.',
+     'Paola collected used books from neighbors for weeks and sorted them by size and color.',
+     'Some children came for adventure stories; others, for atlases to learn about places they had never visited.',
+     'Paola had one rule: every child took a book and left another, even if it was one they had already read.',
+     'When the fair ended, the table held as many books as at the start, but they made a different collection.',
+     'Year after year, the exchange became tradition: nobody kept the books, everyone moved them.'],
+ Q:[{c:'Lectura literal',e:'¿Qué regla de intercambio aplicaba Paola en la feria?',
+     o:[['Cada niño se llevaba un libro y dejaba otro.','La regla aparece en la cuarta oración.'],['Solo se podía llevar un atlas.','Los niños elegían cuentos o atlas; no había restricción de tipo.'],['Los libros se vendían a precio fijo.','El texto habla de intercambio, no de venta.'],['Se podían llevar los que quisieran.','La regla limita el intercambio a un libro por niño.']],
+     r:'A',ex:'La regla era: cada niño se lleva un libro y deja otro.',p:'Relee la cuarta oración.'},
+    {c:'Inferencia',e:'¿Por qué al final "eran una colección distinta" si la cantidad de libros no cambió?',
+     o:[['Porque se rompieron varios libros.','No se menciona ningún libro roto.'],['Porque nadie devolvió nada.','Lo contrario: la regla obliga a dejar uno.'],['Porque los títulos cambiaron de manos y el surtido quedó diferente.','La cantidad era igual; lo que cambió fue el contenido de cada mesa tras el intercambio.'],['Porque Paola guardó algunos libros.','El texto no dice eso; el recuento total fue igual.']],
+     r:'C',ex:'Los libros rotaban de manos: el número no cambiaba, pero el surtido sí.',p:'Piensa en qué cambia en un intercambio de títulos.'},
+    {c:'Vocabulario',e:'En el texto, ¿qué significa que los libros "se movían"?',
+     o:[['Que se caían de la mesa.','No hay caídas en el relato.'],['Que cambiaban de una persona a otra.','La tradición del intercambio es justamente que circulen entre lectores.'],['Que Paola los clasificaba de nuevo.','Eso pasaba antes de la feria, no al final.'],['Que la mesa los dejaba caer al piso.','No aparece.']],
+     r:'B',ex:'Se mueven porque circulan: cada niño se lleva uno y deja otro.',p:'Relee la última oración.'},
+    {c:'Propósito del texto',e:'¿Cuál es la moraleja más cercana al cuento?',
+     o:[['Hay que comprar libros nuevos siempre.','El cuento valora los libros usados y compartidos.'],['Un libro vive cuando circula, no cuando se guarda.','La tradición funciona porque los libros pasan de manos en manos.'],['Las ferias deben durar semanas.','No se habla de su duración.'],['Los atlas son el libro más valioso.','El cuento da el mismo valor a todo lo que circula.']],
+     r:'B',ex:'La tradición existe porque los libros se mueven, no porque se acumulen.',p:'Mira cómo termina el texto.'}]},
+{t:'El trapiche de la vereda',
+ s:['En la vereda La Paz quedaba un trapiche antiguo donde se molía la caña los domingos.',
+    'Don Abel lo dirigía desde joven, y su mano reconocía la caña madura con solo partirla.',
+    'La prensa de madera bajaba despacio y el jugo verde caía en un cajón de hierro.',
+    'Ese jugo hervía a fuego lento hasta volverse espeso y dorado: era la panela de la semana.',
+    'Los vecinos pagaban con su propia cosecha, así que nadie llevaba dinero, solo caña, café o aguacates.',
+    'Cuando Don Abel se enfermó una cosecha, el trapiche duró meses parado; la vereda entendió que aquel oficio era también de todos.'],
+ en:['In the La Paz countryside there stood an old sugar press where sugarcane was ground on Sundays.',
+     'Don Abel had run it since he was young, and his hand could tell ripe cane just by splitting a stalk.',
+     'The wooden press went down slowly and the green juice fell into an iron trough.',
+     'That juice simmered until it turned thick and golden: it was the weekly panela.',
+     'Neighbors paid with their own harvest, so nobody brought money, only cane, coffee or avocados.',
+     'When Don Abel fell ill one harvest, the press stood idle for months; the village understood that this craft belonged to everyone.'],
+ Q:[{c:'Lectura literal',e:'¿Qué producía el trapiche tras hervir el jugo de caña?',
+     o:[['Panela espesa y dorada.','Es lo que dice el texto.'],['Café tostado.','El café era un medio de pago, no el producto.'],['Azúcar refinada en sobres.','No aparece en el relato.'],['Aguacates secos.','Los aguacates eran pago, no producto.']],
+     r:'A',ex:'El jugo hervía hasta volverse espeso y dorado: era la panela de la semana.',p:'Relee la cuarta oración.'},
+    {c:'Inferencia',e:'¿Por qué la vereda entendió que el trapiche era "también de todos"?',
+     o:[['Porque Don Abel les cobraba caro.','El texto dice que nadie llevaba dinero.'],['Porque cuando él faltó, nadie más sabía mantenerlo y la comunidad perdió su panela.','La ausencia de Don Abel dejó el trapiche parado: el saber de uno sostenía a muchos.'],['Porque el gobierno se lo quitó.','No se menciona el gobierno.'],['Porque la caña no servía.','La caña madura era justamente lo que Don Abel reconocía bien.']],
+     r:'B',ex:'Sin Don Abel, el trapiche duró parado: el conocimiento de uno sostenía el beneficio de todos.',p:'Mira qué pasa cuando Don Abel se enferma.'},
+    {c:'Vocabulario',e:'En el texto, ¿qué significa que el jugo "hierve a fuego lento"?',
+     o:[['Se enfría poco a poco.','Hervir es lo contrario de enfriarse.'],['Se calienta suavemente y hiere sin prisa.','Fuego lento es calor moderado: hierve sin vaciarse de golpe.'],['Se echa a perder con el calor.','El calor es parte del proceso para hacer panela.'],['Se mezcla con café.','No se menciona mezcla.']],
+     r:'B',ex:'Hervir a fuego lento es cocinar con calor suave y sostenido.',p:'Piensa en cocinar algo espeso.'},
+    {c:'Propósito del texto',e:'¿Cuál es la enseñanza del cuento?',
+     o:[['Las veredas deben modernizarse rápido.','El cuento no juzga la tecnología del trapiche.'],['Los oficios tradicionales nos sostienen y hay que cuidarlos entre todos.','La falta de Don Abel afectó a toda la comunidad.'],['La panela es mejor que el azúcar.','El texto no hace comparaciones de productos.'],['El dinero no sirve en el campo.','Se explica que el pago era en especie, no algo contra el dinero en general.']],
+     r:'B',ex:'La historia muestra un oficio colectivo y la importancia de conservar ese saber.',p:'Piensa en la lección de la última oración.'}]},
+{t:'La mula del correo',
+ s:['Antes de que existiera carro por aquel camino, el correo llegaba a San Joaquín sobre una mula color miel.',
+    'El cartero Juancho salía de la ciudad el jueves y subía dos días por la montaña con bolsas de cartas, medicinas y semillas.',
+    'En cada casa el encargo era distinto: en una, recetas; en otra, fotos del hijo que vivía lejos.',
+    'Juancho sabía de memoria quién esperaba carta, tal vez por eso la gente lo recibía con café, aunque llegara tarde.',
+    'Un jueves la mula se torció una pata en la subida, y Juancho terminó el camino cargando las bolsas a la espalda.',
+    'Entregó todas las cartas ese mismo día; bajó al pueblo con la mano maltratada, pero con la promesa cumplida.'],
+ en:['Before there were cars on that mountain road, the mail reached San Joaquin on a honey-colored mule.',
+     'The postman Juancho left the city on Thursdays and climbed for two days with bags of letters, medicine and seeds.',
+     'In each house the parcel was different: in one, prescriptions; in another, photographs of a son who lived far away.',
+     'Juancho knew by heart who was waiting for a letter, and that is why people received him with coffee, even when he came late.',
+     'One Thursday the mule twisted a leg on the climb, and Juancho finished the trail carrying the heavy bags on his back.',
+     'He delivered every letter that very day; he walked down with sore hands, but with his promise kept.'],
+ Q:[{c:'Lectura literal',e:'¿En qué día salía Juancho de la ciudad con el correo?',
+     o:[['El jueves.','Es lo que dice el texto.'],['El lunes.','No se menciona.'],['El fin de semana.','Subía durante dos días desde el jueves.'],['El martes.','No aparece.']],
+     r:'A',ex:'El cartero salía de la ciudad el jueves.',p:'Relee la segunda oración.'},
+    {c:'Inferencia',e:'¿Por qué la gente lo recibía con café aunque llegara tarde?',
+     o:[['Porque cobraba tarifa al llegar.','El texto no habla de tarifas por casa.'],['Porque conocía quién esperaba carta y lo que traía era importante, como medicinas y noticias.','Las bolsas traían recetas, fotos y semillas: lo que el correo traía importaba a la gente.'],['Porque nadie recibía más visitas.','El texto no dice eso.'],['Porque le tenían miedo.','El trato era de recibirlo con café, no de miedo.']],
+     r:'B',ex:'Sus encargos eran esperados y necesarios, por eso lo recibían siempre bien.',p:'Mira qué llevaban las bolsas.'},
+    {c:'Vocabulario',e:'En el texto, que Juancho bajó "con la mano maltratada" significa que...',
+     o:[['la piel de su mano quedó dañada por el esfuerzo de cargar.','Cargar bolsas por dos días maltrata la piel y los músculos.'],['peleó con la mula.','La mula simplemente se torció una pata.'],['rompió una ventana de piedra.','No sucede en el cuento.'],['llegó enojado con todos.','Su ánimo no aparece en el texto.']],
+     r:'A',ex:'El esfuerzo de cargar las bolsas le maltrató las manos.',p:'Piensa en qué le pasó a Juancho en la subida.'},
+    {c:'Propósito del texto',e:'¿Cuál es la mejor moraleja del cuento?',
+     o:[['Hay que comprar mulas fuertes.','La fuerza del animal no era el asunto central.'],['La palabra cumplida pesa más que el cansancio del camino.','Juancho entregó todo pese a la lesión: el valor era cumplir.',],['Las cartas deben mandarse siempre a tiempo.','Es un detalle del texto, no la moraleja.'],['Los carteros no deben subir montañas.','Contradice todo el cuento.']],
+     r:'B',ex:'La historia destaca el deber cumplido por encima del esfuerzo personal.',p:'Piensa qué gana Juancho al final.'}]},
+{t:'El humedal de las garzas',
+ s:['Detrás del barrio Las Garzas quedaba un humedal donde el agua dormida espejeaba entre los juncales.',
+    'Doña Milena caminaba por la orilla cada tarde y contaba las garzas que llegaban a pescar al atardecer.',
+    'Anotaba en una libreta: trece garzas blancas, cinco azules y, una sola vez, una garza real parada en el juncal.',
+    'Cuando empezaron a botar escombros en el agua, las garzas fueron adelgazando de su cuenta.',
+    'Doña Milena juntó vecinos y estudiantes, limpiaron un trecho del juncal y sembraron plantas nativas con los niños.',
+    'Tres meses después, la cuenta volvió a subir; las garzas regresaron cuando el agua volvió a respirar.'],
+ en:['Behind the Las Garzas neighborhood lay a wetland where still water mirrored between the reeds.',
+     'Doña Milena walked along the shore every afternoon and counted the herons that came fishing at dusk.',
+     'She wrote in a notebook: thirteen white herons, five blue ones, and, only once, a great heron standing in the reeds.',
+     'When people began dumping rubble into the water, the herons thinned out of her count.',
+     'Doña Milena brought neighbors and students together, cleaned a stretch of reeds, and planted native plants with the children.',
+     'Three months later, the count went up again; the herons came back once the water could breathe.'],
+ Q:[{c:'Lectura literal',e:'¿Qué animal vio Doña Milena una sola vez en el juncal?',
+     o:[['Una garza real.','El texto lo dice con claridad.'],['Dos garzas azules.','Las azules eran cinco habituales.'],['Un pato de paso.','No se menciona.'],['Un juncal nuevo.','El juncal es una planta, no un ave.']],
+     r:'A',ex:'Una sola vez vio una garza real parada en el juncal.',p:'Relee la tercera oración.'},
+    {c:'Inferencia',e:'¿Qué significó que las garzas "se fueron adelgazando de la cuenta"?',
+     o:[['Que adelgazaron de verdad por hambre.','Es un modo de decir, no una descripción de su peso.'],['Que la cantidad que Doña Milena contaba fue bajando.','El verbo adelgazar aplicado a la cuenta indica que se reducía el número.'],['Que la libreta quedó pequeña.','No tiene relación con el hecho.'],['Que las garzas se mezclaron con otras aves.','El texto guarda solo garzas para la cuenta.']],
+     r:'B',ex:'Se dice que la cuenta se adelgazó: el número de garzas observadas bajó.',p:'Piensa qué era lo que se contaba.'},
+    {c:'Vocabulario',e:'En el texto, ¿qué significa que "el agua volvió a respirar"?',
+     o:[['Que el humedal se quedó sin agua.','No hay sequía mencionada.'],['Que el humedal recuperó su limpieza y su vida.','Limpiar el juncal y sembrar plantas devolvió el equilibrio del humedal.'],['Que empezó a llover fuerte.','La lluvia no aparece en el cuento.'],['Que se hundió un bote.','No hay botes contados.']],
+     r:'B',ex:'Se dice que el agua respiró de nuevo porque el humedal recobró su equilibrio natural.',p:'Mira qué hicieron los vecinos antes.'},
+    {c:'Propósito del texto',e:'¿Cuál es la idea principal del cuento?',
+     o:[['Hay que contar garzas todos los días.','Contar es el hábito de Doña Milena, no el mensaje.'],['Cuidar un humedal requiere comunidad y constancia y su recompensa vuelve en vida.','La historia une la limpieza con el retorno de las garzas.'],['Los escombros pueden ser propiedad de nadie.','No hay dueño de escombros en el relato.'],['Las plantas nativas crecen rápido.','El crecimiento de las plantas no es el punto.']],
+     r:'B',ex:'El cuento enseña que cuidar el humedal es tarea colectiva y sostenida.',p:'Piensa qué sucedió entre la limpieza y el regreso de las garzas.'}]},
+{t:'El club de ajedrez del salón tres',
+ s:['En el salón tres del colegio Distrital, los recreos de las mañanas se jugaban al ajedrez en una tablita pintada a mano.',
+    'El profesor Sampayo prestaba los relojes y reclamaba silencio con una mirada, sin levantar la voz.',
+    'Valentina, de décimo grado, aprendió de las derrotas: anotaba cada error en un cuaderno con fecha y jugada.',
+    'En el torneo intercolegiado, ganó cinco partidas seguidas sin repetir ninguno de aquellos errores.',
+    'Perdió la final con una celada que nadie de su club conocía, y al volver la copió en el mismo cuaderno.',
+    'El año siguiente, esa misma celada la sirvió a ella para ganar el título con una hora de estudio guardada en su libreta.'],
+ en:['In room three of the District school, morning recess was spent playing chess on a tiny hand-painted board.',
+     'Professor Sampayo lent the clocks and asked for silence with a look, never raising his voice.',
+     'Valentina, in tenth grade, learned from her defeats: she wrote every mistake in a notebook with date and move.',
+     'In the inter-school tournament, she won five games in a row without repeating any of those mistakes.',
+     'She lost the final to a trap nobody in her club knew, and on returning she copied it into the same notebook.',
+     'The next year, that same trap served her to win the title, all of it stored in her little notebook of study.'],
+ Q:[{c:'Lectura literal',e:'¿Qué hacía Valentina con sus errores de ajedrez?',
+     o:[['Los anotaba en un cuaderno con fecha y jugada.','Es lo que dice el texto.'],['Los olvidaba pronto.','Lo contrario: no repetía los errores anotados.'],['Los comentaba en clase.','El relato habla de un cuaderno, no de comentarios.'],['Los cambiaba por victorias.','Absurdo frente al texto.']],
+     r:'A',ex:'Anotaba cada error en un cuaderno con fecha y jugada.',p:'Relee la tercera oración.'},
+    {c:'Inferencia',e:'¿Por qué ganó el título al año siguiente?',
+     o:[['Porque el profesor la dejó ganar.','El texto no dice eso.'],['Porque estudió mucho tiempo la celada que le había vencido y no la olvidó.','La celada quedó registrada en el cuaderno y ese estudio la llevó al título.'],['Porque los contrarios jugaban mal.','Se dice que nadie conocía la celada, no que jugaran mal.',],['Porque el torneo fue más fácil.','No hay evidencia de ello.']],
+     r:'B',ex:'La derrota se volvió conocimiento: estudió la celada que la venció y la usó a su favor.',p:'Compara sus dos finales.'},
+    {c:'Vocabulario',e:'En el texto, ¿qué es una "celada" en el ajedrez?',
+     o:[['Una jugada trampa preparada para sorprender al rival.','Es acechar una posición para ganar.'],['Un reloj de ajedrez.','El reloj es otro objeto del texto.'],['Una sanción del profesor.','No aparece.'],(["Un descanso entre partidas.",'Se llamaría recreo o pausa.'])],
+     r:'A',ex:'Una celada es una trampa o jugada sorpresa.',p:'Piensa en qué le hizo perder la final.'},
+    {c:'Propósito del texto',e:'¿Cuál es la mejor moraleja del cuento?',
+     o:[['Hay que dejar de jugar si se pierde.','El cuento enseña lo opuesto.'],['Las derrotas bien estudiadas se convierten en herramientas de victoria.','El cuaderno de errores transformó sus derrotas en títulos.'],['Los torneos son injustos.','El texto no juzga al torneo.'],['El profesor debe callar siempre.','Solo pidió silencio con una mirada.']],
+     r:'B',ex:'Estudiar los propios errores fue la clave del título Disciplina.',p:'Piensa qué papel jugó el cuaderno.'}]},
+{t:'La banda de papel',
+ s:['En el barrio La Esperanza, la banda juvenil no tenía plata para instrumentos, así que los fabricaron con lo que el barrio botaba.',
+    'Los tambores eran latas de leche forradas con cuero de colchón viejo.',
+    'Los pitos se hacían con guadua seca agujerada a distancia justa para dar nota.',
+    'Bajo la dirección de Ramiro, afinaron cada lata y cada tubo oyéndolos uno por uno, con calma y con paciencia.',
+    'Tocaron en bodas, en reuniones del barrio y hasta en las fiestas de la iglesia, donde el padre les cedió el atrio.',
+    'Quien oyera la banda de papel no preguntaba por su material: la música se oía completa.'],
+ en:['In the La Esperanza neighborhood, the youth band had no money for instruments, so they built them from what the neighborhood threw away.',
+     'The drums were milk cans lined with leather from an old mattress.',
+     'The flutes were made from dry bamboo, drilled at just the right spacing to give each note.',
+     'Under Ramiros direction, they tuned every can and every tube by listening to them one by one, calmly and patiently.',
+     'They played at weddings, at neighborhood meetings, even at the church festival, where the priest lent them the atrium.',
+     'Whoever heard the paper band did not ask about its materials: the music sounded complete.'],
+ Q:[{c:'Lectura literal',e:'¿De qué estaban hechos los tambores de la banda?',
+     o:[['Latas de leche forradas con cuero de colchón.','Es lo que dice el texto.'],['Troncos de guadua seca.','La guadua se usaba para los pitos.'],['Tablas pintadas a mano.','Esa descripción corresponde al tablero de ajedrez de otro cuento.'],['Cuero comprado en la ciudad.','El cuero venía de un colchón viejo.']],
+     r:'A',ex:'Los tambores eran latas de leche forradas con cuero de colchón viejo.',p:'Relee la segunda oración.'},
+    {c:'Inferencia',e:'¿Por qué los oyentes no preguntaban por el material de los instrumentos?',
+     o:[['Porque era un secreto de la banda.','Nada en el texto sugiere secreto.'],['Porque la calidad del sonido era tan buena que el material humilde no importaba.','El punto de la última oración es que la música sonaba completa.'],['Porque nadie sabía qué tocaban.','Sí lo sabían: eran instrumentos visibles hechos con reciclaje.'],['Porque los instrumentos eran de mentira.','Existían de verdad, hechos con materiales reciclados.']],
+     r:'B',ex:'El sonido logrado hizo olvidar los materiales humildes.',p:'Mira cómo cierra el cuento.'},
+    {c:'Vocabulario',e:'En el texto, ¿qué significa "afinar"?',
+     o:[['Limpiar los instrumentos con una bayeta.','Afinar es un trabajo sonoro, no de limpieza.'],['Ajustar cada instrumento para que produzca la nota correcta.','Afinar es ajustar tono y altura del sonido.'],['Tocar fuerte en las fiestas.','Tocar fuerte es volumen, no afinación.'],['Escribir partituras nuevas.','No se menciona escritura musical.']],
+     r:'B',ex:'Afinar es ajustar el instrumento para que dé la nota justa.',p:'Piensa en qué se ajusta para que el sonido sea preciso.'},
+    {c:'Propósito del texto',e:'¿Cuál es la mejor moraleja del cuento?',
+     o:[['Hay que ahorrar para comprar instrumentos caros.','El cuento muestra el camino contrario: crear con lo que hay.'],['La música es posible con ingenio, trabajo y comunidad más que con dinero.','La banda inventó sus instrumentos y sonó completa.'],['Las bodas necesitan música.','Es una escena del relato, no su enseñanza.'],['El atrio es el mejor lugar para tocar.','Es donde los dejaron tocar, no la moraleja.']],
+     r:'B',ex:'La historia celebra la creatividad y el trabajo colectivo por sobre la falta de recursos.',p:'Piensa qué les permitió sonar bien.'}]},
+{t:'El puente de la vía nueva',
+ s:['En Honda iban y venían los barcos por el río, y el puente de la vía nueva esperaba su último tramo.',
+    'La ingeniera Sarmiento caminaba cada mañana la obra anotando los hierros que faltaban.',
+    'Una tarde el vigilante avisó que faltaban costillas de refuerzo para el puente entero.',
+    'Sarmiento revisó los planos y descubrió que el error venía de un cálculo mal pasado a mano.',
+    'Pidió detener la fundición, corrigió las medidas y mandó a fabricar las costillas de nuevo.',
+    'El puente se acabó seis semanas después de lo previsto, pero se paró sobre hierro exacto y la prueba de carga lo avaló.'],
+ en:['In Honda the boats came and went on the river, and the bridge of the new road was awaiting its last span.',
+     'Engineer Sarmiento walked the site every morning, noting the steel that was missing.',
+     'One afternoon the caretaker reported that reinforcement ribs were missing for the whole bridge.',
+     'Sarmiento reviewed the drawings and found the error: a calculation copied by hand.',
+     'She asked to halt the casting, corrected the measurements, and had the ribs fabricated again.',
+     'The bridge was finished six weeks late, but it stood on exact steel, and the load test approved it.'],
+ Q:[{c:'Lectura literal',e:'¿Qué le avisó el vigilante a la ingeniera Sarmiento?',
+     o:[['Faltaban costillas de refuerzo para el puente.','Es el aviso de la tercera oración.'],['Que los barcos no podían pasar.','No sucedió.'],['Que el río había crecido.','No se menciona crecida.'],['Que la obra ya estaba abierta al público.','La obra seguía en construcción.']],
+     r:'A',ex:'El vigilante avisó que faltaban costillas de refuerzo para el puente entero.',p:'Relee la tercera oración.'},
+    {c:'Inferencia',e:'¿Por qué la ingeniera prefirió retrasar la obra?',
+     o:[['Porque el metal era muy caro.','No hay mención de costos.'],['Porque un puente con hierro mal calculado puede fallar: prefirió la seguridad a la fecha.','Se retrasaron seis semanas pero se construyó sobre hierro exacto y probado.'],['Porque los operarios dormían.','No aparece en el texto.'],['Porque los planos eran del gobierno.','No se habla del origen de los planos.']],
+     r:'B',ex:'La ingeniera eligió la seguridad por encima del calendario.',p:'Piensa qué pasaría con hierro mal calculado.'},
+    {c:'Vocabulario',e:'En el texto, ¿qué significa que la prueba de carga "avaló" el puente?',
+     o:[['Lo criticó duramente.','Avalar es lo contrario de criticar.'],['Lo dio por válido y seguro.','Avalar es dar por bueno algo con autoridad.'],['Lo detuvo un mes.','No hay pausa.'],['Se suspendió por lluvia.','No se menciona lluvia.']],
+     r:'B',ex:'Avalar es dar por válido o bueno algo tras revisarlo.',p:'Piensa en dar el visto bueno.'},
+    {c:'Propósito del texto',e:'¿Cuál es la mejor moraleja del cuento?',
+     o:[['Hay que terminar las obras rápido.','La historia muestra un retraso voluntario por seguridad.'],['Es mejor retrasar con trabajo exacto que terminar mal y arriesgar vidas.','La ingeniera eligió la seguridad por encima de la fecha prevista.'],['Los vigilantes deben avisar más temprano.','No es el centro del relato.'],['Los cálculos a mano son siempre malos.','El problema fue un error de copia, no de método.']],
+     r:'B',ex:'La moraleja es la preferencia por la seguridad y el trabajo exacto sobre la agenda.',p:'Piensa qué eligió Sarmiento.'}]},
+{t:'La radio de las tardes',
+ s:['Desde un cuarto con cortina verde, la emisora comunitaria Voz del Aguacate salía al aire a las cuatro de la tarde.',
+    'Don Beto leía avisos, daba la palabra a quien llegara y terminaba con una canción pedida por correo.',
+    'Los agricultores escuchaban su programa para conocer el precio del café y del plátano en la plaza mayorista.',
+    'Un día llegó un sobre sin remitente con la foto de una escuela cerrada por falta de agua.',
+    'Don Beto lo leyó en voz alta y en dos semanas la obra de tubería se armó con aportes de los oyentes.',
+    'Dicen que por esa emisora pasó la voz del barrio antes que el periódico, antes que el celular y hasta antes que los avisos del concejo.'],
+ en:['From a room with a green curtain, the community station Voz del Aguacate went on the air at four in the afternoon.',
+     'Don Beto read the notices, gave the floor to whoever came, and ended with a song requested by mail.',
+     'Farmers listened to his show to learn the price of coffee and plantain at the wholesale market.',
+     'One day an unsigned envelope arrived with a photograph of a school closed for lack of water.',
+     'Don Beto read it aloud, and in two weeks the piping work was paid for with contributions from listeners.',
+     'They say the voice of the neighborhood traveled through that station before the newspaper, before the phone, even before the council notices.'],
+ Q:[{c:'Lectura literal',e:'¿Qué llegó un día sin remitente a la emisora?',
+     o:[['Un sobre con la foto de una escuela cerrada por falta de agua.','Es lo que dice el texto.'],['Una canción pedida por correo.','Las canciones pedidas eran el cierre habitual del programa.'],['Una lista de precios del café.','Los precios los consultaban los agricultores, no venían por sobre.'],['Un aviso del concejo.','No es lo que llegó en el sobre.']],
+     r:'A',ex:'Llegó un sobre sin remitente con la foto de una escuela cerrada por falta de agua.',p:'Relee la cuarta oración.'},
+    {c:'Inferencia',e:'¿Por qué la obra de tubería se logró "en dos semanas"?',
+     o:[['Porque el concejo la pagó completa.','El texto señala aportes de los oyentes, no del concejo.'],['Porque la voz de la emisora movilizó a los oyentes, que aportaron para la obra.','El poder de la radio comunitaria está en juntar a quienes la escuchan.'],['Porque la escuela no la necesitaba.','La escuela estaba cerrada precisamente por falta de agua.'],['Porque Don Beto era plomero.','No se dice nada de su oficio.']],
+     r:'B',ex:'Los aportes de los oyentes impulsaron la obra: la emisora conectó a la comunidad.',p:'Mira quién aportó.'},
+    {c:'Vocabulario',e:'En el texto, ¿qué significa que la emisora salía "al aire"?',
+     o:[['Se ventilaba el cuarto con cortina.','Es una lectura literal incorrecta.'],['Comenzaba a transmitir por radio.','Salir al aire es empezar la transmisión.'],['Se colgaba un cartel en la calle.','No aparece.'],['Se apagaban los micrófonos.','Sería salir fuera del aire.']],
+     r:'B',ex:'Salir al aire es empezar a transmitir por radio.',p:'Piensa qué hace una emisora a las cuatro de la tarde.'},
+    {c:'Propósito del texto',e:'¿Cuál es la mejor moraleja del cuento?',
+     o:[['Hay que comprar radios modernas.','El cuento no juzga el aparato.'],['Una comunidad que se comunica es capaz de resolver sus problemas.','La emisora juntó la voz y los aportes del barrio.'],['Los avisos del concejo son lentos.','Es una comparación del final, no la enseñanza.'],['Los sobres sin remitente son malos.','El sobre anónimo trajo una buena obra.']],
+     r:'B',ex:'La historia muestra el poder comunitario de la comunicación local.',p:'Piensa qué cambió gracias a la emisora.'}]},
+{t:'El invernadero de la colina',
+ s:['En la colina del Alto, doña Rosalba levantó un invernadero con estacas de eucalipto y plástico de segunda mano.',
+    'Sembró tomate chonto y lechuga, y regaba con agua de lluvia que guardaba en dos tanques azules.',
+    'Los primeros meses fueron de aprendizaje: perdió dos camas de tomate por regar de noche.',
+    'Anotó la temperatura de cada semana en un calendario pegado a la puerta del invernadero.',
+    'Con esos apuntes aprendió a ventilar temprano, a tapar con malla y a esperar antes de mojar la hoja.',
+    'A los dos años, sus hijos ya cuidaban las camas nuevas y ella solo revisaba el calendario y la venta del sábado.'],
+ en:['On the Alto hill, doña Rosalba built a greenhouse out of eucalyptus stakes and second-hand plastic sheeting.',
+     'She sowed cherry tomatoes and lettuce, watering with rainwater stored in two blue tanks.',
+     'The first months were for learning: she lost two tomato beds by watering at night.',
+     'She wrote down the temperature every week on a calendar taped to the greenhouse door.',
+     'With those notes she learned to vent early, to shade with mesh, and to wait before wetting the leaves.',
+     'Two years on, her children tended the new beds and she only checked the calendar and the Saturday sales.'],
+ Q:[{c:'Lectura literal',e:'¿Por qué se perdieron dos camas de tomate al principio?',
+     o:[['Por regar de noche.','El texto lo dice sin rodeos.'],['Por una plaga de insectos.','No se menciona plaga.'],['Porque el plástico era viejo.','El plástico era de segunda mano, pero el problema fue el riego.'],['Por falta de agua de lluvia.','Los tanques guardaban agua.']],
+     r:'A',ex:'Perdió dos camas de tomate por regar de noche.',p:'Relee la tercera oración.'},
+    {c:'Inferencia',e:'¿Por qué el calendario de temperaturas ayudó a doña Rosalba?',
+     o:[['Porque con él supo cuándo ventilar, sombrear o esperar antes de mojar la hoja.','Los apuntes le permitieron ajustar las prácticas al clima real de la colina.'],['Porque sus hijos la ayudaban a leer.','El calendario era de ella, pegado en la puerta.'],['Porque el tomate crece más rápido con un calendario cerca.','El calendario no hace crecer nada.'],['Porque el frío bajó solo.','Los apuntes, no el frío, guiaron los cambios.']],
+     r:'A',ex:'Los apuntes de temperatura le permitieron ajustar ventilación, malla y riego.',p:'Mira qué decisiones tomó con esos apuntes.'},
+    {c:'Vocabulario',e:'En el texto, ¿qué es "ventilar temprano" el invernadero?',
+     o:[['Dejar entrar aire fresco temprano en el día para bajar la humedad y el calor.','Ventilar es renovar el aire del invernadero.'],['Regar las plantas al amanecer.','El detalle del riego nocturno fue el error inicial.'],['Cortar las hojas viejas.','Eso es purgar o podar, no ventilar.'],['Cubrir con plástico nuevo.','Sería tapar, no ventilar.']],
+     r:'A',ex:'Ventilar es abrir para renovar el aire del invernadero temprano en el día.',p:'Piensa qué hace falta cuando el interior se calienta.'},
+    {c:'Propósito del texto',e:'¿Cuál es la mejor moraleja del cuento?',
+     o:[['Hay que comprar invernaderos grandes.','El invernadero era humilde y funcionó.'],['Los errores se convierten en método cuando se registran y se corrigen.','Anotar y corregir transformó su aprendizaje en método de cultivo.'],['La lechuga es más fácil que el tomate.','No hay comparación en el texto.'],['Los hijos deben heredar las siembras.','Es una escena de cierre, no la enseñanza.']],
+     r:'B',ex:'Los apuntes y la corrección convirtieron los fracasos en método de cultivo.',p:'Piensa en el papel del calendario.'}]}
 ];
 
 /* Las historias se ensamblan: un solo cuento por entrada, con 6 oraciones y 4 preguntas. */
@@ -4410,6 +4778,395 @@ try{
   if(app54&&app54.textContent.indexOf('Cargando los cuentos')>=0&&typeof render==='function')render();
 }catch(e){}
 window.RS54.DATOS.forEach(function(o,i){o.idx=i});
+})();
+</script>
+<script>
+/* ---- v55: consumibles de la tienda se activan al jugar ----
+   Comprados en v42 (k 'dx','ch','tt'):
+   - Boleto doble monedas (u.x2): mientras este activo, la ganancia que paga
+     fin() (el mismo numero de monedas otra vez) se paga doble: el XP recien
+     ganado se vuelve a sumar a la cartera. OJO: x2 es una fecha en ms, nunca
+     se compara con |0 (la truncacion a 32 bits la rompe).
+   - Chaleco anti-error (u.ch): el proximo error de leccion no quita vida; el
+     cobro se intercepta en la accion answer del demo (parche ahi, en el
+     injector instalador).
+   - Pase contrarreloj (u.pase): la proxima contrarreloj dura 30% mas; se
+     consume sola al iniciarla.
+   API window.RS55={dobles,chalecos,pases}. */
+(function(){
+'use strict';
+if(typeof window==='undefined')return;
+
+/* 1) Boleto doble monedas: envuelve fin() y duplica el XP recien ganado.
+   OJO: x2 guarda una fecha en ms (muy grande para 32 bits): nunca usar |0
+   con ella, porque la truncacion la vuelve negativa y el boleto "no esta
+   activo" nunca. Eso era el fallo del doble. */
+try{
+  if(typeof fin==='function'){
+    var _fin55=fin;
+    fin=function(){
+      var u0=null;try{u0=U()}catch(e){}
+      var x0=u0?(u0.xp|0):0;
+      var r=_fin55.apply(this,arguments);
+      try{
+        var u=U();
+        if(u&&u.x2>Date.now()){
+          var g=(u.xp|0)-x0;
+          if(g>0){u.xp=(u.xp|0)+g;u.wxp=(u.wxp|0)+g;say('Boleto doble: ganas '+g+' monedas extra.');save()}
+        }
+      }catch(e){}
+      return r;
+    };
+  }
+}catch(e){}
+
+/* 2) Pase contrarreloj: envuelve la accion con original y estira la duracion
+   una vez. No se redefinimos desde cero: sinAudio vive dentro de una IIFE del
+   nucleo y no es visible desde los modulos; al envolver el original, la
+   creacion de preguntas queda en manos del nucleo. */
+try{
+  var _con55=A.con;
+  Object.assign(A,{
+    con:function(){
+      var r=_con55.apply(this,arguments);
+      try{
+        var u=U();
+        if(S&&S.L&&S.L.kind==='con'&&u&&(u.pase|0)>0){
+          S.L.dur=Math.round((S.L.dur|0)*1.3);
+          u.pase=(u.pase|0)-1;save();render();
+          say('Pase usado: esta contrarreloj dura 30% mas.');
+        }
+      }catch(e){}
+      return r;
+    }
+  });
+}catch(e){}
+
+window.RS55={
+  dobles:function(){try{var u=U();return (u&&u.x2>Date.now())?Math.ceil(Math.max(0,u.x2-Date.now())/3600000):0}catch(e){return 0}},
+  chalecos:function(){try{return U().ch|0}catch(e){return 0}},
+  pases:function(){try{return U().pase|0}catch(e){return 0}}
+};
+})();
+</script>
+<script>
+/* ---- v58: nuevas mecánicas ----
+   - Mi fantasma en la liga: guarda tu XP de cada semana (u.wxph) y muestra,
+     en la tabla de liga, una fila extra que compara con tu mejor semana
+     anterior: compites contra ti mismo.
+   - Certificado de progreso: botón en Perfil (pestaña Progreso) que genera
+     un PNG 900x600 con nombre, fecha, monedas, aciertos, madurez lectora,
+     liga y el avatar propio; se descarga como certificado-reto-saber.png.
+   - Dictado en inglés: botón en el lector de cuentos. Escucha una oración
+     del cuento en inglés (voz en-US) y escríbela: 5 monedas por acierto
+     (similitud del 85% o más).
+   - Sello de racha: guarda tu racha récord (u.rx); al superarla ganas
+     100 monedas de bono y se muestra en Perfil.
+   API window.RS58={sello,fantasma,parecido,estado}. */
+(function(){
+'use strict';
+if(typeof window==='undefined')return;
+try{
+  var css=document.createElement('style');css.id='rs58css';
+  css.textContent=[
+   '.rs58gh{border-left:3px dotted var(--br)}',
+   '.rs58gh b,.rs58gh span{font-style:italic}',
+   '.rs58ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:60;padding:12px}',
+   '.rs58ov .card{max-width:520px;width:100%;margin:0}',
+   '#rs58tx{width:100%;margin:8px 0}',
+   '.rs58ok{color:#15803d;font-weight:700}',
+   '.rs58no{color:#b91c1c;font-weight:700}'
+  ].join('');
+  document.head.appendChild(css);
+}catch(e){}
+
+function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim()}
+function lev(a,b){var m=a.length,n=b.length;if(!m)return n;if(!n)return m;var d=[],i,j;for(i=0;i<=m;i++){d[i]=[i]}for(j=0;j<=n;j++){d[0][j]=j}for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function parecido(a,b){a=norm(a);b=norm(b);var L=Math.max(a.length,b.length)||1;return 1-lev(a,b)/L}
+function hablar(txt){try{var t=new SpeechSynthesisUtterance(txt);t.lang='en-US';t.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(t)}catch(e){}}
+function madurez(u){try{var L=(window.RS54&&RS54.DATOS&&RS54.DATOS.length)||0;if(!L)return 0;var cf=u.cuf||{};var tot=0;for(var i=0;i<L;i++)tot+=Math.min((cf[i]|0),4);return Math.round(tot/(L*4)*100)}catch(e){return 0}}
+
+/* sello de racha: récord y bono de 100 monedas al superarlo */
+function sello(){
+  var u=U();
+  if(!u)return 0;
+  if(typeof u.rx!=='number'){u.rx=u.streak|0;save();return 0}
+  if((u.streak|0)>(u.rx|0)){u.rx=u.streak|0;u.xp=(u.xp|0)+100;say('Nuevo récord de racha: '+u.rx+' días. Bono de 100 monedas.');save();return u.rx}
+  return 0;
+}
+
+/* fantasma: historial de XP por semana */
+function guardaSemana(u){
+  try{
+    var w=String(wk());u.wxph=u.wxph||{};
+    if((u.wxph[w]|0)!==(u.wxp|0)){
+      u.wxph[w]=u.wxp|0;
+      var ks=Object.keys(u.wxph).map(Number).sort(function(a,b){return a-b});
+      while(ks.length>10){delete u.wxph[String(ks.shift())]}
+      save();
+    }
+  }catch(e){}
+}
+function fantasmaAnterior(u){
+  try{
+    var w=Number(wk()),ks=Object.keys(u.wxph||{}).map(Number).filter(function(k){return k<w&&u.wxph[String(k)]>0}).sort(function(a,b){return a-b});
+    return ks.length?{wk:ks[ks.length-1],xp:u.wxph[String(ks[ks.length-1])]}:null;
+  }catch(e){return null}
+}
+
+/* inyecciones DOM tras cada render */
+var _r58=render;
+render=function(){
+  var r=_r58.apply(this,arguments);
+  try{
+    var u=U();
+    if(S&&S.view==='app'&&u){
+      sello();guardaSemana(u);
+      if(S.tab==='liga')fantasma();
+      if(S.tab==='perfil'&&S.ptab==='prog')perfilExtras(u);
+      if(S.R)lectorExtras();else cierraDictado();
+    }
+  }catch(e){}
+  return r;
+};
+
+function fantasma(){
+  var u=U();if(!u)return;
+  var cards=document.querySelectorAll('#app .card');
+  for(var i=0;i<cards.length;i++){
+    var b=cards[i].querySelector('b');
+    if(b&&b.textContent.trim().indexOf('Liga ')===0){
+      if(cards[i].querySelector('.rs58gh'))return;
+      var g=fantasmaAnterior(u);
+      var div=document.createElement('div');
+      div.className='lg rs58gh';
+      var w=String(wk());
+      var cur=u.wxph&&u.wxph[w]?u.wxph[w]:0;
+      div.innerHTML=g
+        ?'<b>TS</b><span>Tu fantasma (semana pasada): '+g.xp+' XP · ahora van '+cur+' XP: '+(cur>=g.xp?'vas por delante del fantasma.':'el fantasma viene '+ (g.xp-cur) +' XP delante.')+'</span>'
+        :'<b>TS</b><span>Tu fantasma te espera: termina esta semana para competir contra tu propia marca.</span>';
+      cards[i].appendChild(div);
+      return;
+    }
+  }
+}
+
+function perfilExtras(u){
+  if(document.querySelector('.rs58sel'))return;
+  var cards=document.querySelectorAll('#app .card');
+  for(var i=0;i<cards.length;i++){
+    if(cards[i].textContent.indexOf('racha')>=0){
+      var d=document.createElement('div');
+      d.className='card rs58sel';
+      d.innerHTML='<b>Sello de racha y certificado</b>'
+        +'<p class="mu">Tu racha récord es de '+(u.rx|0)+' día(s). Cuando la superes, ganas 100 monedas de bono.</p>'
+        +'<p class="mu">Descarga tu certificado de progreso en PNG con tus monedas, aciertos, madurez lectora y tu avatar.</p>'
+        +'<button class="g" data-a="rs58cert">Descargar certificado</button>';
+      cards[i].insertAdjacentElement('afterend',d);
+      return;
+    }
+  }
+}
+
+function lectorExtras(){
+  if(document.querySelector('.rs58dct'))return;
+  var rq=document.querySelector('#app button[data-a="rq"]');
+  if(rq&&rq.parentElement){
+    var b=document.createElement('button');
+    b.className='g rs58dct';b.setAttribute('data-a','rs58dict');
+    b.textContent='Dictado en inglés';
+    rq.parentElement.appendChild(b);
+  }
+}
+
+/* dictado en inglés */
+function cierraDictado(){var o=document.getElementById('rs58ov');if(o)o.remove()}
+A.rs58dict=function(){
+  cierraDictado();
+  if(!S.R)return;
+  var c=(window.RS54&&RS54.DATOS&&RS54.DATOS[S.R.c|0])||null;
+  if(!c)return;
+  var frzs=c.en&&c.en.length?c.en:c.s;
+  if(!S.R.t)S.R.t={};
+  if(typeof S.R.t.dc!=='number')S.R.t.dc=0;
+  S.R.t.hits=S.R.t.hits||0;
+  var ov=document.createElement('div');ov.id='rs58ov';ov.className='rs58ov';
+  ov.innerHTML=['<div class="card"><b>Dictado en inglés</b>',
+   '<p class="mu">Escucha la oración '+(S.R.t.dc+1)+' de '+frzs.length+' y escríbela en inglés. Ganas 5 monedas por cada acierto (85% de similitud o más).</p>',
+   '<div id="rs58fb" class="mu"></div>',
+   '<input id="rs58tx" type="text" autocomplete="off" placeholder="Escribe lo que escuchas (en inglés)">',
+   '<div class="row"><button class="g" data-a="rs58say">Escuchar</button>',
+   '<button class="g" data-a="rs58chk">Comprobar</button>',
+   '<button class="g" data-a="rs58cls">Cerrar</button></div></div>'].join('');
+  document.body.appendChild(ov);
+  hablar(frzs[S.R.t.dc]);
+};
+A.rs58say=function(){
+  if(!S.R)return;var c=(window.RS54&&RS54.DATOS&&RS54.DATOS[S.R.c|0]);if(!c)return;
+  var frzs=c.en&&c.en.length?c.en:c.s;
+  try{S.R.t=S.R.t||{}}catch(e){}
+  var i=(S.R.t&&typeof S.R.t.dc==='number')?S.R.t.dc:0;
+  hablar(frzs[i]);
+};
+A.rs58chk=function(){
+  if(!S.R)return;var c=(window.RS54&&RS54.DATOS&&RS54.DATOS[S.R.c|0]);if(!c)return;
+  var frzs=c.en&&c.en.length?c.en:c.s;
+  var i=S.R.t.dc,inp=document.getElementById('rs58tx'),fb=document.getElementById('rs58fb');
+  if(!inp||!fb)return;
+  if(parecido(inp.value,frzs[i])>=.85){
+    S.R.t.hits=(S.R.t.hits|0)+1;
+    fb.innerHTML='<span class="rs58ok">Correcto. Aciertos: '+(S.R.t.hits)+'.</span>';
+    if(i<frzs.length-1){
+      S.R.t.dc=i+1;
+      fb.innerHTML+='<br><span class="mu">Siguiente oración: '+(S.R.t.dc+1)+' de '+frzs.length+'.</span>';
+      hablar(frzs[S.R.t.dc]);
+    }else fb.innerHTML+='<br><span class="mu">Última oración completada. Cierra el dictado para cobrar tus monedas.</span>';
+  }else fb.innerHTML='<span class="rs58no">Todavía no. Escucha de nuevo y prueba otra vez.</span>';
+};
+A.rs58cls=function(){
+  var h=0;try{h=(S.R&&S.R.t&&(S.R.t.hits|0))||0}catch(e){}
+  cierraDictado();
+  if(h>0){var u=U();u.xp=(u.xp|0)+h*5;u.wxp=(u.wxp|0)+h*5;save();say('Dictado: '+h+' acierto(s), +'+h*5+' monedas.');render()}
+};
+
+/* certificado de progreso en PNG */
+A.rs58cert=function(){
+  try{
+    var u=U();if(!u)return;
+    var cv=document.createElement('canvas');cv.width=900;cv.height=600;
+    var x=cv.getContext('2d');
+    if(!x)return;
+    x.fillStyle='#f8fafc';x.fillRect(0,0,900,600);
+    x.strokeStyle='#4f46e5';x.lineWidth=10;x.strokeRect(24,24,852,552);
+    x.fillStyle='#1e293b';x.textAlign='center';
+    x.font='bold 40px Georgia, serif';
+    x.fillText('Certificado de progreso',450,110);
+    x.font='22px Georgia, serif';
+    x.fillText('Reto Saber - CInco Puntos',450,150);
+    x.font='bold 34px Georgia, serif';
+    x.fillText(String(u.name||'Estudiante'),450,240);
+    x.font='20px Georgia, serif';
+    var f=new Date();
+    x.fillText('Fecha: '+f.toLocaleDateString('es-CO'),450,300);
+    x.fillText('Monedas: '+Math.max(0,(u.xp|0)-(u.gasto||0)),450,340);
+    x.fillText('Aciertos: '+(u.ok|0)+' de '+(u.tot|0),450,375);
+    x.fillText('Madurez lectora: '+madurez(u)+' %',450,410);
+    x.fillText('Liga: '+((typeof LG!=='undefined'&&LG[u.liga])||''),450,445);
+    var desc=function(cv2,u2){
+      try{
+        var a=document.createElement('a');
+        a.download='certificado-reto-saber.png';
+        a.href=cv2.toDataURL('image/png');
+        document.body.appendChild(a);a.click();a.remove();
+        say('Certificado descargado.');
+      }catch(e){}
+    };
+    var av='';
+    try{if(window.RS37&&RS37.avatarSVG)av=RS37.avatarSVG(DB.pref,'happy')||''}catch(e){}
+    if(av){
+      var img=new Image();
+      img.onload=function(){try{x.drawImage(img,650,180,160,160)}catch(e){}desc(cv,u)};
+      img.onerror=function(){desc(cv,u)};
+      img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(av);
+    }else desc(cv,u);
+  }catch(e){say('Tu navegador no permite generar el certificado.')}
+};
+
+window.RS58={sello:sello,parecido:parecido,fantasma:fantasmaAnterior,
+  estado:function(){try{var u=U();return{rx:u.rx|0,wxph:u.wxph||{}}}catch(e){return null}}};
+})();
+</script>
+<script>
+/* ---- v59: practicas de lectura larga (Lectura critica) ----
+   Tres textos continuos (150-200 palabras, originales, contexto colombiano)
+   con 4 preguntas cada uno. La leccion usa el kind 'tx': el fin() general del
+   demo paga 5 monedas por acierto y no toca ni u.done ni u.cuf, asi que no
+   interfiere con las lecciones normales ni con los cuentos.
+   La tarjeta se inserta en el Camino, despues de la tarjeta de Cuentos.
+   API window.RS59={TX,total}. */
+(function(){
+'use strict';
+if(typeof window==='undefined')return;
+var TX=[
+{t:'La fábrica de velas que no duerme',
+ x:'En un barrio obrero de Barrancabermeja, la fábrica de velas La Luz empieza a trabajar cuando la ciudad se apaga. A las diez de la noche entra el primer turno, dirigido por doña Ximena, que aprendió el oficio de su madre. La cera llega en bloques amarillos, se derrite en tachos enormes y se vuelve un charco espeso y perfumado. Los operarios sumergen las mechas una y otra vez, esperando entre pasada y pasada porque el endurecimiento no admite prisa. En ese esperar, doña Ximena cuenta historias: la del año en que un apagón de tres días hizo inolvidable su producción, y la del invierno en que las velas se vendieron antes de enfriarse. Cuando el primer camión sale a las cuatro de la mañana, las velas van a tiendas de pueblo, a iglesias pequeñas y a un asiduo grupo de clientes que las usa en sus velorios y cumpleaños. Doña Ximena dice que el negocio de la luz aprendida de noche tiene una regla simple: nada sustituye a la constancia, porque nadie compra velas lejanas ni promesas incumplidas; se compra la vela que está al alcance y que enciende en la primera cerilla. Por eso su fábrica no busca vender más rápido, sino encenderse cada noche sin fallar, una tacha a la vez.',
+ q:[{c:'Idea central',e:'¿Cuál es la idea principal del texto?',
+     o:[['La fábrica funciona de noche con constancia y oficio aprendido.','El texto recorre la jornada nocturna y termina en esa regla de la constancia.'],['Las velas de Barrancabermeja son las mejores del país.','El texto no hace comparaciones entre fábricas.'],['La cera se derrite rápido si se calienta mucho.','Es un detalle del proceso, no la idea central.'],['El apagón fue el mejor año de ventas.','Fue un momento memorable, no el eje del texto.']],
+     r:'A',ex:'El texto narra la rutina nocturna y termina en la regla de la constancia que la sostiene.',p:'Mira cómo cierra doña Ximena.'},
+    {c:'Inferencia',e:'¿Por qué decimos que la fábrica "no duerme"?',
+     o:[['Porque trabaja durante la noche, cuando el resto de la ciudad descansa.','El primer turno entra a las diez de la noche y el camión sale a las cuatro.'],['Porque nadie extraña a los empleados.','No aparece nada semejante.'],['Porque la cera se derrite al amanecer.','El detalle del derretido es el inicio del proceso.'],['Porque Ximena no deja entrar a nadie.','No sucede.']],
+     r:'A',ex:'El horario nocturno de la producción es lo que hace que la fábrica "no duerma".',p:'Piensa en qué horario trabajan.'},
+    {c:'Vocabulario',e:'En el texto, ¿qué significa "asiduo" al hablar de los clientes?',
+     o:[['Que van con constancia y frecuencia.','Asiduo indica asistencia frecuente.'],['Que compran velas caras.','No es cuestión de precio.'],['Que llegan en la madrugada.','El detalle del horario es de la fábrica, no de los clientes.'],['Que son nuevos este año.','No hay tiempo en la descripción.']],
+     r:'A',ex:'Un cliente asiduo es un cliente frecuente y constante.',p:'Piensa en qué tipo de persona asiste siempre.'},
+    {c:'Propósito del texto',e:'¿Qué busca transmitir el párrafo final de la fábrica?',
+     o:[['Que la constancia vale más que la velocidad del negocio.','El cierre contrasta vender rápido con encenderse cada noche sin fallar.'],['Que hay que producir solo de día.','La fábrica funciona de noche.'],['Que el apagón fue una desgracia definitiva.','Al contrario, fue un recuerdo memorable.'],['Que las velas se compran baratas.','El precio no aparece en el texto.']],
+     r:'A',ex:'El cierre señala la constancia como la regla del negocio de la luz.',p:'Fíjate en las dos frases finales.'}]},
+{t:'El mercado de los sábados en el páramo',
+ x:'Cada sábado, la troje del páramo se convierte en mercado: unas mesas de madera cargadas de papas criollas, habas de palo y una sola clase de tomate de árbol que crece en los costados del camino. Los vendedores llegan antes del alba, porque las nieblas del páramo tapan el térmico de la montaña y conviene caminar despacio. Doña Fidelia vende desde hacía veinte años y decía que el frío se negocia: se negocia en mantas, en gasolineras pequeñas y en el pan de yuca que su nieto asa en la esquina. Al medio día, los compradores de los pueblos cercanos llenan sus morrales con prodigiosa precisión: cada libra va al mismo precio, sin regateo, desde que los vendedores del páramo acordaron un solo precio por unidad. Ese acuerdo llegó después de décadas de desacuerdos, cuando el que garantizaba el precio terminaba vendiendo a media fuerza. Hoy el mercado termina temprano, comenta doña Fidelia, porque cada quien representa una sola tabla con su misma producción, y el precio acordado le alcanza a todos para la camioneta y aún para el invierno. El páramo sigue frío, pero la mesa de las mesas de madera se volvió un ejemplo de unidad para las veredas vecinas que todavía discuten.',
+ q:[{c:'Idea central',e:'¿Cuál es la idea principal del texto?',
+     o:[['El acuerdo de un precio común transformó la vida del mercado del páramo.','El texto construye todo alrededor de ese acuerdo y de sus efectos.',],['El páramo es demasiado frío para sembrar.','Claramente sí se siembra y se vende ahí.'],['El tomate de árbol es lo más rentable.','Aparece como un cultivo de los costados, no como eje.'],['Los compradores llegan al atardecer.','Llegan al medio día y compran a precio fijo.']],
+     r:'A',ex:'El acuerdo de precio único y sus efectos en el mercado es lo que celebra el texto.',p:'Mira qué cambió el acuerdo.'},
+    {c:'Inferencia',e:'¿Por qué el mercado "termina temprano" ahora?',
+     o:[['Porque el precio acordado agiliza el intercambio y beneficia a los vendedores.','Sin regateo, cada libra se cobra igual y la venta avanza.'],['Porque los compradores ya no llegan.','Llegan al medio día.'],['Porque el frío obliga a cerrar.','El frío se negocia con mantas.'],['Porque los caminos se cerraron.','No se habla de cierres.']],
+     r:'A',ex:'El precio único eliminó el regateo y la venta de media fuerza, así todo avanza más rápido.',p:'Compara el pasado con el presente del mercado.'},
+    {c:'Vocabulario',e:'En el texto, ¿qué significa que el comprador llena el morral "con prodigiosa precisión"?',
+     o:[['Que pesa y maneja sus compras con mucha exactitud.','La precisión es la exactitud con la que se compra.'],['Que se demora vendiendo.','No se habla de demoras del comprador.'],['Que lleva muchos morrales.','Solo se menciona uno.'],['Que compra sin mirar.','Es lo contrario de la precisión.']],
+     r:'A',ex:'La precisión se refiere a la exactitud con la que se compra cada libra.',p:'Mira quién define el precio.'},
+    {c:'Propósito del texto',e:'¿Qué quiere enseñar la historia del mercado?',
+     o:[['Los acuerdos justos entre vendedores benefician a toda la comunidad.','El texto termina comparando su ejemplo con las veredas que aún discuten.'],['Hay que caminar despacio en la niebla.','Es un consejo del texto, no su enseñanza central.'],['El pan de yuca debe asarse siempre.','Es un detalle del nieto.'],['El precio libre es mejor que el precio acordado.','El texto muestra lo contrario.']],
+     r:'A',ex:'La enseñanza es que el acuerdo justo organiza el mercado y sirve de ejemplo.',p:'Fíjate en el último párrafo.'}]},
+{t:'La renovación del colegio Campamento',
+ x:'El colegio Campamento, en la cabecera municipal de Tuluá, fue renovado por completo dos años después de que una tormenta se llevara el techo del aula principal. Empezaron con la biblioteca, porque cada tarde los estudiantes se sentaban tras el portón a leer a la luz de la farola y eso indignó a una vecina generosa que donó el primer lote de maderas. Luego llegaron los padres de familia con ladrillos de su propia fabricación; el maestro de tecnología trazó con los jóvenes la nueva aula sobre un plano que dibujaron en el piso del patio. Las decisiones se tomaban en asamblea: se votaba con la mano levantada y palos de contabilidad graficados en una hoja de papel. Cuando el techo nuevo terminó, fue un techo colectivo: cada tramo llevaba el nombre de quien lo financió, y el meridiano del patio quedó marcado con una placa que dice la fecha. Hoy, cuando llueve, las clases no se suspenden; los estudiantes pasan a la biblioteca comunitaria y los padres traen refrigerios. La lección del colegio Campamento es sencilla: cuando la comunidad construye, la tormenta dejó de ser un desastre y se volvió una maestra.',
+ q:[{c:'Idea central',e:'¿Cuál es la idea principal del texto?',
+     o:[['La comunidad entera reconstruyó el colegio y eso lo hizo más fuerte.','El texto recorre la reconstrucción colectiva y termina en esa lección.'],['Las tormentas destruyen los colegios rurales.','Es el inicio del relato, no su mensaje.'],['La biblioteca debe hacerse primero','Fue la primera obra, no la idea central.'],['El techo tomará el nombre de quien financió.','Eso es un detalle decorativo del techo.']],
+     r:'A',ex:'La reconstrucción colectiva es el hilo del texto completo.',p:'Mira quién hizo cada parte.'},
+    {c:'Inferencia',e:'¿Por qué la vecina donó el primer lote de maderas?',
+     o:[['Porque la indignó ver a los estudiantes leyendo a la luz de una farola tras el portón.','Su gesto nació de esa situación.'],['Porque le sobraba madera.','El texto no lo dice.'],['Porque el colegio le pagó después.','No se habla de pago.'],['Porque era maestra del colegio.','Solo aparece como vecina generosa.']],
+     r:'A',ex:'La escena de los estudiantes leyendo a la farola la motivó a donar.',p:'Relee la primera parte.'},
+    {c:'Vocabulario',e:'En el texto, ¿qué significa "indignó" a la vecina?',
+     o:[['Le causó rabia o inconformidad ante una situación injusta.','Indignarse es enojarse por algo que se siente injusto.'],['Le causó dolor de cabeza.','Un malestar físico no cabe aquí.'],['Le causó vergüenza ajena.','La vergüenza es un sentimiento distinto.'],['Le causó nostalgia.','La nostalgia es una emoción diferente.']],
+     r:'A',ex:'La indignación es la rabia que produce una injusticia o descuido.',p:'Piensa qué sintió la vecina ante esa escena.'},
+    {c:'Propósito del texto',e:'¿Qué quiere enseñar la frase final del colegio?',
+     o:[['Que la construcción colectiva transforma la adversidad en aprendizaje.','La tormenta "se volvió una maestra" gracias a la comunidad.'],['Que los colegios deben estar lejos de la tormenta.','No es cuestión de ubicación.'],['Que las clases no deben suspenderse jamás.','El texto explica cómo se resumió la clase, no prohibiciones.'],['Que hay que votar siempre a mano alzada.','Es un detalle de la asamblea, no el mensaje.']],
+     r:'A',ex:'La lección final une comunidad, adversidad y aprendizaje.',p:'Relee la última oración.'}]}
+];
+window.RS59={TX:TX,total:TX.length};
+try{
+  if(typeof cq==='function')TX.forEach(function(t,i){t.qs=t.q.map(function(x,j){return cq('tx59'+i+j,x.c,x.e,x.o,x.r,x.ex,x.p)})});
+}catch(e){}
+/* tarjeta en el Camino: se inserta tras la tarjeta de Cuentos */
+var _r59=render;
+render=function(){
+  var r=_r59.apply(this,arguments);
+  try{tarjeta()}catch(e){}
+  return r;
+};
+function tarjeta(){
+  if(!S||S.view!=='app'||S.tab!=='camino'||S.L||S.R)return;
+  var cards=document.querySelectorAll('#app .card');
+  for(var i=0;i<cards.length;i++){
+    var b=cards[i].querySelector('b');
+    if(b&&b.textContent.trim().indexOf('Cuentos')===0){
+      if(cards[i].nextElementSibling&&cards[i].nextElementSibling.id==='rs59tar')return;
+      var d=document.createElement('div');
+      d.id='rs59tar';d.className='card';
+      var h='<b>Prácticas de lectura larga</b><p class="mu">'+TX.length+' textos continuos de Lectura crítica (150 a 200 palabras) con 4 preguntas cada uno. Lee con calma: ganas 5 monedas por acierto.</p>';
+      h+=TX.map(function(t,i){
+        return '<div class="rs54st"><b>'+esc(t.t)+'</b><details><summary class="mu">Leer el texto</summary><p>'+esc(t.x)+'</p></details>'
+          +'<button class="opt" data-a="tx" data-v="'+i+'">Responder las 4 preguntas</button></div>';
+      }).join('');
+      d.innerHTML=h;
+      cards[i].insertAdjacentElement('afterend',d);
+      return;
+    }
+  }
+}
+A.tx=function(v){
+  var t=TX[v|0];if(!t||!t.qs)return;
+  S.L=mk('tx',t.qs,{});
+  render();
+};
 })();
 </script>
 </body>
