@@ -243,6 +243,12 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   bloqueada; en producción no se inyecta. PR
   [#128](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/128) y sus pruebas E2E acreditan
   el cambio; falta revisar la consola del deploy de producción, por lo que M8 permanece abierta.
+  *Verificación parcial en producción (3 de diciembre de 2026, solo lectura):* landing y juego
+  respondieron 200 con `Content-Security-Policy`; cargaron `banco-rs68.js` y `vendor/supabase.js`, y
+  el formulario Entrar/Crear cuenta funcionó. Un listener `securitypolicyviolation` instalado
+  después de cargar capturó cero eventos al cambiar a Crear cuenta. La canvas no expone consola ni
+  conserva eventos anteriores al listener, por lo que esto no verifica que la consola estuviera
+  limpia al cargar. M8 sigue abierta hasta la inspección directa requerida.
 - [x] **M9. Liga sin vista `SECURITY DEFINER`.** Large 4. Rama `feat/db-liga-funcion`. Depende de M2.
   Reemplazar `public.liga_publica` por `rpc('rs_liga')` (función en esquema no expuesto con
   envoltorio público, o `security invoker` con política mínima) que devuelva solo
