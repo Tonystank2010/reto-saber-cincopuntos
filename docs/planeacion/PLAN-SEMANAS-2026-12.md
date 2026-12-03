@@ -45,6 +45,24 @@ antes iba en fila. Lo de abajo manda sobre las semanas 2 y 3 cuando se contradig
 | Saber Pro y TyT abiertos al piloto | sin fecha | **lunes 12 ene** | Dueña |
 | Cierre: batería completa, Lighthouse y lista "listo / no listo" | 20 dic | **15 ene** | Claude |
 
+### Meta del 31 de diciembre: 85 % en todos los pilares del tablero
+
+Decidida por la dueña el 3 de diciembre. Cada pilar es el promedio de sus criterios en el tablero
+"Avance Reto 5aber" (`tools/metricas-avance.cjs`); esto es lo mínimo que debe cumplirse:
+
+| Pilar | Hoy | Lo que lo lleva a 85 % o más |
+|---|---|---|
+| Saber 11 | 66 % | Revisión docente del banco (P09) **y** fase y prioridad definidas (P03); 20 preguntas originales de Inglés |
+| Saber Pro | 49 % | P09 y P03, 20 originales de Comunicación Escrita y al menos 100 preguntas curadas con explicación de cada opción |
+| Saber TyT | 49 % | Lo mismo que Saber Pro (comparten áreas y banco) |
+| Interfaz | 54 % | Accesos directos, número sobre el ícono, accesibilidad revisada y 30 pruebas E2E |
+| Seguridad | 50 % | M9 aplicada, backup y recuperación (H3) **y** protección de contraseñas filtradas (H2). Con 6 criterios, 5 de 6 da 83 %: sin H2 no llega |
+| Pruebas | 100 % | Mantenerlo |
+| Plan de trabajo | 30 % | 21 de 22 tareas del plan de agentes y 14 de 18 del plan de tres semanas |
+
+H2 solo existe en el plan pago de Supabase. Si la dueña no lo contrata, Seguridad se queda en 83 %
+y hay que decidir si se acepta o si se reemplaza H2 por otra protección medible.
+
 Reglas para sostener el ritmo:
 - Cada noche el plan diario toma de esta tabla; lo que se atrase un día se vuelve la primera tarea
   del siguiente y aparece en el resumen nocturno.
