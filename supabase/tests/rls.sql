@@ -23,7 +23,6 @@
 --     su conexion temporal, nunca una variable generica que pueda apuntar a
 --     produccion.
 --   - Resultado esperado: 39 pruebas, todas "ok" (0 fallos).
---   - Resultado esperado: 39 pruebas, todas "ok" (0 fallos).
 --
 -- Nota: usa el correo del Vault rs_correo_autorizado via privado.rs_es_admin()
 -- (M4). Si el secreto no existe, rs_es_admin() devuelve false y las pruebas
@@ -35,7 +34,6 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('search_path', 'public, extensions', true);
 
-select plan(39);
 select plan(39);
 
 -- ---------------------------------------------------------------------
