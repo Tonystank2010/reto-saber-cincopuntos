@@ -9,6 +9,8 @@
 --   4. anon no lee los perfiles ni el progreso sinteticos.
 --   5. Nadie se sube su propio plan (guardia de columnas).
 --   6. Nadie gana mas de +500 puntos por actualizacion (guardia de puntos).
+--   7. Las funciones de push existen, no son ejecutables por usuarios y
+--      rechazan franjas invalidas.
 --
 -- COMO CORRERLA (persona duena; correr ANTES y DESPUES de aplicar
 -- M4 y M5, regla del plan):
@@ -20,7 +22,7 @@
 --     Para una instancia temporal, confirmar primero que es aislada y usar
 --     su conexion temporal, nunca una variable generica que pueda apuntar a
 --     produccion.
---   - Resultado esperado: 18 pruebas, todas "ok" (0 fallos).
+--   - Resultado esperado: 39 pruebas, todas "ok" (0 fallos).
 --
 -- Nota: usa el correo del Vault rs_correo_autorizado via privado.rs_es_admin()
 -- (M4). Si el secreto no existe, rs_es_admin() devuelve false y las pruebas
@@ -32,7 +34,39 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('search_path', 'public, extensions', true);
 
-select plan(18);
+select plan(39);
+
+-- ---------------------------------------------------------------------
+-- 0) FUNCIONES PUSH: existen, no son publicas y validan la franja
+-- ---------------------------------------------------------------------
+select ok(
+  to_regprocedure('public.rs_push_franja(text)') is not null,
+  'P1 existe public.rs_push_franja(text)');
+
+select ok(
+  to_regprocedure('public.rs_push_racha()') is not null,
+  'P2 existe public.rs_push_racha()');
+
+select ok(
+  not has_function_privilege('anon', 'public.rs_push_franja(text)', 'EXECUTE'),
+  'P3 anon no puede ejecutar rs_push_franja(text)');
+
+select ok(
+  not has_function_privilege('authenticated', 'public.rs_push_franja(text)', 'EXECUTE'),
+  'P4 authenticated no puede ejecutar rs_push_franja(text)');
+
+select ok(
+  not has_function_privilege('anon', 'public.rs_push_racha()', 'EXECUTE'),
+  'P5 anon no puede ejecutar rs_push_racha()');
+
+select ok(
+  not has_function_privilege('authenticated', 'public.rs_push_racha()', 'EXECUTE'),
+  'P6 authenticated no puede ejecutar rs_push_racha()');
+
+select throws_ok(
+  'select public.rs_push_franja(''otra'')',
+  'P0001', 'franja no valida: otra',
+  'P7 rs_push_franja rechaza una franja desconocida');
 
 -- ---------------------------------------------------------------------
 -- FIXTURES (5 cuentas + 2 filas de progreso; el trigger handle_new_user
@@ -231,6 +265,111 @@ update public.perfiles set puntos = 600 where id = (select uid from _fij where e
 select is(
   (select puntos from public.perfiles where id = (select uid from _fij where email = 'est-a@rs-test.local')),
   500::bigint, 'T16 tope de puntos: pedir +600 queda en +500 (guardia de puntos)');
+
+-- ---------------------------------------------------------------------
+-- 6) LIGA (M9): funcion public.rs_liga en lugar de la vista liga_publica
+--    (solo 7 columnas publicas, nunca user_id ni datos personales;
+--     anon sin acceso H4; baneados excluidos; tope de filas en SQL)
+-- ---------------------------------------------------------------------
+reset role;
+select set_config('request.jwt.claims', '{}', true);
+select set_config('request.jwt.claim.sub', '', true);
+select set_config('request.jwt.claim.role', '', true);
+
+select is(to_regclass('public.liga_publica'), NULL::regclass,
+  'L1 la vista liga_publica ya no existe (reemplazada por rs_liga)');
+
+select is(
+  (select array_agg(x order by o)
+     from pg_proc p
+     join pg_namespace n on n.oid = p.pronamespace
+     cross join lateral unnest(p.proargnames) with ordinality as u(x, o)
+    where n.nspname = 'public' and p.proname = 'rs_liga'),
+  array['nombre','liga','wk','wxp','xp','ok','tot']::text[],
+  'L2 rs_liga devuelve exactamente las 7 columnas permitidas (sin user_id)');
+
+select is(
+  has_function_privilege('anon', 'public.rs_liga()', 'EXECUTE'),
+  false, 'L3 anon NO puede ejecutar rs_liga (H4: liga solo con sesion)');
+
+select is(
+  has_function_privilege('authenticated', 'public.rs_liga()', 'EXECUTE'),
+  true, 'L4 authenticated SI puede ejecutar rs_liga');
+
+select is(
+  (select prosecdef from pg_proc p
+    join pg_namespace n on n.oid = p.pronamespace
+   where n.nspname = 'public' and p.proname = 'rs_liga'),
+  false, 'L5 el envoltorio public.rs_liga NO es SECURITY DEFINER (linter sin ERROR)');
+
+select is(
+  has_function_privilege('anon', 'privado.rs_liga_datos()', 'EXECUTE'),
+  false, 'L6 anon NO puede ejecutar la funcion interna privado.rs_liga_datos()');
+
+select is(
+  (select position('limit 500' in pg_get_functiondef('privado.rs_liga_datos()'::regprocedure)) > 0),
+  true, 'L7 la lectura protegida tiene tope de filas en SQL (limit 500)');
+
+-- Runtime: fixtures de liga (dentro de la transaccion; rollback al final).
+-- La fila del baneado y el dato no numerico NO deben filtrarse a la salida.
+update public.progreso set datos = jsonb_build_object(
+  'users', jsonb_build_object(
+    'ua', jsonb_build_object('name', 'Est de Prueba A', 'liga', '1', 'wk', '50', 'wxp', '30', 'xp', '120', 'ok', '7', 'tot', '10'),
+    'ub', jsonb_build_object('name', 'Liga Rara', 'liga', 'abc', 'wk', '50', 'wxp', '5', 'xp', '9', 'ok', '1', 'tot', '2')))
+ where user_id = (select uid from _fij where email = 'est-a@rs-test.local');
+
+insert into public.progreso (user_id, datos)
+values ((select uid from _fij where email = 'ban@rs-test.local'),
+        jsonb_build_object('users', jsonb_build_object(
+          'ub', jsonb_build_object('name', 'Deberia No Aparecer', 'liga', '1', 'wk', '50', 'wxp', '99', 'xp', '999', 'ok', '9', 'tot', '9'))));
+
+select set_config(
+  'request.jwt.claims',
+  json_build_object('sub', (select uid::text from _fij where email = 'est-a@rs-test.local'), 'role', 'authenticated')::text,
+  true);
+select set_config('request.jwt.claim.sub', (select uid::text from _fij where email = 'est-a@rs-test.local'), true);
+select set_config('request.jwt.claim.role', 'authenticated', true);
+select set_config('role', 'authenticated', true);
+
+select is(
+  (select count(*) from public.rs_liga()),
+  2::bigint, 'L8 la liga devuelve solo las cuentas validas (baneado excluido)');
+
+select is_empty(
+  'select 1 from public.rs_liga() where nombre = ''Deberia No Aparecer''',
+  'L9 la liga nunca muestra la fila de un baneado');
+
+select is(
+  (select liga from public.rs_liga() where nombre = 'Liga Rara'),
+  0, 'L10 un valor no numerico escrito por el cliente cuenta como 0 y no rompe la liga');
+
+-- ---------------------------------------------------------------------
+-- 7) WARNs del linter fijados por contrato (rs_mi_plan y rs_registrar_puntos):
+--    el linter avisa que ambas funciones SECURITY DEFINER son ejecutables por
+--    authenticated. Es INTENCIONAL y el juego las necesita:
+--      * rs_mi_plan():  public/juego/Reto-Saber.html ~5195, c.rpc('rs_mi_plan')
+--        decide el plan del servidor (compuerta de v83.3/v97); las politicas
+--        RLS tambien la usan internamente.
+--      * rs_registrar_puntos(uuid,integer): ~369, cola RSXP (M6): los puntos
+--        se registran en el servidor, nunca propuestos por el cliente.
+--    Revocar EXECUTE a authenticated romperia el juego. anon SI debe estar
+--    revocado (migracion 20261130142000). Estas pruebas fijan ese contrato.
+-- ---------------------------------------------------------------------
+select is(
+  has_function_privilege('authenticated', 'public.rs_mi_plan()', 'EXECUTE'),
+  true, 'W1 authenticated conserva EXECUTE en rs_mi_plan (el juego la usa con rpc)');
+
+select is(
+  has_function_privilege('anon', 'public.rs_mi_plan()', 'EXECUTE'),
+  false, 'W2 anon NO puede ejecutar rs_mi_plan (migracion 20261130142000)');
+
+select is(
+  has_function_privilege('authenticated', 'public.rs_registrar_puntos(uuid, integer)', 'EXECUTE'),
+  true, 'W3 authenticated conserva EXECUTE en rs_registrar_puntos (M6: cola RSXP)');
+
+select is(
+  has_function_privilege('anon', 'public.rs_registrar_puntos(uuid, integer)', 'EXECUTE'),
+  false, 'W4 anon NO puede ejecutar rs_registrar_puntos (migracion 20261130142000)');
 
 -- ---------------------------------------------------------------------
 select * from finish();
