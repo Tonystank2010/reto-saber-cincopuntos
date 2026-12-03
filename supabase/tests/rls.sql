@@ -9,6 +9,8 @@
 --   4. anon no lee los perfiles ni el progreso sinteticos.
 --   5. Nadie se sube su propio plan (guardia de columnas).
 --   6. Nadie gana mas de +500 puntos por actualizacion (guardia de puntos).
+--   7. Las funciones de push existen, no son ejecutables por usuarios y
+--      rechazan franjas invalidas.
 --
 -- COMO CORRERLA (persona duena; correr ANTES y DESPUES de aplicar
 -- M4 y M5, regla del plan):
@@ -20,7 +22,7 @@
 --     Para una instancia temporal, confirmar primero que es aislada y usar
 --     su conexion temporal, nunca una variable generica que pueda apuntar a
 --     produccion.
---   - Resultado esperado: 27 pruebas, todas "ok" (0 fallos).
+--   - Resultado esperado: 34 pruebas, todas "ok" (0 fallos).
 --
 -- Nota: usa el correo del Vault rs_correo_autorizado via privado.rs_es_admin()
 -- (M4). Si el secreto no existe, rs_es_admin() devuelve false y las pruebas
@@ -32,7 +34,39 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('search_path', 'public, extensions', true);
 
-select plan(27);
+select plan(34);
+
+-- ---------------------------------------------------------------------
+-- 0) FUNCIONES PUSH: existen, no son publicas y validan la franja
+-- ---------------------------------------------------------------------
+select ok(
+  to_regprocedure('public.rs_push_franja(text)') is not null,
+  'P1 existe public.rs_push_franja(text)');
+
+select ok(
+  to_regprocedure('public.rs_push_racha()') is not null,
+  'P2 existe public.rs_push_racha()');
+
+select ok(
+  not has_function_privilege('anon', 'public.rs_push_franja(text)', 'EXECUTE'),
+  'P3 anon no puede ejecutar rs_push_franja(text)');
+
+select ok(
+  not has_function_privilege('authenticated', 'public.rs_push_franja(text)', 'EXECUTE'),
+  'P4 authenticated no puede ejecutar rs_push_franja(text)');
+
+select ok(
+  not has_function_privilege('anon', 'public.rs_push_racha()', 'EXECUTE'),
+  'P5 anon no puede ejecutar rs_push_racha()');
+
+select ok(
+  not has_function_privilege('authenticated', 'public.rs_push_racha()', 'EXECUTE'),
+  'P6 authenticated no puede ejecutar rs_push_racha()');
+
+select throws_ok(
+  'select public.rs_push_franja(''otra'')',
+  'P0001', 'franja no valida: otra',
+  'P7 rs_push_franja rechaza una franja desconocida');
 
 -- ---------------------------------------------------------------------
 -- FIXTURES (5 cuentas + 2 filas de progreso; el trigger handle_new_user
