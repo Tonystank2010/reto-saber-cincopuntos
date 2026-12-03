@@ -99,6 +99,7 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
 - [ ] **H1.** El dueño revisa en Vercel el último deploy, dominio y rama de producción; registrar solo
   evidencia sanitizada y no incluir identificadores de cuenta/equipo en el repo.
 - [ ] **H2.** Supabase > Authentication > Password security: activar *Leaked password protection*.
+  *No aplica por ahora (2 de diciembre de 2026):* Supabase solo la ofrece desde el plan Pro.
 - [ ] **H3.** El dueño define y comprueba backup y procedimiento de recuperación antes de cualquier
   cambio remoto. Esto no autoriza por sí solo a aplicarlo.
 - [x] **H4.** Solo el dueño decide si la liga es pública para `anon` o solo para usuarios con sesión
@@ -110,7 +111,7 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
 
 ### Fase 1 · Base de datos (Mistral, Large 4) — rama `feat/db-sincronizar`
 
-- [ ] **M1. Validar baseline e historial.** El repo ya contiene una migración baseline para las
+- [x] **M1. Validar baseline e historial.** El repo ya contiene una migración baseline para las
   secciones iniciales y migraciones incrementales; comprobarlo y documentar con precisión su alcance.
   El baseline sirve solo para crear una base vacía; no reutilizarlo para recrear objetos en una base
   existente. Contrastar el historial y un diff de esquema real únicamente con evidencia actual,
@@ -122,6 +123,9 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   *Estado de entrega:* migración baseline `supabase/migrations/20261130130000_base_produccion.sql`
   y actualización de `supabase/README.md` entregadas en PR #71 (fusionado en main). Pendiente:
   evidencia de ejecución (`supabase db reset` local) y aplicación en producción por el dueño.
+  *Cierre (2 de diciembre de 2026):* el workflow "Supabase local RLS" reconstruye la base desde
+  las migraciones con `supabase db reset` y pasa en cada PR; producción tiene aplicadas 131–136,
+  141000 y 142000 (ver `supabase/README.md`).
 - [ ] **M2. Vista de ligas segura.** Depende de M1 y de la decisión humana H4. Elegir explícitamente
   una vista `security_invoker = on` sobre una política de lectura mínima, o una función
   `SECURITY DEFINER` en esquema privado no expuesto por PostgREST; fijar `search_path`, aplicar
@@ -134,7 +138,10 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   *Estado de entrega:* migración `20261130136000_liga_publica.sql` y `ligas.sql` actualizado,
   entregados en PR #85 (decisión H4 aplicada: vista con columnas mínimas, sin `user_id`, lectura
   solo para `authenticated`). Pendiente: T3 antes/después y aplicación por el dueño.
-- [ ] **M3. Secciones 15, 16 y 17.** El repo ya contiene migraciones para estas secciones; comprobar
+  *Estado 2 de diciembre de 2026 (lecturas de Claude, sin cambios):* la vista existe en producción, solo `authenticated` tiene SELECT y T3 pasa en
+  local. El linter marca ERROR `security_definer_view`, que la migración justifica; se elimina con
+  M9. M2 queda abierta hasta M9.
+- [x] **M3. Secciones 15, 16 y 17.** El repo ya contiene migraciones para estas secciones; comprobar
   su contenido y la secuencia después de M1. Antes de proponer/activar cada pieza, comprobar
   disponibilidad, permisos, esquema y límites del proveedor para `pg_cron`, `pg_net` y Vault; usar
   grants mínimos y no asumir que la extensión puede llamar endpoints o leer secretos. La clave solo
@@ -153,7 +160,9 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   entregadas en PR #72 (fusionado en main); el tope desarrollador lee el correo autorizado del Vault
   (`rs_correo_autorizado`), no del SQL del repo. Pendiente: aplicarlas con el dueño y verificar
   cron/Vault con evidencia sanitizada.
-- [ ] **M4. Validar el endurecimiento de funciones helper.** La migración del repo ya las mueve a un
+  *Cierre 2 de diciembre de 2026 (lecturas de Claude, sin cambios):* `rs-purga` y `rs-racha-diaria` existen, están activos y terminan en
+  `succeeded` a diario en `cron.job_run_details`.
+- [x] **M4. Validar el endurecimiento de funciones helper.** La migración del repo ya las mueve a un
   esquema privado; verificar en entorno local/temporal que no está expuesto por PostgREST, fija
   `search_path`, concede solo los grants necesarios, revoca ejecución de `public`/`anon` y recrea
   correctamente las políticas dependientes. El juego no llama las helpers por RPC según la revisión
@@ -164,7 +173,10 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   *Estado de entrega:* migración `20261130134000_endurecer_helpers.sql` entregada en PR #75
   (fusionado en main). Pendiente: ejecutar T3 antes/después en entorno temporal y aplicación por
   el dueño.
-- [ ] **M5. Rendimiento de RLS.** Depende de M1 y de una captura de permisos T3 previa. Usar el
+  *Cierre 2 de diciembre de 2026 (lecturas de Claude, sin cambios):* T3 pasa en local en cada PR; en producción el linter solo muestra
+  `rs_mi_plan` y `rs_registrar_puntos` ejecutables por `authenticated`, que el juego llama a
+  propósito, y ninguna para `anon`.
+- [x] **M5. Rendimiento de RLS.** Depende de M1 y de una captura de permisos T3 previa. Usar el
   linter vigente para identificar políticas que se beneficien de `(select auth.uid())`, combinar
   políticas permisivas redundantes por acción cuando preserve permisos y crear solo los índices de
   claves foráneas que falten.
@@ -173,10 +185,13 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   cambiaron accidentalmente.
   *Estado de entrega:* migración `20261130135000_rendimiento_rls.sql` entregada en PR #78
   (fusionado en main). Pendiente: captura del linter antes/después con el dueño y aplicación.
+  *Cierre 2 de diciembre de 2026 (lecturas de Claude, sin cambios):* el linter de rendimiento ya no muestra `auth_rls_initplan`,
+  `multiple_permissive_policies` ni `unindexed_foreign_keys`; solo 5 avisos INFO de índices sin
+  uso, esperables con pocos usuarios.
 
 ### Fase 2 · Backend y despliegue (Mistral)
 
-- [ ] **M6. Puntos del lado del servidor** (solo si H5 = sí, decidido por el dueño). Depende de M1 y
+- [x] **M6. Puntos del lado del servidor** (solo si H5 = sí, decidido por el dueño). Depende de M1 y
   de T3 para permisos/límites. Large 4. Rama `feat/backend-puntos`.
   Aplicar `v84-puntos-servidor.sql` como migración, cambiar en `Reto-Saber.html` la subida de puntos
   a `rpc('rs_registrar_puntos', {p_op, p_delta})` con un `op` por lección, y retirar
@@ -192,6 +207,8 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   llamadas legítimas (delta 1-500 repetidas hasta el tope de 1.000.000). No describirla como
   "puntuación confiable" o "anti-trampa"; solo como anti-duplicado.
   Pendiente: T3 antes/después, aplicar la migración y desplegar el juego (orden en el PR).
+  *Cierre 2 de diciembre de 2026 (lecturas de Claude, sin cambios):* `rs_registrar_puntos` existe en producción (vía el hotfix
+  `supabase/hotfix/20261130_guardia_y_puntos.sql`), T3 pasa en local y el juego desplegado la usa.
 - [ ] **M7. Edge Function `enviar-push`.** Depende de M3 para validar el flujo de cron/Vault.
   GLM Flash. Comparar el código del repo con la versión
   desplegada (v1); documentar en `supabase/LEEME.md` los secretos que necesita (`VAPID_PUBLICA`,
@@ -218,6 +235,13 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   `tests/e2e/csp.spec.js` recorre landing, páginas legales y los flujos principales del juego sin
   violaciones. En los deploys de preview la barra de comentarios de Vercel (`vercel.live`) queda
   bloqueada; en producción no se inyecta. Falta revisar la consola del deploy de producción.
+- [ ] **M9. Liga sin vista `SECURITY DEFINER`.** Large 4. Rama `feat/db-liga-funcion`. Depende de M2.
+  Reemplazar `public.liga_publica` por `rpc('rs_liga')` (función en esquema no expuesto con
+  envoltorio público, o `security invoker` con política mínima) que devuelva solo
+  `nombre, liga, wk, wxp, xp, ok, tot`, con límite de filas y solo para `authenticated`; cambiar la
+  lectura del juego y ampliar `supabase/tests/rls.sql`.
+  *Hecho:* RLS local y E2E de ligas en verde y, tras aplicarla la dueña, el linter de seguridad sin
+  ERROR. Calendario en `PLAN-SEMANAS-2026-12.md` (semana 2).
 
 ### Fase 3 · Frontend, pruebas y documentación (Copilot) — ramas `feat/tests-*`, `docs/*`
 
@@ -238,9 +262,10 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
 - [x] **C5. Prueba E2E de guardado local.** Completar una lección, recargar y verificar que el XP persiste
   en `localStorage`.
   *Evidencia:* PR #74 (fusionado en `main`) valida que el XP persiste tras recargar.
-- [ ] **C6. UI de ligas con error de red.** Depende del contrato de M2. Si `liga_publica` falla, mostrar un aviso discreto
+- [x] **C6. UI de ligas con error de red.** Depende del contrato de M2. Si `liga_publica` falla, mostrar un aviso discreto
   ("Liga sin conexión, mostrando práctica") en lugar de fallar en silencio. Cambio pequeño en el
   bloque `(d) personas reales de la nube` de `Reto-Saber.html`.
+  *Evidencia:* PR #101 (fusionado en `main`) muestra "Liga sin conexión, mostrando práctica".
 - [x] **C7. Descripciones de PR.** Redactar la descripción de cada PR de Mistral con: qué cambia,
   SQL a revisar, pasos manuales y cómo revertir.
   *Evidencia:* Las descripciones de PR #71, #72, #75, #77 y #78 incluyen alcance, SQL a revisar,

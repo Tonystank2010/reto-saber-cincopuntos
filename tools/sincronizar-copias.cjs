@@ -14,3 +14,7 @@ destinos.forEach(d => fs.writeFileSync(d, portableHtml));
 const banco = path.join(RAIZ, 'public/juego/banco-original.js');
 if (fs.existsSync(banco)) destinos.forEach(d => fs.copyFileSync(banco, path.join(path.dirname(d), 'banco-original.js')));
 console.log('Copias sincronizadas: ' + destinos.map(d => path.relative(RAIZ, d)).join(', '));
+// v99: la demostracion (public/juego/demo.html) tambien se regenera desde el juego canonico.
+const { demo, DESTINO } = require('./generar-demo.cjs');
+fs.writeFileSync(DESTINO, demo(canonico()));
+console.log('Demo regenerada: ' + path.relative(RAIZ, DESTINO));
