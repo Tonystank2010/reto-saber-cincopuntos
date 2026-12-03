@@ -13,6 +13,21 @@ git config user.email "200130703+Tonystank2010@users.noreply.github.com"
 
 Comprueba con `git config user.email` antes del primer commit de cada sesion.
 
+## Nunca reescribir ramas ya subidas (sin force-push)
+
+- **Prohibido** `git push --force`, `--force-with-lease`, `+rama` o borrar y volver a crear
+  una rama remota. Tampoco `rebase`, `commit --amend`, `filter-branch` ni re-firmar commits
+  que ya estan en GitHub, aunque el contenido quede identico.
+- La firma con Tonystank2010 vale **solo para commits nuevos**. Si un commit viejo quedo con
+  otro autor y Vercel lo bloquea, no se arregla reescribiendo: basta con el siguiente commit
+  nuevo firmado bien (Vercel despliega el ultimo commit) o se deja asi; el check de Vercel no
+  impide fusionar.
+- Nunca modificar commits de otros agentes (Claude, Copilot) ni de la duena.
+- Para traer cambios de `main` u otra rama: `git merge` (nunca `rebase`). Si `git push` es
+  rechazado porque la rama remota avanzo: `git pull --no-rebase` (merge) y volver a empujar.
+- Si algo parece requerir reescribir historia, no lo hagas: dejalo anotado en el issue o PR
+  para que lo decida la duena.
+
 ## Protocolo del plan diario (ejecutar sin pedir confirmación)
 
 Al iniciar una sesión en este repositorio —manual o programada—, ANTES de esperar
