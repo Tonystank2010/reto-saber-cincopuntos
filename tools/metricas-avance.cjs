@@ -3,7 +3,9 @@
    Lee el repositorio (bancos, pruebas, planes) y escribe dos JSON {rows, meta}:
      <salida>/criterios.json  un criterio verificable por fila, con su logro 0..1
      <salida>/preguntas.json  preguntas por examen y area en cada banco
-   Uso: node tools/metricas-avance.cjs [carpeta-salida]   (por defecto: metricas/)
+     <salida>/historial.json  avance por pilar y dia (suma el dia al historial previo)
+   Uso: node tools/metricas-avance.cjs [carpeta-salida] [historial-previo.json]
+   FECHA=AAAA-MM-DD fija el dia del historial (por defecto, hoy en Colombia).
    No toca la red salvo `npm audit` (si falla, ese criterio queda "sin dato"). */
 'use strict'
 const fs = require('fs')
@@ -12,7 +14,8 @@ const { execSync } = require('child_process')
 
 const RAIZ = path.join(__dirname, '..')
 const SALIDA = path.resolve(process.argv[2] || path.join(RAIZ, 'metricas'))
-const leer = p => fs.readFileSync(path.join(RAIZ, p), 'utf8')
+const leer = p => (fs.existsSync(path.join(RAIZ, p)) ? fs.readFileSync(path.join(RAIZ, p), 'utf8') : '')
+const listar = d => (fs.existsSync(path.join(RAIZ, d)) ? fs.readdirSync(path.join(RAIZ, d)) : [])
 const existe = p => fs.existsSync(path.join(RAIZ, p))
 const correr = cmd => {
   try { return { ok: true, out: execSync(cmd, { cwd: RAIZ, stdio: 'pipe', timeout: 240000 }).toString() } } catch (e) { return { ok: false, out: String((e.stdout || '') + (e.stderr || '')) } }
@@ -37,11 +40,12 @@ global.BANK = []
 global.U = () => ({})
 global.save = () => {}
 const modV21 = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).find(s => s.includes('v21: banco rotativo'))
-if (modV21) (0, eval)(modV21)
+if (modV21) { try { (0, eval)(modV21) } catch (e) {} }
 const cuota = (global.RS10K && global.RS10K.cuota) || {}
-;(0, eval)(leer('public/juego/banco-original.js'))
+try { (0, eval)(leer('public/juego/banco-original.js')) } catch (e) {}
 const original = global.RS97BANCO || []
-const curado = (0, eval)(leer('public/juego/banco-rs68.js').replace(/^const BANK=/m, 'BANK=') + ';BANK')
+let curado = []
+try { curado = (0, eval)(leer('public/juego/banco-rs68.js').replace(/^const BANK=/m, 'BANK=') + ';BANK') || [] } catch (e) {}
 
 const preguntas = []
 for (const [ex, areas] of Object.entries(EXAMENES)) {
@@ -64,25 +68,27 @@ const marcada = (txt, clave) => { const m = txt.match(new RegExp('^- \\[([ x])\\
 const tareaHecha = id => { const m = tareas.match(new RegExp('^\\| ' + id + ' \\|[^|]*\\| ([^|]+) \\|', 'm')); return m ? (m[1].trim() === 'Hecho' ? 1 : 0) : null }
 
 /* ---------- pruebas ---------- */
-const seg = correr('node tests/seguridad.cjs')
+const seg = existe('tests/seguridad.cjs') ? correr('node tests/seguridad.cjs') : { ok: false, out: '' }
 const segOk = (seg.out.match(/✓/g) || []).length
 const segMal = (seg.out.match(/✗/g) || []).length
 const audit = correr('npm audit --json --omit=dev')
 let vulns = null
 try { const j = JSON.parse(audit.out); vulns = j.metadata && j.metadata.vulnerabilities ? j.metadata.vulnerabilities.total : null } catch (e) {}
-const unit = correr('node --test ' + fs.readdirSync(path.join(RAIZ, 'tests/unit')).filter(f => f.endsWith('.test.cjs')).map(f => 'tests/unit/' + f).join(' '))
+const unitArch = listar('tests/unit').filter(f => f.endsWith('.test.cjs'))
+const unit = unitArch.length ? correr('node --test ' + listar('tests/unit').filter(f => f.endsWith('.test.cjs')).map(f => 'tests/unit/' + f).join(' ')) : { ok: false, out: '' }
 const unitPass = +((unit.out.match(/# pass (\d+)/) || [])[1] || 0)
 const unitFail = +((unit.out.match(/# fail (\d+)/) || [])[1] || 0)
-const bloques = correr('node tests/v63-bloques.cjs').ok
-const unicidad = correr('node tests/v21-unicidad.cjs').ok
-const rutas = correr('node tests/github-pages-paths.cjs').ok
+const bloques = (existe('tests/v63-bloques.cjs') && correr('node tests/v63-bloques.cjs').ok)
+const unicidad = (existe('tests/v21-unicidad.cjs') && correr('node tests/v21-unicidad.cjs').ok)
+const rutas = (existe('tests/github-pages-paths.cjs') && correr('node tests/github-pages-paths.cjs').ok)
 const reglas = existe('tests/push-reglas.cjs') ? correr('node tests/push-reglas.cjs').ok : false
-const contraste = correr('node tools/contraste.cjs').ok
-const e2e = fs.readdirSync(path.join(RAIZ, 'tests/e2e')).filter(f => f.endsWith('.spec.js'))
+const contraste = existe('tools/contraste.cjs') && correr('node tools/contraste.cjs').ok
+const e2e = listar('tests/e2e').filter(f => f.endsWith('.spec.js'))
 const e2eTests = e2e.reduce((n, f) => n + (fs.readFileSync(path.join(RAIZ, 'tests/e2e', f), 'utf8').match(/^\s*test\(/gm) || []).length, 0)
 
 /* ---------- interfaz ---------- */
-const manifest = JSON.parse(leer('public/manifest.json'))
+let manifest = {}
+try { manifest = JSON.parse(leer('public/manifest.json')) } catch (e) {}
 const atajosOk = (manifest.shortcuts || []).length > 0 && manifest.shortcuts.every(s => /juego\/Reto-Saber\.html/.test(s.url))
 const landing = leer('public/landing.html')
 
@@ -114,7 +120,7 @@ C('Interfaz', 'Número sobre el ícono (Badging API)', /setAppBadge/.test(html) 
 C('Interfaz', 'Accesibilidad revisada (semana 2)', marcada(planSemanas, 'Accesibilidad'), 'PLAN-SEMANAS-2026-12.md')
 C('Interfaz', 'Liga con personas reales probada', marcada(planSemanas, 'Liga con personas reales'), 'PLAN-SEMANAS-2026-12.md')
 
-C('Seguridad', 'Comprobaciones de seguridad del repositorio', frac(segOk, segOk + segMal), segOk + ' de ' + (segOk + segMal) + ' aprobadas', 'tests/seguridad.cjs')
+C('Seguridad', 'Comprobaciones de seguridad del repositorio', segOk + segMal ? frac(segOk, segOk + segMal) : 0, segOk + ' de ' + (segOk + segMal) + ' aprobadas', 'tests/seguridad.cjs')
 C('Seguridad', 'Dependencias sin vulnerabilidades', vulns === null ? null : vulns === 0 ? 1 : 0, vulns === null ? 'npm audit sin respuesta' : vulns + ' vulnerabilidades (npm audit)')
 C('Seguridad', 'Cabeceras de seguridad en Vercel (M8)', /Content-Security-Policy/.test(leer('vercel.json')) && /Strict-Transport-Security/.test(leer('vercel.json')) ? 1 : 0, 'vercel.json: CSP y HSTS')
 C('Seguridad', 'Liga sin vista SECURITY DEFINER (M9)', marcada(planAgentes, 'M9'), 'PLAN-ACCION-AGENTES.md M9')
@@ -145,4 +151,17 @@ const meta = [
 fs.mkdirSync(SALIDA, { recursive: true })
 fs.writeFileSync(path.join(SALIDA, 'criterios.json'), JSON.stringify({ rows: filas, meta }))
 fs.writeFileSync(path.join(SALIDA, 'preguntas.json'), JSON.stringify({ rows: preguntas, meta }))
+// historial: un registro por pilar y dia, mas el promedio general
+const fecha = process.env.FECHA || new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10)
+let previo = []
+try { if (process.argv[3]) previo = JSON.parse(fs.readFileSync(process.argv[3], 'utf8')).rows || [] } catch (e) {}
+const hoy = []
+const pilares = [...new Set(filas.map(f => f.pilar))]
+for (const p of pilares) {
+  const v = filas.filter(f => f.pilar === p && f.logro !== null)
+  if (v.length) hoy.push({ fecha, pilar: p, avance: Math.round(v.reduce((s, f) => s + f.logro, 0) / v.length * 1000) / 1000 })
+}
+if (hoy.length) hoy.push({ fecha, pilar: 'General', avance: Math.round(hoy.reduce((s, r) => s + r.avance, 0) / hoy.length * 1000) / 1000 })
+const historial = previo.filter(r => r.fecha !== fecha).concat(hoy).sort((a, b) => a.fecha.localeCompare(b.fecha) || a.pilar.localeCompare(b.pilar))
+fs.writeFileSync(path.join(SALIDA, 'historial.json'), JSON.stringify({ rows: historial, meta }))
 console.log('Metricas: ' + filas.length + ' criterios, ' + preguntas.length + ' filas de preguntas -> ' + SALIDA)
