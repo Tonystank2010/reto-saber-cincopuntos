@@ -37,7 +37,7 @@ El modo lo decide el campo `tipo` del cuerpo y el token `Authorization: Bearer` 
 
 | Modo | Cuerpo | Quién puede llamar | A quién avisa |
 |---|---|---|---|
-| A) Racha en peligro | `{"tipo":"racha"}` | Solo `SERVICE_ROLE` (cron diario `rs-racha-diaria`) | Calcula la función: usuarios con racha ≥ 1, última actividad ayer y sin protector |
+| A) Recordatorios del día | `{"tipo":"recordatorio","franja":"manana"\|"tarde"\|"racha"}` (y `{"tipo":"racha"}`, alias de la franja racha) | Solo `SERVICE_ROLE` (jobs `rs-push-manana` 9:15, `rs-push-tarde` 15:40 y `rs-racha-diaria` 17:30, hora de Colombia) | Lo deciden las reglas de `reglas.js`: nadie que ya estudió hoy, menos avisos cuanto más tiempo sin entrar, ninguno tras 30 días; la franja racha solo si la racha se pierde hoy y no hay protector; quien eligió "Solo si mi racha está en peligro" solo recibe esa |
 | B) Nueva tarea | `{"tipo":"tarea","titulo":"..."}` | Solo JWT válido de perfil con `rol=profesor` o `plan=desarrollador` | Solo estudiantes de **su propio grado**; excluye profesores, admins y a sí mismo |
 | C) Directo | `{"usuario":"<uuid>","titulo":"...","cuerpo":"...","url":"..."}` | Solo `SERVICE_ROLE` | Un único usuario indicado (retrocompatible v68) |
 
@@ -52,11 +52,11 @@ Con la función desplegada (`supabase functions deploy enviar-push`) y `PROJECT_
 en variables locales (no en el repo):
 
 ```bash
-# Modo A (cron): rachas en peligro
+# Modo A (cron): recordatorio de la mañana
 curl -X POST "$PROJECT_URL/functions/v1/enviar-push" \
   -H "Authorization: Bearer $SERVICE_ROLE" \
   -H 'Content-Type: application/json' \
-  -d '{"tipo":"racha"}'
+  -d '{"tipo":"recordatorio","franja":"manana"}'
 
 # Modo B (tarea): JWT de un profesor en $JWT_PROFESOR
 curl -X POST "$PROJECT_URL/functions/v1/enviar-push" \
