@@ -22,7 +22,7 @@
 --     Para una instancia temporal, confirmar primero que es aislada y usar
 --     su conexion temporal, nunca una variable generica que pueda apuntar a
 --     produccion.
---   - Resultado esperado: 35 pruebas, todas "ok" (0 fallos).
+--   - Resultado esperado: 39 pruebas, todas "ok" (0 fallos).
 --
 -- Nota: usa el correo del Vault rs_correo_autorizado via privado.rs_es_admin()
 -- (M4). Si el secreto no existe, rs_es_admin() devuelve false y las pruebas
@@ -34,7 +34,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('search_path', 'public, extensions', true);
 
-select plan(35);
+select plan(39);
 
 -- ---------------------------------------------------------------------
 -- 0) FUNCIONES PUSH: existen, no son publicas y validan la franja
@@ -342,6 +342,34 @@ select is_empty(
 select is(
   (select liga from public.rs_liga() where nombre = 'Liga Rara'),
   0, 'L10 un valor no numerico escrito por el cliente cuenta como 0 y no rompe la liga');
+
+-- ---------------------------------------------------------------------
+-- 7) WARNs del linter fijados por contrato (rs_mi_plan y rs_registrar_puntos):
+--    el linter avisa que ambas funciones SECURITY DEFINER son ejecutables por
+--    authenticated. Es INTENCIONAL y el juego las necesita:
+--      * rs_mi_plan():  public/juego/Reto-Saber.html ~5195, c.rpc('rs_mi_plan')
+--        decide el plan del servidor (compuerta de v83.3/v97); las politicas
+--        RLS tambien la usan internamente.
+--      * rs_registrar_puntos(uuid,integer): ~369, cola RSXP (M6): los puntos
+--        se registran en el servidor, nunca propuestos por el cliente.
+--    Revocar EXECUTE a authenticated romperia el juego. anon SI debe estar
+--    revocado (migracion 20261130142000). Estas pruebas fijan ese contrato.
+-- ---------------------------------------------------------------------
+select is(
+  has_function_privilege('authenticated', 'public.rs_mi_plan()', 'EXECUTE'),
+  true, 'W1 authenticated conserva EXECUTE en rs_mi_plan (el juego la usa con rpc)');
+
+select is(
+  has_function_privilege('anon', 'public.rs_mi_plan()', 'EXECUTE'),
+  false, 'W2 anon NO puede ejecutar rs_mi_plan (migracion 20261130142000)');
+
+select is(
+  has_function_privilege('authenticated', 'public.rs_registrar_puntos(uuid, integer)', 'EXECUTE'),
+  true, 'W3 authenticated conserva EXECUTE en rs_registrar_puntos (M6: cola RSXP)');
+
+select is(
+  has_function_privilege('anon', 'public.rs_registrar_puntos(uuid, integer)', 'EXECUTE'),
+  false, 'W4 anon NO puede ejecutar rs_registrar_puntos (migracion 20261130142000)');
 
 -- ---------------------------------------------------------------------
 select * from finish();
