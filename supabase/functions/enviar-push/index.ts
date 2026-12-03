@@ -1,4 +1,5 @@
-// Edge Function (v68, ampliada en v71): envia notificaciones push Web Push
+// Edge Function (v68, ampliada en v71; v72 limpia suscripciones muertas):
+// envia notificaciones push Web Push
 // a los suscriptores de un usuario de Reto 5aber, usando web-push (npm en Deno).
 //
 // Requisitos (una sola vez):
@@ -41,6 +42,12 @@ const VAPID_ASUNTO = Deno.env.get('VAPID_ASUNTO') || 'mailto:admin@example.com'
 const SUPA_URL = Deno.env.get('SUPABASE_URL')!
 const SUPA_SERVICE_ROLE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
 const LIMITE = 500 // techo de envios por invocacion (seguridad)
+// v72: politica de reintentos acotada. Solo se reintenta (maximo 1 vez)
+// cuando el servicio de push responde 429 (saturado) o 5xx, esperando
+// Retry-After con tope de 30 s. Ningun otro error se reintenta; 404/410
+// significan suscripcion muerta y se borra.
+const MAX_REINTENTOS = 1
+const ESPERA_MAX_MS = 30_000
 
 // CORS (v71.1): solo el navegador del profesor llama a esta funcion (modo tarea).
 // Lista de origenes permitidos; peticiones de otros origenes se rechazan.
@@ -65,37 +72,60 @@ webpush.setVapidDetails(VAPID_ASUNTO, VAPID_PUBLICA, VAPID_PRIVADA)
 
 const admin = createClient(SUPA_URL, SUPA_SERVICE_ROLE)
 
+// Un intento de envio con a lo sumo MAX_REINTENTOS reintentos, y solo
+// para errores transitorios (429/5xx). Devuelve 'ok', 'caducada'
+// (404/410) o 'error' (sin reintentar mas).
+async function enviarConReintentos(
+  sub: { endpoint: string; keys: { p256dh: string; auth: string } },
+  carga: string
+): Promise<'ok' | 'caducada' | 'error'> {
+  for (let intento = 0; intento <= MAX_REINTENTOS; intento++) {
+    try {
+      await webpush.sendNotification(
+        { endpoint: sub.endpoint, keys: sub.keys },
+        carga,
+        { TTL: 86400 }
+      )
+      return 'ok'
+    } catch (e: any) {
+      const estado = e && e.statusCode
+      // 404/410: la suscripcion ya no existe en el navegador del usuario
+      if (estado === 404 || estado === 410) return 'caducada'
+      // Solo errores transitorios se reintentan, y solo si queda cupo
+      const transitorio = estado === 429 || (estado >= 500 && estado < 600)
+      if (!transitorio || intento === MAX_REINTENTOS) return 'error'
+      const retryAfter = Number(e.headers && (e.headers.get ? e.headers.get('retry-after') : e.headers['retry-after'])) || 0
+      const espera = Math.min(retryAfter * 1000, ESPERA_MAX_MS)
+      if (espera > 0) await new Promise(r => setTimeout(r, espera))
+    }
+  }
+  return 'error'
+}
+
 async function enviarAUsuario(
   usuario: string,
   titulo: string,
   cuerpo: string,
   url: string
-): Promise<{ enviados: number; caducadas: string[] }> {
+): Promise<{ enviados: number; caducadas: string[]; borradas: number }> {
   const { data: subs, error } = await admin
     .from('push_suscripciones')
     .select('endpoint,claves')
     .eq('usuario', usuario)
-  if (error || !subs || subs.length === 0) return { enviados: 0, caducadas: [] }
+  if (error || !subs || subs.length === 0) return { enviados: 0, caducadas: [], borradas: 0 }
 
   const carga = JSON.stringify({ titulo, cuerpo, url: url || '/juego/Reto-Saber.html' })
   let enviados = 0
   const caducadas: string[] = []
   await Promise.all(subs.map(async (s: { endpoint: string; claves: { p256dh: string; auth: string } }) => {
-    try {
-      await webpush.sendNotification(
-        { endpoint: s.endpoint, keys: s.claves },
-        carga,
-        { TTL: 86400 }
-      )
-      enviados++
-    } catch (e: any) {
-      // 404/410: la suscripcion ya no existe en el navegador del usuario
-      if (e && (e.statusCode === 404 || e.statusCode === 410)) caducadas.push(s.endpoint)
-    }
+    const r = await enviarConReintentos({ endpoint: s.endpoint, keys: s.claves }, carga)
+    if (r === 'ok') enviados++
+    else if (r === 'caducada') caducadas.push(s.endpoint)
   }))
 
+  // Borrar suscripciones muertas (404/410) y reportar cuantas se quitaron
   for (const ep of caducadas) await admin.from('push_suscripciones').delete().eq('endpoint', ep)
-  return { enviados, caducadas }
+  return { enviados, caducadas, borradas: caducadas.length }
 }
 
 async function enviarATodos(
@@ -103,14 +133,15 @@ async function enviarATodos(
   titulo: string,
   cuerpo: string,
   url?: string
-): Promise<{ enviados: number; usuarios: number }> {
+): Promise<{ enviados: number; usuarios: number; borradas: number }> {
   const unicos = [...new Set(uids)].slice(0, LIMITE)
-  let enviados = 0
+  let enviados = 0, borradas = 0
   for (const uid of unicos) {
     const r = await enviarAUsuario(uid, titulo, cuerpo, url || '/juego/Reto-Saber.html')
     enviados += r.enviados
+    borradas += r.borradas
   }
-  return { enviados, usuarios: unicos.length }
+  return { enviados, usuarios: unicos.length, borradas }
 }
 
 // ---------- v98: recordatorios del dia sin hostigar ----------
@@ -156,14 +187,14 @@ Deno.serve(async req => {
         return new Response('Error leyendo progreso: ' + (e && e.message || e), { status: 500, headers: cab })
       }
       const hoy = Math.floor(Date.now() / 864e5) // mismo dia (UTC) que usa el juego
-      let enviados = 0, usuarios = 0
+      let enviados = 0, usuarios = 0, borradas = 0
       for (const p of perfiles) {
         if (!reglasFranja(franja, p, hoy)) continue
         const m = mensaje(franja, p, hoy)
         const r = await enviarAUsuario(p.uid, m[0], m[1], '/juego/Reto-Saber.html')
-        usuarios++; enviados += r.enviados
+        usuarios++; enviados += r.enviados; borradas += r.borradas
       }
-      return Response.json({ tipo: 'recordatorio', franja, candidatos: perfiles.length, usuarios, enviados }, { headers: cab })
+      return Response.json({ tipo: 'recordatorio', franja, candidatos: perfiles.length, usuarios, enviados, borradas }, { headers: cab })
     }
     if (body.usuario && body.titulo) {
       const r = await enviarAUsuario(String(body.usuario), String(body.titulo), String(body.cuerpo || ''), body.url)
