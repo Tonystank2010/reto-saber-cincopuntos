@@ -20,6 +20,9 @@ jobs:
       - name: Bloques de script del juego (sintaxis) e invariantes
         run: node tests/v63-bloques.cjs
 
+      - name: Reglas de los recordatorios push (sin hostigar)
+        run: node tests/push-reglas.cjs
+
       - name: Rutas del sitio estático bajo GitHub Pages
         run: node tests/github-pages-paths.cjs
 

@@ -9,13 +9,19 @@
 //      (constante VAPID_PUB del modulo RS68) para que los usuarios puedan suscribirse.
 //   4. Despliega:  supabase functions deploy enviar-push
 //
-// Tres modos de uso (v71):
-//   A) Racha en peligro (solo desde el cron diario, con SERVICE_ROLE):
-//        {"tipo":"racha"}
-//      La funcion calcula ella misma a quien avisar: usuarios con racha de 1
-//      o mas, cuya ultima actividad fue AYER (hoy no han terminado ninguna
-//      leccion) y que no tienen protector de racha. A ellos se les avisa
-//      antes de perder la racha.
+// Modos de uso:
+//   A) Recordatorios del dia (v98, solo desde el cron, con SERVICE_ROLE):
+//        {"tipo":"recordatorio","franja":"manana"|"tarde"|"racha"}
+//      ({"tipo":"racha"} sigue funcionando y equivale a la franja "racha").
+//      Reglas para no hostigar (ver reglasFranja):
+//        - maximo un aviso por franja y tres al dia (manana, tarde y racha);
+//        - nadie recibe avisos si ya estudio hoy;
+//        - preferencia del usuario "Solo racha" (u.pf = 'pocas'): solo la franja racha;
+//        - quien lleva dias sin entrar recibe cada vez menos (cada 2 dias, semanal,
+//          cada dos semanas) y a los 30 dias se deja de avisar;
+//        - las franjas caen entre las 9 a. m. y las 5:30 p. m. de Colombia.
+//      Los datos del usuario se leen de progreso.datos.users[datos.cur]
+//      (streak, last, pr, pf), que es como los guarda el juego.
 //   B) Nueva tarea (desde la app, con el JWT del profesor):
 //        {"tipo":"tarea","titulo":"Repaso de porcentajes"}
 //      La funcion verifica que quien llame sea profesor o desarrollador,
@@ -26,6 +32,8 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import webpush from 'npm:web-push@3.6.7'
+import { FRANJAS, reglasFranja, mensaje } from './reglas.js'
+type PerfilPush = { uid: string; streak: number; last: number; pr: number; pf: string }
 
 const VAPID_PUBLICA = Deno.env.get('VAPID_PUBLICA')!
 const VAPID_PRIVADA = Deno.env.get('VAPID_PRIVADA')!
@@ -104,6 +112,24 @@ async function enviarATodos(
   return { enviados, usuarios: unicos.length }
 }
 
+// ---------- v98: recordatorios del dia sin hostigar ----------
+
+// Usuarios con suscripcion push y su progreso (el juego guarda todo en datos.users[datos.cur])
+async function candidatos(): Promise<PerfilPush[]> {
+  const { data: subs, error } = await admin.from('push_suscripciones').select('usuario')
+  if (error) throw error
+  const uids = [...new Set((subs || []).map((s: { usuario: string }) => s.usuario))].slice(0, LIMITE)
+  if (!uids.length) return []
+  const { data: prog, error: e2 } = await admin.from('progreso').select('user_id,datos').in('user_id', uids)
+  if (e2) throw e2
+  return (prog || []).map((p: { user_id: string; datos: any }) => {
+    const d = p.datos || {}
+    const u = (d.users && d.cur && d.users[d.cur]) || {}
+    return { uid: p.user_id, streak: Number(u.streak) || 0, last: Number(u.last) || 0, pr: Number(u.pr) || 0, pf: String(u.pf || 'normal') }
+  })
+}
+
+
 Deno.serve(async req => {
   const cab = cors(req)
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cab })
@@ -121,34 +147,22 @@ Deno.serve(async req => {
 
   // --- Modo confiable: SERVICE_ROLE (cron diario o envio directo) ---
   if (auth === SUPA_SERVICE_ROLE) {
-    if (tipo === 'racha') {
-      // day() del cliente = dias desde epoch UTC; ayer = hoy - 1.
-      // En peligro: racha >= 1, ultima actividad ayer (hoy nada) y sin protector.
-      const ayer = String(Math.floor(Date.now() / 864e5) - 1)
-      const { data: prog, error } = await admin
-        .from('progreso')
-        .select('id')
-        .filter('datos->>streak', 'gte', '1')
-        .filter('datos->>last', 'eq', ayer)
-        .or('datos->>pr.is.null,datos->>pr.eq.0')
-      if (error) return new Response('Error leyendo progreso: ' + error.message, { status: 500, headers: cab })
-      const ids = (prog || []).map((p: { id: string }) => p.id)
-      if (!ids.length) return Response.json({ tipo: 'racha', usuarios: 0, enviados: 0 }, { headers: cab })
-
-      // Solo quienes tengan suscripcion push activa
-      const { data: subs } = await admin
-        .from('push_suscripciones')
-        .select('usuario')
-        .in('usuario', ids)
-      const uids = [...new Set((subs || []).map((s: { usuario: string }) => s.usuario))]
-      if (!uids.length) return Response.json({ tipo: 'racha', usuarios: 0, enviados: 0 }, { headers: cab })
-
-      const res = await enviarATodos(
-        uids,
-        'Tu racha esta en peligro',
-        'Ayer estudiaste, pero hoy aun no completas ninguna leccion. Juega ahora para conservar tu racha.'
-      )
-      return Response.json({ tipo: 'racha', ...res }, { headers: cab })
+    if (tipo === 'racha' || tipo === 'recordatorio') {
+      const franja = tipo === 'racha' ? 'racha' : String(body.franja || '')
+      if (!FRANJAS.includes(franja)) return new Response('Franja no valida', { status: 400, headers: cab })
+      let perfiles: PerfilPush[]
+      try { perfiles = await candidatos() } catch (e: any) {
+        return new Response('Error leyendo progreso: ' + (e && e.message || e), { status: 500, headers: cab })
+      }
+      const hoy = Math.floor(Date.now() / 864e5) // mismo dia (UTC) que usa el juego
+      let enviados = 0, usuarios = 0
+      for (const p of perfiles) {
+        if (!reglasFranja(franja, p, hoy)) continue
+        const m = mensaje(franja, p, hoy)
+        const r = await enviarAUsuario(p.uid, m[0], m[1], '/juego/Reto-Saber.html')
+        usuarios++; enviados += r.enviados
+      }
+      return Response.json({ tipo: 'recordatorio', franja, candidatos: perfiles.length, usuarios, enviados }, { headers: cab })
     }
     if (body.usuario && body.titulo) {
       const r = await enviarAUsuario(String(body.usuario), String(body.titulo), String(body.cuerpo || ''), body.url)

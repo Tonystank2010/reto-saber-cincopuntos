@@ -77,7 +77,7 @@ demo de un solo archivo a una arquitectura moderna lista para desplegar:
 
 ### Cómo conectar el celular a la nube
 
-En el celular, abre el juego y ve a **Perfil → Personalización → Cerrar sesión** y luego **Entrar**. Inicia sesión con el mismo
+En el celular, abre el juego y ve a **Perfil → Progreso → Cerrar sesión** y luego **Entrar**. Inicia sesión con el mismo
 correo y contraseña que usas en el computador; **no crees una cuenta nueva**. Así se vincula y
 sincroniza tu progreso.
 
