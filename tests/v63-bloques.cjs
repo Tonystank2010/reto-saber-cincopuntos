@@ -211,19 +211,19 @@ check('liga_publica: privacidad del nombre (revision de supervision): usa el nom
   migracionLiga.includes('coalesce(pf.baneado, false) = false') &&
   ligasSql.includes('coalesce(pf.baneado, false) = false'));
 
-check('M9: la liga es la funcion rs_liga (sin vista SECURITY DEFINER): migracion elimina la vista, el juego lee rpc y la privacidad del nombre se conserva',
-  migracionLigaFuncion.includes('create or replace function public.rs_liga()') &&
-  migracionLigaFuncion.includes('security definer') &&
-  migracionLigaFuncion.includes('set search_path = public') &&
-  migracionLigaFuncion.includes('drop view if exists public.liga_publica') &&
-  migracionLigaFuncion.includes('limit 200') &&
-  migracionLigaFuncion.includes('revoke execute on function public.rs_liga() from public, anon') &&
-  migracionLigaFuncion.includes('grant execute on function public.rs_liga() to authenticated') &&
-  migracionLigaFuncion.includes("coalesce(nullif(left(trim(j.usuario->>'name'), 40), ''), 'Estudiante')") &&
-  !migracionLigaFuncion.includes('pf.nombre') &&
-  ligasSql.includes('create or replace function public.rs_liga()') &&
+check('M9: liga por rpc rs_liga sin vista SECURITY DEFINER: lectura protegida en privado, envoltorio invoker solo para authenticated, orden antes del tope y el juego ya no lee liga_publica',
+  [migracionLigaFuncion, ligasSql].every(t =>
+    t.includes('create or replace function privado.rs_liga_datos()') &&
+    t.includes('create or replace function public.rs_liga()') &&
+    t.includes('security invoker') &&
+    t.includes('order by wk desc, wxp desc\n  limit 500;') &&
+    /coalesce\(nullif\(left\(trim\(j\.usuario->>'name'\), 40\), ''\), 'Estudiante'\)\s+as nombre/.test(t) &&
+    t.includes('coalesce(pf.baneado, false) = false') &&
+    t.includes('grant execute on function public.rs_liga() to authenticated') &&
+    !t.includes('pf.nombre')) &&
   !ligasSql.includes('create view public.liga_publica') &&
-  html.includes("rpc('rs_liga')") &&
+  migracionLigaFuncion.includes('drop view public.liga_publica') &&
+  html.includes("sb.rpc('rs_liga')") &&
   !html.includes("from('liga_publica')"));
 
 check('v86.2: la cola de puntos solo quita la operacion si el servidor la confirmo o la rechazo definitivamente (supabase-js resuelve con {error}, no rechaza)',

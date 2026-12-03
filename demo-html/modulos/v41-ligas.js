@@ -35,7 +35,7 @@ function css(){
   ].join('');document.head.appendChild(est);
 }
 
-/* ---------- (d) personas reales de la nube (funci00f3n rs_liga) ---------- */
+/* ---------- (d) personas reales de la nube (función rs_liga) ---------- */
 var REM=[],fetched=false,fetching=false,cuando=0;
 var STANDALONE=true;
 try{STANDALONE=window.self===window.parent}catch(e){}
@@ -51,7 +51,7 @@ function traerNube(forzar){
   try{
     var c=cfgNube();
     var sb=window.supabase.createClient(c.url,c.clave);
-    sb.rpc('rs_liga')
+    sb.rpc('rs_liga').limit(200)
       .then(function(r){
         fetching=false;fetched=true;cuando=Date.now();
         var d=(r&&r.data)||[];
