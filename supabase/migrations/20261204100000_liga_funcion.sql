@@ -54,7 +54,7 @@ $$;
 -- ---------------------------------------------------------------------
 -- 1) FUNCION INTERNA: la lectura protegida, en el esquema no expuesto.
 --    Misma logica de la vista 20261130136000 (casts tolerantes al jsonb
---    escrito por el cliente, issue #89 punto 4) mas un tope de filas.
+--    escrito por el cliente, issue #89 punto 4) mas un orden estable y un tope de filas.
 -- ---------------------------------------------------------------------
 create or replace function privado.rs_liga_datos()
 returns table (nombre text, liga integer, wk integer, wxp integer, xp integer, ok integer, tot integer)
@@ -76,6 +76,9 @@ as $$
                                      then p.datos->'users' else '{}'::jsonb end) as j(clave, usuario)
   left join public.perfiles pf on pf.id = p.user_id
   where coalesce(pf.baneado, false) = false
+  -- Orden antes del tope: sin el, con mas de 500 jugadores la liga mostraria
+  -- un subconjunto arbitrario. Primero la semana mas reciente y mas XP semanal.
+  order by wk desc, wxp desc
   limit 500;
 $$;
 
