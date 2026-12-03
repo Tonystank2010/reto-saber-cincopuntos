@@ -31,7 +31,7 @@
     {
       "name": "Repaso de errores",
       "short_name": "Repaso",
-      "url": "./?ir=repaso",
+      "url": "./juego/Reto-Saber.html?ir=repaso",
       "icons": [
         {
           "src": "icon-192.png",
@@ -42,7 +42,7 @@
     {
       "name": "Simulacro oficial",
       "short_name": "Simulacro",
-      "url": "./?ir=simulacro",
+      "url": "./juego/Reto-Saber.html?ir=simulacro",
       "icons": [
         {
           "src": "icon-192.png",

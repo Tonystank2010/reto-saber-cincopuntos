@@ -236,6 +236,16 @@ check('3-dic: la liga muestra el XP semanal real de las cuentas de la nube (sin 
   !modLigasDemo.includes("from('liga_publica')") &&
   Number((sw.match(/rscp-v(\d+)/) || [])[1]) >= 67);
 
+const manifestPwa = JSON.parse(fs.readFileSync(path.join(RAIZ, 'public/manifest.json'), 'utf8'));
+const landingPwa = fs.readFileSync(path.join(RAIZ, 'public/index.html'), 'utf8');
+check('3-dic: accesos directos del icono abren el juego (no la portada), numero sobre el icono con los repasos pendientes, insignias bloqueadas legibles y gris de la portada con contraste AA; cache rscp-v72 o posterior',
+  JSON.stringify((manifestPwa.shortcuts || []).map(s => s.url)) === JSON.stringify(['./juego/Reto-Saber.html?ir=repaso', './juego/Reto-Saber.html?ir=simulacro']) &&
+  html.includes("function insignia(){try{if(!('setAppBadge' in navigator))return;") && html.includes('navigator.clearAppBadge()') && html.includes(';insignia()}') &&
+  !html.includes("'':'opacity:.5'}") && html.includes('.chip.rsbq{') &&
+  landingPwa.includes('--gris:#5b6b80') && !landingPwa.includes('--gris:#64748b') &&
+  fs.existsSync(path.join(RAIZ, 'docs/ACCESIBILIDAD.md')) && fs.existsSync(path.join(RAIZ, 'tests/e2e/accesibilidad.spec.js')) &&
+  Number((sw.match(/rscp-v(\d+)/) || [])[1]) >= 72);
+
 check('v86.2: la cola de puntos solo quita la operacion si el servidor la confirmo o la rechazo definitivamente (supabase-js resuelve con {error}, no rechaza)',
   html.includes('Promise.resolve(c.rpc(\'rs_registrar_puntos\'') &&
   html.includes('.then(r=>{const e=r&&r.error;') &&
