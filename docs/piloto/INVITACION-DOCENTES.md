@@ -65,8 +65,10 @@ RETO 5ABER
 
 ## 3. Qué enviar cuando acepten
 
-1. La parte de su examen de `docs/planeacion/HOJA-REVISION-BANCO.md`, exportada a Word o PDF.
-   Claude puede preparar un archivo por examen si se lo pides.
+1. La hoja de su examen, exportada a Word o PDF: `docs/piloto/revision/HOJA-SABER-11.md`,
+   `HOJA-SABER-PRO.md` o `HOJA-SABER-TYT.md`. Las hojas no muestran la clave. **No envíes**
+   `ANEXO-CLAVES.md` ni la hoja maestra `docs/planeacion/HOJA-REVISION-BANCO.md`: ambas traen las
+   respuestas y son solo para ti.
 2. Esta guía de una línea: «Marque una sola columna por pregunta; si duda entre dos opciones,
    márquela como Ambigua y explique por qué».
 3. La fecha límite y cómo devolverla (correo o foto de las hojas).

@@ -99,6 +99,9 @@ T8. Hoja de revisión lista para los docentes [rama docs/hoja-docentes]
     de docs/planeacion/HOJA-REVISION-BANCO.md, una por examen. Cada hoja lleva una tabla de
     marcas (Correcta / Ambigua / Error / Comentario) y NO muestra la clave: la clave va en un
     anexo aparte, solo para la dueña.
+    *Hecho (4-dic, Claude):* `tools/hojas-docentes.cjs` genera las tres hojas y `ANEXO-CLAVES.md`
+    en docs/piloto/revision/ con los IDs de la hoja maestra y el texto actual del banco;
+    `--check` (en `npm test`) falla si las hojas quedan viejas.
 
 T9. Pasada final de calidad antes del piloto [Claude, rama claude/*]
     Batería completa, E2E completa con Playwright, Lighthouse móvil de la portada y del juego
