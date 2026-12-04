@@ -33,7 +33,7 @@ Evite enviar tareas fuera de horario escolar.
 
 ## Cómo ayudar (muy importante en el piloto)
 
-- **Hoja de revisión del banco** (`docs/planeacion/HOJA-REVISION-BANCO.md`): marque por pregunta
+- **Hoja de revisión del banco** (la de su examen, en `docs/piloto/revision/`): marque por pregunta
   **Correcta / Ambigua / Error** y deje un comentario. Con eso se corrige el banco antes de abrirlo
   a más estudiantes.
 - Anote las preguntas que los estudiantes no entienden aunque la respuesta sea correcta: también
