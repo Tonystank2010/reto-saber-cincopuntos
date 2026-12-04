@@ -32,6 +32,9 @@ jobs:
       - name: Banco de preguntas (10.003 únicas, rotación sin repetición)
         run: node tests/v21-unicidad.cjs
 
+      - name: Claves del banco curado (formato, claves cruzadas, reparto, huellas)
+        run: node tests/claves-banco.cjs
+
       - name: Bloques de script del juego (sintaxis) e invariantes
         run: node tests/v63-bloques.cjs
 
