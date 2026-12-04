@@ -12,7 +12,7 @@ function vigilar(page) {
 
 test('las páginas públicas cargan sin violaciones de CSP', async ({ page }) => {
   const violaciones = vigilar(page)
-  for (const ruta of ['/', '/index.html', '/legal/terminos.html', '/legal/privacidad.html', '/legal/cookies.html']) {
+  for (const ruta of ['/', '/index.html', '/legal/terminos.html', '/legal/privacidad.html', '/legal/cookies.html', '/legal/quienes-somos.html']) {
     const r = await page.goto(ruta)
     expect(r.headers()['content-security-policy']).toContain("object-src 'none'")
     await page.waitForLoadState('networkidle')

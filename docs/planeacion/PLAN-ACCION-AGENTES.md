@@ -102,6 +102,8 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   *No aplica por ahora (2 de diciembre de 2026):* Supabase solo la ofrece desde el plan Pro.
 - [ ] **H3.** El dueño define y comprueba backup y procedimiento de recuperación antes de cualquier
   cambio remoto. Esto no autoriza por sí solo a aplicarlo.
+  *Avance (3 de diciembre):* procedimiento escrito en `supabase/BACKUP.md` (PR [#153](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/153)).
+  Queda abierta hasta que la dueña haga un respaldo real y pruebe restaurarlo en una base local.
 - [x] **H4.** Solo el dueño decide si la liga es pública para `anon` o solo para usuarios con sesión
   (afecta M2); los agentes no infieren ni registran la decisión hasta confirmación.
   *Decisión (confirmada por el dueño):* solo para usuarios con sesión.

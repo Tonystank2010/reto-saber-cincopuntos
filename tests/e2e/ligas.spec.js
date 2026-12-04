@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { createLocalAccount } from './local-account.js'
+import { createLocalAccount, registrar } from './local-account.js'
 
 test('las ligas cargan con bots y sin errores de consola cuando no hay Supabase', async ({ page }) => {
   const errores = []
@@ -23,11 +23,7 @@ test('las ligas cargan con bots y sin errores de consola cuando no hay Supabase'
 
   await page.goto('/juego/Reto-Saber.html')
   await page.click('button:has-text("Crear cuenta")')
-  await page.fill('#nm', 'E2E ligas')
-  await page.fill('#em', 'e2e-ligas@reto.test')
-  await page.fill('#pw', 'Clave123')
-  await page.check('#cn')
-  await page.click('button[data-a="new"]')
+  await registrar(page, 'E2E ligas', 'e2e-ligas@reto.test')
   await page.waitForFunction(() => {
     try { return S.view === 'app' } catch (e) { return false }
   }, null, { timeout: 15000 })
@@ -60,11 +56,7 @@ test('las ligas muestran práctica cuando falla la lectura de la nube', async ({
 
   await page.goto('/juego/Reto-Saber.html')
   await page.click('button:has-text("Crear cuenta")')
-  await page.fill('#nm', 'E2E liga sin conexión')
-  await page.fill('#em', 'e2e-liga-offline@reto.test')
-  await page.fill('#pw', 'Clave123')
-  await page.check('#cn')
-  await page.click('button[data-a="new"]')
+  await registrar(page, 'E2E liga sin conexión', 'e2e-liga-offline@reto.test')
   await page.waitForFunction(() => {
     try { return S.view === 'app' } catch (e) { return false }
   }, null, { timeout: 15000 })

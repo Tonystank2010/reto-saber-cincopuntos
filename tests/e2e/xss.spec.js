@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { registrar } from './local-account.js'
 
 // v99: prueba de vulnerabilidad dinamica. Un nombre de usuario con HTML/JS no debe
 // ejecutarse en ninguna pantalla (inyeccion XSS), ni en el juego ni en la demo.
@@ -16,11 +17,7 @@ for (const ruta of ['/juego/Reto-Saber.html', '/juego/demo.html']) {
     page.on('pageerror', e => errores.push(e.message))
     await page.goto(ruta)
     await page.getByRole('button', { name: 'Crear cuenta', exact: true }).click()
-    await page.locator('#nm').fill(CARGA)
-    await page.locator('#em').fill('xss@reto.test')
-    await page.locator('#pw').fill('Clave123')
-    await page.locator('#cn').check()
-    await page.locator('button[data-a="new"]').click()
+    await registrar(page, CARGA, 'xss@reto.test')
     await page.waitForFunction(() => { try { return S.view === 'app' } catch (e) { return false } })
     const saltar = page.locator('button[data-a="rs52skip"]')
     try { await saltar.waitFor({ state: 'visible', timeout: 4000 }) } catch (e) { if (e.name !== 'TimeoutError') throw e }

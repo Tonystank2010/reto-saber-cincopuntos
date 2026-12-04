@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { registrar } from './local-account.js'
 
 async function waitForServiceWorkerControl(page) {
   await page.evaluate(async () => {
@@ -20,11 +21,7 @@ test('el juego se recupera offline y conserva los datos locales al volver online
   await waitForGame(page)
 
   await page.click('button:has-text("Crear cuenta")')
-  await page.fill('#nm', 'Offline E2E')
-  await page.fill('#em', 'offline@reto.test')
-  await page.fill('#pw', 'Clave123')
-  await page.check('#cn')
-  await page.click('button[data-a="new"]')
+  await registrar(page, 'Offline E2E', 'offline@reto.test')
   await page.waitForFunction(() => S.view === 'app', null, { timeout: 15000 })
 
   await page.evaluate(() => {

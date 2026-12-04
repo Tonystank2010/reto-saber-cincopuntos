@@ -29,6 +29,17 @@
   ],
   "shortcuts": [
     {
+      "name": "Lección de hoy",
+      "short_name": "Lección",
+      "url": "./juego/Reto-Saber.html?ir=leccion",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "Repaso de errores",
       "short_name": "Repaso",
       "url": "./juego/Reto-Saber.html?ir=repaso",
@@ -40,9 +51,9 @@
       ]
     },
     {
-      "name": "Simulacro oficial",
-      "short_name": "Simulacro",
-      "url": "./juego/Reto-Saber.html?ir=simulacro",
+      "name": "Liga de la semana",
+      "short_name": "Liga",
+      "url": "./juego/Reto-Saber.html?ir=liga",
       "icons": [
         {
           "src": "icon-192.png",
