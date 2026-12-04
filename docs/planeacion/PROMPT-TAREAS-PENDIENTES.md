@@ -107,6 +107,9 @@ T9. Pasada final de calidad antes del piloto [Claude, rama claude/*]
     Batería completa, E2E completa con Playwright, Lighthouse móvil de la portada y del juego
     (meta: 90 o más en rendimiento, accesibilidad y buenas prácticas) y una lista
     "listo / no listo" en docs/piloto/LISTO-PARA-PILOTO.md.
+    *Hecho (4-dic, Claude):* batería y E2E (40/40) en verde; portada 100/100/100; juego con
+    accesibilidad y buenas prácticas en 100 y rendimiento 84–86 (falta cargar el banco de forma
+    asíncrona). Detalle y pendientes de la dueña en docs/piloto/LISTO-PARA-PILOTO.md.
 
 AL TERMINAR
 - Comenta en el issue abierto con la etiqueta plan-diario qué tareas hiciste, los enlaces a los
