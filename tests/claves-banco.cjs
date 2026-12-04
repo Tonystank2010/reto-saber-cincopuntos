@@ -8,7 +8,6 @@
 //     claves intercambiadas del PR 165).
 //  5. Una letra es la respuesta correcta en más del 35 % de las preguntas de un examen.
 //  6. La opción correcta es la más larga en el 35 % o más del banco (pista de longitud).
-//     Mientras no termine la tarea T3 es solo un aviso; con LONGITUD_ESTRICTA=1 falla.
 //  7. La respuesta correcta de una pregunta ya registrada cambió respecto a tests/claves-banco.json
 //     (huella del texto de la opción correcta), o hay preguntas nuevas sin registrar.
 // Uso: node tests/claves-banco.cjs [ruta-del-banco]
@@ -102,13 +101,11 @@ cambiadas.forEach(id => errores.push(`${id}: la respuesta correcta cambió respe
 if (nuevas.length) errores.push(`${nuevas.length} pregunta(s) nueva(s) sin registrar (${nuevas.slice(0, 5).join(', ')}${nuevas.length > 5 ? '…' : ''}): revísalas una por una y corre «node tests/claves-banco.cjs --registrar»`)
 
 const pLargo = correctaMasLarga / BANK.length
-const avisos = []
-if (pLargo >= 0.35) (process.env.LONGITUD_ESTRICTA === '1' ? errores : avisos).push(`La opción correcta es la más larga en el ${(pLargo * 100).toFixed(1)} % del banco (debe ser menos del 35 %)`)
+if (pLargo >= 0.35) errores.push(`La opción correcta es la más larga en el ${(pLargo * 100).toFixed(1)} % del banco (debe ser menos del 35 %)`)
 
 const resumen = Object.entries(porExamen).map(([ex, c]) => `${ex}: ${LETRAS.map(l => l + ' ' + c[l]).join(' · ')}`).join('\n  ')
 if (errores.length) {
   console.error(`claves-banco: ${errores.length} problema(s)\n- ` + errores.slice(0, 50).join('\n- ') + (errores.length > 50 ? `\n… y ${errores.length - 50} más` : ''))
   process.exit(1)
 }
-avisos.forEach(a => console.warn('AVISO: ' + a))
 console.log(`claves-banco: OK (${BANK.length} preguntas; correcta más larga en el ${(pLargo * 100).toFixed(1)} %)\n  ${resumen}`)
