@@ -14,7 +14,7 @@ GitHub Actions no corre por facturación hasta el 1 de enero, así que todo se p
 | Banco de preguntas | ✅ Listo para revisión docente | Claves balanceadas, pista de longitud corregida (T3), catálogo coherente (T5), hojas por examen sin clave (T8). |
 | CI en GitHub | ⛔ Bloqueado | Facturación de GitHub Actions (D11). La batería local es la prueba. |
 | Supabase: función de uso diario (T6) | ⛔ Pendiente de la dueña | `supabase/migrations/20261204120000_uso_diario.sql` no está aplicada (`rs_uso_diario` no existe en producción, comprobado con una consulta de solo lectura). |
-| Supabase: *Leaked password protection* | ⛔ Pendiente de la dueña | El asesor de seguridad la sigue marcando como desactivada (D4). |
+| Supabase: *Leaked password protection* | ✅ Aceptado | Solo existe en el plan Pro y el proyecto está en el gratuito. El aviso del asesor queda aceptado; en su lugar se endurecen las reglas de contraseña (ver punto 2). |
 | Supabase: otros avisos del asesor | ✅ Aceptados | `rs_mi_plan` y `rs_registrar_puntos` son SECURITY DEFINER ejecutables por usuarios con sesión: es intencional, el juego las llama (puntos en servidor, M6) y anon no puede. |
 | Revisión docente del banco (P09) | ⛔ Pendiente de la dueña | Hojas listas en `docs/piloto/revision/`. Enviar solo `HOJA-SABER-11.md`, `HOJA-SABER-PRO.md` y `HOJA-SABER-TYT.md`; **no** enviar `ANEXO-CLAVES.md`. |
 
@@ -50,7 +50,7 @@ la primera visita gracias al service worker.
 | # | Qué | Quién |
 |---|---|---|
 | 1 | Aplicar `20261204120000_uso_diario.sql` en el SQL Editor y correr su bloque `-- VERIFICACION` | Dueña |
-| 2 | Activar *Leaked password protection* (Authentication → Password security) | Dueña |
+| 2 | En Authentication → Sign In / Providers → Email: longitud mínima de contraseña 8 o más y exigir letras y números (la protección contra contraseñas filtradas solo está en el plan Pro; activarla si algún día se sube de plan) | Dueña |
 | 3 | Enviar las tres hojas por examen a los docentes (P09) | Dueña |
 | 4 | Borrar la rama remota sobrante `claude/t5-d1-t7` (GitHub → Branches) | Dueña |
 | 5 | Comprobar en producción que `/juego/banco-rs68.js` responde con `Cache-Control: public, max-age=0, must-revalidate` (C5) después del despliegue | Dueña o Claude |
@@ -59,5 +59,5 @@ la primera visita gracias al service worker.
 
 ## Veredicto
 
-**Listo para un piloto pequeño** una vez hechos los puntos 1 a 3. El rendimiento del juego queda
+**Listo para un piloto pequeño** una vez hechos los puntos 1 a 3 (el 2 son dos minutos en el panel). El rendimiento del juego queda
 como mejora conocida, no como bloqueo.

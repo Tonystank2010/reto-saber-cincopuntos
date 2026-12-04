@@ -126,7 +126,7 @@ AL TERMINAR
 | D1 | Conseguir 2 docentes revisores y enviarles la hoja (P09) | Relación con personas | `docs/piloto/INVITACION-DOCENTES.md` |
 | D2 | Decidir la fase y prioridad del piloto (P03/P04) y el protocolo de la beta (P05) | Decisión de negocio | `docs/planeacion/PROPUESTA-P03.md` |
 | D3 | Configurar el correo de Supabase (SMTP con Resend) y activar "Confirm email" | Requiere cuentas y claves | `supabase/plantillas-correo/README.md` |
-| D4 | Activar *Leaked password protection* en Supabase (H2) | Panel de Supabase | Authentication > Password security |
+| D4 | *Leaked password protection* solo está en el plan Pro: mientras el proyecto siga en el gratuito, poner longitud mínima 8+ y exigir letras y números (H2) | Panel de Supabase | Authentication > Sign In / Providers > Email |
 | D5 | Probar una restauración del backup (H3) | Acceso a producción | `supabase/BACKUP.md` |
 | D6 | Abrir una vista previa de Vercel, revisar la consola por violaciones de la política de seguridad del contenido (CSP) y decidir si se activa (M8) | Navegador con sesión de Vercel | `docs/planeacion/PLAN-ACCION-AGENTES.md`, M8 |
 | D7 | Completar razón social, NIT y canales en los términos y pedir revisión jurídica | Datos legales | `public/legal/terminos.html`, `docs/piloto/CONSENTIMIENTO-ACUDIENTES.md` |
