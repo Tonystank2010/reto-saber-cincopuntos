@@ -12,7 +12,7 @@ de las preguntas.
 | Secretos en el repositorio (`service_role`, JWT, claves de API, llaves privadas) | Ninguno. Solo hay nombres de variables y guías. |
 | Correos en archivos | Solo de ejemplo (`@ejemplo.com`, `tudominio.com`) |
 | Batería local (unicidad, bloques, rutas, contraste, seguridad, 18 unitarias, demo, build) | Pasa |
-| E2E Playwright | En curso al subir este informe; el resultado se agrega en el siguiente commit |
+| E2E Playwright (Chromium local) | 39 de 39 pasan (1,6 min), incluidas CSP obligatoria y accesibilidad con axe |
 | Enlaces internos de los `.md` | 0 rotos |
 | Copias del banco (`public/juego`, `demo-html`, `desktop/app`) | Idénticas |
 | Cabeceras de Vercel | HSTS, nosniff, Referrer-Policy, X-Frame-Options, Permissions-Policy y CSP obligatoria |
