@@ -19,7 +19,8 @@ const files = [
   'sw.js',
   'legal/terminos.html',
   'legal/privacidad.html',
-  'legal/cookies.html'
+  'legal/cookies.html',
+  'legal/quienes-somos.html'
 ]
 
 function assertLocalUrl(source, url, label) {

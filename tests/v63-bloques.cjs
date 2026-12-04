@@ -55,6 +55,14 @@ check('v72: documentos legales publicados (terminos, privacidad, cookies) con Le
   fs.readFileSync(path.join(RAIZ, 'public/legal/privacidad.html'), 'utf8').includes('1581') &&
   html.includes('/legal/privacidad.html') && html.includes('Acepto los') &&
   sw.includes("'legal/terminos.html'") && sw.includes("'legal/cookies.html'"));
+{
+  const ter = fs.readFileSync(path.join(RAIZ, 'public/legal/terminos.html'), 'utf8');
+  check('4-dic: terminos v2 (Empresa 5., 18 secciones, sin aval Icfes) y pagina Quienes somos enlazada y en cache',
+    ter.includes('Versión 2') && ter.includes('Empresa 5.') && ter.includes('18. Aceptación') &&
+    ter.includes('no es una entidad oficial ni cuenta con aval') && ter.includes('1581') &&
+    existe('public/legal/quienes-somos.html') && sw.includes("'legal/quienes-somos.html'") &&
+    fs.readFileSync(path.join(RAIZ, 'public/landing.html'), 'utf8').includes('legal/quienes-somos.html'));
+}
 
 check('v75 retirada en v98: sin tarjeta de caja de herramientas ni enlaces al Icfes',
   !html.includes('Caja de herramientas') && !html.includes('demoplexi.icfes.gov.co') && !html.includes('caja-de-herramientas'));
