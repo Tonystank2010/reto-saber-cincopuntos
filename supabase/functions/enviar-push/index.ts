@@ -162,6 +162,37 @@ async function candidatos(): Promise<PerfilPush[]> {
 }
 
 
+// 4-dic: el cron manda la clave service_role guardada en el Vault (rs_service_role).
+// Desde el 3-dic la variable SUPABASE_SERVICE_ROLE_KEY de la funcion ya no coincide
+// con esa clave (los tres envios del 3-dic respondieron 401 "Sesion no valida"),
+// aunque la del Vault es la service_role vigente del proyecto. Ahora una clave se
+// acepta como de servicio si es igual a la variable, a una de SUPABASE_SECRET_KEYS,
+// o si la API de administracion de Auth la acepta (solo una clave de servicio
+// valida del proyecto obtiene 200 ahi). Las sesiones de usuario no pasan esa prueba.
+function rolDeJwt(t: string): string {
+  try {
+    const p = t.split('.')[1]
+    if (!p) return ''
+    const j = JSON.parse(atob(p.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((p.length + 3) % 4)))
+    return String(j.role || '')
+  } catch { return '' }
+}
+async function esClaveDeServicio(t: string): Promise<boolean> {
+  if (t === SUPA_SERVICE_ROLE) return true
+  try {
+    const extra = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') || '{}')
+    if (Object.values(extra).includes(t)) return true
+  } catch { /* sin claves nuevas */ }
+  if (!t.startsWith('sb_secret_') && rolDeJwt(t) !== 'service_role') return false
+  try {
+    const r = await fetch(SUPA_URL + '/auth/v1/admin/users?page=1&per_page=1', {
+      headers: { apikey: t, Authorization: 'Bearer ' + t }
+    })
+    await r.body?.cancel()
+    return r.ok
+  } catch { return false }
+}
+
 Deno.serve(async req => {
   const cab = cors(req)
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cab })
@@ -178,7 +209,7 @@ Deno.serve(async req => {
   }
 
   // --- Modo confiable: SERVICE_ROLE (cron diario o envio directo) ---
-  if (auth === SUPA_SERVICE_ROLE) {
+  if (await esClaveDeServicio(auth)) {
     if (tipo === 'racha' || tipo === 'recordatorio') {
       const franja = tipo === 'racha' ? 'racha' : String(body.franja || '')
       if (!FRANJAS.includes(franja)) return new Response('Franja no valida', { status: 400, headers: cab })

@@ -6279,6 +6279,165 @@ try{Object.assign(A,{
 window.RS68={suscribir,cancelar,tarjeta,soportado,alinear,estado};
 })();
 </script>
+<script>
+/* ---- v100 (4-dic): registro claro y correos de verificacion ----
+   1) Registro: ayudas en vivo bajo cada campo (nombre, correo, contrasena), sugerencia
+      cuando el correo parece mal escrito (gmial.com -> gmail.com), lista de requisitos de
+      la contrasena (8 caracteres, una letra y un numero), aviso de Bloq Mayus, el texto de
+      aceptacion en un solo bloque y el boton "Creando tu cuenta..." contra doble envio.
+      Si algo falta, se marca el campo y se pone el foco ahi SIN borrar lo escrito.
+   2) Correos (solo con nube): el alta pide confirmar el correo (enlace que vuelve al juego);
+      mientras no se confirme, un aviso en la app permite reenviar el correo. "Olvide mi
+      contrasena" manda un enlace para crear una nueva; al volver, se pide la nueva clave
+      y se cambia en la nube y en este dispositivo.
+   Los mensajes no revelan si un correo tiene cuenta. */
+(function(){
+'use strict';
+if(window.self!==window.parent)return;
+var DOM_FREC={'gmial.com':'gmail.com','gmai.com':'gmail.com','gmal.com':'gmail.com','gamil.com':'gmail.com','gnail.com':'gmail.com','gmail.co':'gmail.com','gmail.con':'gmail.com','gmail.cm':'gmail.com','gmail.om':'gmail.com','gmaill.com':'gmail.com','hotmial.com':'hotmail.com','hotmai.com':'hotmail.com','hotmal.com':'hotmail.com','hotmail.co':'hotmail.com','hotmail.con':'hotmail.com','homail.com':'hotmail.com','outlok.com':'outlook.com','outloo.com':'outlook.com','outlook.co':'outlook.com','outlook.con':'outlook.com','yaho.com':'yahoo.com','yahooo.com':'yahoo.com','yahoo.con':'yahoo.com','iclod.com':'icloud.com','icloud.co':'icloud.com'};
+var RE_CORREO=/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
+function sugerencia(em){var p=String(em||'').trim().toLowerCase().split('@');if(p.length!==2||!p[1])return'';var d=DOM_FREC[p[1]];return d?p[0]+'@'+d:''}
+function reglasClave(pw){pw=String(pw||'');return[[pw.length>=8,'Al menos 8 caracteres'],[/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/.test(pw),'Al menos una letra'],[/\d/.test(pw),'Al menos un número']]}
+function claveOk(pw){return reglasClave(pw).every(function(r){return r[0]})}
+function nombreError(nm){nm=String(nm||'').replace(/\s+/g,' ').trim();if(nm.length<2)return'Escribe un nombre de usuario de 2 a 24 caracteres.';if(nm.length>24)return'El nombre de usuario puede tener hasta 24 caracteres.';if(nm.indexOf('@')>=0)return'No uses tu correo como nombre de usuario: los demás jugadores lo verían en la Liga.';return''}
+function correoError(em){em=String(em||'').trim();if(!em)return'Escribe tu correo electrónico.';if(/\s/.test(em))return'El correo no puede tener espacios.';if(!RE_CORREO.test(em))return'Revisa el correo: debe verse así: nombre@ejemplo.com';return''}
+function $(i){return document.getElementById(i)}
+function nube(){try{return window.RS27&&RS27.cliente?RS27.cliente():null}catch(e){return null}}
+function hayNube(){var c=window.RS_NUBE||{};return!!(c.url&&c.clave)}
+function urlJuego(){return location.origin+location.pathname}
+function ayuda(campo,id){var el=$(id);if(el)return el;var inp=$(campo);if(!inp)return null;var lbl=inp.closest('label')||inp;el=document.createElement('p');el.id=id;el.className='mu rs100h';el.setAttribute('aria-live','polite');lbl.insertAdjacentElement('afterend',el);inp.setAttribute('aria-describedby',id);return el}
+function marcar(inp,mal){if(!inp)return;inp.setAttribute('aria-invalid',mal?'true':'false');inp.classList.toggle('rs100mal',!!mal)}
+
+function pintarAyudas(forzar){
+  try{
+    if(typeof S==='undefined'||S.view!=='auth')return;
+    var nuevo=S.at==='new';
+    var nm=$('nm'),em=$('em'),pw=$('pw');
+    if(nuevo&&nm){var h=ayuda('nm','rs100nm'),e=nombreError(nm.value),t=nm.value.trim().length;
+      h.textContent=(forzar||t)&&e?e:'Es el nombre que verán los demás en la Liga. No uses tu nombre completo ni tu correo. ('+t+'/24)';
+      h.classList.toggle('err',!!((forzar||t)&&e));marcar(nm,(forzar||t)&&e)}
+    if(em){var he=ayuda('em','rs100em'),ee=correoError(em.value),sg=sugerencia(em.value),v=em.value.trim();
+      if(sg){he.innerHTML='¿Quisiste decir <button type="button" class="chip" data-a="rs100sg">'+esc(sg)+'</button>?';he.classList.remove('err');marcar(em,true)}
+      else if((forzar||v.indexOf('@')>0&&v.length>5)&&ee){he.textContent=ee;he.classList.add('err');marcar(em,true)}
+      else{he.textContent=nuevo?(hayNube()?'Te enviaremos un correo para confirmar que es tuyo. Usa uno que revises.':'Úsalo para entrar desde otro dispositivo.'):'';he.classList.remove('err');marcar(em,false)}}
+    if(nuevo&&pw){var hp=ayuda('pw','rs100pw'),R=reglasClave(pw.value);
+      hp.innerHTML='<span class="rs100r">'+R.map(function(r){return'<span class="'+(r[0]?'ok':'no')+'">'+(r[0]?'✓':'•')+' '+r[1]+'</span>'}).join('')+'</span>';
+      hp.classList.toggle('err',!!(forzar&&!claveOk(pw.value)));marcar(pw,forzar&&!claveOk(pw.value))}
+    var cn=$('cn');
+    if(cn&&!cn.dataset.rs100){cn.dataset.rs100='1';var lb=cn.closest('label');
+      if(lb){var sp=document.createElement('span');while(cn.nextSibling)sp.appendChild(cn.nextSibling);lb.appendChild(sp);lb.classList.add('rs100cn')}}
+    if(!nuevo&&hayNube()&&em&&!$('rs100olv')){
+      var bt=document.querySelector('[data-a="in"]');
+      if(bt)bt.insertAdjacentHTML('afterend',' <button type="button" class="g" id="rs100olv" data-a="rs100olv">¿Olvidaste tu contraseña?</button><p class="mu" id="rs100olvm" aria-live="polite"></p>')}
+    document.querySelectorAll('#app main p.mu').forEach(function(p){
+      if(/No hay recuperación de contraseña en la app/.test(p.textContent))p.hidden=hayNube();
+    });
+    document.querySelectorAll('#app main .card.mu').forEach(function(c){
+      if(!c.dataset.rs100&&/No hay verificación de correo/.test(c.textContent)){c.dataset.rs100='1';
+        if(hayNube())c.innerHTML=c.innerHTML.replace(/No hay verificación de correo ni recuperación de contraseña\./,'Al crear la cuenta te enviamos un correo para confirmar que es tuyo, y si olvidas la contraseña puedes pedir un enlace para cambiarla.')}
+    });
+  }catch(e){}
+}
+
+document.addEventListener('input',function(e){var id=e.target&&e.target.id;if(id==='nm'||id==='em'||id==='pw')pintarAyudas(false)});
+document.addEventListener('keyup',function(e){try{if(e.target&&e.target.type==='password'&&e.getModifierState){var on=e.getModifierState('CapsLock'),id='rs100cap',el=$(id);
+  if(on&&!el){e.target.closest('label').insertAdjacentHTML('afterend','<p class="err" id="'+id+'" aria-live="polite">Tienes activado Bloq Mayús.</p>')}else if(!on&&el)el.remove()}}catch(x){}});
+
+/* Validar antes del registro original: si falta algo, no se vuelve a pintar el formulario */
+try{
+  var NEW0=A.new,enviando=false;
+  A.new=async function(){
+    if(enviando)return;
+    var nm=$('nm'),em=$('em'),pw=$('pw'),cn=$('cn');
+    if(em&&em.value){em.value=em.value.trim().toLowerCase()}
+    var mal=null;
+    if(nm&&nombreError(nm.value))mal=nm;
+    else if(em&&(correoError(em.value)))mal=em;
+    else if(pw&&!claveOk(pw.value))mal=pw;
+    if(mal){pintarAyudas(true);try{mal.focus()}catch(e){}return}
+    if(em&&sugerencia(em.value)&&!em.dataset.rs100ok){em.dataset.rs100ok='1';pintarAyudas(true);try{em.focus()}catch(e){}return}
+    if(cn&&!cn.checked)return NEW0.apply(this,arguments);
+    var b=document.querySelector('[data-a="new"]');enviando=true;
+    if(b){b.disabled=true;b.dataset.t=b.textContent;b.textContent='Creando tu cuenta…'}
+    try{return await NEW0.apply(this,arguments)}
+    finally{enviando=false;var b2=document.querySelector('[data-a="new"]');if(b2&&b2.disabled){b2.disabled=false;b2.textContent=b2.dataset.t||'Crear cuenta y jugar'}}
+  };
+}catch(e){}
+
+/* ---- correos: confirmacion del alta, reenvio y contrasena olvidada ---- */
+var K='retosaberdemo.verif';
+function pend(){try{return JSON.parse(localStorage.getItem('retosaberdemo.v3')||'null')}catch(e){return null}}
+function setPend(v){try{v?localStorage.setItem('retosaberdemo.v3',JSON.stringify(v)):localStorage.removeItem('retosaberdemo.v3')}catch(e){}}
+var parcheado=false;
+function parchear(){
+  var sb=nube();if(!sb||parcheado||!sb.auth)return;parcheado=true;
+  var up=sb.auth.signUp.bind(sb.auth),inp=sb.auth.signInWithPassword.bind(sb.auth);
+  sb.auth.signUp=function(a){a=a||{};a.options=Object.assign({},a.options||{},{emailRedirectTo:urlJuego()});
+    return up(a).then(function(r){try{if(r&&r.data&&r.data.user&&!r.data.session&&!r.error){setPend({em:a.email,t:Date.now()});avisar()}}catch(e){}return r})};
+  sb.auth.signInWithPassword=function(a){return inp(a).then(function(r){try{var m=r&&r.error&&String(r.error.message||'').toLowerCase();
+    if(m&&m.indexOf('not confirmed')>=0){setPend({em:a.email,t:Date.now()});avisar()}else if(r&&r.data&&r.data.session)setPend(null)}catch(e){}return r})};
+  try{sb.auth.onAuthStateChange(function(ev,s){
+    if(s&&s.user&&s.user.email_confirmed_at)setPend(null);
+    if(ev==='PASSWORD_RECOVERY')dialogoClave();
+    if(ev==='SIGNED_IN')setTimeout(avisar,0);
+  })}catch(e){}
+}
+setInterval(parchear,500);
+
+function avisar(){
+  try{
+    var old=$('rs100ver');var p=pend();
+    var conectado=false;try{conectado=!!(window.RS27&&RS27.sesion&&RS27.sesion())}catch(e){}
+    if(conectado&&p){setPend(null);p=null}
+    if(!p||typeof S==='undefined'||S.view!=='app'){if(old)old.remove();return}
+    if(old)return;
+    var main=document.querySelector('#app main');if(!main)return;
+    main.insertAdjacentHTML('afterbegin','<div class="card" id="rs100ver" role="status"><b>Confirma tu correo</b><p>Te enviamos un enlace a <b>'+esc(p.em)+'</b>. Ábrelo para guardar tu progreso en la nube. Mientras tanto puedes seguir jugando en este dispositivo. Si no lo ves, revisa la carpeta de spam o promociones.</p><div class="row"><button class="g" data-a="rs100re">Reenviar el correo</button></div><p class="mu" id="rs100rem" aria-live="polite"></p></div>');
+  }catch(e){}
+}
+try{var _r100=render;render=function(){var r=_r100.apply(this,arguments);try{pintarAyudas(false);avisar()}catch(e){}return r}}catch(e){}
+
+var ultimoEnvio=0;
+function esperar(m){var s=Math.ceil((60000-(Date.now()-ultimoEnvio))/1000);if(s>0){m.textContent='Espera '+s+' s para pedir otro correo.';return true}return false}
+Object.assign(A,{
+  rs100sg:function(){var em=$('em'),sg=em&&sugerencia(em.value);if(sg){em.value=sg;em.dataset.rs100ok='1';pintarAyudas(false);em.focus()}},
+  rs100re:function(){var m=$('rs100rem'),p=pend(),sb=nube();if(!m||!p)return;if(!sb){m.textContent='Sin conexión con la nube. Inténtalo más tarde.';return}
+    if(esperar(m))return;ultimoEnvio=Date.now();m.textContent='Enviando…';
+    sb.auth.resend({type:'signup',email:p.em,options:{emailRedirectTo:urlJuego()}}).then(function(r){
+      m.textContent=r&&r.error?'No se pudo enviar ahora. Inténtalo en unos minutos.':'Listo: revisa tu correo (y la carpeta de spam).'}).catch(function(){m.textContent='No se pudo enviar ahora. Inténtalo en unos minutos.'})},
+  rs100olv:function(){var m=$('rs100olvm'),em=$('em'),sb=nube();if(!m)return;var v=em?em.value.trim().toLowerCase():'';
+    if(correoError(v)){m.className='err';m.textContent='Escribe arriba el correo con el que creaste la cuenta y vuelve a pulsar.';if(em)em.focus();return}
+    if(!sb){m.className='mu';m.textContent='Sin conexión con la nube. Inténtalo más tarde.';return}
+    m.className='mu';if(esperar(m))return;ultimoEnvio=Date.now();m.textContent='Enviando…';
+    sb.auth.resetPasswordForEmail(v,{redirectTo:urlJuego()}).then(function(){
+      m.textContent='Si hay una cuenta con '+v+', te llegará un enlace para crear una contraseña nueva. Revisa también la carpeta de spam.'}).catch(function(){m.textContent='No se pudo enviar ahora. Inténtalo en unos minutos.'})},
+  rs100nueva:async function(){
+    var a=$('rs100p1'),b=$('rs100p2'),m=$('rs100pm'),sb=nube();if(!a||!b||!m)return;
+    if(!claveOk(a.value)){m.className='err';m.textContent='La contraseña necesita al menos 8 caracteres, una letra y un número.';a.focus();return}
+    if(a.value!==b.value){m.className='err';m.textContent='Las dos contraseñas no coinciden.';b.focus();return}
+    m.className='mu';m.textContent='Guardando…';
+    try{var r=await sb.auth.updateUser({password:a.value});if(r&&r.error)throw r.error;
+      var em=r&&r.data&&r.data.user&&r.data.user.email;
+      try{var u=em&&DB.users[String(em).toLowerCase()];if(u){u.salt=Math.random().toString(36).slice(2);u.ph=await phNueva(a.value,u.salt);u.phv=u.ph.slice(0,3)==='p2.'?2:0;if(DB.rec&&DB.rec.ep)delete DB.rec.ep;save()}}catch(e){}
+      var d=$('rs100dlg');if(d)d.remove();
+      alert('Listo: tu contraseña cambió. Entra con tu correo y la contraseña nueva.');
+      try{history.replaceState(null,'',urlJuego())}catch(e){}
+    }catch(e){m.className='err';m.textContent='No se pudo guardar. El enlace puede haber vencido: pide otro desde «¿Olvidaste tu contraseña?».'}
+  },
+  rs100cerrar:function(){var d=$('rs100dlg');if(d)d.remove()}
+});
+function dialogoClave(){
+  if($('rs100dlg'))return;
+  document.body.insertAdjacentHTML('beforeend','<div id="rs100dlg" role="dialog" aria-modal="true" aria-labelledby="rs100dt" style="position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9999"><div class="card" style="max-width:420px;width:100%;background:var(--cd,#fff)"><b id="rs100dt">Crea tu contraseña nueva</b><p class="mu">Al menos 8 caracteres, una letra y un número.</p><label>Contraseña nueva<input id="rs100p1" type="password" autocomplete="new-password"></label><label style="margin-top:8px;display:block">Repítela<input id="rs100p2" type="password" autocomplete="new-password"></label><div class="row" style="margin-top:10px"><button data-a="rs100nueva">Guardar contraseña</button><button class="g" data-a="rs100cerrar">Cancelar</button></div><p class="mu" id="rs100pm" aria-live="polite"></p></div></div>');
+  try{$('rs100p1').focus()}catch(e){}
+}
+var st=document.createElement('style');
+st.textContent='.rs100h{font-size:.88em;margin:6px 0 0}.rs100h.err{color:var(--bad,#b91c1c)}.rs100r{display:flex;flex-wrap:wrap;gap:4px 12px}.rs100r .ok{color:var(--ok,#15803d)}input.rs100mal{border-color:#b91c1c!important}label.rs100cn{display:flex!important;gap:8px;align-items:flex-start}label.rs100cn>span{flex:1;min-width:0}#rs100dlg input{width:100%}';
+document.head.appendChild(st);
+window.RS100={sugerencia:sugerencia,claveOk:claveOk,nombreError:nombreError,correoError:correoError};
+setTimeout(function(){pintarAyudas(false);avisar()},0);
+})();
+</script>
 <style id="rs94btn">
 /* v94: todos los botones del juego en cuadros redondeados, con el mismo lenguaje
    que las tarjetas del camino: esquina de 12 px, borde de 2 px y relieve inferior.

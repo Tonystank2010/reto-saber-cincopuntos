@@ -7,7 +7,7 @@ const check = (nombre, ok) => { console.log((ok ? '\u2713' : '\u2717') + ' ' + n
 
 const html = fs.readFileSync(path.join(RAIZ, 'public/juego/Reto-Saber.html'), 'utf8');
 const bloques = html.match(/<script>[\s\S]*?<\/script>/g) || [];
-check('el juego tiene 34 bloques de script (33 + modulo push v68)', bloques.length === 34);
+check('el juego tiene 35 bloques de script (33 + modulo push v68 + registro v100)', bloques.length === 35);
 bloques.forEach((b, i) => {
   try { new vm.Script(b.replace(/^<script>/, '').replace(/<\/script>$/, ''), { filename: 'b' + i }); }
   catch (e) { fallos++; console.log('\u2717 bloque ' + i + ': ' + e.message); }
@@ -55,6 +55,10 @@ check('v72: documentos legales publicados (terminos, privacidad, cookies) con Le
   fs.readFileSync(path.join(RAIZ, 'public/legal/privacidad.html'), 'utf8').includes('1581') &&
   html.includes('/legal/privacidad.html') && html.includes('Acepto los') &&
   sw.includes("'legal/terminos.html'") && sw.includes("'legal/cookies.html'"));
+check('4-dic: registro claro v100 (ayudas en vivo, sugerencia de correo, clave 8+letra+numero, confirmacion de correo, reenvio y contrasena olvidada)',
+  html.includes('window.RS100=') && html.includes('emailRedirectTo:urlJuego()') && html.includes("resend({type:'signup'") &&
+  html.includes('resetPasswordForEmail(v,{redirectTo:urlJuego()})') && html.includes("ev==='PASSWORD_RECOVERY'") &&
+  fs.existsSync(path.join(RAIZ, 'tests/e2e/registro.spec.js')));
 {
   const ter = fs.readFileSync(path.join(RAIZ, 'public/legal/terminos.html'), 'utf8');
   check('4-dic: terminos v2 (Empresa 5., 18 secciones, sin aval Icfes) y pagina Quienes somos enlazada y en cache',
