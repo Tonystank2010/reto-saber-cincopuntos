@@ -89,7 +89,15 @@ valores de variables de entorno en esta documentación.
    service worker sirve cache-first; las navegaciones ya son network-first, así que el HTML del
    juego no exige bump. Cualquier cambio en el juego canónico debe además pasar la batería completa
    de la regla 7 para evitar desincronizar las copias.
-7. Antes de abrir PR: `node tests/v21-unicidad.cjs && node tests/v63-bloques.cjs && node tests/github-pages-paths.cjs && node tools/contraste.cjs && npm run build`.
+7. Antes de abrir PR: `node tests/v21-unicidad.cjs && node tests/claves-banco.cjs && node tests/v63-bloques.cjs && node tests/github-pages-paths.cjs && node tools/contraste.cjs && npm run build`.
+
+8. **Todo lote de preguntas nuevo o cambio en el banco curado debe pasar `node tests/claves-banco.cjs`.**
+   La prueba revisa formato (A–D), opciones repetidas, explicaciones contradictorias, claves cruzadas,
+   el reparto de letras (máx. 35 % por examen) y la huella de cada clave en `tests/claves-banco.json`.
+   Las preguntas nuevas se registran con `node tests/claves-banco.cjs --registrar` **después** de
+   revisarlas una por una (no basta con que el formato pase: así se colaron las 125 claves cruzadas
+   del PR 165). Cambiar a propósito la clave de una pregunta ya registrada exige
+   `--registrar-todo` y explicar el cambio en la descripción del PR.
 
 ## 3. Tareas
 

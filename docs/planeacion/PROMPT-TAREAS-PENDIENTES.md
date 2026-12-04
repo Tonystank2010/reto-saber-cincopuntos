@@ -24,7 +24,7 @@ REGLAS (no negociables)
 5. Una rama por bloque de tareas, un commit por tarea y un PR en borrador por rama. Nunca empujes
    a main.
 6. Antes de cada PR corre la batería completa y pega el resultado en la descripción:
-   node tests/v21-unicidad.cjs; node tests/v63-bloques.cjs; node tests/github-pages-paths.cjs;
+   node tests/v21-unicidad.cjs; node tests/claves-banco.cjs; node tests/v63-bloques.cjs; node tests/github-pages-paths.cjs;
    node tools/contraste.cjs; node tests/seguridad.cjs; npm run test:unit;
    node tools/generar-demo.cjs --check; npm run build.
    GitHub Actions no corre hasta el 1 de enero por facturación: la batería local es la prueba.

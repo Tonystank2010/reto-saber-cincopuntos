@@ -10,6 +10,7 @@ on:
       - 'public/juego/banco*.js'
       - 'docs/investigacion/02-estructura-preguntas/**'
       - 'tests/v21-unicidad.cjs'
+      - 'tests/claves-banco.*'
       - '.github/workflows/banco.yml'
   pull_request:
     paths:
@@ -18,6 +19,7 @@ on:
       - 'public/juego/banco*.js'
       - 'docs/investigacion/02-estructura-preguntas/**'
       - 'tests/v21-unicidad.cjs'
+      - 'tests/claves-banco.*'
       - '.github/workflows/banco.yml'
   workflow_dispatch:
 
@@ -74,3 +76,5 @@ jobs:
         with:
           node-version: '20'
       - run: node tests/v21-unicidad.cjs
+      - name: Claves del banco curado (formato, claves cruzadas, reparto, huellas)
+        run: node tests/claves-banco.cjs
