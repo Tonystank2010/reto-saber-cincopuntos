@@ -26,6 +26,15 @@ const banco = fs.readFileSync(path.join(RAIZ, 'public/juego/banco-rs68.js'), 'ut
 check('banco externo con BANK y GENPRO', banco.includes('const BANK=[') && banco.includes('const GENPRO=['));
 check('banco sincronizado en demo-html', banco === fs.readFileSync(path.join(RAIZ, 'demo-html/banco-rs68.js'), 'utf8'));
 check('banco sincronizado en desktop', banco === fs.readFileSync(path.join(RAIZ, 'desktop/app/banco-rs68.js'), 'utf8'));
+// T5: el catalogo del banco dice la verdad (tres examenes disponibles, 5 areas por examen, sin duplicados)
+// y el parche del juego solo agrega areas si faltan.
+{ const CATb = new Function(banco + ';return CAT')();
+  const porEx = {}; CATb.areas.forEach(a => { porEx[a.examen] = (porEx[a.examen] || 0) + 1 });
+  const ids = CATb.areas.map(a => a.examen + '|' + a.id);
+  check('T5: CAT del banco con los tres examenes disponibles y 5 areas cada uno, sin duplicados',
+    CATb.examenes.length === 3 && CATb.examenes.every(e => e.disponible === true && !/no incluido/.test(e.nota)) &&
+    ['Saber 11', 'Saber Pro', 'Saber TyT'].every(e => porEx[e] === 5) && new Set(ids).size === ids.length);
+  check('T5: el juego solo agrega areas de Pro/TyT si faltan', html.includes("if(!CAT.areas.some(a=>a.examen===e&&a.id===g[0]))CAT.areas.push")); }
 check('el juego carga el banco externo exactamente una vez antes del codigo', 
   html.includes('<script src="banco-rs68.js"></script>') && 
   (html.match(/<script src="banco-rs68.js"><\/script>/g)||[]).length === 1 &&

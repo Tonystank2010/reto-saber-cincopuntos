@@ -84,8 +84,8 @@ valores de variables de entorno en esta documentación.
 5. Un PR por tarea. Mistral propone SQL/backend; Copilot prepara pruebas, documentación y borradores
    de descripción/resumen de PR, incluso para los de Mistral. El SQL necesita revisión humana
    independiente; un PR aprobado no autoriza ejecución, merge o deploy por un agente.
-6. Si `public/juego/Reto-Saber.html` cambia, correr `node tools/sincronizar-copias.cjs` (copias de
-   `desktop/` y `demo-html/`). Subir `CACHE_NAME` en `public/sw.js` solo si cambian assets que el
+6. Si `public/juego/Reto-Saber.html` o `public/juego/banco-rs68.js` cambian, correr
+   `node tools/sincronizar-copias.cjs` (copia el juego y el banco a `desktop/` y `demo-html/`). Subir `CACHE_NAME` en `public/sw.js` solo si cambian assets que el
    service worker sirve cache-first; las navegaciones ya son network-first, así que el HTML del
    juego no exige bump. Cualquier cambio en el juego canónico debe además pasar la batería completa
    de la regla 7 para evitar desincronizar las copias.

@@ -28,8 +28,8 @@ REGLAS (no negociables)
    node tools/contraste.cjs; node tests/seguridad.cjs; npm run test:unit;
    node tools/generar-demo.cjs --check; npm run build.
    GitHub Actions no corre hasta el 1 de enero por facturación: la batería local es la prueba.
-7. Si cambias public/juego/Reto-Saber.html corre node tools/sincronizar-copias.cjs. Si cambias
-   public/juego/banco-rs68.js copia el archivo a demo-html/ y desktop/app/. En ambos casos sube
+7. Si cambias public/juego/Reto-Saber.html o public/juego/banco-rs68.js corre
+   node tools/sincronizar-copias.cjs (copia el juego y el banco a demo-html/ y desktop/app/) y sube
    const V en public/sw.js.
 8. Al cambiar una clave de respuesta o reordenar opciones, nunca toques preguntas que aparezcan
    en docs/planeacion/HOJA-REVISION-BANCO.md. Esa hoja está en manos de los docentes.
@@ -78,6 +78,8 @@ T5. Catálogo de exámenes coherente [rama fix/catalogo-examenes]
     lo ve, pero el dato de origen confunde. Actualiza CAT en el banco para que refleje el
     contenido real y verifica que el parche en tiempo de ejecución no duplique áreas. Hecho cuando
     CAT dice la verdad, la batería pasa y la E2E de elegir examen sigue verde.
+    *Hecho (4-dic, Claude):* CAT trae las 5 áreas de Pro y TyT y los tres exámenes disponibles; el
+    parche del juego solo agrega áreas si faltan (vigilado en v63-bloques). E2E completa en verde.
 
 T6. Vista agregada de uso para la dueña [rama feat/vista-uso, solo Mistral]
     Migración nueva en supabase/migrations con una vista o función de solo lectura que devuelva,
@@ -90,6 +92,7 @@ T6. Vista agregada de uso para la dueña [rama feat/vista-uso, solo Mistral]
 T7. E2E de la frecuencia de avisos [rama test/e2e-frecuencia-avisos]
     Prueba Playwright: en Perfil se elige "Solo si mi racha está en peligro", se recarga la página
     y la opción sigue elegida. Usa el servidor y los mocks de tests/e2e existentes.
+    *Hecho (4-dic, Claude):* tests/e2e/frecuencia-avisos.spec.js.
 
 T8. Hoja de revisión lista para los docentes [rama docs/hoja-docentes]
     Genera docs/piloto/revision/HOJA-SABER-11.md, HOJA-SABER-PRO.md y HOJA-SABER-TYT.md a partir
