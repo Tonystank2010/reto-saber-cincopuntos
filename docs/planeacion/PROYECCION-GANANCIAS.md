@@ -50,8 +50,8 @@ vendida en cada escenario · ingreso neto en cada escenario.
    ingreso). Conviene lanzarlo primero, junto con Dúo y Familiar en versión temporada.
 2. **El escenario conservador apenas cubre costos.** Con solo ventas individuales y pocos usuarios,
    el contador y los servicios se comen casi todo; hace falta al menos un colegio o varios cursos Aula.
-3. **Los colegios cambian la escala**: un solo colegio de 100 estudiantes deja más que 400
-   meses de plan Estudiante, y se cobra una vez al año sin comisión de pasarela.
+3. **Los colegios cambian la escala**: un solo colegio de 100 estudiantes deja lo mismo que unas 55
+   Temporadas Saber, y se cobra una vez al año sin comisión de pasarela.
 4. **Los planes mensuales dejan menos por peso vendido** por la comisión fija de la pasarela;
    por eso la recomendación es temporada y no mensual.
 5. En el escenario optimista los costos de servidores suben (unos USD 100 más al mes, cerca de
