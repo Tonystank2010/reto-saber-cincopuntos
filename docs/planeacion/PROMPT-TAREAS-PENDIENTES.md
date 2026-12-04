@@ -62,7 +62,7 @@ T3. Quitar la pista de longitud [rama feat/banco-longitud]
     para que ninguna opción mida más de 1,5 veces la más corta de las otras. No toques las
     preguntas de la hoja de revisión.
     Hecho cuando: la opción correcta es la más larga en menos del 35 % del banco.
-    *Hecho (4-dic, Claude):* distractores alargados en 271 preguntas (solo su texto; claves y
+    *Hecho (4-dic, Claude):* distractores alargados en 248 preguntas (solo su texto; claves y
     huellas intactas, ninguna de la hoja de revisión). La correcta es la más larga en el 30,1 %
     y `tests/claves-banco.cjs` ya falla si vuelve a llegar al 35 %.
 
