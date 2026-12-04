@@ -4,7 +4,12 @@ name: App React · compilación
 # Vercel publica solo public/ (demo estático); este job evita que un
 # error de sintaxis en src/ llegue sin detectarse.
 
-on: [push, pull_request]
+# 4-dic: el job test de CI ya compila en cada PR; aqui solo al fusionar en main
+# (guarda el artefacto dist) o a mano.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 jobs:
   build:

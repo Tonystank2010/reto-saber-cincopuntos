@@ -1,12 +1,27 @@
 name: CI
 
+# 4-dic: ahorro de minutos de GitHub Actions (repositorio privado, plan gratis).
+# - En los PR solo corren las pruebas rapidas (job test); un PR que solo cambia
+#   documentacion no corre nada.
+# - El E2E completo (lo mas pesado) corre al fusionar en main o a mano
+#   (Actions -> CI -> Run workflow). Antes de fusionar, Claude lo corre en local.
 on:
   push:
+    branches: [main]
   pull_request:
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
@@ -35,7 +50,9 @@ jobs:
           npm run build
 
   e2e:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 

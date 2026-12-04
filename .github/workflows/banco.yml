@@ -1,6 +1,29 @@
 name: Verificar banco de preguntas
 
-on: [push, pull_request]
+# 4-dic: solo corre si cambia el banco de preguntas (ahorro de minutos).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'base-de-datos/**'
+      - 'contenido/**'
+      - 'public/juego/banco*.js'
+      - 'docs/investigacion/02-estructura-preguntas/**'
+      - 'tests/v21-unicidad.cjs'
+      - '.github/workflows/banco.yml'
+  pull_request:
+    paths:
+      - 'base-de-datos/**'
+      - 'contenido/**'
+      - 'public/juego/banco*.js'
+      - 'docs/investigacion/02-estructura-preguntas/**'
+      - 'tests/v21-unicidad.cjs'
+      - '.github/workflows/banco.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   banco:
