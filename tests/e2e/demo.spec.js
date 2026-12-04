@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { registrar } from './local-account.js'
 
 // v99: la demostracion (public/juego/demo.html) se abre o se cierra segun el interruptor
 // public.demo_control de Supabase. Aqui el interruptor siempre se simula: ninguna prueba
@@ -18,11 +19,7 @@ async function interruptor (page, respuesta) {
 
 async function crearCuenta (page) {
   await page.getByRole('button', { name: 'Crear cuenta', exact: true }).click()
-  await page.locator('#nm').fill('Visitante')
-  await page.locator('#em').fill('visitante@reto.test')
-  await page.locator('#pw').fill('Clave123')
-  await page.locator('#cn').check()
-  await page.locator('button[data-a="new"]').click()
+  await registrar(page, 'Visitante', 'visitante@reto.test')
   await page.waitForFunction(() => { try { return S.view === 'app' } catch (e) { return false } })
   const saltar = page.locator('button[data-a="rs52skip"]')
   try { await saltar.waitFor({ state: 'visible', timeout: 4000 }) } catch (e) { if (e.name !== 'TimeoutError') throw e }

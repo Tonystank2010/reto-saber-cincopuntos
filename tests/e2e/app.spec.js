@@ -4,6 +4,7 @@
 //   1) landing publica en la raiz
 //   2) registro, mapa serpenteante y leccion completa con atajos de teclado
 import { test, expect } from '@playwright/test'
+import { registrar } from './local-account.js'
 
 test('la landing publica carga en la raiz y enlaza al juego', async ({ page }) => {
   await page.goto('/')
@@ -20,11 +21,7 @@ test('registro, leccion completa y XP local persiste tras recargar', async ({ pa
 
   // registro local (sin nube): cambiar a la pestana Crear cuenta y registrar
   await page.click('button:has-text("Crear cuenta")')
-  await page.fill('#nm', 'E2E')
-  await page.fill('#em', 'e2e@reto.test')
-  await page.fill('#pw', 'Clave123')
-  await page.check('#cn')
-  await page.click('button[data-a="new"]')
+  await registrar(page, 'E2E', 'e2e@reto.test')
   await page.waitForFunction(() => { try { return S.view === 'app' } catch (e) { return false } }, null, { timeout: 15000 })
 
   // saltar el tutorial interactivo (v52) con su boton Saltar: marca tuto=1
