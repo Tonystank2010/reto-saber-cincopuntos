@@ -55,6 +55,8 @@ T2. Explicaciones propias en los distractores [rama feat/banco-explicaciones, un
     elegirla. La opción correcta conserva su texto. No cambies enunciados, opciones ni claves.
     Hecho cuando: ninguna pregunta del banco tiene dos "why" idénticos (compruébalo con un script)
     y la batería pasa.
+    *Hecho:* fusionado en commits anteriores (279dfc5…b4a08dd); comprobado el 4-dic: 0 preguntas
+    con explicaciones repetidas.
 
 T3. Quitar la pista de longitud [rama feat/banco-longitud]
     El anexo C lista 244 preguntas donde la respuesta correcta es mucho más larga que las demás.
@@ -70,6 +72,7 @@ T4. Variar los enunciados repetidos de Saber 11 [misma rama que T3]
     Anexo D: 41 grupos de Saber 11 comparten el mismo enunciado. Añade a cada pregunta un
     contexto corto distinto (una situación, un dato o un fragmento) para que ningún enunciado se
     repita. Hecho cuando: no hay dos enunciados idénticos en el banco curado.
+    *Hecho:* commit 2296d45 y pulido en 331d4a0; comprobado el 4-dic: 0 enunciados repetidos.
 
 T5. Catálogo de exámenes coherente [rama fix/catalogo-examenes]
     En public/juego/banco-rs68.js, CAT.examenes todavía dice que Saber Pro y Saber TyT tienen
@@ -110,6 +113,7 @@ T9. Pasada final de calidad antes del piloto [Claude, rama claude/*]
     *Hecho (4-dic, Claude):* batería y E2E (40/40) en verde; portada 100/100/100; juego con
     accesibilidad y buenas prácticas en 100 y rendimiento 84–86 (falta cargar el banco de forma
     asíncrona). Detalle y pendientes de la dueña en docs/piloto/LISTO-PARA-PILOTO.md.
+    Después: pantalla inicial en el HTML; primera pintura 2,8 s → 1,4 s, rendimiento 86–91.
 
 AL TERMINAR
 - Comenta en el issue abierto con la etiqueta plan-diario qué tareas hiciste, los enlaces a los

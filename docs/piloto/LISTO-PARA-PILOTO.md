@@ -10,7 +10,7 @@ GitHub Actions no corre por facturación hasta el 1 de enero, así que todo se p
 | Batería de pruebas (`npm test` + `npm run build`) | ✅ Listo | Todo en verde: unicidad, claves del banco (correcta más larga en 30,1 %), bloques, push, rutas, contraste, unitarias, 40 chequeos de seguridad, demo y hojas de docentes al día. |
 | E2E con Playwright | ✅ Listo | 40 de 40 pruebas en verde, incluida la nueva de frecuencia de avisos (T7). |
 | Lighthouse móvil, portada (`/index.html`) | ✅ Listo | Rendimiento 100 · Accesibilidad 100 · Buenas prácticas 100. |
-| Lighthouse móvil, juego (`/juego/Reto-Saber.html`) | ⚠️ No listo en rendimiento | Rendimiento 84–86 (meta 90) · Accesibilidad 100 · Buenas prácticas 100. Ver abajo. |
+| Lighthouse móvil, juego (`/juego/Reto-Saber.html`) | ⚠️ En el borde | Rendimiento 86–91 según la corrida (meta 90; antes 84–86) · Accesibilidad 100 · Buenas prácticas 100. Ver abajo. |
 | Banco de preguntas | ✅ Listo para revisión docente | Claves balanceadas, pista de longitud corregida (T3), catálogo coherente (T5), hojas por examen sin clave (T8). |
 | CI en GitHub | ⛔ Bloqueado | Facturación de GitHub Actions (D11). La batería local es la prueba. |
 | Supabase: función de uso diario (T6) | ⛔ Pendiente de la dueña | `supabase/migrations/20261204120000_uso_diario.sql` no está aplicada (`rs_uso_diario` no existe en producción, comprobado con una consulta de solo lectura). |
@@ -36,14 +36,20 @@ bajo; lo que pesa es la **primera pintura**:
 
 Un `preload` del banco se probó y no mejoró la nota (se revirtió).
 
-**Propuesta:** pintar primero el "cascarón" de la app (encabezado, portada del juego y un
-indicador de carga) y cargar el banco de forma asíncrona (`defer` o carga dinámica), arrancando
-el juego cuando el banco esté listo. Es un cambio de orden de carga en `Reto-Saber.html` que
-debe probarse con toda la E2E; no se hizo en esta pasada para no arriesgar el piloto.
+**Hecho (pantalla inicial):** el HTML ya trae dentro de `#app` una pantalla mínima («Reto 5aber ·
+Preparando tus preguntas…») que el navegador pinta mientras baja el banco. La primera pintura
+bajó de 2,8 s a 1,4 s y la nota quedó entre 86 y 91 (FCP 1,4 s · LCP 3,4–3,6 s). El juego la
+reemplaza al dibujar la primera pantalla; la E2E completa sigue en verde.
 
-Para el piloto no es un bloqueo: 85 está en la franja "necesita mejoras" de Lighthouse, la
-accesibilidad y las buenas prácticas están en 100, y el juego funciona sin conexión después de
-la primera visita gracias al service worker.
+**Lo que faltaría para pasar de 90 con holgura:** el LCP depende de que el banco termine de
+bajar, porque toda la app (incluida la pantalla de entrada) se dibuja con JavaScript que usa el
+banco. Habría que cargar el banco de forma asíncrona y arrancar el juego cuando llegue, lo que
+toca unos 40 bloques `<script>` que hoy suponen que `BANK` ya existe. No se hizo para no
+arriesgar el piloto.
+
+Para el piloto no es un bloqueo: la accesibilidad y las buenas prácticas están en 100, el
+usuario ve la marca en 1,4 s y, después de la primera visita, el service worker sirve el juego
+sin esperar la red.
 
 ## Lo que falta y quién lo hace
 
@@ -54,10 +60,10 @@ la primera visita gracias al service worker.
 | 3 | Enviar las tres hojas por examen a los docentes (P09) | Dueña |
 | 4 | Borrar la rama remota sobrante `claude/t5-d1-t7` (GitHub → Branches) | Dueña |
 | 5 | Comprobar en producción que `/juego/banco-rs68.js` responde con `Cache-Control: public, max-age=0, must-revalidate` (C5) después del despliegue | Dueña o Claude |
-| 6 | Carga asíncrona del banco para subir el rendimiento del juego a 90 | Claude, si la dueña lo pide |
+| 6 | Carga asíncrona del banco (refactor grande) si se quiere rendimiento ≥ 90 estable | Claude, después del piloto |
 | 7 | Volver a tener GitHub Actions (medio de pago o esperar al 1 de enero) | Dueña |
 
 ## Veredicto
 
 **Listo para un piloto pequeño** una vez hechos los puntos 1 a 3 (el 2 son dos minutos en el panel). El rendimiento del juego queda
-como mejora conocida, no como bloqueo.
+en el borde de la meta y la mejora grande se deja para después del piloto.
