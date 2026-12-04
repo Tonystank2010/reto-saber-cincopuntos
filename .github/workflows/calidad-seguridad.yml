@@ -1,12 +1,16 @@
 name: Calidad y seguridad
 
 # v99: flujo de tareas automatico. Corre en cada push y PR, y cada noche
-# (4:17 a. m. de Colombia). Si la corrida nocturna falla, abre (o actualiza)
+# (4:17 a. m. de Colombia). Desde el 4-dic los PR solo de documentacion no la
+# corren y el E2E de seguridad no corre en los PR (ahorro de minutos). Si la corrida nocturna falla, abre (o actualiza)
 # un issue con la etiqueta "alerta-ci" para que el plan diario lo recoja.
 on:
   push:
     branches: [main]
   pull_request:
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
   schedule:
     - cron: '17 9 * * *'
   workflow_dispatch:
@@ -55,6 +59,8 @@ jobs:
 
   e2e-seguridad:
     name: E2E de seguridad y demo
+    # 4-dic: en los PR no corre (ahorro de minutos); corre en main, cada noche y a mano.
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
