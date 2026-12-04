@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "e2e": "playwright test",
     "test:unit": "node --test tests/unit/*.test.cjs",
-    "test:seguridad": "node tests/seguridad.cjs && npm audit --audit-level=moderate",
+    "test:seguridad": "node tests/seguridad.cjs && node tests/vulnerabilidades.cjs && npm audit --audit-level=moderate",
     "demo": "node tools/generar-demo.cjs",
     "test": "node tests/v21-unicidad.cjs && node tests/claves-banco.cjs && node tests/v63-bloques.cjs && node tests/push-reglas.cjs && node tests/github-pages-paths.cjs && node tools/contraste.cjs && npm run test:unit && npm run test:seguridad && node tools/generar-demo.cjs --check && node tools/hojas-docentes.cjs --check"
   },
