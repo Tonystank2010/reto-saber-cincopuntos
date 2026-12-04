@@ -112,6 +112,10 @@ const e2e = leer('tools/servidor-e2e.cjs')
 const cspE2e = (e2e.match(/const CSP =([\s\S]*?)\n\n/) || ['', ''])[1].match(/"([^"]*)"/g)
 check('el servidor E2E usa la misma CSP que produccion', !!cspE2e && cspE2e.map(s => s.slice(1, -1)).join('') === csp)
 check('el servidor E2E impide salir de public/ (path traversal)', /startsWith\(path\.join\(RAIZ, 'public'\)\)/.test(e2e))
+const cabecera = (fuente, clave) => ((vercel.headers.find(x => x.source === fuente) || { headers: [] }).headers.find(h => h.key.toLowerCase() === clave) || {}).value || ''
+check('el banco se revalida en cada carga (no immutable con nombre fijo)', /must-revalidate|no-cache/.test(cabecera('/juego/banco-rs68.js', 'cache-control')) && !/immutable/.test(cabecera('/juego/banco-rs68.js', 'cache-control')))
+const previews = archivos.filter(f => /^public\/preview-.*\.html$/.test(f))
+check('las paginas de bocetos no se indexan (meta y X-Robots-Tag)', /noindex/.test(cabecera('/preview-(.*)', 'x-robots-tag')) && previews.every(f => /<meta name="robots" content="noindex/.test(leer(f))))
 
 // ---------------------------------------------------------------- 4. SQL
 console.log('4. Migraciones SQL')
