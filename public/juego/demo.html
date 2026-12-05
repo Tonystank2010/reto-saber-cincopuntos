@@ -338,9 +338,10 @@ if(typeof BANK==='undefined'){(function(){var a=document.getElementById('app');i
 let DB={users:{},cur:null},mem=false;
 try{const x=JSON.parse(localStorage.getItem('retosaberdemo.v3'));if(x&&x.users)DB=x}catch(e){}
 try{const s=JSON.parse(localStorage.getItem('retosaberdemo.sesion'));if(s&&typeof s==='object'){if(s.pref&&!DB.pref)DB.pref=s.pref;if(s.cur&&DB.users&&DB.users[s.cur]&&!DB.cur)DB.cur=s.cur}}catch(e){}
-const save=()=>{let ok=false;try{localStorage.setItem('retosaberdemo.v3',JSON.stringify(DB));ok=true}catch(e){}
- if(!ok){try{const c=JSON.parse(JSON.stringify(DB));for(const k in c.users){const x=c.users[k];if(x&&x.diario&&x.diario.length>60)x.diario=x.diario.slice(-60);if(x&&x.rev&&x.rev.length>150)x.rev=x.rev.slice(-150);if(x&&x.hist&&x.hist.length>40)x.hist=x.hist.slice(-40)}localStorage.setItem('retosaberdemo.v3',JSON.stringify(c))}catch(e){mem=true}}
- try{localStorage.setItem('retosaberdemo.sesion',JSON.stringify({cur:DB.cur,pref:DB.pref}))}catch(e){}};
+const save=()=>{let ok=false;try{localStorage.setItem('retosaberdemo.v3',JSON.stringify(DB));ok=true;mem=false}catch(e){}
+ if(!ok){try{const c=JSON.parse(JSON.stringify(DB));for(const k in c.users){const x=c.users[k];if(x&&x.diario&&x.diario.length>60)x.diario=x.diario.slice(-60);if(x&&x.rev&&x.rev.length>150)x.rev=x.rev.slice(-150);if(x&&x.hist&&x.hist.length>40)x.hist=x.hist.slice(-40)}localStorage.setItem('retosaberdemo.v3',JSON.stringify(c));mem=false}catch(e){mem=true}}
+ try{localStorage.setItem('retosaberdemo.sesion',JSON.stringify({cur:DB.cur,pref:DB.pref}))}catch(e){}
+ try{window.dispatchEvent(new CustomEvent('rs-guardado',{detail:{ok:!mem}}))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const U=()=>DB.users[DB.cur],day=()=>Math.floor(Date.now()/864e5),wk=()=>Math.floor((day()+3)/7),dow=()=>(day()+3)%7;
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
@@ -6377,6 +6378,51 @@ st.textContent='.rs100h{font-size:.88em;margin:6px 0 0}.rs100h.err{color:var(--b
 document.head.appendChild(st);
 window.RS100={sugerencia:sugerencia,claveOk:claveOk,nombreError:nombreError,correoError:correoError};
 setTimeout(function(){pintarAyudas(false);avisar()},0);
+})();
+
+/* ---- M3 (5-dic): avisos de progreso que se puede perder ----
+   1) Si el navegador no deja guardar (modo privado estricto, almacenamiento lleno o bloqueado),
+      un aviso visible lo dice en el momento, no solo en Perfil. Se quita solo si el guardado vuelve.
+   2) A mitad de una lección: al intentar recargar o cerrar, el navegador pide confirmación; y si la
+      página se recarga igual, al volver se explica que ese avance no se guardó y en qué pregunta iba. */
+(function(){
+'use strict';
+if(window.self!==window.parent)return;
+var MARCA='retosaberdemo.leccionViva',CERRADO=false;
+function banda(id,rol,texto,boton){
+  var v=document.getElementById(id);if(v)v.remove();
+  var d=document.createElement('div');d.id=id;d.setAttribute('role',rol);d.className='rsm3';
+  var p=document.createElement('p');p.textContent=texto;d.appendChild(p);
+  var b=document.createElement('button');b.type='button';b.textContent=boton||'Entendido';
+  b.addEventListener('click',function(){d.remove();if(id==='rs-sin-guardar')CERRADO=true});d.appendChild(b);
+  document.body.appendChild(d);return d}
+var st=document.createElement('style');st.id='rsm3css';
+st.textContent='.rsm3{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:120;max-width:560px;margin:0 auto;display:flex;gap:10px;align-items:center;'
+ +'background:#fef3c7;color:#78350f;border:1px solid #d97706;border-radius:12px;padding:10px 12px;box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:14px;line-height:1.35}'
+ +'.rsm3 p{margin:0;flex:1}.rsm3 button{flex:none;background:#78350f;color:#fff;border:0;border-radius:8px;padding:8px 12px;font-weight:700;min-height:40px;cursor:pointer}';
+document.head.appendChild(st);
+function sinGuardar(){
+  if(CERRADO||document.getElementById('rs-sin-guardar'))return;
+  banda('rs-sin-guardar','alert','Tu navegador no deja guardar el progreso (modo privado o almacenamiento lleno). Lo que hagas ahora se perderá al cerrar. Libera espacio o abre el juego en una ventana normal; en Perfil puedes descargar una copia.')}
+window.addEventListener('rs-guardado',function(e){
+  if(e.detail&&e.detail.ok){var v=document.getElementById('rs-sin-guardar');if(v)v.remove();CERRADO=false}else sinGuardar()});
+function viva(){try{var L=S.L;return !!(L&&!L.end&&L.qs&&L.qs.length&&(L.i>0||L.chk)&&S.view==='app')}catch(e){return false}}
+function datos(){var L=S.L,k=String(L.k||''),a=(k.match(/(?:^|\|)([^|]+)\|L\|/)||[])[1]||'';
+  return{area:a,i:Math.min((L.i||0)+1,L.qs.length),n:L.qs.length,kind:L.kind,t:Date.now()}}
+window.addEventListener('beforeunload',function(e){
+  if(!viva())return;
+  try{sessionStorage.setItem(MARCA,JSON.stringify(datos()))}catch(er){}
+  e.preventDefault();e.returnValue='';return ''});
+window.addEventListener('pagehide',function(){if(viva()){try{sessionStorage.setItem(MARCA,JSON.stringify(datos()))}catch(er){}}});
+function alVolver(){
+  var m=null;try{m=JSON.parse(sessionStorage.getItem(MARCA)||'null');sessionStorage.removeItem(MARCA)}catch(e){}
+  if(!m||!m.n||Date.now()-m.t>30*60*1000)return;
+  try{if(S.L)return}catch(e){}
+  var que=m.kind==='diag'?'el diagnóstico':'una lección'+(m.area?' de '+m.area:'');
+  banda('rs-leccion-perdida','status','La página se recargó a mitad de '+que+' (ibas en la pregunta '+m.i+' de '+m.n+'). Ese avance no se guarda: vuelve a empezarla desde el camino.')}
+if(document.readyState==='complete')setTimeout(alVolver,0);else window.addEventListener('load',function(){setTimeout(alVolver,0)});
+try{if(mem)setTimeout(sinGuardar,0)}catch(e){}
+window.RSM3={viva:viva,sinGuardar:sinGuardar};
 })();
 </script>
 <style id="rs94btn">

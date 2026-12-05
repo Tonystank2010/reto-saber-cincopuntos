@@ -383,5 +383,10 @@ check('3-dic: gate de desarrollo por plan del servidor confirmado con rpc rs_mi_
   !html.includes('RS79DEVMAIL') && !/chechoospinata/i.test(html) && !/@gmail\.com/i.test(html) &&
   Number((swjs.match(/const V = 'rscp-v(\d+)'/) || [])[1]) >= 58);
 
+// M3 (5-dic): avisos cuando el progreso se puede perder (guardado bloqueado y recarga a mitad de lección)
+check('M3: save avisa si no puede guardar y el juego advierte al recargar a mitad de una lección',
+  html.includes("new CustomEvent('rs-guardado',{detail:{ok:!mem}})") && html.includes("'rs-sin-guardar','alert'") &&
+  html.includes("retosaber.leccionViva") && html.includes("'rs-leccion-perdida','status'") && html.includes('window.RSM3='));
+
 if (fallos) { console.log('FALLOS: ' + fallos); process.exit(1); }
 console.log('v63-bloques OK');
