@@ -61,9 +61,9 @@ demo de un solo archivo a una arquitectura moderna lista para desplegar:
 
 **Backups y rollback:** backups de Supabase desde el panel (Database > Backups) antes de ejecutar migraciones; rollback de despliegue desde el dashboard de Vercel (Deployments > Promover anterior); copia byte-identica de cada version reemplazada en el repo `reto-saber-prototipos` (`versiones/` + `demo-actual/`).
 
-**Tamanos:** el banco externo `banco-rs68.js` pesa ~734 KB sin comprimir (10.003 preguntas); se sirve con gzip/brotli de Vercel. Si el peso en moviles modestos se vuelve un problema, el siguiente paso es cargarlo por area bajo demanda (pendiente de decision).
+**Tamanos:** el banco externo `banco-rs68.js` pesa ~734 KB sin comprimir (banco curado y práctica de Saber Pro y TyT); se sirve con gzip/brotli de Vercel. Si el peso en moviles modestos se vuelve un problema, el siguiente paso es cargarlo por area bajo demanda (pendiente de decision).
 
-**Licencias:** el repositorio y el juego no contienen preguntas del Icfes. El material de referencia (`docs/material-oficial/`, 137 preguntas) y el módulo v56 (78 preguntas) se retiraron en diciembre de 2026 tras una auditoría de originalidad (ver `contenido/banco-original/`); `docs/investigacion/` solo conserva un inventario de títulos y enlaces. El banco del juego (10.003 preguntas de plantillas, 585 de lecciones y 840 del banco original) es contenido original del equipo. Esta guia no declara aprobacion legal: toda redistribucion o monetizacion requiere revision juridica humana.
+**Licencias:** el repositorio y el juego no contienen preguntas del Icfes. El material de referencia (`docs/material-oficial/`, 137 preguntas) y el módulo v56 (78 preguntas) se retiraron en diciembre de 2026 tras una auditoría de originalidad (ver `contenido/banco-original/`); `docs/investigacion/` solo conserva un inventario de títulos y enlaces. El banco del juego (plantillas del generador, banco curado y banco original) es contenido original del equipo. Esta guia no declara aprobacion legal: toda redistribucion o monetizacion requiere revision juridica humana.
 
 **Historial de versiones:** se mantiene en este README (secciones vNN) y se cruza con `versiones/indice.txt` del repo `reto-saber-prototipos` (convencion de archivo). No se mueve a un changelog separado para no romper esa convencion.
 
@@ -243,34 +243,25 @@ El módulo «v20» corrige un defecto de la v18: la tarjeta **★ Preguntas marc
 (estaba definida pero no se montaba en el Perfil) ahora aparece con sus notas y
 «Practicar marcadas» funcionando.
 
-## Banco rotativo de 10.000 preguntas (v21)
+## Banco rotativo por examen (v21, rediseñado el 5 de diciembre de 2026)
 
-El módulo «v21» aumenta la práctica a un banco de **10.000 preguntas** que rotan
-**sin repetirse** cada vez que se entra a una lección, se repite, se hace un
-simulacro, diagnóstico, repaso o duelo. Distribución por área:
+El módulo «v21» decide qué preguntas salen en cada lección, repetición, simulacro,
+diagnóstico, repaso o duelo. Desde el 5 de diciembre de 2026 funciona así:
 
-| Área | Cuota |
-|---|---|
-| Matemáticas | 2200 |
-| Razonamiento Cuantitativo | 2200 |
-| Ciencias Naturales | 2164 |
-| Sociales y Ciudadanas | 1000 |
-| Lectura Crítica | 900 |
-| Inglés | 936 |
-| Comunicación Escrita | 600 |
-| **Total** | **10.000** |
-
-- Cada usuario/área lleva un ciclo sembrado (`u.b10k[area]={s,p}`) con PRNG
-  determinista (mulberry32): preguntas nuevas hasta agotar el ciclo; al agotarlo,
-  se vuelve a sembrar (mezcla nueva).
-- Las áreas textuales (Sociales, Lectura Crítica, Inglés, Comunicación Escrita)
-  están dimensionadas exactamente a su espacio único; las numéricas usan
-  familias paramétricas verificadas sin colisiones (test de 10.000 enunciados
-  únicos, 0 repetidos).
-- Las preguntas fijas del banco original (`saber11`/`saberPro`) se intercalan en
-  el ciclo (≈20 %) y también rotan sin repetirse dentro de él.
+- **Un ciclo por examen y área** (`u.b10k['Saber 11|Matemáticas']`, etc.). Saber 11,
+  Saber Pro y Saber TyT no se mezclan.
+- **Orden del ciclo:** primero el banco curado del examen, después la práctica del examen
+  (Pro y TyT) y al final las preguntas generadas. Dentro de cada parte va de Básico a
+  Intermedio y a Avanzado.
+- **Sin repetidas:** ninguna pregunta se repite dentro del ciclo. Si dos preguntas son
+  «la misma con otro nombre u otros números», solo una sale en cada ciclo y las demás se
+  turnan en los ciclos siguientes.
+- **Preguntas generadas sin nombres de personas.** Plantillas con enunciados claros y una
+  explicación propia para cada opción incorrecta.
+- Los sorteos por nivel (simulacro, diagnóstico) no mueven el camino del ciclo.
 - Toda pregunta generada lleva el marcado
   «Generada por la aplicación como práctica · no oficial».
+- Prueba: `tests/v21-unicidad.cjs`.
 
 Más detalles en `docs/ARQUITECTURA.md` y en `docs/planeacion/`.
 

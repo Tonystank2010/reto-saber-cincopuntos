@@ -87,21 +87,28 @@ El demo guarda cuentas y contraseñas (con hash) en el navegador. No debe usarse
 - **Panel de acompañamiento real.** Permisos por relación (acudiente con estudiante, docente con grupo) y consentimiento registrado. El panel del demo es solo local.
 - **Revisión legal** (Ley 1581 y normas de protección de menores) antes de abrir a usuarios reales.
 
-## Módulo v21 — banco rotativo de 10.000 preguntas
+## Módulo v21 — banco rotativo por examen
 
 Los flujos de práctica (lección, repetición, simulacro, diagnóstico, repaso,
 duelo, cuadernillo) pasan por una única puerta: la función `draw(área, nivel, k)`.
-El módulo v21 envuelve esa puerta y entrega preguntas desde ciclos por usuario y
-área (`u.b10k[area]={s,p}`), con mezcla determinista (PRNG mulberry32) del espacio
-del área: sin repeticiones hasta agotar el ciclo; al agotar se vuelve a sembrar.
-Las preguntas fijas del banco original se intercalan en el ciclo (≈20 % del ciclo).
+El módulo v21 envuelve esa puerta. Se rediseñó el 5 de diciembre de 2026:
 
-- Cuotas: Matemáticas 2200 · Razonamiento Cuantitativo 2200 · Ciencias 2164 ·
-  Sociales 1000 · Lectura Crítica 900 · Inglés 936 · Comunicación Escrita 600
-  (total 10.000).
-- Áreas fuera de la cuota (p. ej. Competencias Ciudadanas) caen al `draw` original.
-- Verificación automática en CI: `tests/v21-unicidad.cjs` (unicidad por espacio,
-  integridad ABCD y rotación completa sin repetición).
+- **Estado:** un ciclo por examen y área, `u.b10k[examen+'|'+área]={s,p,r,q}`. `s` es la
+  semilla, `p` la posición, `r` la ronda y `q` los punteros de los sorteos por nivel.
+- **`orden(examen, área, semilla, ronda)`:** arma el ciclo con tres partes en este orden:
+  banco curado del examen (`BANK`), práctica del examen (`XQ`, que incluye `GENPRO`; solo Pro
+  y TyT) y plantillas (`PLANT`). Cada parte va de Básico a Avanzado y se mezcla dentro de
+  cada nivel con mulberry32.
+- **Clones:** la «forma» de una pregunta es su enunciado sin nombres propios ni cifras. Si
+  varias preguntas tienen la misma forma, solo una entra al ciclo y la elegida cambia con la
+  ronda.
+- **`tomar(área, nivel, k)`:** sin nivel avanza por el camino; con nivel usa su propio
+  puntero y no mueve el camino. Al agotar el ciclo sube la ronda y se vuelve a sembrar.
+- **Plantillas:** familias numéricas y textuales sin nombres de personas. Cada opción
+  incorrecta trae su propia explicación. `arma()` descarta opciones repetidas.
+- Áreas sin preguntas para el examen actual caen al `draw` original.
+- Prueba: `tests/v21-unicidad.cjs` (integridad de plantillas, sin nombres, sin repetidas,
+  aislamiento por examen, orden de nivel, clones que se turnan y sorteos por nivel).
 
 ## Módulo v22 — traspaso de progreso con código
 
