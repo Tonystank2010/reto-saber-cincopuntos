@@ -328,7 +328,11 @@ nav{box-shadow:0 -4px 16px rgba(15,18,35,.06)}
 .rs77lg .row{margin-top:10px}
 </style>
 </head><body><div class="app" id="app"><main aria-busy="true"><h1>Reto 5aber</h1><div class="card"><p>Preparando tus preguntas…</p><p class="mu">Práctica para Saber 11, Saber Pro y Saber TyT.</p></div></main></div><div id="live" class="sr" aria-live="polite"></div><noscript>Activa JavaScript para usar la app.</noscript>
-<script src="banco-rs68.js"></script><script>
+<script src="banco-rs68.js"></script><script>/* Simulación de fallas 4-dic: si el banco no llega (red cortada en la primera visita),
+   el juego quedaba roto sin explicación. Se muestra un aviso con «Reintentar» y se aparta #app
+   para que el resto de scripts no lo pinte a medias. */
+if(typeof BANK==='undefined'){(function(){var a=document.getElementById('app');if(!a)return;a.id='app-sin-banco';a.hidden=true;var m=document.createElement('div');m.className='app';m.id='rs-sin-banco';m.setAttribute('role','alert');m.innerHTML='<main><h1>Reto 5aber</h1><div class="card"><p><b>No pudimos cargar las preguntas.</b></p><p class="mu">Revisa tu conexión a internet y vuelve a intentarlo. Tu progreso guardado no se pierde.</p><button type="button" id="rs-reintentar">Reintentar</button></div></main>';a.parentNode.insertBefore(m,a);document.getElementById('rs-reintentar').addEventListener('click',function(){location.reload()})})()}
+</script><script>
 
 let DB={users:{},cur:null},mem=false;
 try{const x=JSON.parse(localStorage.getItem(K));if(x&&x.users)DB=x}catch(e){}
@@ -346,6 +350,10 @@ async function H(p,s){if(window.crypto&&crypto.subtle){const b=await crypto.subt
 async function H2(p,s){const t=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(s),iterations:100000},t,256);return'p2.'+[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const phNueva=async(p,s)=>window.crypto&&crypto.subtle?await H2(p,s):await H(p,s);
 const mkU=(name,email,grado)=>({name,email,grado:grado||'',salt:'',ph:'',phv:0,xp:0,streak:0,last:0,done:{},rev:[],liga:0,wk:wk(),wxp:0,ok:0,tot:0,v:5,vt:0,diag:null,reto:0,vr:0,hist:[],dg:null,cu:{e:0},cuf:{},cun:0,tuto:0,diario:[]});
+/* Simulación de fallas 4-dic: datos guardados dañados (campos en null o de otro tipo, por ejemplo
+   done:null) rompían el camino. Se normalizan contra los valores por defecto de mkU. */
+function normU(u){const d=mkU('','');for(const f in d){const t=d[f],v=u[f];if(typeof t==='number'){if(v==null||v===''||!isFinite(+v))u[f]=t;else if(typeof v!=='number')u[f]=+v}else if(Array.isArray(t)){if(!Array.isArray(v))u[f]=t}else if(t&&typeof t==='object'){if(!v||typeof v!=='object'||Array.isArray(v))u[f]=t}}return u}
+try{for(const k of Object.keys(DB.users||{})){const u=DB.users[k];if(!u||typeof u!=='object'){delete DB.users[k];continue}normU(u)}if(DB.cur&&!DB.users[DB.cur])DB.cur=null}catch(e){}
 /* v86 (M6): los puntos los registra el servidor con rpc rs_registrar_puntos.
    Cada suma de XP encola una operacion con id unico; subir() la confirma y si
    falla se reintenta con el mismo id: la base no lo cuenta dos veces.
