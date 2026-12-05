@@ -10,15 +10,32 @@ Que script ejecutar segun la variante que uses. **No mezclar conjuntos.**
 
 La configuracion de nube del juego vive en `window.RS_NUBE` (bloque b10 del HTML): URL y anon key. La anon key es publica por diseno; la proteccion real es la RLS de cada tabla.
 
-## Estado de produccion (segun el plan del 3 de diciembre de 2026; actualizar en cada aplicacion)
+## Estado de produccion (actualizado el 5 de diciembre de 2026; actualizar en cada aplicacion)
 
-- **Aplicadas y verificadas en produccion** (1 de diciembre de 2026): `20261130131000_seccion15_push_racha.sql` (131), `20261130132000_seccion16_purga.sql` (132), `20261130133000_seccion17_tope_desarrollador.sql` (133), `20261130134000_endurecer_helpers.sql` (134), `20261130135000_rendimiento_rls.sql` (135), `20261130136000_liga_publica.sql` (136) y `20261130141000_fix_guardia_plan_contexto.sql` (141000).
-- **`20261130137000_puntos_servidor.sql` (137000): NO aplicar como migracion.** Su contenido ya esta en produccion via el hotfix `hotfix/20261130_guardia_y_puntos.sql` (30 de noviembre de 2026); ejecutarlo de nuevo fallaria por objetos ya existentes.
-- **Aplicada y verificada en produccion** (3 de diciembre de 2026, confirmado por la duena): `20261130142000_revoke_execute_funciones.sql` (142000). Comprobado con una consulta de solo lectura de `has_function_privilege`: `anon` no ejecuta `rs_mi_plan()` ni `rs_tope_desarrollador()`, y `authenticated` conserva `rs_mi_plan()`.
-- **Aplicada y verificada en produccion** (3 de diciembre de 2026, confirmado por la duena): `20261203100000_push_franjas.sql` (100000). Evidencia registrada en el plan de ese dia: lectura de `cron.job` con los cuatro jobs activos (`rs-push-manana` 14:15 UTC, `rs-push-tarde` 20:40 UTC, `rs-racha-diaria` 22:30 UTC y `rs-purga`).
-- **Aplicada y verificada en produccion** (3 de diciembre de 2026, aplicada por la duena en el SQL Editor): `20261204100000_liga_funcion.sql` (M9). Comprobado con consultas de solo lectura: `to_regclass('public.liga_publica')` es NULL; `public.rs_liga()` devuelve solo `{nombre,liga,wk,wxp,xp,ok,tot}`, no es SECURITY DEFINER, `anon` no la ejecuta y `authenticated` si; `anon` tampoco ejecuta `privado.rs_liga_datos()`. El linter de seguridad ya no reporta `security_definer_view`. El juego publicado muestra las cuentas de la nube en la liga.
-- **Nunca aplicar en produccion:** `20261130130000_base_produccion.sql` (solo sirve para crear bases vacias).
-- Sin evidencia de aplicacion no se marca nada como aplicado: los PR fusionados no prueban que el SQL se haya ejecutado en produccion; lo acredita la persona duena tras ejecutarlo en el SQL Editor.
+Sin evidencia no se marca nada como aplicado: un PR fusionado no prueba que el SQL se haya
+ejecutado en produccion. Lo acredita la persona duena tras ejecutarlo en el SQL Editor, y
+Claude o Mistral lo comprueban con una consulta de solo lectura.
+
+| Migracion | Que hace | Estado en produccion | Evidencia |
+|---|---|---|---|
+| `20261130130000_base_produccion.sql` | Baseline (secciones 1 a 14 y columna `plan`) | **Nunca aplicar**: solo para bases vacias | — |
+| `20261130131000_seccion15_push_racha.sql` | Push y racha | Aplicada y verificada (1-dic) | Plan del 1 de diciembre |
+| `20261130132000_seccion16_purga.sql` | Purga automatica | Aplicada y verificada (1-dic) | Plan del 1 de diciembre |
+| `20261130133000_seccion17_tope_desarrollador.sql` | Tope del plan desarrollador | Aplicada y verificada (1-dic) | Plan del 1 de diciembre |
+| `20261130134000_endurecer_helpers.sql` | Esquema `privado` y helpers | Aplicada y verificada (1-dic) | Plan del 1 de diciembre |
+| `20261130135000_rendimiento_rls.sql` | RLS con `(select auth.uid())` | Aplicada y verificada (1-dic) | Plan del 1 de diciembre |
+| `20261130136000_liga_publica.sql` | Vista de la liga (reemplazada por M9) | Aplicada y verificada (1-dic) | Plan del 1 de diciembre |
+| `20261130137000_puntos_servidor.sql` | Puntos en el servidor | **No aplicar como migracion**: ya esta por el hotfix `hotfix/20261130_guardia_y_puntos.sql` (30-nov) | Hotfix del 30 de noviembre |
+| `20261130141000_fix_guardia_plan_contexto.sql` | Guardian de perfiles sin JWT | Aplicada y verificada (1-dic) | Plan del 1 de diciembre |
+| `20261130142000_revoke_execute_funciones.sql` | Quita EXECUTE de funciones internas | Aplicada y verificada (3-dic) | `has_function_privilege`: `anon` no ejecuta `rs_mi_plan()` ni `rs_tope_desarrollador()` |
+| `20261203100000_push_franjas.sql` | Avisos en tres franjas | Aplicada y verificada (3-dic) | `cron.job` con `rs-push-manana`, `rs-push-tarde`, `rs-racha-diaria` y `rs-purga` |
+| `20261203110000_demo_control.sql` | Interruptor de la demo | Aplicada por la duena (3-dic) | `docs/planeacion/PLAN-2026-12-03.md`: una fila con `activa = true` |
+| `20261204100000_liga_funcion.sql` | M9: `rs_liga()` sin vista SECURITY DEFINER | Aplicada y verificada (3-dic) | `liga_publica` es NULL; `rs_liga()` no es definer; el linter ya no la marca |
+| `20261204120000_uso_diario.sql` | T6: uso diario agregado (`rs_uso_diario()`) | Aplicada por la duena y verificada por Claude (4-dic) | PR 169; `docs/piloto/LISTO-PARA-PILOTO.md` |
+| `20261205100000_push_endpoint_auditoria.sql` | M2: CHECK del endpoint de push y auditoria de rol, plan y baneo | **Pendiente**: revisar, hacer backup y aplicar | Prueba `supabase/tests/push_endpoint_auditoria.sql` (16 casos) |
+
+Pruebas pgTAP en `supabase/tests/` (solo en local o en una base desechable): `rls.sql`,
+`demo_control.sql`, `uso_diario.sql` y `push_endpoint_auditoria.sql`.
 
 ## Variante React (src/) — laboratorio, NO se publica
 
