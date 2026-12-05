@@ -42,8 +42,10 @@ aplicar la migración M2, desplegar `enviar-push` y revisar la consola en produc
    rojo, ___ los carros se detuvieron» y la respuesta es «así que». Además, las preguntas siguen
    un orden de nivel por examen.
 2. **M1:** 1.530 explicaciones propias en la práctica de Pro y TyT. Antes eran 126 repetidas.
-3. **M2:** migración del CHECK de push y de la auditoría, probada en un Postgres local. **No está
-   aplicada.**
+3. **M2:** la dueña fusionó la versión de Mistral (PR 182), pero tiene un error: el CHECK usa
+   una función sin permiso para los estudiantes, así que nadie podría activar los avisos. La
+   corrección `20261205120000_push_endpoint_correccion.sql` la reemplaza y está probada en un
+   Postgres local. **Ninguna de las dos está aplicada.**
 4. **C1:** tabla de las 15 migraciones con su estado en `supabase/README.md` y cierre de tareas
    en `PLAN-ACCION-AGENTES.md`.
 5. **M3:** avisos de guardado y de lección perdida.
@@ -56,7 +58,7 @@ aplicar la migración M2, desplegar `enviar-push` y revisar la consola en produc
 |---|---|---|---|
 | 1 | Fase legal: L1 DNDA, L2 marca, L3 acuerdo con docentes y L4 términos | Dueña | Bloquea todo lo público, incluidas las hojas para docentes |
 | 2 | Revisar y fusionar el PR del 5 de diciembre | Dueña | Lleva al juego las preguntas pulidas |
-| 3 | Aplicar `20261205100000_push_endpoint_auditoria.sql` (con backup) | Dueña | Cierra A09 y A10 en la base |
+| 3 | Aplicar `20261205100000` y enseguida `20261205120000_push_endpoint_correccion.sql` (con backup); nunca la primera sola | Dueña | Cierra A09 y A10 sin romper los avisos |
 | 4 | Autorizar el despliegue de `enviar-push` | Dueña | Lleva el filtro de direcciones a producción |
 | 5 | Abrir el sitio en un computador, pulsar F12 y confirmar que no hay errores de CSP | Dueña | Cierra M8. El entorno de Claude no llega al sitio |
 | 6 | 20 preguntas originales de Comunicación Escrita y 20 de Inglés (meta del 6 de diciembre) | Claude, con visto bueno de la dueña | Van al banco original, que es el documento para el registro: la dueña decide si se agregan antes o después de radicar |

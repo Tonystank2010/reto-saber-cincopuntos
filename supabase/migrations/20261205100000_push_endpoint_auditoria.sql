@@ -1,158 +1,201 @@
 -- =====================================================================
--- M2 (plan del 5 de diciembre de 2026) - ENDURECIMIENTO DE PUSH Y AUDITORIA DE PERFILES
+-- M2 (plan del 5 de diciembre) - ENDURECIMIENTO PUSH + AUDITORIA
 -- supabase/migrations/20261205100000_push_endpoint_auditoria.sql
 --
--- Que hace:
---   (a) CHECK en public.push_suscripciones.endpoint: la direccion debe
---       empezar por https:// y su dominio debe ser un servicio de push
---       conocido:
---         fcm.googleapis.com                  (Chrome, Edge, Android)
---         updates.push.services.mozilla.com   (Firefox)
---         web.push.apple.com                  (Safari, iPhone)
---         *.notify.windows.com                (Windows)
---       Asi nadie puede guardar una direccion propia para que la funcion
---       enviar-push le haga peticiones (SSRF). El CHECK se crea NOT VALID
---       (no revisa las filas viejas ni bloquea la tabla) y se valida aparte
---       solo si ninguna fila vieja lo incumple.
---   (b) Trigger que registra en public.auditoria los cambios de rol, plan y
---       baneo en public.perfiles: quien lo hizo (actor), que perfil y el
---       valor anterior y el nuevo. Sin correos ni nombres.
+-- (a) CHECK en public.push_suscripciones.endpoint: la direccion debe
+--     empezar por https:// y su dominio debe ser un servicio Web Push
+--     conocido (fcm.googleapis.com, updates.push.services.mozilla.com,
+--     web.push.apple.com) o terminar en .notify.windows.com.
+--     Se crea NOT VALID (no bloquea por filas viejas) y se valida
+--     aparte, solo si ninguna fila existente incumple.
+-- (b) Trigger de auditoria en public.perfiles: registra en
+--     public.auditoria los cambios de rol, plan y baneo. La funcion del
+--     trigger es SECURITY INVOKER (quien puede cambiar esos campos ya
+--     puede insertar su propia fila de auditoria; no hay superficie
+--     SECURITY DEFINER nueva).
 --
--- Diseno de seguridad:
---   * La funcion del trigger vive en el esquema privado (PostgREST no lo
---     expone) y es SECURITY DEFINER para poder escribir en auditoria aunque
---     el cambio lo haga service_role o postgres (sin auth.uid()). No es
---     invocable por RPC: devuelve trigger y se revoca EXECUTE a todos.
---   * search_path vacio: todo va calificado con su esquema.
---   * Idempotente: se puede correr varias veces sin error.
---
--- NO APLICAR SIN AUTORIZACION: la duena revisa, hace backup y aplica.
--- Prueba: supabase/tests/push_endpoint_auditoria.sql (solo en local).
+-- Idempotente: seguro de reejecutar (drop if exists + create or replace).
+-- NO aplica cambios en Supabase de produccion: la persona duena revisa
+-- el archivo y la aplica.
 -- =====================================================================
 
 -- ---------------------------------------------------------------------
--- PRECONDICIONES (fallar de forma visible ante drift)
+-- 0) PRECONDICIONES
 -- ---------------------------------------------------------------------
-do $$
-begin
+do $$ begin
   if to_regclass('public.push_suscripciones') is null then
-    raise exception 'PRECONDICION: no existe public.push_suscripciones (migracion 20261130131000).';
+    raise exception 'Falta la tabla public.push_suscripciones (baseline 20261130130000).';
   end if;
-  if to_regclass('public.perfiles') is null or to_regclass('public.auditoria') is null then
-    raise exception 'PRECONDICION: faltan public.perfiles o public.auditoria (baseline 20261130130000).';
+  if to_regclass('public.auditoria') is null then
+    raise exception 'Falta la tabla public.auditoria (baseline 20261130130000).';
   end if;
-  if not exists (select 1 from information_schema.columns
-                 where table_schema = 'public' and table_name = 'perfiles' and column_name = 'plan') then
-    raise exception 'PRECONDICION: public.perfiles no tiene la columna plan.';
+  if to_regclass('public.perfiles') is null then
+    raise exception 'Falta la tabla public.perfiles (baseline 20261130130000).';
   end if;
-  if to_regnamespace('privado') is null then
-    raise exception 'PRECONDICION: no existe el esquema privado (migracion 20261130134000).';
-  end if;
-end
+end $$;
+
+-- ---------------------------------------------------------------------
+-- (a) VALIDADOR DE ENDPOINT WEB PUSH
+--     Funcion inmutable para reutilizar la misma regla en el CHECK y en
+--     la validacion diferida. NULL devuelve false (un endpoint vacio no
+--     es un endpoint valido).
+-- ---------------------------------------------------------------------
+create or replace function public.rs_endpoint_push_ok(p_endpoint text)
+returns boolean
+language sql
+immutable
+as $$
+  select p_endpoint is not null
+    and lower(p_endpoint) like 'https://%'
+    and (
+          lower(p_endpoint) ~ '^https://fcm\.googleapis\.com([/:?#]|$)'
+       or lower(p_endpoint) ~ '^https://updates\.push\.services\.mozilla\.com([/:?#]|$)'
+       or lower(p_endpoint) ~ '^https://web\.push\.apple\.com([/:?#]|$)'
+       or lower(p_endpoint) ~ '^https://[^/:?#]+\.notify\.windows\.com([/:?#]|$)'
+    );
 $$;
 
--- ---------------------------------------------------------------------
--- (a) CHECK DEL ENDPOINT DE PUSH
--- ---------------------------------------------------------------------
+revoke all on function public.rs_endpoint_push_ok(text) from public, anon, authenticated;
+
+-- CHECK NOT VALID: aplica a filas nuevas/actualizadas sin escanear las viejas.
 alter table public.push_suscripciones
-  drop constraint if exists push_endpoint_servicio_conocido;
+  drop constraint if exists push_endpoint_https_ok;
 
 alter table public.push_suscripciones
-  add constraint push_endpoint_servicio_conocido
-  check (
-    char_length(endpoint) <= 2048
-    and endpoint ~ '^https://(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|web\.push\.apple\.com|[a-z0-9-]+(\.[a-z0-9-]+)*\.notify\.windows\.com)/'
-  ) not valid;
+  add constraint push_endpoint_https_ok
+  check (public.rs_endpoint_push_ok(endpoint))
+  not valid;
 
--- Validacion aparte: solo si ninguna fila vieja incumple la regla. Si hay
--- filas viejas que no cumplen, se avisa (sin mostrar direcciones) y el
--- CHECK sigue protegiendo las filas nuevas; la duena decide si las borra
--- y vuelve a correr este bloque.
+-- Validacion aparte: solo si ninguna fila vieja incumple. Si hay filas
+-- viejas invalidas se avisa y el CHECK queda NOT VALID (sigue protegiendo
+-- las filas nuevas) para que la persona duena decida que hacer con ellas.
 do $$
 declare
-  malas bigint;
+  v_malas bigint;
 begin
-  select count(*) into malas
+  select count(*) into v_malas
   from public.push_suscripciones
-  where not (
-    char_length(endpoint) <= 2048
-    and endpoint ~ '^https://(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|web\.push\.apple\.com|[a-z0-9-]+(\.[a-z0-9-]+)*\.notify\.windows\.com)/'
-  );
-  if malas = 0 then
-    alter table public.push_suscripciones validate constraint push_endpoint_servicio_conocido;
+  where not public.rs_endpoint_push_ok(endpoint);
+
+  if v_malas = 0 then
+    alter table public.push_suscripciones
+      validate constraint push_endpoint_https_ok;
+    raise notice 'push_endpoint_https_ok validado: 0 filas existentes invalidas.';
   else
-    raise notice 'push_endpoint_servicio_conocido queda NOT VALID: % suscripcion(es) vieja(s) no cumplen. Revisarlas antes de validar.', malas;
+    raise warning
+      'push_endpoint_https_ok: % fila(s) existente(s) incumplen el CHECK; queda NOT VALID hasta depurarlas.',
+      v_malas;
   end if;
-end
-$$;
+end $$;
 
 -- ---------------------------------------------------------------------
--- (b) AUDITORIA DE CAMBIOS DE ROL, PLAN Y BANEO
+-- (b) AUDITORIA DE ROL / PLAN / BANEADO EN PERFILES
+--     SECURITY INVOKER: el trigger corre con los permisos de quien hace
+--     el UPDATE. Solo quien ya puede cambiar rol/plan/baneo (desarrollador
+--     via rs_guardia_perfiles, service_role o postgres) llega a insertar,
+--     y la politica auditoria_insert permite exactamente actor = auth.uid().
 -- ---------------------------------------------------------------------
-create or replace function privado.rs_auditar_perfil()
+create or replace function public.rs_audita_perfiles()
 returns trigger
 language plpgsql
-security definer
-set search_path = ''
+security invoker
+set search_path = public
 as $$
 declare
-  cambios text[] := '{}';
+  v_cambios text := '';
 begin
-  if new.rol is distinct from old.rol then
-    cambios := cambios || format('rol: %s -> %s', coalesce(old.rol, '(vacio)'), coalesce(new.rol, '(vacio)'));
+  if old.rol is distinct from new.rol then
+    v_cambios := v_cambios || format('rol: %s -> %s; ', old.rol, new.rol);
   end if;
-  if new.plan is distinct from old.plan then
-    cambios := cambios || format('plan: %s -> %s', coalesce(old.plan, '(vacio)'), coalesce(new.plan, '(vacio)'));
+  if old.plan is distinct from new.plan then
+    v_cambios := v_cambios || format('plan: %s -> %s; ', old.plan, new.plan);
   end if;
-  if new.baneado is distinct from old.baneado then
-    cambios := cambios || format('baneado: %s -> %s', coalesce(old.baneado::text, '(vacio)'), coalesce(new.baneado::text, '(vacio)'));
+  if old.baneado is distinct from new.baneado then
+    v_cambios := v_cambios || format('baneado: %s -> %s; ', old.baneado, new.baneado);
   end if;
 
-  if cardinality(cambios) > 0 then
+  if v_cambios <> '' then
     insert into public.auditoria (actor, accion, detalle)
     values (
       (select auth.uid()),
-      'perfil_cambio',
-      format('perfil %s; %s', new.id, array_to_string(cambios, '; '))
+      'perfil_actualizado',
+      'perfil ' || new.id::text || ': ' || left(trim(trailing ';' from v_cambios), 500)
     );
   end if;
-  return null;  -- AFTER: el valor de retorno se ignora
+
+  return null; -- trigger AFTER: el valor de retorno se ignora
 end;
 $$;
 
-revoke all on function privado.rs_auditar_perfil() from public, anon, authenticated;
+revoke all on function public.rs_audita_perfiles() from public, anon, authenticated;
 
-drop trigger if exists rs_auditar_perfil_trg on public.perfiles;
-create trigger rs_auditar_perfil_trg
-  after update of rol, plan, baneado on public.perfiles
+drop trigger if exists rs_audita_perfiles_trg on public.perfiles;
+create trigger rs_audita_perfiles_trg
+  after update on public.perfiles
   for each row
   when (old.rol is distinct from new.rol
-        or old.plan is distinct from new.plan
-        or old.baneado is distinct from new.baneado)
-  execute function privado.rs_auditar_perfil();
+     or old.plan is distinct from new.plan
+     or old.baneado is distinct from new.baneado)
+  execute function public.rs_audita_perfiles();
 
--- ---------------------------------------------------------------------
--- VERIFICACION (solo lectura; correr despues de aplicar)
--- ---------------------------------------------------------------------
--- 1. El CHECK existe y si quedo validado (convalidated = true):
---    select conname, convalidated
---    from pg_constraint
---    where conrelid = 'public.push_suscripciones'::regclass
---      and conname = 'push_endpoint_servicio_conocido';
+-- =====================================================================
+-- VERIFICACION (regla 2 del plan), en el SQL Editor, DESPUES de aplicar:
 --
--- 2. Ninguna suscripcion actual incumple la regla (debe dar 0):
---    select count(*) from public.push_suscripciones
---    where endpoint !~ '^https://(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|web\.push\.apple\.com|[a-z0-9-]+(\.[a-z0-9-]+)*\.notify\.windows\.com)/';
+--   1. El CHECK existe y quedo validado (convalidated = t si no habia
+--      filas viejas invalidas; si aparece una advertencia de filas
+--      invalidas, queda en f y hay que depurarlas antes de validar):
+--        select conname, convalidated from pg_constraint
+--        where conrelid = 'public.push_suscripciones'::regclass
+--          and conname = 'push_endpoint_https_ok';
+--          -> 1 fila
 --
--- 3. El trigger existe y esta activo (tgenabled = 'O'):
---    select tgname, tgenabled from pg_trigger
---    where tgrelid = 'public.perfiles'::regclass and tgname = 'rs_auditar_perfil_trg';
+--   2. Las dos funciones existen y NINGUNA es security definer:
+--        select n.nspname, p.proname, p.prosecdef from pg_proc p
+--         join pg_namespace n on n.oid = p.pronamespace
+--        where (n.nspname, p.proname) in
+--              (('public','rs_endpoint_push_ok'), ('public','rs_audita_perfiles'));
+--          -> 2 filas, prosecdef = f en ambas
 --
--- 4. La funcion no se puede ejecutar por RPC (las tres en false):
---    select has_function_privilege('anon', 'privado.rs_auditar_perfil()', 'EXECUTE') as anon,
---           has_function_privilege('authenticated', 'privado.rs_auditar_perfil()', 'EXECUTE') as autenticado,
---           has_function_privilege('public', 'privado.rs_auditar_perfil()', 'EXECUTE') as publico;
+--   3. El trigger existe sobre perfiles:
+--        select tgname from pg_trigger
+--        where tgrelid = 'public.perfiles'::regclass
+--          and tgname = 'rs_audita_perfiles_trg' and not tgisinternal;
+--          -> 1 fila
 --
--- 5. Ultimos cambios registrados (sin correos):
---    select creado, accion, detalle from public.auditoria
---    where accion = 'perfil_cambio' order by creado desc limit 10;
+--   4. anon no puede ejecutar ninguna de las dos funciones:
+--        select has_function_privilege('anon', 'public.rs_endpoint_push_ok(text)', 'EXECUTE');  -> f
+--        select has_function_privilege('anon', 'public.rs_audita_perfiles()', 'EXECUTE');       -> f
+--
+--   5. Prueba funcional con rollback (endpoint rechazado + auditoria):
+--        begin;
+--          insert into auth.users (id, email, encrypted_password, email_confirmed_at,
+--            created_at, updated_at, raw_user_meta_data)
+--          values ('20000000-0000-4000-8000-000000000a01', 'm2-a@rs-test.local',
+--            'x', now(), now(), now(), jsonb_build_object('nombre','M2 A'));
+--          -- endpoint de dominio ajeno -> ERROR 23514 (check_violation):
+--          set local role authenticated;
+--          select set_config('request.jwt.claims',
+--            json_build_object('sub','20000000-0000-4000-8000-000000000a01','role','authenticated')::text, true);
+--          insert into public.push_suscripciones (usuario, endpoint, claves)
+--          values ('20000000-0000-4000-8000-000000000a01', 'https://malicioso.ejemplo/empujar', '{}');
+--          rollback; begin;
+--          -- endpoint legitimo de FCM -> aceptado:
+--          insert into public.push_suscripciones (usuario, endpoint, claves)
+--          values ('20000000-0000-4000-8000-000000000a01', 'https://fcm.googleapis.com/fcm/send/prueba', '{}');
+--          rollback; begin;
+--          -- cambiar baneado deja fila en auditoria:
+--          update public.perfiles set baneado = true where id = '20000000-0000-4000-8000-000000000a01';
+--          select detalle from public.auditoria where accion = 'perfil_actualizado' order by id desc limit 1;
+--            -> texto con «baneado: false -> true»
+--        rollback;
+--
+--   6. Prueba pgTAP automatizada: supabase/tests/push_endpoint_auditoria.sql
+--      (SOLO contra Supabase local o instancia desechable; NUNCA produccion:
+--        psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -X -v ON_ERROR_STOP=1 -f supabase/tests/push_endpoint_auditoria.sql
+--      Requiere haber aplicado antes esta migracion.
+--      Resultado esperado: 12 pruebas, todas ok.)
+-- =====================================================================
+
+-- =====================================================================
+-- FIN — las migraciones las aplica la persona duena, nunca un agente.
+-- =====================================================================

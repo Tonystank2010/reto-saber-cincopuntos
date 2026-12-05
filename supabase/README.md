@@ -32,7 +32,8 @@ Claude o Mistral lo comprueban con una consulta de solo lectura.
 | `20261203110000_demo_control.sql` | Interruptor de la demo | Aplicada por la duena (3-dic) | `docs/planeacion/PLAN-2026-12-03.md`: una fila con `activa = true` |
 | `20261204100000_liga_funcion.sql` | M9: `rs_liga()` sin vista SECURITY DEFINER | Aplicada y verificada (3-dic) | `liga_publica` es NULL; `rs_liga()` no es definer; el linter ya no la marca |
 | `20261204120000_uso_diario.sql` | T6: uso diario agregado (`rs_uso_diario()`) | Aplicada por la duena y verificada por Claude (4-dic) | PR 169; `docs/piloto/LISTO-PARA-PILOTO.md` |
-| `20261205100000_push_endpoint_auditoria.sql` | M2: CHECK del endpoint de push y auditoria de rol, plan y baneo | **Pendiente**: revisar, hacer backup y aplicar | Prueba `supabase/tests/push_endpoint_auditoria.sql` (16 casos) |
+| `20261205100000_push_endpoint_auditoria.sql` | M2 de Mistral (PR 182): CHECK del endpoint de push y auditoria de rol, plan y baneo | **No aplicar sola**: su CHECK le niega permiso a los estudiantes y los avisos dejan de poder activarse. Si ya se aplico, aplicar enseguida la siguiente | Probado en Postgres 16 local: `permission denied for function rs_endpoint_push_ok` |
+| `20261205120000_push_endpoint_correccion.sql` | M2b: retira los objetos de la anterior y deja el CHECK sin funcion y la auditoria en `privado` | **Pendiente**: revisar, hacer backup y aplicar despues de 20261205100000 (o en su lugar) | Prueba `supabase/tests/push_endpoint_auditoria.sql` (18 casos, incluye la insercion de un estudiante con sesion) |
 
 Pruebas pgTAP en `supabase/tests/` (solo en local o en una base desechable): `rls.sql`,
 `demo_control.sql`, `uso_diario.sql` y `push_endpoint_auditoria.sql`.

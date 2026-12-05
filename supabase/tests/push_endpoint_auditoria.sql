@@ -1,5 +1,5 @@
 -- =====================================================================
--- M2 (plan del 5 de diciembre de 2026) - PRUEBA PGTAP
+-- M2 y su correccion M2b (5 de diciembre de 2026) - PRUEBA PGTAP
 -- supabase/tests/push_endpoint_auditoria.sql
 --
 -- Que verifica:
@@ -16,8 +16,10 @@
 --   - UNICAMENTE contra Supabase local o una instancia desechable; NUNCA
 --     contra produccion:
 --       psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -X -v ON_ERROR_STOP=1 -f supabase/tests/push_endpoint_auditoria.sql
---   - Requiere haber aplicado 20261205100000_push_endpoint_auditoria.sql.
---   - Resultado esperado: 16 pruebas, todas "ok". Todo se deshace al final.
+--   - Requiere haber aplicado 20261205100000_push_endpoint_auditoria.sql y
+--     20261205120000_push_endpoint_correccion.sql (la segunda reemplaza
+--     los objetos de la primera).
+--   - Resultado esperado: 18 pruebas, todas "ok". Todo se deshace al final.
 -- =====================================================================
 
 begin;
@@ -25,7 +27,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('search_path', 'public, extensions', true);
 
-select plan(16);
+select plan(18);
 
 -- ---------------------------------------------------------------------
 -- 0) DISENO
@@ -51,6 +53,12 @@ select ok(
           where tgrelid = 'public.perfiles'::regclass and tgname = 'rs_auditar_perfil_trg'),
   'P4 existe el trigger rs_auditar_perfil_trg');
 
+select ok(
+  not exists (select 1 from pg_constraint where conname = 'push_endpoint_https_ok')
+  and to_regprocedure('public.rs_endpoint_push_ok(text)') is null
+  and to_regprocedure('public.rs_audita_perfiles()') is null,
+  'P4b no quedan el CHECK ni las funciones de 20261205100000');
+
 -- ---------------------------------------------------------------------
 -- 1) FIXTURE
 -- ---------------------------------------------------------------------
@@ -68,6 +76,18 @@ select lives_ok($$
     ('30000000-0000-4000-8000-000000000001', 'https://web.push.apple.com/QAbc'),
     ('30000000-0000-4000-8000-000000000001', 'https://wns2-par02p.notify.windows.com/w/?token=abc')
 $$, 'P5 acepta FCM, Mozilla, Apple y Windows');
+
+-- Regresion de 20261205100000: un estudiante con sesion debe poder suscribirse
+select set_config('request.jwt.claims', json_build_object('sub', '30000000-0000-4000-8000-000000000001', 'role', 'authenticated')::text, true);
+select set_config('request.jwt.claim.sub', '30000000-0000-4000-8000-000000000001', true);
+set local role authenticated;
+select lives_ok($$
+  insert into public.push_suscripciones (usuario, endpoint)
+  values ('30000000-0000-4000-8000-000000000001', 'https://fcm.googleapis.com/fcm/send/estudiante')
+$$, 'P5b un usuario con sesion puede guardar su suscripcion (sin «permission denied»)');
+reset role;
+select set_config('request.jwt.claims', '', true);
+select set_config('request.jwt.claim.sub', '', true);
 
 select throws_ok($$
   insert into public.push_suscripciones (usuario, endpoint)

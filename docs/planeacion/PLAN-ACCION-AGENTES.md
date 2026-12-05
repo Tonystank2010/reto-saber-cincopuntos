@@ -393,8 +393,8 @@ una lectura de producción. Las que dependen de la dueña (H1, H2, H3 y M8) sigu
 | E2E de frecuencia de avisos | Cerrada | `tests/e2e/frecuencia-avisos.spec.js` |
 | Hojas de docentes en PDF, simulaciones de fallas, OWASP Top 10 y pruebas de vulnerabilidades | Cerrada (las hojas no se envían hasta cerrar la fase legal) | PR 180; `docs/calidad/INFORME-CALIDAD-2026-12-04.md` |
 | C1 del 5 de diciembre: tabla de migraciones en `supabase/README.md` | Cerrada | PR del 5 de diciembre |
-| M1 del 5 de diciembre: explicación propia en los 1.530 distractores de GENPRO | Cerrada | PR del 5 de diciembre; `tests/explicaciones-genpro.cjs` |
-| M2 del 5 de diciembre: CHECK del endpoint de push y auditoría de rol, plan y baneo | Archivo listo; **falta que la dueña la aplique** | `supabase/migrations/20261205100000_push_endpoint_auditoria.sql` y su prueba pgTAP |
+| M1 del 5 de diciembre: explicación propia en los 1.530 distractores de GENPRO | Cerrada | PRs 183 (Mistral) y del 5 de diciembre (Claude, versión que queda); `tests/explicaciones-genpro.cjs` y `tests/genpro-explicaciones.cjs` |
+| M2 del 5 de diciembre: CHECK del endpoint de push y auditoría de rol, plan y baneo | Fusionada la versión de Mistral (PR 182) con un error que bloquea los avisos; **corrección lista, falta que la dueña la aplique** | `supabase/migrations/20261205120000_push_endpoint_correccion.sql` y su prueba pgTAP |
 
 ## 4. Prompts listos para copiar
 
