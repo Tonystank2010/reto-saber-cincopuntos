@@ -106,8 +106,12 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
 ### Fase 0 · Acciones de la persona dueña (manuales, 15 min)
 - [ ] **H1.** El dueño revisa en Vercel el último deploy, dominio y rama de producción; registrar solo
   evidencia sanitizada y no incluir identificadores de cuenta/equipo en el repo.
-- [ ] **H2.** Supabase > Authentication > Password security: activar *Leaked password protection*.
+- [x] **H2.** Supabase > Authentication > Password security: activar *Leaked password protection*.
   *No aplica por ahora (2 de diciembre de 2026):* Supabase solo la ofrece desde el plan Pro.
+  *Cierre (4 de diciembre de 2026, evidencia en PR [#179](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/179)):*
+  la dueña guardó las reglas de contraseña (longitud mínima 8, letras y números obligatorios) y el
+  aviso por la protección contra contraseñas filtradas queda aceptado, pues no está disponible en el
+  plan actual.
 - [ ] **H3.** El dueño define y comprueba backup y procedimiento de recuperación antes de cualquier
   cambio remoto. Esto no autoriza por sí solo a aplicarlo.
   *Avance (3 de diciembre):* procedimiento escrito en `supabase/BACKUP.md` (PR [#153](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/153)).
@@ -354,6 +358,13 @@ dueño humano.
 - C2 depende de evidencia de los estados que registra y de decisiones confirmadas en H4/H5. C7
   depende de los PRs de Mistral que describe. C3-C5 son independientes entre sí.
 - Ninguna persona o agente cambia el estado de H4/H5 ni cierra versiones/tareas por inferencia.
+- *Barrido de evidencia del 5 de diciembre de 2026 (tarea C2 del plan del dia):* los PRs
+  [#165](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/165) a
+  [#179](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/179) (contenido del banco,
+  hoja de revisión, uso_diario, E2E de avisos, hojas docentes y reglas de contraseña) aportan
+  evidencia para tareas ya cerradas y para H2; no aportan evidencia nueva para H1, H3 ni M8, que
+  siguen abiertas por sus requisitos de verificación humana (panel Vercel, respaldo probado y
+  consola del deploy con CSP).
 
 ### Fase 4 · Automatización (Mistral)
 
