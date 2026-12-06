@@ -259,6 +259,10 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   después de cargar capturó cero eventos al cambiar a Crear cuenta. La canvas no expone consola ni
   conserva eventos anteriores al listener, por lo que esto no verifica que la consola estuviera
   limpia al cargar. M8 sigue abierta hasta la inspección directa requerida.
+  *Intento del 5 de diciembre de 2026:* se preparó un recorrido de solo lectura que registra
+  `securitypolicyviolation` desde antes de cargar la página, pero el entorno de Claude no tiene
+  salida a `reto-5aber.vercel.app` (el proxy lo rechaza). M8 sigue abierta: la dueña abre el sitio
+  en un computador, pulsa F12 y confirma que la consola no muestra errores de CSP.
 - [x] **M9. Liga sin vista `SECURITY DEFINER`.** Large 4. Rama `feat/db-liga-funcion`. Depende de M2.
   Reemplazar `public.liga_publica` por `rpc('rs_liga')` (función en esquema no expuesto con
   envoltorio público, o `security invoker` con política mínima) que devuelva solo
@@ -367,6 +371,30 @@ dueño humano.
   marcha (secret `rs-github-token`, reglas de Sandbox Proxy, horario) en
   `automatizacion/plan-diario/README.md`. El despliegue queda sujeto al límite de managed
   deployments del plan del workspace.
+
+### Cierre de tareas de los planes diarios (2 al 5 de diciembre de 2026)
+
+Tareas de `docs/planeacion/PLAN-2026-12-0*.md` que ya tienen evidencia en un PR fusionado o en
+una lectura de producción. Las que dependen de la dueña (H1, H2, H3 y M8) siguen abiertas arriba.
+
+| Tarea | Estado | Evidencia |
+|---|---|---|
+| Curadas de Saber Pro, parte 3 (100 por área en las 5 áreas) | Cerrada | PR 165 |
+| Hoja de revisión para docentes v2 con IDs curados | Cerrada | PR 166 |
+| `supabase/README.md` con las migraciones 100000 y 142000 | Cerrada | PR 167 |
+| 125 respuestas cruzadas de Saber Pro | Cerrada | PR 168 |
+| T6: uso diario agregado (`rs_uso_diario()`), aplicada por la dueña | Cerrada | PR 169; verificación de solo lectura en `docs/piloto/LISTO-PARA-PILOTO.md` |
+| T2: explicación propia en cada distractor del banco curado | Cerrada | PRs 170 y 172 |
+| T4: sin enunciados repetidos en Saber 11 | Cerrada | PRs 171 y 172 |
+| T1 y T3: detector de claves y fin de la pista de longitud (correcta más larga en 30,1 %) | Cerrada | PR 173; `tests/claves-banco.cjs` |
+| C1, C5, T5, D1, T7 y T8 | Cerrada | PRs 174, 175 y 176 |
+| T9: pasada final de calidad (listo para un piloto pequeño) | Cerrada | PRs 177, 178 y 179 |
+| Reglas de contraseña (mínimo 8, letras y números) | Cerrada por la dueña | PR 179 |
+| E2E de frecuencia de avisos | Cerrada | `tests/e2e/frecuencia-avisos.spec.js` |
+| Hojas de docentes en PDF, simulaciones de fallas, OWASP Top 10 y pruebas de vulnerabilidades | Cerrada (las hojas no se envían hasta cerrar la fase legal) | PR 180; `docs/calidad/INFORME-CALIDAD-2026-12-04.md` |
+| C1 del 5 de diciembre: tabla de migraciones en `supabase/README.md` | Cerrada | PR del 5 de diciembre |
+| M1 del 5 de diciembre: explicación propia en los 1.530 distractores de GENPRO | Cerrada | PRs 183 (Mistral) y del 5 de diciembre (Claude, versión que queda); `tests/explicaciones-genpro.cjs` y `tests/genpro-explicaciones.cjs` |
+| M2 del 5 de diciembre: CHECK del endpoint de push y auditoría de rol, plan y baneo | Fusionada la versión de Mistral (PR 182) con un error que bloquea los avisos; **corrección lista, falta que la dueña la aplique** | `supabase/migrations/20261205120000_push_endpoint_correccion.sql` y su prueba pgTAP |
 
 ## 4. Prompts listos para copiar
 

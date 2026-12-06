@@ -49,3 +49,12 @@ export function mensaje(franja, p, hoy) {
   const t = lista[(hoy + h) % lista.length]
   return [t[0].replace('{n}', String(p.streak)), t[1].replace('{n}', String(p.streak))]
 }
+
+// 5-dic (A10, SSRF): solo se envian avisos a los servicios de push conocidos. Es la misma regla
+// que el CHECK push_endpoint_servicio_conocido de la migracion 20261205100000; aqui protege
+// tambien mientras esa migracion no este aplicada.
+const RE_ENDPOINT = /^https:\/\/(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|web\.push\.apple\.com|[a-z0-9-]+(\.[a-z0-9-]+)*\.notify\.windows\.com)\//
+/** @param {string} endpoint @returns {boolean} */
+export function endpointPermitido(endpoint) {
+  return typeof endpoint === 'string' && endpoint.length <= 2048 && RE_ENDPOINT.test(endpoint)
+}
