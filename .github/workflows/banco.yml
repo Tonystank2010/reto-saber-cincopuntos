@@ -1,17 +1,10 @@
 name: Verificar banco de preguntas
 
 # 4-dic: solo corre si cambia el banco de preguntas (ahorro de minutos).
+# 10-dic: se agotaron los 2.000 minutos gratis de diciembre. Ya no corre al
+# fusionar en main (duplicaba lo que corrio en el PR); en main se lanza a mano
+# (Actions -> Run workflow).
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'base-de-datos/**'
-      - 'contenido/**'
-      - 'public/juego/banco*.js'
-      - 'docs/investigacion/02-estructura-preguntas/**'
-      - 'tests/v21-unicidad.cjs'
-      - 'tests/claves-banco.*'
-      - '.github/workflows/banco.yml'
   pull_request:
     paths:
       - 'base-de-datos/**'

@@ -4,15 +4,17 @@ name: Calidad y seguridad
 # (4:17 a. m. de Colombia). Desde el 4-dic los PR solo de documentacion no la
 # corren y el E2E de seguridad no corre en los PR (ahorro de minutos). Si la corrida nocturna falla, abre (o actualiza)
 # un issue con la etiqueta "alerta-ci" para que el plan diario lo recoja.
+# 10-dic: se agotaron los 2.000 minutos gratis de diciembre. Ya no corre al
+# fusionar en main (duplicaba lo que corrio en el PR); en main se lanza a mano
+# (Actions -> Run workflow).
+# La corrida programada paso de diaria a semanal (lunes 4:17 a. m. de Colombia).
 on:
-  push:
-    branches: [main]
   pull_request:
     paths-ignore:
       - 'docs/**'
       - '**/*.md'
   schedule:
-    - cron: '17 9 * * *'
+    - cron: '17 9 * * 1'
   workflow_dispatch:
 
 permissions:

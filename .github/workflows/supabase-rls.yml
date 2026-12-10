@@ -1,10 +1,9 @@
 name: Supabase local RLS
 
+# 10-dic: ya no corre en cada push de cualquier rama (duplicaba el PR y es la
+# corrida mas pesada: levanta Supabase completo). Solo en PR que tocan supabase/
+# o a mano.
 on:
-  push:
-    paths:
-      - ".github/workflows/supabase-rls.yml"
-      - "supabase/**"
   pull_request:
     paths:
       - ".github/workflows/supabase-rls.yml"
