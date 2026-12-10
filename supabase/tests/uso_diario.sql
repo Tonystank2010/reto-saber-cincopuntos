@@ -147,6 +147,7 @@ select is(
   'U12 ayer: 1 respuesta');
 
 -- Restaurar el trigger (la transaccion tambien hace rollback de todo).
+reset role;
 alter table public.perfiles enable trigger rs_tope_desarrollador_trg;
 
 select * from finish();
