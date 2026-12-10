@@ -3,8 +3,7 @@
         node tools/generar-beta.cjs --check (falla si el archivo no esta al dia; lo usa npm test)
 
    La beta es el mismo juego con:
-   - el diseno "noche azul" (tools/beta/estilo.css), inspirado en los bocetos de diciembre de 2026;
-   - sin mascota: queda solo el punto con colores, ojos, boca y accesorio (avatar);
+   - el diseno "noche azul" y sin mascota, que ya trae el juego desde el 10 de diciembre;
    - las ideas nuevas de docs/planeacion/IDEAS-NUEVAS-2026-12-10.md (tools/beta/modulo.js);
    - sin nube, sin service worker y con datos aparte ('retosaberbeta.*'): no crea cuentas
      reales ni se mezcla con el progreso del juego en el mismo dispositivo.
@@ -45,14 +44,6 @@ function beta(html) {
     .replace(/<title>Reto 5aber[^<]*<\/title>/, '<title>Reto 5aber · Beta</title>')
   // 2. Sin service worker: la beta siempre se carga fresca y no toca la cache del juego real.
   out = cambia(out, "if('serviceWorker' in navigator&&(location.protocol", "if(false&&('serviceWorker' in navigator)&&(location.protocol")
-  // 3. Sin mascota: siempre el punto; el editor arranca en colores y no ofrece formas de animales.
-  out = cambia(out, "const f=FORMAS.includes(c.f)?c.f:'punto';", "const f='punto';")
-  out = cambia(out, "var RSCAT='f';", "var RSCAT='c';")
-  out = cambia(out, "['f','forma','forma'],", '')
-  out = cambia(out, "CATS.some(x=>x[0]===RSCAT))?RSCAT:'f'", "CATS.some(x=>x[0]===RSCAT))?RSCAT:'c'")
-  out = cambia(out, "CATS.some(x=>x[0]===v))?v:'f'", "CATS.some(x=>x[0]===v))?v:'c'")
-  out = out.replace(/Tu mascota/g, 'Tu avatar').replace(/tu mascota/g, 'tu avatar').replace(/La mascota crece/g, 'El avatar crece')
-
   if (!out.includes("var KVER='retosaberbeta.verif';")) falla('no se encontro el aviso de correo (variable K local)')
   if (out.includes('sb_publishable_')) falla('la clave quedo dentro de la beta')
   if (/'retosaber\.|Item\(KS?\b|clave:K,|indexedDB\.open\('retosaber'/.test(out)) falla('quedaron claves de almacenamiento del juego real')
