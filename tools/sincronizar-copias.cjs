@@ -21,3 +21,7 @@ console.log('Copias sincronizadas: ' + destinos.map(d => path.relative(RAIZ, d))
 const { demo, DESTINO } = require('./generar-demo.cjs');
 fs.writeFileSync(DESTINO, demo(canonico()));
 console.log('Demo regenerada: ' + path.relative(RAIZ, DESTINO));
+// La beta (public/juego/beta.html) tambien se regenera desde el juego canonico.
+const gb = require('./generar-beta.cjs');
+fs.writeFileSync(gb.DESTINO, gb.beta(canonico()));
+console.log('Beta regenerada: ' + path.relative(RAIZ, gb.DESTINO));

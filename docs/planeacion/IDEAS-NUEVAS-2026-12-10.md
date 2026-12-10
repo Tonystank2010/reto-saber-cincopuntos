@@ -5,6 +5,17 @@
 repaso, simulacro, reporte de preguntas, audio de inglés, tutorial). Si la dueña aprueba alguna,
 se registra en `DECISIONES.md` y pasa al plan diario.
 
+> **Corrección (10 de diciembre, al construir la beta).** Tres ideas ya estaban en parte en el juego:
+> la pregunta **«¿Qué tan seguro estás?»** (Seguro / Dudo / Adivino, con el aviso «Estabas seguro y
+> fallaste»), la **cuenta regresiva** («Mi examen», con la fecha guardada) y el **diagnóstico inicial**
+> («Examen de conocimientos básicos»). La beta las aprovecha en vez de duplicarlas: añade la lista
+> «Mis dudas», el plan semanal según la fecha del examen y la «Prueba antes y después» para comparar.
+>
+> **Beta:** `public/juego/beta.html` (generada con `node tools/generar-beta.cjs`) y la página
+> `public/landing-beta.html`. Diseño «noche azul» de los bocetos, sin mascota, sin nube y con datos
+> aparte. La lista de ideas probadas y de las que necesitan servidor está dentro de la beta
+> («Laboratorio de la beta» en el Camino).
+
 Etiquetas: esfuerzo **S** (días), **M** (una o dos semanas), **L** (un mes o más); valor **+**,
 **++**, **+++**. Zona: quién la haría según `PLAN-ACCION-AGENTES.md` (Claude = juego y
 contenido, Mistral = base de datos, Copilot = pruebas y documentación, Dueña = decisión).

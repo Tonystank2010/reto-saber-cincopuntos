@@ -1,0 +1,109 @@
+/* Beta "noche azul": capa visual sobre el juego, inspirada en los bocetos del 10 de diciembre.
+   Solo cambia la apariencia; la estructura, los datos y la logica del juego son los mismos. */
+html.bt.bt{
+  --bg:#061230;--cd:rgba(13,33,84,.78);--cd2:rgba(9,24,64,.9);--tx:#eaf1ff;--mu:#a9bce3;
+  --br:rgba(96,165,250,.26);--ac:#3b82f6;--ac-tx:#fff;--ok:#22c55e;--ok2:#4ade80;--no:#f87171;--go:#fbbf24;
+  --acA1:rgba(59,130,246,.16);--acA2:rgba(59,130,246,.26);--acA3:rgba(59,130,246,.4);
+  --cian:#38bdf8;--glow:0 0 0 1px rgba(96,165,250,.22),0 10px 30px rgba(2,8,30,.55);
+  color-scheme:dark;
+}
+html.bt{background:#061230}
+html.bt body{min-height:100vh;
+  background:
+    radial-gradient(1200px 600px at 85% -10%,rgba(56,189,248,.18),transparent 60%),
+    radial-gradient(900px 500px at -10% 110%,rgba(37,99,235,.25),transparent 60%),
+    linear-gradient(160deg,#061230 0%,#0a1d4f 55%,#071638 100%) fixed;
+  color:var(--tx);
+}
+html.bt .card{background:var(--cd);border:1px solid var(--br);border-radius:18px;box-shadow:var(--glow);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html.bt .mu{color:var(--mu)}
+html.bt button{background:linear-gradient(180deg,#3b82f6,#2563eb);color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.35)}
+html.bt button.g,html.bt a.g{background:rgba(15,40,100,.6);color:#dbe7ff;border:1px solid var(--br);box-shadow:none}
+html.bt button:disabled{opacity:.5}
+html.bt .chip{background:rgba(15,40,100,.55);border:1px solid var(--br);color:#dbe7ff;box-shadow:none}
+html.bt .chip.on{background:linear-gradient(180deg,#3b82f6,#1d4ed8);border-color:transparent;color:#fff}
+html.bt .opt{background:var(--cd2);border:2px solid var(--br);color:var(--tx);box-shadow:none}
+html.bt .opt:hover{border-color:var(--cian)}
+html.bt .opt.sel{border-color:var(--cian);box-shadow:0 0 0 3px rgba(56,189,248,.25)}
+html.bt .opt.ok{border-color:var(--ok);background:rgba(34,197,94,.16)}
+html.bt .opt.no{border-color:var(--no);background:rgba(248,113,113,.14)}
+html.bt input,html.bt select,html.bt textarea{background:var(--cd2);color:var(--tx);border-color:var(--br)}
+html.bt .bar{background:rgba(148,163,184,.18)}
+html.bt .bar i{background:linear-gradient(90deg,#38bdf8,#3b82f6)}
+html.bt .top b{color:#fff}
+html.bt .stb{background:rgba(15,40,100,.6);border:1px solid var(--br);box-shadow:none;color:#fff}
+
+/* Barra de navegacion: abajo en el celular, columna con marca en tableta y computador */
+html.bt nav{background:rgba(6,18,48,.92);border-color:var(--br);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 -6px 24px rgba(2,8,30,.6)}
+html.bt nav button{background:none;box-shadow:none;color:#9fb3d9}
+html.bt nav button.on{color:#fff}
+html.bt nav button.on span{filter:drop-shadow(0 0 8px rgba(56,189,248,.8))}
+@media(min-width:1024px){
+  html.bt .app{padding-left:228px}
+  html.bt nav{width:212px;padding:18px 12px;gap:4px;box-shadow:4px 0 24px rgba(2,8,30,.5)}
+  html.bt nav button{flex-direction:row;justify-content:flex-start;gap:12px;padding:12px 14px;border-radius:12px;font-size:15px;font-weight:700}
+  html.bt nav button span{font-size:20px}
+  html.bt nav button.on{background:linear-gradient(90deg,rgba(59,130,246,.45),rgba(59,130,246,.12));box-shadow:inset 3px 0 0 #38bdf8}
+  html.bt nav button:hover{background:rgba(59,130,246,.15)}
+  html.bt .rs39brand .bt-badge{margin-left:6px}
+  html.bt main{max-width:980px;padding:28px 32px}
+}
+
+/* Encabezado de cada pantalla (el del juego, .rs39ban, con el degradado de los bocetos) */
+html.bt .rs39ban{position:relative;overflow:hidden;padding:20px 22px;border-radius:18px;border:0;
+  background:linear-gradient(100deg,#1d4ed8 0%,#2563eb 45%,#38bdf8 100%)!important;box-shadow:0 12px 30px rgba(37,99,235,.35);color:#fff!important}
+html.bt .rs39ban::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.25),transparent 65%)}
+html.bt .rs39ban b{font-size:22px;letter-spacing:.08em;color:#fff}
+html.bt .rs39ban span{color:#e0edff;opacity:1}
+html.bt .rs39ban .bt-badge{position:absolute;top:14px;right:16px;margin:0;font-size:11px;color:#1e1b4b}
+html.bt .bt-badge{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#fbbf24;color:#1e1b4b;font-size:11px;font-weight:900;letter-spacing:.08em;vertical-align:middle}
+
+/* Laboratorio de ideas (tarjetas de colores como "Cuaderno de errores", "Tarjetas de estudio") */
+html.bt .bt-lab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+@media(min-width:768px){html.bt .bt-lab{grid-template-columns:repeat(4,minmax(0,1fr))}}
+html.bt .bt-t{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:96px;padding:14px;border-radius:14px;text-align:left;font-weight:800;line-height:1.2;color:#fff;box-shadow:0 8px 20px rgba(2,8,30,.45)}
+html.bt .bt-t small{font-weight:600;font-size:12px;opacity:.92}
+html.bt .bt-t i{font-style:normal;font-size:22px}
+.bt-c1{background:linear-gradient(160deg,#ef4444,#b91c1c)!important}
+.bt-c2{background:linear-gradient(160deg,#3b82f6,#1d4ed8)!important}
+.bt-c3{background:linear-gradient(160deg,#22c55e,#15803d)!important}
+.bt-c4{background:linear-gradient(160deg,#f59e0b,#c2410c)!important}
+.bt-c5{background:linear-gradient(160deg,#a855f7,#6d28d9)!important}
+.bt-c6{background:linear-gradient(160deg,#06b6d4,#0e7490)!important}
+
+/* Ventana de las herramientas de la beta */
+.bt-modal{position:fixed;inset:0;z-index:9000;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px;background:rgba(2,8,30,.72)}
+.bt-modal>section{width:100%;max-width:640px;background:#0b1d4d;color:#eaf1ff;border:1px solid rgba(96,165,250,.3);border-radius:20px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.bt-modal h2{margin:0 0 6px;font-size:21px}
+.bt-modal p{line-height:1.5}
+.bt-modal .mu{color:#a9bce3}
+.bt-modal .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bt-modal .bt-op{display:block;width:100%;margin:6px 0;text-align:left;background:rgba(9,24,64,.9);border:2px solid rgba(96,165,250,.3);color:#eaf1ff;box-shadow:none;font-weight:600}
+.bt-modal .bt-op.ok{border-color:#22c55e;background:rgba(34,197,94,.16)}
+.bt-modal .bt-op.no{border-color:#f87171;background:rgba(248,113,113,.14)}
+.bt-modal textarea{width:100%;min-height:160px;padding:10px;border-radius:12px;border:2px solid rgba(96,165,250,.3);background:rgba(9,24,64,.9);color:#eaf1ff;font:inherit}
+.bt-modal input[type=text],.bt-modal input:not([type]){padding:10px;border-radius:10px;border:2px solid rgba(96,165,250,.3);background:rgba(9,24,64,.9);color:#eaf1ff;font:inherit}
+.bt-modal label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-weight:600}
+.bt-cerrar{float:right;min-height:36px;padding:6px 12px}
+.bt-frase{cursor:pointer;border-radius:6px;padding:1px 2px}
+.bt-frase:hover{background:rgba(56,189,248,.2)}
+.bt-frase.sel{background:rgba(56,189,248,.35);outline:2px solid #38bdf8}
+.bt-frase.ev{background:rgba(34,197,94,.3);outline:2px solid #22c55e}
+.bt-album{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:560px){.bt-album{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.bt-lam{min-height:120px;padding:12px;border-radius:14px;border:1px solid rgba(96,165,250,.3);background:linear-gradient(160deg,rgba(34,197,94,.25),rgba(14,116,144,.35))}
+.bt-lam.off{background:rgba(9,24,64,.9);color:#6b7fae;display:flex;align-items:center;justify-content:center;text-align:center}
+.bt-lam b{display:block;margin-bottom:4px}
+.bt-lam span{font-size:13px;line-height:1.35}
+.bt-reloj{font-size:34px;font-weight:900;text-align:center;margin:6px 0}
+.bt-chipsel{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.bt-chipsel button{min-height:36px;padding:6px 12px;font-size:13px;background:rgba(15,40,100,.6);border:1px solid rgba(96,165,250,.3);box-shadow:none;color:#dbe7ff}
+.bt-chipsel button.on{background:linear-gradient(180deg,#3b82f6,#1d4ed8);color:#fff;border-color:transparent}
+.bt-nota{margin:10px 0;padding:10px 12px;border-radius:12px;border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.12);color:#fde68a;font-size:14px}
+.bt-lista{margin:8px 0;padding-left:18px}
+.bt-lista li{margin:6px 0}
+
+/* Sin mascota: el personaje que reacciona en la retroalimentacion no se muestra en la beta */
+html.bt .rs37reac{display:none!important}
