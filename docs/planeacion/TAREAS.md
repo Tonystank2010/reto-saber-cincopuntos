@@ -48,4 +48,25 @@ Estado: `Pendiente`, `En curso`, `Hecho`, `Bloqueado`. Actualizar responsable y 
   corrigió la XP semanal mostrada para cuentas de nube y evitó duplicar una cuenta local con el mismo
   nombre. El mismo PR registra la aplicación y verificación de M9 descritas en `supabase/README.md`.
 
+## Cambios confirmados el 5 de diciembre
+
+Todo lo siguiente está fusionado en `main` (PRs
+[#182](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/182),
+[#183](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/183) y
+[#184](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/184)); las migraciones nuevas
+siguen en archivo, sin aplicar (ver `supabase/README.md`).
+
+- **Preguntas sin nombres propios ni clones:** 36 preguntas de Saber 11 se reescribieron para
+  retirar nombres propios y clones, y el banco ordena por forma con un clon por ciclo que se turna
+  (`CLON-1` → `CLON-2`). Comprobación: `tests/v21-unicidad.cjs`.
+- **M1 — explicaciones de GENPRO:** los 1.530 distractores de las 510 preguntas generadas quedaron
+  con explicación propia (antes compartían 126 textos entre las cinco áreas). Comprobación:
+  `tests/explicaciones-genpro.cjs`.
+- **M3 — avisos de guardado:** el juego avisa cuando el progreso no se puede guardar y al recargar
+  a mitad de una lección. Prueba E2E: `tests/e2e/avisos-progreso.spec.js`.
+- **Service worker:** la caché quedó en `rscp-v90` (`public/sw.js`).
+- **Regla de aplicación de migraciones:** la migración `20261205100000` nunca se aplica sola; deja
+  a los estudiantes sin poder activar avisos. Se aplica junto con `20261205120000`, en ese orden y
+  con backup (instrucción vigente en `supabase/README.md` y en el plan del 10 de diciembre).
+
 La hoja `planning/business/Empresa5_Guia_ABC_y_Misiones.xlsx` contiene un tablero de gestión más amplio. Sus estados, fechas, responsables y ejemplos deben ser confirmados por el equipo antes de tratarlos como vigentes.
