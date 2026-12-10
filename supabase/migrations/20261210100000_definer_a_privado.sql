@@ -19,7 +19,9 @@
 --       a privado.rs_registrar_puntos_datos y privado.rs_mi_plan_datos
 --       (SECURITY DEFINER, set search_path = '', todo calificado con su
 --       esquema, misma logica exacta de 20261130137000 y 20261130133000:
---       idempotencia por op, tope de 1.000.000, delta 1..500, sin
+--       idempotencia por op, op nula -> 'Operacion invalida' (del hotfix
+--       supabase/hotfix/20261130_guardia_y_puntos.sql, que es lo que corre
+--       hoy en produccion), tope de 1.000.000, delta 1..500, sin
 --       perfil valido -> error).
 --   (b) Deja en public los envoltorios con la MISMA firma y el MISMO
 --       resultado, ahora SECURITY INVOKER (el linter no avisa).
@@ -105,6 +107,9 @@ declare
 begin
   if auth.uid() is null then
     raise exception 'No autenticado';
+  end if;
+  if p_op is null then
+    raise exception 'Operacion invalida';
   end if;
   if p_delta is null or p_delta < 1 or p_delta > 500 then
     raise exception 'Delta invalido';
@@ -193,7 +198,7 @@ grant execute on function public.rs_registrar_puntos(uuid, integer) to authentic
 --        select proconfig from pg_proc p
 --         join pg_namespace n on n.oid = p.pronamespace
 --         where n.nspname = 'privado' and p.proname = 'rs_registrar_puntos_datos';
---          -> {search_path=}
+--          -> {"search_path=\"\""}  (asi guarda Postgres search_path = '')
 --
 --   3. Permisos (anon fuera de las cuatro; authenticated en todas):
 --        select has_function_privilege('anon',          'public.rs_mi_plan()', 'EXECUTE');  -> f
@@ -212,6 +217,7 @@ grant execute on function public.rs_registrar_puntos(uuid, integer) to authentic
 --          select public.rs_registrar_puntos(gen_random_uuid(), 30);    -> puntos + 30
 --          select public.rs_registrar_puntos(<mismo op>, 30);           -> mismo total (no suma)
 --          select public.rs_registrar_puntos(gen_random_uuid(), 600);   -> ERROR 'Delta invalido'
+--          select public.rs_registrar_puntos(null, 30);                 -> ERROR 'Operacion invalida'
 --        rollback;
 --
 --   5. El linter de seguridad ya no reporta los dos avisos de

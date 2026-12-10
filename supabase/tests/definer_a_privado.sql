@@ -23,7 +23,7 @@
 --   - Requiere haber aplicado antes la migracion
 --     20261210100000_definer_a_privado.sql (ademas del baseline y las
 --     migraciones 137000, 133000 y 134000).
---   - Resultado esperado: 25 pruebas, todas "ok" (0 fallos).
+--   - Resultado esperado: 26 pruebas, todas "ok" (0 fallos).
 -- =====================================================================
 
 begin;
@@ -31,7 +31,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select set_config('search_path', 'public, extensions', true);
 
-select plan(25);
+select plan(26);
 
 -- ---------------------------------------------------------------------
 -- 0) EXISTENCIA Y DISENO
@@ -88,14 +88,14 @@ select is(
   (select proconfig from pg_proc p
    join pg_namespace n on n.oid = p.pronamespace
    where n.nspname = 'privado' and p.proname = 'rs_mi_plan_datos'),
-  '{search_path=}'::text[],
+  array['search_path=""']::text[],
   'D9 privado.rs_mi_plan_datos tiene search_path vacio');
 
 select is(
   (select proconfig from pg_proc p
    join pg_namespace n on n.oid = p.pronamespace
    where n.nspname = 'privado' and p.proname = 'rs_registrar_puntos_datos'),
-  '{search_path=}'::text[],
+  array['search_path=""']::text[],
   'D10 privado.rs_registrar_puntos_datos tiene search_path vacio');
 
 -- ---------------------------------------------------------------------
@@ -192,6 +192,11 @@ select throws_ok(
   'select public.rs_registrar_puntos(gen_random_uuid(), 600)',
   'P0001', 'Delta invalido',
   'D22 un delta fuera de 1..500 sigue rechazandose');
+
+select throws_ok(
+  'select public.rs_registrar_puntos(null, 30)',
+  'P0001', 'Operacion invalida',
+  'D22b una operacion nula sigue rechazandose (como el hotfix en produccion)');
 
 select set_config('request.jwt.claims', '{"role":"authenticated"}', true);
 select set_config('request.jwt.claim.sub', '', true);
