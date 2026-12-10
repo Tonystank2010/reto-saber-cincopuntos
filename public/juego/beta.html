@@ -6471,6 +6471,253 @@ try{if(mem)setTimeout(sinGuardar,0)}catch(e){}
 window.RSM3={viva:viva,sinGuardar:sinGuardar};
 })();
 </script>
+<style id="rs-bocetos">
+/* v101 (10 de diciembre de 2026): pantallas como los bocetos (Camino, Tienda, Repaso, Carreras,
+   Liga y Perfil). Solo presentacion: reordena y viste lo que el juego ya pinta, con sus datos reales. */
+html.ns .rs39ban{background:linear-gradient(90deg,#3ea6f2 0%,#2a7de1 100%)!important}
+html.ns .rs39ban b{text-transform:uppercase}
+html.ns nav button.on{background:linear-gradient(90deg,#2563eb,#1d4ed8);color:#fff}
+@media(min-width:1024px){html.ns nav button.on{box-shadow:0 6px 16px rgba(37,99,235,.35)}}
+.ns-oculto,.ns-grid.ns-oculto{display:none!important}
+#app .ns-grid .rs42it button.rs42pr{text-align:center!important;justify-content:center!important}
+.ns-pill{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(6,18,48,.35);color:#fff;font-weight:800;font-size:15px}
+.ns-moneda{display:inline-block;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fde68a,#f59e0b 60%,#b45309);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35);vertical-align:-3px}
+/* Tienda: toldo, pestanas y cuadricula de articulos */
+html.ns .rs39ban[data-k=tienda]{padding-top:34px}
+html.ns .rs39ban[data-k=tienda]::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;
+  background:repeating-linear-gradient(90deg,#fff 0 28px,#2563eb 28px 56px);
+  -webkit-mask:radial-gradient(14px 12px at 14px 10px,#000 98%,transparent) 0 0/28px 22px repeat-x;mask:radial-gradient(14px 12px at 14px 10px,#000 98%,transparent) 0 0/28px 22px repeat-x}
+.ns-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
+.ns-tabs button{min-height:40px;padding:8px 22px;border-radius:12px;background:var(--cd);color:var(--tx);border:1px solid var(--br);box-shadow:none;font-weight:800}
+.ns-tabs button[aria-pressed=true]{background:linear-gradient(180deg,#3b82f6,#1d4ed8);color:#fff;border-color:transparent}
+.ns-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:640px){.ns-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ns-grid>b{grid-column:1/-1}
+.ns-grid .rs42it{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:6px;margin:0!important;padding:14px 10px!important;border-radius:16px;min-height:0}
+.ns-grid .rs42ic,.ns-grid .rs42sw{width:52px!important;height:52px!important;border-radius:16px!important;flex:0 0 auto;display:grid;place-items:center}
+.ns-grid .rs42ic svg{width:30px;height:30px}
+.ns-grid .rs42it:nth-child(6n+2) .rs42ic{background:linear-gradient(160deg,#f472b6,#db2777);color:#fff}
+.ns-grid .rs42it:nth-child(6n+3) .rs42ic{background:linear-gradient(160deg,#fde047,#f59e0b);color:#3b2a00}
+.ns-grid .rs42it:nth-child(6n+4) .rs42ic{background:linear-gradient(160deg,#60a5fa,#2563eb);color:#fff}
+.ns-grid .rs42it:nth-child(6n+5) .rs42ic{background:linear-gradient(160deg,#22d3ee,#0e7490);color:#fff}
+.ns-grid .rs42it:nth-child(6n+6) .rs42ic{background:linear-gradient(160deg,#818cf8,#4338ca);color:#fff}
+.ns-grid .rs42it:nth-child(6n+1) .rs42ic{background:linear-gradient(160deg,#fbbf24,#ea580c);color:#fff}
+.ns-grid .rs42sw{background:var(--sw)!important;box-shadow:inset 0 -6px 12px rgba(0,0,0,.18)}
+.ns-grid .rs42tx{display:flex;flex-direction:column;align-items:center;gap:2px}
+.ns-grid .rs42tx>span{font-size:12px;color:var(--mu);line-height:1.3}
+.ns-precio{display:inline-flex;align-items:center;gap:5px;font-weight:800}
+.ns-grid .rs42pr{width:100%;min-height:36px;padding:6px 10px;margin-top:auto}
+/* Repaso: mosaicos de colores y rendimiento */
+.ns-tiles{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 10px!important;overflow:visible!important}
+@media(min-width:768px){.ns-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ns-tiles .chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:120px;padding:14px 8px;border-radius:16px;border:0;color:#fff!important;font-size:15px;font-weight:800;text-align:center;white-space:normal;box-shadow:0 8px 20px rgba(2,8,30,.3)}
+.ns-tiles .chip small{font-weight:600;font-size:12px;opacity:.92}
+.ns-tiles .chip i{font-style:normal;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.22)}
+.ns-tiles .chip i svg,.ns-paso i svg{width:22px;height:22px}
+.ns-tiles .chip:nth-child(1){background:linear-gradient(160deg,#ef4444,#b91c1c)!important}
+.ns-tiles .chip:nth-child(2){background:linear-gradient(160deg,#3b82f6,#1d4ed8)!important}
+.ns-tiles .chip:nth-child(3){background:linear-gradient(160deg,#22c55e,#15803d)!important}
+.ns-tiles .chip:nth-child(4){background:linear-gradient(160deg,#f59e0b,#c2410c)!important}
+#app .ns-tiles .chip.on:not(.rs35a){color:#fff!important;border-color:transparent!important;box-shadow:0 0 0 3px #fff inset,0 8px 20px rgba(2,8,30,.3)!important}
+#app .ns-tiles .chip:nth-child(1).on{background:linear-gradient(160deg,#ef4444,#b91c1c)!important}
+#app .ns-tiles .chip:nth-child(2).on{background:linear-gradient(160deg,#3b82f6,#1d4ed8)!important}
+#app .ns-tiles .chip:nth-child(3).on{background:linear-gradient(160deg,#22c55e,#15803d)!important}
+#app .ns-tiles .chip:nth-child(4).on{background:linear-gradient(160deg,#f59e0b,#c2410c)!important}
+.ns-rend{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+@media(max-width:520px){.ns-rend{grid-template-columns:1fr}}
+.ns-ring{display:flex;align-items:center;gap:14px}
+.ns-ring svg{width:96px;height:96px;flex:0 0 auto}
+.ns-ring b{font-size:18px;display:block}
+.ns-leg{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mu)}
+.ns-leg:before{content:"";width:8px;height:8px;border-radius:50%;background:#ef4444}
+.ns-barras{display:flex;align-items:flex-end;gap:8px;height:96px;padding-top:6px}
+.ns-barras span{flex:1;min-width:10px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#60a5fa,#2563eb);position:relative}
+.ns-barras span.cero{background:var(--br);height:4px!important}
+.ns-ejes{display:flex;gap:8px;font-size:11px;color:var(--mu);margin-top:4px}
+.ns-ejes span{flex:1;text-align:center;min-width:10px}
+/* Carreras: pestanas y etapas */
+.ns-pills{gap:8px!important}
+.ns-pills .chip{border-radius:10px;padding:8px 16px}
+#app .ns-pills .chip.on:not(.rs35a){background:linear-gradient(180deg,#3b82f6,#1d4ed8)!important;color:#fff!important;border-color:transparent!important;box-shadow:none!important}
+.ns-pills .chip.on{background:linear-gradient(180deg,#3b82f6,#1d4ed8)!important;color:#fff!important;border-color:transparent!important}
+.ns-carh{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.ns-carh .ns-ico{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(160deg,#1e3a8a,#2563eb);color:#7dd3fc;flex:0 0 auto}
+.ns-carh .ns-ico svg{width:38px;height:38px}
+.ns-carh b{font-size:19px}
+.ns-etapas{margin:14px 0 6px;padding:14px;border-radius:14px;border:1px solid var(--br);background:var(--cd2)}
+.ns-etapas>b{display:block;margin-bottom:12px}
+@media(max-width:600px){.ns-etapas{overflow-x:auto;-webkit-overflow-scrolling:touch}.ns-etapas .ns-pasos{min-width:540px}}
+.ns-pasos{display:flex;align-items:flex-start;justify-content:space-between;position:relative;gap:6px}
+.ns-pasos:before{content:"";position:absolute;left:24px;right:24px;top:21px;height:3px;background:var(--br)}
+.ns-paso{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;font-size:13px;font-weight:800}
+.ns-paso i{font-style:normal;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:#1e3a8a;color:#cbd5e1;border:3px solid var(--cd2)}
+.ns-paso.ok i{background:#16a34a;color:#fff}
+.ns-paso.act i{background:#2563eb;color:#fff;box-shadow:0 0 0 4px rgba(59,130,246,.3)}
+.ns-paso small{font-weight:600;color:var(--mu);font-size:11px}
+.ns-det summary{cursor:pointer;font-weight:700;margin:8px 0}
+/* Liga: podio */
+.ns-ligah{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ns-temp{display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;background:linear-gradient(180deg,#3b82f6,#1d4ed8);color:#fff;font-size:12px;font-weight:800}
+.ns-podio{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:14px 0 10px;padding:10px 0 0}
+.ns-pod{display:flex;flex-direction:column;align-items:center;gap:4px;width:110px;text-align:center}
+.ns-pod svg{width:40px;height:40px}
+.ns-pod .n{font-weight:800;font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ns-pod .x{font-size:12px;color:var(--mu)}
+.ns-pod .base{width:100%;border-radius:10px 10px 0 0;display:grid;place-items:center;font-size:26px;font-weight:900;color:#fff}
+.ns-pod.p1 .base{height:96px;background:linear-gradient(180deg,#fbbf24,#d97706)}
+.ns-pod.p2 .base{height:70px;background:linear-gradient(180deg,#94a3b8,#64748b)}
+.ns-pod.p3 .base{height:54px;background:linear-gradient(180deg,#f59e0b,#b45309)}
+.ns-av{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;margin-right:8px;font-size:13px;font-weight:800;color:#fff;background:linear-gradient(160deg,#f59e0b,#ea580c);flex:0 0 auto}
+/* Perfil: nivel, estadisticas y consejos */
+.ns-pgrid{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:900px){.ns-pgrid{grid-template-columns:1fr 1fr 1fr}}
+.ns-pgrid .card{margin:0}
+.ns-nbar{height:8px;border-radius:99px;background:var(--br);overflow:hidden;margin-top:8px}
+.ns-nbar i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#2563eb)}
+.ns-est{list-style:none;margin:8px 0 0;padding:0}
+.ns-est li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--br);font-size:14px}
+.ns-est li:last-child{border-bottom:0}
+.ns-est b{font-variant-numeric:tabular-nums}
+.ns-cons{display:flex;gap:10px;align-items:flex-start}
+.ns-cons .bulb{flex:0 0 auto;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(251,191,36,.18);color:#fbbf24}
+.ns-cons .bulb svg{width:22px;height:22px}
+</style>
+<script>
+/* ---- v101: pantallas como los bocetos. Solo presentacion: no cambia datos ni logica. ---- */
+(function(){
+var TT='obj';
+function esc2(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function usuario(){try{return U()}catch(e){return null}}
+function anillo(p,color){p=Math.max(0,Math.min(100,Math.round(p)));var r=40,c=2*Math.PI*r,o=c*(1-p/100);
+  return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="'+r+'" fill="none" stroke="rgba(148,163,184,.25)" stroke-width="10"/>'+
+   '<circle cx="50" cy="50" r="'+r+'" fill="none" stroke="'+(color||'#22c55e')+'" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+o.toFixed(1)+'" transform="rotate(-90 50 50)"/>'+
+   '<text x="50" y="57" text-anchor="middle" font-size="22" font-weight="800" fill="currentColor">'+p+'%</text></svg>'}
+/* Dias de estudio por semana (u.dd: fechas con al menos una respuesta), ultimas 8 semanas */
+function semanas(u){var dd=Array.isArray(u&&u.dd)?u.dd:[],hoy=new Date();hoy.setHours(12,0,0,0);var out=[];
+  for(var w=7;w>=0;w--){var n=0;for(var d=0;d<7;d++){var f=new Date(hoy.getTime()-(w*7+d)*864e5).toISOString().slice(0,10);if(dd.indexOf(f)>=0)n++}out.push(n)}return out}
+function barras(v,etq){var m=Math.max(1,Math.max.apply(null,v));
+  return '<div class="ns-barras" role="img" aria-label="'+esc2(etq)+': '+v.join(', ')+'">'+v.map(function(n){return '<span class="'+(n?'':'cero')+'" style="height:'+Math.round(n/m*100)+'%"></span>'}).join('')+'</div>'+
+   '<div class="ns-ejes" aria-hidden="true">'+v.map(function(_,i){return '<span>'+(i===v.length-1?'Hoy':'-'+(v.length-1-i)+'s')+'</span>'}).join('')+'</div>'}
+var TROFEO=function(c){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="'+c+'" d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V17h3v3H8v-3h3v-2.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3zm-1 4v1a2 2 0 0 0 2 2V7H6zm12 0h-2v3a2 2 0 0 0 2-2V7z"/></svg>'};
+var LAPTOP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20M10 9l-2 2 2 2M14 9l2 2-2 2"/></svg>';
+var SV=function(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'};
+var IC={libro:SV('<path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 8h6M8 12h6"/>'),fichas:SV('<rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v11"/>'),
+ glosa:SV('<path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h3"/>'),foco:SV('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'),
+ candado:SV('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),check:SV('<path d="M5 12l5 5 9-10"/>')};
+function hijos(main){return Array.prototype.slice.call(main.children)}
+function tarjeta(main,titulo){return hijos(main).filter(function(el){var b=el.querySelector&&el.querySelector(':scope>b');return el.classList.contains('card')&&b&&b.textContent.trim().indexOf(titulo)>=0})[0]}
+
+/* Orden de los bocetos: barra superior, encabezado y luego el resto. Idempotente: algunos modulos
+   agregan tarjetas despues de pintar, por eso tambien se vuelve a ordenar cuando cambia main. */
+function ordenar(main){
+  var top=main.querySelector(':scope>.top'),ban=main.querySelector(':scope>.rs39ban');if(!top||!ban)return null;
+  var antes=[];for(var el=main.firstElementChild;el&&el!==top;el=el.nextElementSibling)antes.push(el);
+  var entre=[];for(var e2=top.nextElementSibling;e2&&e2!==ban;e2=e2.nextElementSibling)entre.push(e2);
+  if(antes.length||entre.length){main.insertBefore(ban,top.nextSibling);
+    var ref=ban.nextSibling;antes.concat(entre).forEach(function(x){main.insertBefore(x,ref)})}
+  if(typeof S!=='undefined'&&S.tab==='liga'){var lc=hijos(main).filter(function(el){return el.classList.contains('card')&&el.querySelector(':scope>.lg')})[0];
+    if(lc&&ban.nextElementSibling!==lc){main.insertBefore(lc,ban.nextSibling);var tp=tarjeta(main,'Temporada');if(tp)main.insertBefore(tp,lc.nextSibling)}}
+  return ban;
+}
+var pend=0;
+try{new MutationObserver(function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;try{if(typeof S!=='undefined'&&S.view==='app'&&!S.L&&!S.R){var m=document.querySelector('#app main');if(m)ordenar(m)}}catch(e){}})}).observe(document.getElementById('app'),{childList:true,subtree:true})}catch(e){}
+
+function tienda(main,ban){
+  var mon=0,mb=main.querySelector(':scope>.rs55shop p b');if(mb)mon=parseInt(mb.textContent,10)||0;
+  if(!ban.querySelector('.ns-pill'))ban.insertAdjacentHTML('beforeend','<span class="ns-pill" aria-label="Tienes '+mon+' monedas"><i class="ns-moneda" aria-hidden="true"></i>'+mon.toLocaleString('es-CO')+'</span>');
+  var intro=main.querySelector(':scope>.rs55shop');if(intro)intro.classList.add('ns-oculto');
+  var secs=[['obj','Objetos','Ayudas para jugar'],['col','Colores','Colores de avatar'],['ava','Avatares','Artículos de avatar']];
+  var cards=secs.map(function(s){return tarjeta(main,s[2])});
+  if(!main.querySelector('.ns-tabs')){
+    var t=document.createElement('div');t.className='ns-tabs';t.setAttribute('role','group');t.setAttribute('aria-label','Secciones de la tienda');
+    t.innerHTML=secs.map(function(s){return '<button type="button" data-ns-tt="'+s[0]+'" aria-pressed="'+(TT===s[0])+'">'+s[1]+'</button>'}).join('');
+    main.insertBefore(t,ban.nextSibling);
+  }
+  cards.forEach(function(c,i){if(!c)return;c.classList.add('ns-grid');c.classList.toggle('ns-oculto',secs[i][0]!==TT);
+    Array.prototype.forEach.call(c.querySelectorAll('.rs42pr'),function(b){var m=b.textContent.trim().match(/^(\d+)\s*monedas$/);if(!m||b.dataset.ns)return;b.dataset.ns='1';
+      b.insertAdjacentHTML('beforebegin','<span class="ns-precio"><i class="ns-moneda" aria-hidden="true"></i>'+m[1]+'</span>');b.textContent='Comprar'})});
+}
+
+function repaso(main,ban){
+  var fila=main.querySelector(':scope>.row.sc [data-a="rsec"]');fila=fila&&fila.parentNode;
+  if(fila&&!fila.classList.contains('ns-tiles')){
+    var D=[[IC.libro,'Ver errores'],[IC.fichas,'Practicar'],[IC.glosa,'Consultar'],[IC.foco,'Ver consejos']];
+    fila.classList.add('ns-tiles');
+    Array.prototype.forEach.call(fila.querySelectorAll('.chip'),function(b,i){var d=D[i]||['',''];b.innerHTML='<i aria-hidden="true">'+d[0]+'</i>'+esc2(b.textContent.trim())+'<small>'+d[1]+'</small>'});
+  }
+  if(fila)main.insertBefore(fila,ban.nextSibling);
+  var u=usuario();if(!u)return;
+  if(!main.querySelector('[data-ns=rend]')){
+    var ok=u.ok|0,tot=u.tot|0,p=tot?ok/tot*100:0,er=tot?100-Math.round(p):0;
+    var c=document.createElement('div');c.className='card';c.setAttribute('data-ns','rend');
+    c.innerHTML='<b>Tu rendimiento</b><div class="ns-rend" style="margin-top:10px"><div class="ns-ring">'+anillo(p,'#22c55e')+'<div><b>Aciertos</b><span class="ns-leg">'+er+'% Errores</span><p class="mu" style="margin:4px 0 0">'+ok+' de '+tot+' respuestas</p></div></div>'+
+     '<div><p class="mu" style="margin:0">Días de estudio por semana</p>'+barras(semanas(u),'Días de estudio en las últimas 8 semanas')+'</div></div>';
+    main.insertBefore(c,fila?fila.nextSibling:ban.nextSibling);
+  }
+}
+
+function carreras(main,ban){
+  var fila=main.querySelector(':scope>.row.sc [data-a="car"]');fila=fila&&fila.parentNode;if(fila)fila.classList.add('ns-pills');
+  var card=fila&&fila.nextElementSibling;if(!card||!card.classList.contains('card')||card.dataset.ns)return;card.dataset.ns='1';
+  var tit=card.querySelector(':scope>b');
+  if(tit){var h=document.createElement('div');h.className='ns-carh';h.innerHTML='<span class="ns-ico">'+LAPTOP+'</span><div><b>'+esc2(tit.textContent)+'</b></div>';
+    var desc=tit.nextElementSibling;card.insertBefore(h,tit);tit.remove();if(desc&&desc.tagName==='P')h.querySelector('div').appendChild(desc)}
+  var et=Array.prototype.slice.call(card.querySelectorAll(':scope>.card'));if(!et.length)return;
+  var pasos=et.map(function(e,i){var b=e.querySelector('b'),s=e.querySelector('span.mu');var nom=(b?b.textContent:'').replace(/^\d+\.\s*/,'');
+    var niv=(s?s.textContent:'').replace(/^\s*·\s*/,'').split('·')[0].trim();var abierta=!(parseFloat(e.style.opacity)<1);
+    return {nom:nom,niv:niv,abierta:abierta}});
+  var act=0;pasos.forEach(function(p,i){if(p.abierta)act=i});
+  var box=document.createElement('div');box.className='ns-etapas';
+  box.innerHTML='<b>Etapas de formación</b><div class="ns-pasos">'+pasos.map(function(p,i){var cl=!p.abierta?'':(i<act?'ok':'act');
+    return '<div class="ns-paso '+cl+'"><i aria-hidden="true">'+(!p.abierta?IC.candado:(i<act?IC.check:(i+1)))+'</i>'+esc2(p.nom)+'<small>'+esc2(p.niv)+(p.abierta?'':' · bloqueada')+'</small></div>'}).join('')+'</div>';
+  var det=document.createElement('details');det.className='ns-det';det.innerHTML='<summary>Ver qué se estudia en cada etapa</summary>';
+  et[0].parentNode.insertBefore(box,et[0]);box.parentNode.insertBefore(det,box.nextSibling);et.forEach(function(e){det.appendChild(e)});
+}
+
+function liga(main,ban){
+  var card=hijos(main).filter(function(el){return el.classList.contains('card')&&el.querySelector(':scope>.lg')})[0];if(!card)return;
+  main.insertBefore(card,ban.nextSibling);
+  var temp=tarjeta(main,'Temporada');if(temp)main.insertBefore(temp,card.nextSibling);
+  if(card.dataset.ns)return;card.dataset.ns='1';
+  var tit=card.querySelector(':scope>b');
+  var cierra=temp&&temp.querySelector('p b');
+  if(tit){var h=document.createElement('div');h.className='ns-ligah';tit.parentNode.insertBefore(h,tit);h.appendChild(tit);
+    if(cierra)h.insertAdjacentHTML('beforeend','<span class="ns-temp">Cierra en '+esc2(cierra.textContent)+'</span>')}
+  var filas=Array.prototype.slice.call(card.querySelectorAll(':scope>.lg'));
+  var top3=filas.slice(0,3).map(function(f){var n=f.querySelector('span'),x=(f.textContent.match(/(\d[\d.]*)\s*XP/)||[])[1]||'0';return {n:n?n.textContent:'',x:x}});
+  if(top3.length===3){var pod=document.createElement('div');pod.className='ns-podio';pod.setAttribute('aria-label','Podio de la semana');
+    var col=['#e5e7eb','#fbbf24','#f59e0b'];
+    pod.innerHTML=[[1,'p2'],[0,'p1'],[2,'p3']].map(function(q){var t=top3[q[0]];return '<div class="ns-pod '+q[1]+'">'+TROFEO(q[0]===0?'#fbbf24':q[0]===1?'#cbd5e1':'#f59e0b')+'<span class="n">'+esc2(t.n)+'</span><span class="x">'+esc2(t.x)+' XP</span><div class="base">'+(q[0]+1)+'</div></div>'}).join('');
+    filas[0].parentNode.insertBefore(pod,filas[0])}
+  filas.forEach(function(f){var n=f.querySelector('span');if(n&&!f.querySelector('.ns-av'))n.insertAdjacentHTML('afterbegin','<i class="ns-av" aria-hidden="true">'+esc2((n.textContent.trim()[0]||'?').toUpperCase())+'</i>')});
+}
+
+function perfil(main){
+  var tabs=main.querySelector(':scope>.rs41pc');if(!tabs||main.querySelector('[data-ns=pstats]'))return;
+  var on=tabs.querySelector('[aria-pressed=true]');if(!on||on.getAttribute('data-v')!=='prog')return;
+  var u=usuario();if(!u)return;
+  var xp=u.xp|0,nivel=Math.floor(xp/500)+1,pn=(xp%500)/5,done=0;try{Object.keys(u.done||{}).forEach(function(k){if((u.done[k]|0)>0)done++})}catch(e){}
+  var ok=u.ok|0,tot=u.tot|0,p=tot?Math.round(ok/tot*100):0,ra=u.streak|0;
+  var consejo=!tot?'Empieza con una lección corta del Camino: cada respuesta suma a tu progreso.':ra>=3?'¡Sigue así! Tu esfuerzo se nota: llevas '+ra+' días seguidos.':p>=70?'Vas muy bien en aciertos. Sube de etapa en el Camino para un reto mayor.':'Repasa tus errores en Repaso: es la forma más rápida de mejorar tus aciertos.';
+  var g=document.createElement('div');g.className='ns-pgrid';g.setAttribute('data-ns','pstats');
+  g.innerHTML='<div class="card"><div class="ns-ring">'+anillo(pn,'#38bdf8')+'<div><b>Nivel '+nivel+'</b><span class="mu">Tu progreso: '+(500-xp%500)+' XP para el nivel '+(nivel+1)+'</span></div></div><div class="ns-nbar"><i style="width:'+Math.round(pn)+'%"></i></div></div>'+
+   '<div class="card"><b>Estadísticas</b><ul class="ns-est"><li><span>Lecciones completadas</span><b>'+done+'</b></li><li><span>Racha actual</span><b>'+ra+(ra===1?' día':' días')+'</b></li><li><span>Puntos totales</span><b>'+xp.toLocaleString('es-CO')+' XP</b></li><li><span>Aciertos</span><b>'+p+'%</b></li></ul></div>'+
+   '<div class="card"><div class="ns-cons"><span class="bulb" aria-hidden="true">'+IC.foco+'</span><div><b>Consejos</b><p style="margin:4px 0 0">'+esc2(consejo)+'</p></div></div>'+barras(semanas(u),'Días de estudio en las últimas 8 semanas')+'</div>';
+  main.insertBefore(g,tabs.nextSibling);
+  var pl=main.querySelector(':scope>[data-rs79pl]');if(pl)main.insertBefore(pl,g.nextSibling);
+}
+
+function decorar(){
+  if(typeof S==='undefined'||S.view!=='app'||S.L||S.R)return;
+  var main=document.querySelector('#app main');if(!main)return;
+  var ban=ordenar(main);if(!ban)return;
+  try{({tienda:tienda,repaso:repaso,carreras:carreras,liga:liga}[S.tab]||function(){})(main,ban)}catch(e){}
+  try{if(S.tab==='perfil')perfil(main)}catch(e){}
+}
+try{var R101=render;render=function(){var r=R101.apply(this,arguments);try{decorar()}catch(e){}return r}}catch(e){}
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-ns-tt]');if(!b)return;TT=b.getAttribute('data-ns-tt');try{render()}catch(e){}});
+})();
+</script>
 <style id="rs94btn">
 /* v94: todos los botones del juego en cuadros redondeados, con el mismo lenguaje
    que las tarjetas del camino: esquina de 12 px, borde de 2 px y relieve inferior.
@@ -6495,6 +6742,7 @@ window.RSM3={viva:viva,sinGuardar:sinGuardar};
 #app button:disabled{box-shadow:none!important;transform:none!important}
 @media(prefers-reduced-motion:reduce){#app button,#app .chip{transition:none!important}}
 </style>
+
 <style>
 /* Beta de Reto 5aber: estilos de las herramientas de ideas nuevas. */
 /* La estetica "noche azul" ya esta en el juego (bloque rs-noche-azul de Reto-Saber.html).
