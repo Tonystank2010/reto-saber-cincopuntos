@@ -6307,9 +6307,9 @@ try{
 }catch(e){}
 
 /* ---- correos: confirmacion del alta, reenvio y contrasena olvidada ---- */
-var K='retosaberdemo.verif';
-function pend(){try{return JSON.parse(localStorage.getItem('retosaberdemo.v3')||'null')}catch(e){return null}}
-function setPend(v){try{v?localStorage.setItem('retosaberdemo.v3',JSON.stringify(v)):localStorage.removeItem('retosaberdemo.v3')}catch(e){}}
+var KVER='retosaberdemo.verif';
+function pend(){try{return JSON.parse(localStorage.getItem(KVER)||'null')}catch(e){return null}}
+function setPend(v){try{v?localStorage.setItem(KVER,JSON.stringify(v)):localStorage.removeItem(KVER)}catch(e){}}
 var parcheado=false;
 function parchear(){
   var sb=nube();if(!sb||parcheado||!sb.auth)return;parcheado=true;
