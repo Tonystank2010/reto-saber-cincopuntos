@@ -6,9 +6,10 @@ name: App React · compilación
 
 # 4-dic: el job test de CI ya compila en cada PR; aqui solo al fusionar en main
 # (guarda el artefacto dist) o a mano.
+# 10-dic: se agotaron los 2.000 minutos gratis de diciembre. Ya no corre al
+# fusionar en main (duplicaba lo que corrio en el PR); en main se lanza a mano
+# (Actions -> Run workflow).
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 jobs:

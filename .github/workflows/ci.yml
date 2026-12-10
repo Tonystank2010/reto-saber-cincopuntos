@@ -5,9 +5,10 @@ name: CI
 #   documentacion no corre nada.
 # - El E2E completo (lo mas pesado) corre al fusionar en main o a mano
 #   (Actions -> CI -> Run workflow). Antes de fusionar, Claude lo corre en local.
+# 10-dic: se agotaron los 2.000 minutos gratis de diciembre. Ya no corre al
+# fusionar en main (duplicaba lo que corrio en el PR); en main se lanza a mano
+# (Actions -> Run workflow).
 on:
-  push:
-    branches: [main]
   pull_request:
     paths-ignore:
       - 'docs/**'
@@ -53,7 +54,8 @@ jobs:
           npm run build
 
   e2e:
-    if: github.event_name != 'pull_request'
+    # Solo a mano: Claude lo corre en local antes de fusionar.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

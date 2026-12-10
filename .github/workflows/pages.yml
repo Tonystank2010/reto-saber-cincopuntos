@@ -1,8 +1,12 @@
 name: Deploy static site to GitHub Pages
 
+# 10-dic: solo publica cuando cambia el sitio (public/), para ahorrar minutos.
 on:
   push:
     branches: [main]
+    paths:
+      - 'public/**'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
