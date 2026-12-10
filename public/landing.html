@@ -16,7 +16,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Reto 5aber · Cinco Puntos — Practica gratis para el Saber 11 y Saber Pro/TyT</title>
 <meta name="description" content="Practica gratis para el Saber 11 y el Saber Pro/TyT de Colombia: preguntas de practica en 7 areas, simulacros, ligas, duelos y modo offline. Sin instalar nada.">
-<meta name="theme-color" content="#1d4ed8">
+<meta name="theme-color" content="#1546c8">
 <meta property="og:title" content="Reto 5aber · Cinco Puntos">
 <meta property="og:description" content="Prepárate para el Saber 11 y Saber Pro/TyT jugando: banco rotativo de preguntas, ligas semanales, duelos en vivo y modo offline.">
 <meta property="og:type" content="website">
@@ -32,141 +32,192 @@
 {"@context":"https://schema.org","@type":"WebApplication","name":"Reto 5aber · Cinco Puntos","applicationCategory":"EducationalApplication","operatingSystem":"Web","description":"PWA para practicar los exámenes Saber 11 y Saber Pro/TyT de Colombia: preguntas de práctica, simulacros, ligas y duelos.","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"COP"}}
 </script>
 <style>
-:root{--azul:#1d4ed8;--azul2:#2563eb;--tinta:#0f172a;--gris:#5b6b80;--fondo:#f6f7fb}
+/* v101: portada copiada del boceto (hero azul, seis tarjetas, siete areas, como funciona y pie). */
+:root{--azul:#1d4ed8;--azul2:#2563eb;--marino:#0b2a78;--tinta:#0f1f4d;--gris:#5b6b80;--fondo:#f3f6fc;--cian:#7fdcff}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--tinta);background:var(--fondo);line-height:1.6;-webkit-font-smoothing:antialiased}
-main{max-width:980px;margin:0 auto;padding:0 20px}
-header{background:linear-gradient(135deg,#1d4ed8 0%,#2563eb 100%);color:#fff;overflow:hidden;padding:64px 0 72px}
-header .marca{display:flex;align-items:center;gap:12px;font-weight:800;font-size:15px;letter-spacing:.5px;margin-bottom:40px}
-header .marca svg{width:30px;height:30px}
-h1{font-size:clamp(30px,5.5vw,50px);line-height:1.12;letter-spacing:-.02em;max-width:760px}
-.hero p{margin:18px 0 30px;font-size:clamp(16px,2.2vw,19px);max-width:640px;color:rgba(255,255,255,.92)}
-.cta{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--azul);font-weight:800;font-size:17px;padding:15px 30px;border-radius:999px;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.18);transition:transform .08s ease,box-shadow .08s ease}
-.cta:hover{transform:translateY(-1px)}
-.cta:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
-.cta.sec{background:rgba(255,255,255,.14);color:#fff;box-shadow:none;border:2px solid rgba(255,255,255,.5)}
-.cta.sec:active{transform:translateY(1px)}
-.hero .fila{display:flex;gap:12px;flex-wrap:wrap}
-.hero{display:grid;gap:24px;align-items:center}
-.hero .ilus{display:none;width:100%;height:auto}
-@media(min-width:900px){.hero{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px}.hero .ilus{display:block;transform:scale(1.3);transform-origin:20% 50%}}
-section{padding:56px 0}
-h2{font-size:clamp(22px,3.4vw,30px);letter-spacing:-.01em;margin-bottom:8px}
-.intro{color:var(--gris);max-width:640px;margin-bottom:32px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.tarjeta{background:#fff;border-radius:18px;padding:22px;box-shadow:0 1px 2px rgba(15,18,35,.06),0 6px 18px rgba(15,23,42,.06)}
-.tarjeta .ic{width:44px;height:44px;border-radius:12px;background:rgba(29,78,216,.1);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
-.tarjeta .ic svg{width:24px;height:24px;stroke:var(--azul);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tarjeta b{display:block;margin-bottom:6px;font-size:16px}
-.tarjeta p{font-size:14px;color:var(--gris)}
-.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.areas span{background:#fff;border:2px solid #e3e6ee;border-radius:999px;padding:10px 16px;text-align:center;font-weight:700;font-size:14px}
-.areas span.on{border-color:var(--azul);color:var(--azul);background:rgba(29,78,216,.06)}
-.pasos{counter-reset:p;list-style:none;display:grid;gap:14px;max-width:640px}
-.pasos li{background:#fff;border-radius:16px;padding:18px 20px 18px 64px;position:relative;box-shadow:0 1px 2px rgba(15,18,35,.05)}
-.pasos li::before{counter-increment:p;content:counter(p);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--azul);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
-footer{border-top:1px solid #e3e6ee;padding:32px 0 48px;color:var(--gris);font-size:14px}
-footer a{color:var(--azul)}
-@media(min-width:768px){section{padding:72px 0}}
+html{background:var(--fondo)}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--tinta);background:var(--fondo);line-height:1.5;-webkit-font-smoothing:antialiased}
+.cont{max-width:780px;margin:0 auto;padding:0 20px;position:relative}
+a{color:inherit}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(1200px 600px at 85% 0%,#2f6bff 0%,transparent 60%),linear-gradient(135deg,#0f3fbf 0%,#1546c8 45%,#1d5ae0 100%);padding:14px 0 30px}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{width:520px;height:520px;left:-190px;bottom:-330px;background:rgba(255,255,255,.07)}
+.hero::after{width:620px;height:620px;right:-260px;top:-120px;background:rgba(120,170,255,.16)}
+.hero .blob{position:absolute;width:300px;height:300px;left:-120px;top:120px;border-radius:50%;background:rgba(10,40,140,.35);pointer-events:none}
+.barra{display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:1}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:14px;line-height:1.05;letter-spacing:.4px}
+.marca svg{width:30px;height:30px}
+.sesion{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);font-size:13px;font-weight:600;text-decoration:none}
+.sesion svg{width:15px;height:15px}
+.sesion:hover{background:rgba(255,255,255,.2)}
+.hero .raya{display:block;width:26px;height:3px;border-radius:3px;background:var(--cian);margin:12px 0 8px}
+.hero-g{display:grid;gap:12px;align-items:center;position:relative;z-index:1}
+h1{font-size:clamp(30px,4.4vw,36px);line-height:1.08;letter-spacing:-.02em;font-weight:800}
+h1 span{color:var(--cian)}
+.hero p{margin:12px 0 18px;font-size:16px;max-width:330px;color:rgba(255,255,255,.92)}
+.fila{display:flex;gap:10px;flex-wrap:wrap}
+.cta{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:9px 20px;border-radius:999px;text-decoration:none;transition:transform .08s ease,filter .08s ease;border:2px solid transparent;cursor:pointer;font-family:inherit}
+.cta svg{width:14px;height:14px}
+.cta:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.cta.pri{background:#3b9cf5;color:#fff;box-shadow:0 4px 14px rgba(20,80,200,.35)}
+.cta.sec{background:transparent;color:#fff;border-color:rgba(255,255,255,.85)}
+.cta.osc{background:var(--azul);color:#fff;box-shadow:0 4px 12px rgba(29,78,216,.3)}
+.ilus-h{display:none}
+@media(min-width:760px){.hero-g{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.ilus-h{display:block;width:100%;max-width:340px;height:auto;margin:-40px 0 -20px auto}}
+
+/* secciones */
+section{padding:30px 0}
+.tit{border-left:3px solid var(--azul);padding-left:10px;margin-bottom:16px}
+h2{font-size:19px;letter-spacing:-.01em;color:var(--marino);font-weight:800;line-height:1.25}
+.tit p{color:var(--gris);font-size:13px}
+#que{background:#fff;position:relative}
+#que::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:120px;background:var(--fondo);clip-path:ellipse(75% 100% at 30% 100%);pointer-events:none}
+#que .cont{z-index:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.tarjeta{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:14px 10px 14px 12px;box-shadow:0 2px 10px rgba(15,40,110,.08)}
+.tarjeta .ic{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.tarjeta .ic svg{width:26px;height:26px}
+.tarjeta b{display:block;font-size:14px;color:var(--marino)}
+.tarjeta p{font-size:11px;white-space:nowrap;color:var(--gris)}
+.i1{background:#e3efff}.i2{background:#e6f0ff}.i3{background:#fff4dc}.i4{background:#e2f7ea}.i5{background:#efe8ff}.i6{background:#e4f7e9}
+#areas{background:#fff}
+.areas{display:flex;flex-wrap:wrap;gap:8px}
+.areas span{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:38px;padding:4px 18px;border-radius:999px;border:1.5px solid #3a6be0;color:#1a46b8;font-weight:600;font-size:12.5px;line-height:1.15;background:#fff}
+.nota{display:block;margin-top:12px;color:var(--gris);font-size:12px}
+#como{background:var(--fondo)}
+.como-g{display:grid;gap:16px;align-items:center}
+@media(min-width:760px){.como-g{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+.pasos{list-style:none;counter-reset:p;display:grid;gap:7px;margin-bottom:16px}
+.pasos li{position:relative;background:#fff;border-radius:999px;padding:6px 14px 6px 44px;font-size:13px;color:#1f2d55;box-shadow:0 2px 8px rgba(15,40,110,.06)}
+.pasos li::before{counter-increment:p;content:counter(p);position:absolute;left:10px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:var(--azul);color:#fff;font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center}
+.ilus-c{width:100%;max-width:330px;height:auto;margin:0 auto;display:block}
+footer{background:#eef2f9;padding:22px 0;font-size:12px;color:#33415f}
+.pie{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;text-align:center}
+.pie nav a{text-decoration:none;color:#1a46b8}
+.pie nav a:hover{text-decoration:underline}
+.pie nav span{margin:0 5px;color:#7a88a6}
+.pie .sep{width:1px;height:28px;background:#c4cde0}
+.aviso{max-width:780px;margin:10px auto 0;padding:0 20px;text-align:center;color:var(--gris);font-size:11.5px}
+@media(max-width:640px){.pie .sep{display:none}.tarjeta p{white-space:normal}}
 </style>
 </head>
 <body>
-<header>
-  <main>
-    <div class="marca">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 4 2 10l10 6 10-6z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
-      RETO 5ABER · CINCO PUNTOS
+<header class="hero">
+  <span class="blob" aria-hidden="true"></span>
+  <div class="cont">
+    <div class="barra">
+      <a class="marca" href="./" aria-label="Cinco Puntos, inicio">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 27.7 9.25v13.5L16 29.5 4.3 22.75V9.25z" fill="none" stroke="#5fd0ff" stroke-width="4.2" stroke-linejoin="round"/></svg>
+        <span>CINCO<br>PUNTOS</span>
+      </a>
+      <a class="sesion" href="juego/Reto-Saber.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Iniciar sesión</a>
     </div>
-    <div class="hero">
-    <div>
-    <h1>Prepárate para las pruebas académicas del Estado jugando</h1>
-    <p>Un camino de lecciones por etapas, un banco rotativo de preguntas de práctica, simulacros, ligas semanales y duelos en vivo. Gratis, sin instalar nada y con modo offline.</p>
-    <div class="fila">
-      <a class="cta" href="juego/Reto-Saber.html">Empezar ahora</a>
-      <a class="cta sec" href="#como">Conocer cómo funciona</a>
+    <span class="raya" aria-hidden="true"></span>
+    <div class="hero-g">
+      <div>
+        <h1>Prepárate para las pruebas académicas del Estado <span>jugando</span></h1>
+        <p>Aprende, practica y avanza en tu camino de conocimiento con Cinco Puntos.</p>
+        <div class="fila">
+          <a class="cta pri" href="juego/Reto-Saber.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg>Jugar ahora</a>
+          <a class="cta sec" href="#que">Conocer más</a>
+        </div>
+        <p id="instalar" style="display:none;margin-top:14px"><button id="bInstalar" class="cta sec" type="button">Instalar la app en tu dispositivo</button></p>
+      </div>
+      <svg class="ilus-h" viewBox="0 0 360 260" role="img" aria-label="Tablero con preguntas marcadas como correctas, libros y birrete de grado">
+        <defs>
+          <linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f7cff"/><stop offset="1" stop-color="#1240b8"/></linearGradient>
+          <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd977"/><stop offset="1" stop-color="#f2a93b"/></linearGradient>
+        </defs>
+        <path d="M70 70c30-55 130-70 190-35 55 32 70 110 30 160-45 55-170 60-220 15C25 170 45 115 70 70z" fill="#2a63e6" opacity=".55"/>
+        <g stroke="#ffd34d" stroke-width="7" stroke-linecap="round"><path d="M40 70l26 14"/><path d="M60 36l14 24"/><path d="M34 110h24"/></g>
+        <path d="M290 40c4 8 4 14 0 20-4-6-4-12 0-20z" fill="#7fdcff"/>
+        <g transform="rotate(-10 150 140)">
+          <rect x="88" y="52" width="130" height="170" rx="14" fill="url(#gb)"/>
+          <rect x="98" y="66" width="110" height="146" rx="6" fill="#f4f8ff"/>
+          <rect x="128" y="44" width="50" height="22" rx="8" fill="#2058d8"/><circle cx="153" cy="48" r="5" fill="#9cc4ff"/>
+          <g fill="#2ec36a"><rect x="108" y="82" width="18" height="18" rx="4"/><rect x="108" y="112" width="18" height="18" rx="4"/><rect x="108" y="142" width="18" height="18" rx="4"/><rect x="108" y="172" width="18" height="18" rx="4"/></g>
+          <g stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M112 91l4 4 7-8"/><path d="M112 121l4 4 7-8"/><path d="M112 151l4 4 7-8"/><path d="M112 181l4 4 7-8"/></g>
+          <g fill="#b9cdf2"><rect x="134" y="86" width="60" height="5" rx="2.5"/><rect x="134" y="95" width="42" height="5" rx="2.5"/><rect x="134" y="116" width="60" height="5" rx="2.5"/><rect x="134" y="125" width="38" height="5" rx="2.5"/><rect x="134" y="146" width="60" height="5" rx="2.5"/><rect x="134" y="155" width="44" height="5" rx="2.5"/><rect x="134" y="176" width="56" height="5" rx="2.5"/></g>
+        </g>
+        <rect x="178" y="200" width="130" height="28" rx="6" fill="#1d4ed8"/><rect x="186" y="206" width="118" height="16" rx="4" fill="#e8f0ff"/>
+        <rect x="188" y="176" width="116" height="26" rx="6" fill="url(#gl)"/><rect x="196" y="182" width="104" height="13" rx="3" fill="#fff6dd"/>
+        <path d="M200 28l52-18 52 18-52 18z" fill="#0d2f8f"/><path d="M222 36v22c0 8 60 8 60 0V36l-30 10z" fill="#12399f"/>
+        <path d="M252 28h44v30" stroke="#ffcc45" stroke-width="3" fill="none"/><rect x="290" y="56" width="12" height="20" rx="4" fill="#ffcc45"/>
+      </svg>
     </div>
-    <p id="instalar" style="display:none;margin-top:20px"><button id="bInstalar" class="cta" style="font-size:15px;padding:12px 24px">Instalar la app en tu dispositivo</button></p>
-    </div>
-    <img class="ilus" src="img/hero-estudiantes.webp" width="760" height="550" alt="Dos estudiantes celebran mientras practican en el celular" fetchpriority="high">
-    </div>
-  </main>
+  </div>
 </header>
 
+<main>
 <section id="que">
-  <main>
-    <h2>Todo lo que necesitas para los cinco puntos</h2>
-    <p class="intro">Cobertura de las siete áreas de los exámenes de Estado de Colombia, con explicación de cada error y repetición espaciada.</p>
+  <div class="cont">
+    <div class="tit"><h2>Todo lo que necesitas para los cinco puntos</h2><p>Herramientas y recursos diseñados para que avances a tu ritmo.</p></div>
     <div class="grid">
-      <div class="tarjeta">
-        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h13"/></svg></div>
-        <b>Banco rotativo</b>
-        <p>Preguntas de práctica en 7 áreas que no se repiten mientras avanzas en el camino.</p>
-      </div>
-      <div class="tarjeta">
-        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
-        <b>Camino por etapas</b>
-        <p>Un mapa serpenteante con progreso visible: cada nodo es una lección superada.</p>
-      </div>
-      <div class="tarjeta">
-        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M17 4H7v6a5 5 0 0 0 10 0V4z"/><path d="M17 5h3a1 1 0 0 1 1 1c0 2.5-2 4-4 4M7 5H4a1 1 0 0 0-1 1c0 2.5 2 4 4 4"/></svg></div>
-        <b>Ligas y duelos</b>
-        <p>Compite cada semana en tu liga o reta en vivo a tus compañeros por Supabase.</p>
-      </div>
-      <div class="tarjeta">
-        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 0 1 7 7c0 2.4-1.2 4.1-2.6 5.4-.8.7-1.4 1.6-1.4 2.6h-6c0-1-.6-1.9-1.4-2.6C6.2 14.1 5 12.4 5 10a7 7 0 0 1 7-7z"/><path d="M9.5 21h5"/></svg></div>
-        <b>Simulacros y examen inicial</b>
-        <p>Un examen de conocimientos básicos ubica tu nivel y un simulacro oficial cronometrado te mide.</p>
-      </div>
-      <div class="tarjeta">
-        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 2 4 3 4 3v14s4-1 8 1c4-2 8-1 8-1V3s-4-1-8-1z"/><path d="M12 3v15"/></svg></div>
-        <b>Lectura crítica con cuentos</b>
-        <p>Cuentos en inglés dentro del camino de Lectura Crítica, con progreso por lectura.</p>
-      </div>
-      <div class="tarjeta">
-        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
-        <b>Privacidad primero</b>
-        <p>Tu progreso vive en tu dispositivo; la nube es opcional (tu propia base de Supabase) y puedes borrar todo cuando quieras.</p>
-      </div>
+      <div class="tarjeta"><div class="ic i1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16H7a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1z" fill="#1e6ff2"/><path d="M5 18a2 2 0 0 0 2 2h12v-2H7" fill="#0b47b8"/><rect x="8" y="6" width="8" height="2" rx="1" fill="#bfe0ff"/></svg></div><div><b>Leer y estudiar</b><p>Accede a contenidos de calidad.</p></div></div>
+      <div class="tarjeta"><div class="ic i2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="13" width="4" height="7" rx="1" fill="#5aa2ff"/><rect x="10" y="9" width="4" height="11" rx="1" fill="#2f7cf6"/><rect x="16" y="4" width="4" height="16" rx="1" fill="#1450d6"/></svg></div><div><b>Practicar y mejorar</b><p>Refuerza tus conocimientos.</p></div></div>
+      <div class="tarjeta"><div class="ic i3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0z" fill="#f5b51f"/><path d="M17 5h3c0 3-1.6 5-4 5M7 5H4c0 3 1.6 5 4 5" stroke="#f5b51f" stroke-width="2" fill="none"/><rect x="11" y="13" width="2" height="4" fill="#d98e0b"/><rect x="8" y="17" width="8" height="3" rx="1" fill="#d98e0b"/></svg></div><div><b>Competir</b><p>Demuestra lo que sabes.</p></div></div>
+      <div class="tarjeta"><div class="ic i4"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="13" r="8" fill="#22b35e"/><circle cx="11" cy="13" r="5" fill="#fff"/><circle cx="11" cy="13" r="2.4" fill="#22b35e"/><path d="M11 13l9-9M16 4h4v4" stroke="#0f7a3c" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div><div><b>Medir tu progreso</b><p>Conoce tus avances.</p></div></div>
+      <div class="tarjeta"><div class="ic i5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3l2.4 10.5h10L21 7H7.2" stroke="#6d4ae0" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M7.5 7h13l-2.3 7.5H9.2z" fill="#7c5cf0"/><circle cx="10" cy="19" r="1.8" fill="#6d4ae0"/><circle cx="17" cy="19" r="1.8" fill="#6d4ae0"/></svg></div><div><b>Obtener recompensas</b><p>Canjea tus puntos.</p></div></div>
+      <div class="tarjeta"><div class="ic i6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="#2fbf5b"/></svg></div><div><b>Alcanzar tus metas</b><p>Llega más lejos.</p></div></div>
     </div>
-  </main>
+  </div>
 </section>
 
-<section id="areas" style="background:#fff">
-  <main>
-    <h2>Las siete áreas</h2>
-    <p class="intro">Matemáticas, Lectura Crítica, Sociales y Ciudadanas, Ciencias Naturales, Inglés, Razonamiento Cuantitativo y Comunicación Escrita (Saber Pro/TyT).</p>
+<section id="areas">
+  <div class="cont">
+    <div class="tit"><h2>Las siete áreas</h2><p>Selecciona tu área y comienza a practicar en los temas que más te interesen.</p></div>
     <div class="areas">
       <span class="on">Matemáticas</span>
       <span class="on">Lectura Crítica</span>
-      <span class="on">Sociales y Ciudadanas</span>
-      <span class="on">Ciencias Naturales</span>
+      <span class="on">Sociales y<br>Ciudadanas</span>
+      <span class="on">Ciencias<br>Naturales</span>
       <span class="on">Inglés</span>
-      <span class="on">Razonamiento Cuantitativo</span>
-      <span class="on">Comunicación Escrita</span>
+      <span class="on">Razonamiento<br>Cuantitativo</span>
+      <span class="on">Comunicación<br>Escrita</span>
     </div>
-  </main>
+    <small class="nota">Saber 11: Matemáticas, Lectura Crítica, Sociales y Ciudadanas, Ciencias Naturales e Inglés. Saber Pro y TyT: Lectura Crítica, Razonamiento Cuantitativo, Competencias Ciudadanas, Comunicación Escrita e Inglés.</small>
+  </div>
 </section>
 
 <section id="como">
-  <main>
-    <h2>Cómo funciona</h2>
-    <p class="intro">En menos de un minuto estás practicando.</p>
-    <ol class="pasos">
-      <li>Abre la app y crea tu cuenta (solo en tu dispositivo o en tu propia nube).</li>
-      <li>Presenta el examen de conocimientos básicos para ubicar tu nivel por área.</li>
-      <li>Sigue el camino: lecciones cortas, monedas, vidas y etapas que se completan.</li>
-      <li>Repasa tus errores con repetición espaciada y compite en la liga semanal.</li>
-    </ol>
-    <p style="margin-top:32px"><a class="cta" href="juego/Reto-Saber.html" style="background:var(--azul);color:#fff">Jugar ahora</a></p>
-  </main>
+  <div class="cont como-g">
+    <div>
+      <div class="tit"><h2>Cómo funciona</h2><p>Es muy fácil. Solo sigue estos pasos:</p></div>
+      <ol class="pasos">
+        <li>Inicia sesión y accede a tu camino de aprendizaje.</li>
+        <li>Completa las lecciones y responde las preguntas.</li>
+        <li>Avanza, gana puntos y desbloquea nuevos contenidos.</li>
+        <li>Compite en la liga y demuestra tu conocimiento.</li>
+      </ol>
+      <a class="cta osc" href="juego/Reto-Saber.html">Jugar ahora<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+    </div>
+    <svg class="ilus-c" viewBox="0 0 320 230" role="img" aria-label="Trofeo dorado sobre una pila de libros">
+      <defs><linearGradient id="gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe17a"/><stop offset="1" stop-color="#f2a52c"/></linearGradient></defs>
+      <path d="M40 120c0-70 80-110 160-95s110 80 80 135-150 70-200 35C50 180 40 150 40 120z" fill="#dfe9fb"/>
+      <rect x="95" y="182" width="140" height="28" rx="7" fill="#2a63e6"/><rect x="103" y="188" width="124" height="16" rx="4" fill="#eef4ff"/>
+      <rect x="105" y="156" width="124" height="28" rx="7" fill="#1d4ed8"/><rect x="113" y="162" width="108" height="16" rx="4" fill="#f4f8ff"/>
+      <rect x="146" y="140" width="44" height="16" rx="4" fill="#8a96ad"/>
+      <rect x="160" y="118" width="16" height="24" fill="#e39a1d"/>
+      <path d="M128 40h80v38a40 40 0 0 1-80 0z" fill="url(#gt)"/>
+      <path d="M208 48h20c0 22-10 34-28 36M128 48h-20c0 22 10 34 28 36" stroke="#f2b331" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M168 54l5 10 11 1.5-8 7.5 2 11-10-5.5-10 5.5 2-11-8-7.5 11-1.5z" fill="#fff3c2"/>
+      <g fill="#ffc83d"><path d="M86 130l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z"/><path d="M250 150l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z"/></g>
+      <g stroke="#ffc83d" stroke-width="5" stroke-linecap="round"><path d="M236 70l20-8"/><path d="M240 92h18"/><path d="M226 50l10-14"/></g>
+      <path d="M106 66l-10-8M110 52l-4-12" stroke="#ffc83d" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  </div>
 </section>
+</main>
 
 <footer>
-  <main>
-    <p><b>Reto 5aber · Cinco Puntos</b> — proyecto educativo independiente de práctica para los exámenes Saber 11 y Saber Pro/TyT de Colombia. Preguntas de práctica originales, no oficiales; no afiliado al Icfes.</p>
-    <p style="margin-top:8px"><a href="juego/Reto-Saber.html">Abrir la app</a> · <a href="manifest.json">Instalar como aplicación (PWA)</a></p>
-    <p style="margin-top:8px"><a href="legal/quienes-somos.html">Quiénes somos</a> · <a href="legal/terminos.html">Términos y condiciones</a> · <a href="legal/privacidad.html">Tratamiento de datos personales (privacidad)</a> · <a href="legal/cookies.html">Cookies y almacenamiento</a></p>
-  </main>
+  <div class="cont pie" style="max-width:1000px">
+    <nav aria-label="Enlaces legales"><a href="legal/quienes-somos.html">Cinco Puntos</a><span aria-hidden="true">·</span><a href="legal/terminos.html">Condiciones de uso</a><span aria-hidden="true">·</span><a href="legal/privacidad.html">Política de privacidad</a><span aria-hidden="true">·</span><a href="legal/cookies.html">Cookies</a><span aria-hidden="true">·</span><a href="legal/terminos.html#contacto">Contacto</a></nav>
+    <span class="sep" aria-hidden="true"></span>
+    <span>© 2026 Cinco Puntos. Todos los derechos reservados.</span>
+  </div>
+  <p class="aviso">Reto 5aber es un proyecto educativo independiente de práctica para los exámenes Saber 11 y Saber Pro/TyT de Colombia. Preguntas de práctica originales, no oficiales; sin afiliación al Icfes.</p>
 </footer>
 
 <script>
