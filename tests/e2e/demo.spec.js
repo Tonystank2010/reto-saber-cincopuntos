@@ -34,6 +34,8 @@ test('demo activa: muestra la marca, limita lecciones y funciones, y guarda apar
   await expect(page.locator('#rsdemo-marca')).toHaveText('Demostración · 3 lecciones por área · hasta el 31 de marzo de 2027')
   await expect(page.locator('#rsdemo-cierre')).toHaveCount(0)
   await crearCuenta(page)
+  // Sin nube no hay correo por confirmar (antes salia "Te enviamos un enlace a undefined").
+  await expect(page.locator('#rs100ver')).toHaveCount(0)
 
   // Una leccion fuera del limite no se abre.
   await page.evaluate(() => {

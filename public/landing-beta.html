@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Reto 5aber · Beta</title>
+<meta name="description" content="Beta de Reto 5aber: práctica gratuita para Saber 11, Saber Pro y Saber TyT jugando. Práctica no oficial, sin afiliación al ICFES.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f4f7fd;--cd:#fff;--tx:#0b1b3f;--mu:#4a5b80;--br:#dbe4f5;--ac:#1d4ed8;--ac2:#0ea5e9;--hero1:#0b2a7a;--hero2:#1d4ed8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#061230;--cd:#0d2154;--tx:#eaf1ff;--mu:#a9bce3;--br:#1f3a78;--ac:#60a5fa;--ac2:#38bdf8}}
+:root[data-theme=dark]{--bg:#061230;--cd:#0d2154;--tx:#eaf1ff;--mu:#a9bce3;--br:#1f3a78;--ac:#60a5fa;--ac2:#38bdf8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ac)}
+.w{max-width:1120px;margin:0 auto;padding:0 16px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em;text-decoration:none;color:inherit}
+.badge{display:inline-block;background:#facc15;color:#1a1300;border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:800;letter-spacing:.06em;vertical-align:middle}
+.btn{display:inline-block;border-radius:14px;padding:12px 20px;font-weight:700;text-decoration:none;border:2px solid transparent}
+.btn.p{background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff}
+.btn.s{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.55)}
+.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2) 60%,#0ea5e9);color:#fff;border-radius:28px;padding:40px 28px;display:grid;gap:24px;align-items:center;overflow:hidden}
+.hero h1{font-size:clamp(1.8rem,4.6vw,3rem);line-height:1.12;margin:.2em 0 .4em}
+.hero p{color:#dbeafe;max-width:52ch;margin:0 0 22px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.hero svg{width:100%;max-width:420px;justify-self:center}
+@media(min-width:860px){.hero{grid-template-columns:1.1fr .9fr;padding:56px 48px}}
+section{padding:44px 0 8px}
+h2{font-size:clamp(1.4rem,3vw,2rem);margin:0 0 6px;text-align:center}
+.sub{text-align:center;color:var(--mu);margin:0 0 26px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--cd);border:1px solid var(--br);border-radius:20px;padding:20px}
+.card h3{margin:10px 0 4px;font-size:1.08rem}
+.card p{margin:0;color:var(--mu)}
+.ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:1.4rem;font-weight:800}
+.c1{background:#2563eb}.c2{background:#16a34a}.c3{background:#9333ea}.c4{background:#ea580c}.c5{background:#0891b2}.c6{background:#db2777}
+.ex{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--br);border-radius:999px;padding:6px 12px;font-size:.92rem;background:var(--bg)}
+.pasos{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));counter-reset:p}
+.paso{counter-increment:p}
+.paso:before{content:counter(p);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;font-weight:800}
+.nuevo{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));padding:0;list-style:none;margin:0}
+.nuevo li{background:var(--cd);border:1px solid var(--br);border-radius:14px;padding:12px 14px}
+.cta{margin:48px 0 0;text-align:center;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;border-radius:24px;padding:36px 20px}
+.cta p{color:#dbeafe}
+footer{padding:36px 0;color:var(--mu);font-size:.92rem;text-align:center}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-bottom:10px}
+.aviso{font-size:.9rem;color:var(--mu);text-align:center;margin:18px auto 0;max-width:70ch}
+:focus-visible{outline:3px solid #facc15;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="w">
+<header class="top">
+  <a class="marca" href="landing-beta.html">
+    <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="#1d4ed8" stroke-width="5" stroke-dasharray="14 5.6"/><circle cx="20" cy="20" r="5" fill="#0ea5e9"/></svg>
+    <span>CINCO PUNTOS <span class="badge">BETA</span></span>
+  </a>
+  <a class="btn p" href="juego/beta.html">Jugar la beta</a>
+</header>
+
+<main>
+<div class="hero">
+  <div>
+    <span class="badge">VERSIÓN DE PRUEBA</span>
+    <h1>Prepárate para las pruebas académicas del Estado jugando</h1>
+    <p>Practica para Saber 11, Saber Pro y Saber TyT con lecciones cortas, explicaciones de cada opción y retos diarios. Gratis.</p>
+    <div class="row"><a class="btn p" href="juego/beta.html">Jugar ahora</a><a class="btn s" href="#como">Conocer más</a></div>
+  </div>
+  <svg viewBox="0 0 420 320" role="img" aria-label="Ilustración: tablero con lista de chequeo, libros y birrete de grado">
+    <ellipse cx="210" cy="296" rx="180" ry="16" fill="rgba(0,0,0,.18)"/>
+    <rect x="40" y="214" width="190" height="34" rx="6" fill="#f59e0b"/><rect x="40" y="214" width="16" height="34" fill="#b45309"/>
+    <rect x="52" y="248" width="200" height="36" rx="6" fill="#22c55e"/><rect x="52" y="248" width="16" height="36" fill="#15803d"/>
+    <rect x="30" y="180" width="180" height="34" rx="6" fill="#ef4444"/><rect x="30" y="180" width="16" height="34" fill="#b91c1c"/>
+    <polygon points="120,136 200,108 280,136 200,164" fill="#0b1b3f"/><rect x="170" y="142" width="60" height="28" rx="6" fill="#0b1b3f"/>
+    <line x1="270" y1="138" x2="270" y2="176" stroke="#facc15" stroke-width="4"/><circle cx="270" cy="180" r="6" fill="#facc15"/>
+    <g transform="rotate(8 320 180)"><rect x="250" y="60" width="140" height="190" rx="14" fill="#fff"/><rect x="292" y="50" width="56" height="22" rx="8" fill="#94a3b8"/>
+      <g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M272 108l10 10 18-20" stroke="#16a34a"/><path d="M272 156l10 10 18-20" stroke="#16a34a"/><path d="M272 204l10 10 18-20" stroke="#16a34a"/></g>
+      <g fill="#cbd5e1"><rect x="312" y="104" width="60" height="10" rx="5"/><rect x="312" y="152" width="60" height="10" rx="5"/><rect x="312" y="200" width="48" height="10" rx="5"/></g></g>
+    <g fill="#fff" opacity=".85"><circle cx="60" cy="60" r="4"/><circle cx="380" cy="30" r="3"/><circle cx="120" cy="30" r="2.5"/></g>
+  </svg>
+</div>
+
+<section aria-labelledby="t-que">
+  <h2 id="t-que">Todo lo que necesitas para prepararte</h2>
+  <p class="sub">Aprende jugando, mide tu progreso y llega con confianza al examen.</p>
+  <div class="grid">
+    <div class="card"><div class="ic c1" aria-hidden="true">▤</div><h3>Leer y estudiar</h3><p>Lecciones cortas por área y nivel, con la explicación de cada opción.</p></div>
+    <div class="card"><div class="ic c2" aria-hidden="true">✓</div><h3>Practicar y mejorar</h3><p>Preguntas tipo prueba y repaso de lo que fallaste.</p></div>
+    <div class="card"><div class="ic c3" aria-hidden="true">⚑</div><h3>Competir</h3><p>Liga semanal y duelos para medirte con otros.</p></div>
+    <div class="card"><div class="ic c4" aria-hidden="true">▥</div><h3>Medir tu progreso</h3><p>Aciertos por área, prueba antes y después, y tu error más común.</p></div>
+    <div class="card"><div class="ic c5" aria-hidden="true">★</div><h3>Obtener recompensas</h3><p>Monedas, colores para tu avatar y un álbum de lugares de Colombia.</p></div>
+    <div class="card"><div class="ic c6" aria-hidden="true">◎</div><h3>Alcanzar tus metas</h3><p>Plan semanal hacia la fecha de tu examen.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="t-areas">
+  <h2 id="t-areas">Áreas que puedes practicar</h2>
+  <p class="sub">Las mismas áreas que evalúa cada prueba.</p>
+  <div class="ex">
+    <div class="card"><h3>Saber 11</h3><div class="chips"><span class="chip">Matemáticas</span><span class="chip">Lectura Crítica</span><span class="chip">Ciencias Naturales</span><span class="chip">Sociales y Ciudadanas</span><span class="chip">Inglés</span></div></div>
+    <div class="card"><h3>Saber Pro y Saber TyT</h3><div class="chips"><span class="chip">Lectura Crítica</span><span class="chip">Razonamiento Cuantitativo</span><span class="chip">Competencias Ciudadanas</span><span class="chip">Comunicación Escrita</span><span class="chip">Inglés</span></div></div>
+  </div>
+</section>
+
+<section id="como" aria-labelledby="t-como">
+  <h2 id="t-como">Cómo funciona</h2>
+  <p class="sub">Cuatro pasos para empezar.</p>
+  <div class="pasos">
+    <div class="card paso"><h3>Elige tu prueba</h3><p>Saber 11, Saber Pro o Saber TyT.</p></div>
+    <div class="card paso"><h3>Haz la prueba inicial</h3><p>Diez preguntas para saber por dónde empezar.</p></div>
+    <div class="card paso"><h3>Practica cada día</h3><p>Lecciones cortas en el camino, a tu ritmo.</p></div>
+    <div class="card paso"><h3>Mide tu avance</h3><p>Repite la prueba y compara tu resultado.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="t-nuevo">
+  <h2 id="t-nuevo">Novedades que estamos probando</h2>
+  <p class="sub">Así funciona la beta. Tus respuestas en ella se guardan solo en tu dispositivo.</p>
+  <ul class="nuevo">
+    <li><b>¿Por qué fallé?</b> Marca la causa del error y recibe un consejo.</li>
+    <li><b>Mis dudas.</b> Lo que aciertas dudando o adivinando vuelve a repaso.</li>
+    <li><b>Toca la evidencia.</b> Señala la frase del texto que sostiene tu respuesta.</li>
+    <li><b>Cálculo mental.</b> 60 segundos de porcentajes y regla de tres.</li>
+    <li><b>Escritura guiada.</b> Texto argumentativo con lista de chequeo.</li>
+    <li><b>Pregunta al revés.</b> De la respuesta a la pregunta.</li>
+    <li><b>Reloj de examen.</b> Un aviso cuando una pregunta se lleva mucho tiempo.</li>
+    <li><b>Por turnos.</b> Dos personas, un mismo equipo.</li>
+  </ul>
+</section>
+
+<div class="cta">
+  <h2>¿Listo para empezar?</h2>
+  <p>Prueba la nueva versión. No usa la nube: tu perfil y tu progreso quedan solo en tu dispositivo.</p>
+  <a class="btn p" href="juego/beta.html">Jugar la beta</a>
+</div>
+<p class="aviso">Práctica no oficial, sin afiliación al ICFES. Las preguntas son de práctica y no predicen tu puntaje. La versión oficial del juego sigue en <a href="./">la página principal</a>.</p>
+</main>
+
+<footer>
+  <nav aria-label="Legal"><a href="legal/quienes-somos.html">Quiénes somos</a><a href="legal/terminos.html">Términos</a><a href="legal/privacidad.html">Privacidad</a><a href="legal/cookies.html">Cookies</a></nav>
+  © 2026 Reto 5aber
+</footer>
+</div>
+</body>
+</html>

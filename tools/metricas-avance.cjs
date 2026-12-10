@@ -113,7 +113,7 @@ for (const ex of Object.keys(EXAMENES)) {
 C('Interfaz', 'Contraste AA en colores del juego', contraste ? 1 : 0, 'tools/contraste.cjs')
 C('Interfaz', 'Pruebas E2E de pantallas', frac(Math.min(e2eTests, 30), 30), e2eTests + ' pruebas en ' + e2e.length + ' archivos', '30 pruebas')
 C('Interfaz', 'Funciona sin conexión (service worker)', existe('public/sw.js') && existe('tests/e2e/offline.spec.js') ? 1 : 0, 'public/sw.js y offline.spec.js')
-C('Interfaz', 'Página de inicio con ilustración y vista previa al compartir', /og:image/.test(landing) && /hero-estudiantes/.test(landing) ? 1 : 0, 'public/landing.html')
+C('Interfaz', 'Página de inicio con ilustración y vista previa al compartir', /og:image/.test(landing) && /hero-estudiantes|ilus-h/.test(landing) ? 1 : 0, 'public/landing.html')
 C('Interfaz', 'Demo limitada controlable', existe('public/juego/demo.html') && existe('tests/e2e/demo.spec.js') ? 1 : 0, 'demo.html y demo.spec.js')
 C('Interfaz', 'Accesos directos del ícono funcionando', atajosOk ? 1 : 0, (manifest.shortcuts || []).length + ' accesos; ' + (atajosOk ? 'abren el juego' : 'apuntan a la página de inicio'))
 C('Interfaz', 'Número sobre el ícono (Badging API)', /setAppBadge/.test(html) ? 1 : 0, 'navigator.setAppBadge en el juego')

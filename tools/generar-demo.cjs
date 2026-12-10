@@ -34,6 +34,11 @@ function demo(html) {
     // 1. Sin nube: el juego queda en modo local (no crea cuentas reales).
     .replace(lineaNube, "window.RS_NUBE={url:'',clave:''};")
     // 2. Datos aparte del juego real en el mismo dispositivo.
+    // El aviso de correo usa una variable local K ('retosaber.verif') que no es la clave del
+    // progreso: se renombra antes, para que la sustitucion de K de abajo no la toque.
+    .replace("var K='retosaber.verif';", "var KVER='retosaber.verif';")
+    .replace("localStorage.getItem(K)||'null')", "localStorage.getItem(KVER)||'null')")
+    .replace('v?localStorage.setItem(K,JSON.stringify(v)):localStorage.removeItem(K)', 'v?localStorage.setItem(KVER,JSON.stringify(v)):localStorage.removeItem(KVER)')
     .replace(/'retosaber\./g, "'retosaberdemo.")
     // K y KS (progreso y sesion) se declaran como const en banco-rs68.js, compartido con el
     // juego real: en la demo se sustituyen sus usos por las claves propias.
@@ -45,6 +50,7 @@ function demo(html) {
     .replace('<link rel="manifest" href="../manifest.json">', '<meta name="robots" content="noindex,nofollow">')
     .replace(/<title>Reto 5aber[^<]*<\/title>/, '<title>Reto 5aber · Demostración</title>')
 
+  if (!out.includes("var KVER='retosaberdemo.verif';")) falla('no se encontro el aviso de correo (variable K local)')
   if (out.includes('sb_publishable_')) falla('la clave quedo dentro del juego de la demo')
   if (/'retosaber\.|Item\(KS?\b|clave:K,|indexedDB\.open\('retosaber'/.test(out)) falla('quedaron claves de almacenamiento del juego real')
 
