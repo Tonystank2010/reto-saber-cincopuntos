@@ -35,9 +35,11 @@ Claude o Mistral lo comprueban con una consulta de solo lectura.
 | `20261205100000_push_endpoint_auditoria.sql` | M2 de Mistral (PR 182): CHECK del endpoint de push y auditoria de rol, plan y baneo | Aplicada por la duena junto con la siguiente y verificada por Claude (10-dic). Para una base nueva: **no aplicar sola**, su CHECK le niega permiso a los estudiantes; aplicar enseguida la siguiente | Produccion (solo lectura, 10-dic): no quedan `push_endpoint_https_ok`, `rs_endpoint_push_ok` ni `rs_audita_perfiles` |
 | `20261205120000_push_endpoint_correccion.sql` | M2b: retira los objetos de la anterior y deja el CHECK sin funcion y la auditoria en `privado` | Aplicada por la duena despues de 20261205100000 y verificada por Claude (10-dic) | Produccion (solo lectura, 10-dic): CHECK `push_endpoint_servicio_conocido` validado y sin funciones, 0 suscripciones fuera de la regla, `authenticated` conserva INSERT, trigger `rs_auditar_perfil_trg` activo y `privado.rs_auditar_perfil()` sin EXECUTE para anon, authenticated ni public. Prueba local: `supabase/tests/push_endpoint_auditoria.sql` (18 casos) |
 | `20261210100000_definer_a_privado.sql` | M10: cuerpos de `rs_registrar_puntos` y `rs_mi_plan` en `privado` (definer, `search_path = ''`) con envoltorios publicos SECURITY INVOKER; quita los dos avisos del linter | Aplicada por la duena y verificada por Claude (10-dic) | Produccion (solo lectura, 10-dic): envoltorios de `public` sin definer, cuerpos de `privado` definer con `search_path=""` y con el rechazo de op nula, anon sin EXECUTE en las 4 y authenticated con EXECUTE en las 4; el linter ya no avisa de estas dos funciones (solo queda la proteccion de contrasenas filtradas de Auth). Prueba local: `supabase/tests/definer_a_privado.sql` (26 casos) |
+| `20261210130000_senales_piloto.sql` | Senales del piloto: `rs_senales()` agrega por dia regresos y personas del dia anterior (senal 1 de P03), sin nombres ni ids | **Pendiente**: revisar, hacer backup y aplicar; no toca `rs_uso_diario` | Prueba `supabase/tests/senales_piloto.sql` (17 casos); documento `docs/piloto/SENALES.md` |
 
 Pruebas pgTAP en `supabase/tests/` (solo en local o en una base desechable): `rls.sql`,
-`demo_control.sql`, `uso_diario.sql`, `push_endpoint_auditoria.sql` y `definer_a_privado.sql`.
+`demo_control.sql`, `uso_diario.sql`, `push_endpoint_auditoria.sql`, `definer_a_privado.sql`
+y `senales_piloto.sql`.
 
 ## Variante React (src/) — laboratorio, NO se publica
 
