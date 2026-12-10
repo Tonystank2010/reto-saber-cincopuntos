@@ -180,7 +180,7 @@ Detalle en `PLAN-2026-12-03.md`.
 - [ ] **P03/P04:** quién prueba primero (recomendado: un grupo pequeño de Saber 11), cuántas
   personas y durante cuánto tiempo.
   *P03 decidido (10-dic):* fase 1 ya, con Saber 11; Saber Pro y Saber TyT en enero.
-  Falta P04: cuántas personas y durante cuánto tiempo.
+  *P04 (10-dic):* 15 estudiantes de Saber 11 durante 3 días. Falta la fecha de inicio.
 - [ ] **P05:** protocolo de la beta: invitación, consentimiento del acudiente para menores,
   qué datos se guardan y cuándo se borran (la purga de 180 días ya corre a diario).
 - [ ] **Tres señales a medir** (de `IDEAS.md`): regreso al día siguiente, preguntas por sesión y
