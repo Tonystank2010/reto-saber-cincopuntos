@@ -193,9 +193,12 @@ Detalle en `PLAN-2026-12-03.md`.
   activar avisos y no perder la racha") y otra para docentes.
   *Hecho (por Claude en lugar de Copilot):* `docs/piloto/GUIA-ESTUDIANTES.md` y
   `docs/piloto/GUIA-DOCENTES.md`.
-- [ ] **Mistral:** vista agregada de uso para la dueña (sin nombres ni correos): personas
+- [x] **Mistral:** vista agregada de uso para la dueña (sin nombres ni correos): personas
   activas por día y respuestas por día, solo lectura para el rol desarrollador. Migración con
   `-- VERIFICACION` y prueba pgTAP.
+  *Hecho (T6, 4 de diciembre):* `supabase/migrations/20261204120000_uso_diario.sql` con
+  `public.rs_uso_diario()` y prueba `supabase/tests/uso_diario.sql`, PR 169. Aplicada por la dueña
+  y verificada por Claude el 4 de diciembre (`supabase/README.md`, `docs/piloto/LISTO-PARA-PILOTO.md`).
 - [ ] **Claude:** pasada final de calidad antes del piloto: batería completa, Lighthouse, prueba
   en un celular real con la dueña y lista de "listo / no listo".
 
