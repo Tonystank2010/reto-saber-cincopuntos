@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /* Metricas de avance de Reto 5aber para el tablero de supervision.
-   Lee el repositorio (bancos, pruebas, planes) y escribe dos JSON {rows, meta}:
+   Lee el repositorio (bancos, pruebas, planes) y escribe cuatro JSON {rows, meta}:
      <salida>/criterios.json  un criterio verificable por fila, con su logro 0..1
      <salida>/preguntas.json  preguntas por examen y area en cada banco
      <salida>/historial.json  avance por pilar y dia (suma el dia al historial previo)
+     <salida>/pendientes.json tareas sin hacer de los planes y de TAREAS.md, con responsable
    Uso: node tools/metricas-avance.cjs [carpeta-salida] [historial-previo.json]
    FECHA=AAAA-MM-DD fija el dia del historial (por defecto, hoy en Colombia).
    No toca la red salvo `npm audit` (si falla, ese criterio queda "sin dato"). */
@@ -138,6 +139,59 @@ const tSem = [...planSemanas.matchAll(/^- \[([ x])\]/gm)]
 C('Plan de trabajo', 'Tareas del plan de agentes', frac(tAg.filter(m => m[1] === 'x').length, tAg.length), tAg.filter(m => m[1] === 'x').length + ' de ' + tAg.length + ' hechas')
 C('Plan de trabajo', 'Tareas del plan de tres semanas', frac(tSem.filter(m => m[1] === 'x').length, tSem.length), tSem.filter(m => m[1] === 'x').length + ' de ' + tSem.length + ' hechas')
 
+/* ---------- pendientes: lo que falta, tarea por tarea ---------- */
+// Lee las casillas sin marcar de los dos planes y las tareas "Pendiente" de TAREAS.md.
+const PERSONAS = [['Dueña', /\bdueñ[ao]\b/i], ['Mistral', /\bMistral\b/], ['Copilot', /\bCopilot\b/], ['Claude', /\bClaude\b/], ['Docentes', /\bdocentes\b/i]]
+const quien = txt => { const p = PERSONAS.map(([n, re]) => [n, (txt.match(re) || { index: -1 }).index]).filter(x => x[1] >= 0).sort((a, b) => a[1] - b[1]); return p.length ? p[0][0] : '' }
+const limpiar = s => s.replace(/\*\*|`|\*/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\s+/g, ' ').trim()
+const primeraFrase = s => { const t = limpiar(s); const m = t.match(/^(.{20,}?[.;])(\s|$)/); const f = m ? m[1] : t; return f.length > 160 ? f.slice(0, 157).replace(/\s+\S*$/, '') + '…' : f.replace(/[.;]$/, '') }
+const PILARES_DE = id => {
+  const p = []
+  if (/P03|P09|P12/.test(id)) p.push('Saber 11', 'Saber Pro', 'Saber TyT')
+  if (/^(H2|H3|M9)\b/.test(id)) p.push('Seguridad')
+  return p
+}
+function casillasPendientes(txt, plan, nivelSeccion) {
+  const filas = []
+  let seccion = '', subseccion = ''
+  const lineas = txt.split('\n')
+  for (let i = 0; i < lineas.length; i++) {
+    const l = lineas[i]
+    if (/^## /.test(l)) { seccion = limpiar(l.replace(/^## /, '')); subseccion = ''; continue }
+    if (/^### /.test(l)) { subseccion = limpiar(l.replace(/^### /, '')); continue }
+    const m = l.match(/^- \[ \] (.*)$/)
+    if (!m) continue
+    let cuerpo = m[1]
+    for (let j = i + 1; j < lineas.length && /^\s{2,}\S/.test(lineas[j]) && !/^\s*\*[A-ZÁÉÍÓÚ]/.test(lineas[j].trim()); j++) cuerpo += ' ' + lineas[j].trim()
+    let id = '', tarea = '', resp = ''
+    const b = cuerpo.match(/^\*\*([^*]+)\*\*\s*(.*)$/)
+    if (b) {
+      const neg = b[1].trim(), resto = b[2]
+      const idSolo = neg.match(/^([A-Z]+\d+(?:\/[A-Z]*\d+)*)[.:]?$/)
+      const persona = neg.match(/^(Claude|Mistral|Copilot|Dueña|Dueño)\s*:$/i)
+      const idTitulo = neg.match(/^([A-Z]+\d+)\.\s+(.+)$/)
+      if (idSolo) { id = idSolo[1]; tarea = primeraFrase(resto) }
+      else if (persona) { resp = persona[1]; tarea = primeraFrase(resto) }
+      else if (idTitulo) { id = idTitulo[1]; tarea = limpiar(idTitulo[2]).replace(/[.:]$/, '') }
+      else tarea = limpiar(neg).replace(/[.:]$/, '') + (/^\(/.test(resto.trim()) ? ' ' + limpiar(resto.match(/^\s*(\([^)]*\))/)[1]) : '')
+    } else tarea = primeraFrase(cuerpo)
+    const contexto = nivelSeccion === 2 ? seccion : subseccion
+    const encabezadoPersona = PERSONAS.find(([n]) => n === subseccion)
+    const quienEs = resp || (encabezadoPersona && encabezadoPersona[0]) || quien(tarea) || quien(cuerpo.slice(0, 120)) || quien(subseccion) || quien(seccion)
+    tarea = tarea.charAt(0).toUpperCase() + tarea.slice(1)
+    filas.push({ plan, id, tarea, responsable: /^dueñ/i.test(quienEs) ? 'Dueña' : (quienEs || 'Sin asignar'), cuando: contexto, pilares: [...new Set(['Plan de trabajo', ...PILARES_DE(id + ' ' + tarea)])].join(', ') })
+  }
+  return filas
+}
+const pendientes = [
+  ...casillasPendientes(planAgentes, 'Plan de agentes', 3),
+  ...casillasPendientes(planSemanas, 'Plan de tres semanas', 2)
+]
+for (const m of tareas.matchAll(/^\| (P\d+) \| ([^|]+) \| Pendiente \| ([^|]+) \|/gm)) {
+  const r = m[3].trim()
+  pendientes.push({ plan: 'Tareas del proyecto', id: m[1], tarea: primeraFrase(m[2]), responsable: /usuario|dueñ/i.test(r) ? 'Dueña' : r, cuando: 'TAREAS.md', pilares: PILARES_DE(m[1]).join(', ') })
+}
+
 /* ---------- salida ---------- */
 let commit = ''
 try { commit = execSync('git rev-parse --short HEAD', { cwd: RAIZ }).toString().trim() } catch (e) {}
@@ -151,6 +205,7 @@ const meta = [
 fs.mkdirSync(SALIDA, { recursive: true })
 fs.writeFileSync(path.join(SALIDA, 'criterios.json'), JSON.stringify({ rows: filas, meta }))
 fs.writeFileSync(path.join(SALIDA, 'preguntas.json'), JSON.stringify({ rows: preguntas, meta }))
+fs.writeFileSync(path.join(SALIDA, 'pendientes.json'), JSON.stringify({ rows: pendientes, meta }))
 // historial: un registro por pilar y dia, mas el promedio general
 const fecha = process.env.FECHA || new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10)
 let previo = []
@@ -164,4 +219,4 @@ for (const p of pilares) {
 if (hoy.length) hoy.push({ fecha, pilar: 'General', avance: Math.round(hoy.reduce((s, r) => s + r.avance, 0) / hoy.length * 1000) / 1000 })
 const historial = previo.filter(r => r.fecha !== fecha).concat(hoy).sort((a, b) => a.fecha.localeCompare(b.fecha) || a.pilar.localeCompare(b.pilar))
 fs.writeFileSync(path.join(SALIDA, 'historial.json'), JSON.stringify({ rows: historial, meta }))
-console.log('Metricas: ' + filas.length + ' criterios, ' + preguntas.length + ' filas de preguntas -> ' + SALIDA)
+console.log('Metricas: ' + filas.length + ' criterios, ' + preguntas.length + ' filas de preguntas, ' + pendientes.length + ' pendientes -> ' + SALIDA)
