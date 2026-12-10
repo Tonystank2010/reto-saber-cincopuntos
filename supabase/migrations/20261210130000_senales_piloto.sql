@@ -193,5 +193,5 @@ grant execute on function public.rs_senales(integer) to authenticated;
 --   6. Prueba pgTAP automatizada: supabase/tests/senales_piloto.sql
 --      (SOLO contra Supabase local o instancia desechable; NUNCA produccion:
 --        psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -X -v ON_ERROR_STOP=1 -f supabase/tests/senales_piloto.sql
---      Resultado esperado: 15 pruebas, todas ok.)
+--      Resultado esperado: 17 pruebas, todas ok.)
 -- =====================================================================
