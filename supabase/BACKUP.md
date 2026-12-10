@@ -206,4 +206,5 @@ XP coinciden con lo esperado.
 
 ### 6.4 Lo que falta para cerrar H3
 
-La duena guarda su primer respaldo real (6.1). Con eso H3 queda cumplida.
+Cumplida el 10-dic-2026: la duena guardo su primer respaldo real (6.1) y aplico
+`20261210150000`.
