@@ -263,7 +263,7 @@ select set_config('role', 'authenticated', true);
 
 update public.perfiles set puntos = 600 where id = (select uid from _fij where email = 'est-a@rs-test.local');
 select is(
-  (select puntos from public.perfiles where id = (select uid from _fij where email = 'est-a@rs-test.local')),
+  (select puntos::bigint from public.perfiles where id = (select uid from _fij where email = 'est-a@rs-test.local')),
   500::bigint, 'T16 tope de puntos: pedir +600 queda en +500 (guardia de puntos)');
 
 -- ---------------------------------------------------------------------
