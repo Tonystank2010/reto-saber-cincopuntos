@@ -337,9 +337,10 @@ if(typeof BANK==='undefined'){(function(){var a=document.getElementById('app');i
 let DB={users:{},cur:null},mem=false;
 try{const x=JSON.parse(localStorage.getItem(K));if(x&&x.users)DB=x}catch(e){}
 try{const s=JSON.parse(localStorage.getItem(KS));if(s&&typeof s==='object'){if(s.pref&&!DB.pref)DB.pref=s.pref;if(s.cur&&DB.users&&DB.users[s.cur]&&!DB.cur)DB.cur=s.cur}}catch(e){}
-const save=()=>{let ok=false;try{localStorage.setItem(K,JSON.stringify(DB));ok=true}catch(e){}
- if(!ok){try{const c=JSON.parse(JSON.stringify(DB));for(const k in c.users){const x=c.users[k];if(x&&x.diario&&x.diario.length>60)x.diario=x.diario.slice(-60);if(x&&x.rev&&x.rev.length>150)x.rev=x.rev.slice(-150);if(x&&x.hist&&x.hist.length>40)x.hist=x.hist.slice(-40)}localStorage.setItem(K,JSON.stringify(c))}catch(e){mem=true}}
- try{localStorage.setItem(KS,JSON.stringify({cur:DB.cur,pref:DB.pref}))}catch(e){}};
+const save=()=>{let ok=false;try{localStorage.setItem(K,JSON.stringify(DB));ok=true;mem=false}catch(e){}
+ if(!ok){try{const c=JSON.parse(JSON.stringify(DB));for(const k in c.users){const x=c.users[k];if(x&&x.diario&&x.diario.length>60)x.diario=x.diario.slice(-60);if(x&&x.rev&&x.rev.length>150)x.rev=x.rev.slice(-150);if(x&&x.hist&&x.hist.length>40)x.hist=x.hist.slice(-40)}localStorage.setItem(K,JSON.stringify(c));mem=false}catch(e){mem=true}}
+ try{localStorage.setItem(KS,JSON.stringify({cur:DB.cur,pref:DB.pref}))}catch(e){}
+ try{window.dispatchEvent(new CustomEvent('rs-guardado',{detail:{ok:!mem}}))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const U=()=>DB.users[DB.cur],day=()=>Math.floor(Date.now()/864e5),wk=()=>Math.floor((day()+3)/7),dow=()=>(day()+3)%7;
 const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
@@ -1068,15 +1069,17 @@ try{window.parent.postMessage({origen:'rs-iframe',tipo:'rs-lista'},'/')}catch(e)
 </script>
 <div data-v21-wrap aria-hidden="true"></div>
 <script>
-/* v21: banco rotativo de 10.000 preguntas sin repetici\uFFFDon (IIFE \u00FAnica para no colisionar con globales del demo) */
+/* v21: banco rotativo por examen y área, sin preguntas repetidas (IIFE única para no colisionar con globales del demo) */
 (function(){
-/* ---- v21: banco rotativo de 10.000 preguntas ---- */
-/* Espacio por área: 1.429 preguntas en cada una de las 7 áreas (total 10.003),
-   misma cantidad por área para los tres exámenes (Saber 11, TyT y Pro).
-   Cada usuario tiene un ciclo sembrado por área: al entrar a una lección, simulacro o
-   diagnóstico recibe preguntas nuevas del ciclo, SIN repetirse hasta agotarlo; al
-   agotar se vuelve a sembrar (mezcla nueva). Las preguntas fijas del banco original
-   se reparten dentro del ciclo para que tampoco se repitan seguido.
+/* ---- v21: banco rotativo por examen y área (rediseño del 5-dic) ----
+   Cada usuario tiene un ciclo propio por examen y área. El orden del ciclo es:
+     1. el banco curado de ESE examen (nunca se mezclan Saber 11, Pro y TyT),
+        de Básico a Intermedio y luego a Avanzado;
+     2. en Saber Pro y TyT, las preguntas de práctica del examen (GENPRO y XQ), sin repetidas;
+     3. al final, unas pocas plantillas generadas: sin nombres de personas, cada situación
+        una sola vez y las numéricas con 3 variantes de cifras por ciclo.
+   Al agotar el ciclo se vuelve a mezclar y las plantillas numéricas cambian de cifras.
+   CUOTA es el largo del camino (lecciones × 5), no el número de preguntas distintas.
    Las preguntas generadas son de práctica (no oficiales) y van marcadas como tales. */
 
 const CUOTA={'Matemáticas':1429,'Razonamiento Cuantitativo':1429,'Ciencias Naturales':1429,'Sociales y Ciudadanas':1429,'Lectura Crítica':1429,'Inglés':1429,'Comunicación Escrita':1429};
@@ -1084,450 +1087,381 @@ const NIVL=['Básico','Intermedio','Avanzado'];
 const NIVX=(typeof NIV!=='undefined'&&Array.isArray(NIV)&&NIV.length>=3)?NIV:NIVL;
 const f2=x=>Math.round(x*100)/100;
 const num=x=>f2(x).toLocaleString('es-CO');
+const pes=x=>'$'+num(x);
 const mb32=s=>function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const PRE='Generada por la aplicación como práctica · no oficial';
-
-/* ====== plantillas numéricas: (n)entero → {en, r, dis:[3], exp} ====== */
-const FAM_NUM=[
- n=>{const out={};
-  const p=20000+((n*7817)%180000),d=10+((n*37)%80),c=f2(p*d/100),pf=p-c;
-  out.en='Un artículo cuesta $'+num(p)+' y tiene '+d+' % de descuento. ¿Cuánto se paga?';
-  out.r='$'+num(pf);
-  out.dis=['$'+num(f2(p+d)),'$'+num(c),'$'+num(f2(c/2))];
-  out.exp='El descuento es $'+num(c)+'; se paga $'+num(p)+' − $'+num(c)+' = $'+num(pf)+'.';
-  return out;},
- n=>{const out={};
-  const c=4000+((n*611)%24000),p=10+((n*23)%80),v=f2(c*p/100);
-  out.en='¿Cuánto es '+p+' % de $'+num(c)+'?';
-  out.r='$'+num(v);
-  out.dis=['$'+num(f2(c*p)),'$'+num(f2(v/2)),'$'+num(f2(v*2))];
-  out.exp=p+' % de $'+num(c)+' = '+p+' × $'+num(c)+' ÷ 100 = $'+num(v)+'.';
-  return out;},
- n=>{const out={};
-  const v=30+((n*781)%121),t=2+((n*13)%5),d=2+((n*7)%6);
-  out.en='Un bus viaja '+v+' km/h durante '+t+' horas y luego '+d+' horas a la mitad de esa velocidad. ¿Cuántos km recorre en total?';
-  out.r=num(v*t+v/2*d)+' km';
-  out.dis=[num(v*(t+d))+' km',num(v*t+d)+' km',num(v*t)+' km'];
-  out.exp='Primera parte: '+v+'×'+t+'='+(v*t)+' km; segunda: '+(v/2)+'×'+d+'='+(v*d/2)+' km; total '+(v*t+v*d/2)+' km.';
-  return out;},
- n=>{const out={};
-  const a=2+((n*37)%197),b=1+((n*3)%Math.max(1,a-1));
-  out.en='Un rectángulo mide '+a+' m de largo y '+b+' m de ancho. ¿Cuál es su área?';
-  out.r=num(a*b)+' m²';
-  out.dis=[num(2*(a+b))+' m²',num(a+b)+' m²',num(a*a)+' m²'];
-  out.exp='Área = base × altura = '+a+' × '+b+' = '+(a*b)+' m². (El perímetro sería '+2*(a+b)+' m.)';
-  return out;},
- n=>{const out={};
-  const n1=2+((n*17)%9),n2=1+((n*29)%5),n3=3+((n*41)%7),s=n1+n2+n3,avg=f2(s/3);
-  out.en='Las notas de un estudiante son '+n1+', '+n2+' y '+n3+'. ¿Cuál es su promedio?';
-  out.r=num(avg);
-  out.dis=[num(s),num(f2(s/2)),num(Math.max(n1,n2,n3))];
-  out.exp='Promedio = ('+n1+'+'+n2+'+'+n3+') ÷ 3 = '+s+' ÷ 3 = '+num(avg)+'.';
-  return out;},
- n=>{const out={};
-  const km=3+((n*19)%197);
-  out.en='Un corredor recorre '+km+' km. ¿Cuántos metros recorre?';
-  out.r=num(km*1000)+' m';
-  out.dis=[num(km*100)+' m',num(km/1000)+' m',num(km*10)+' m'];
-  out.exp='1 km = 1000 m; '+km+' × 1000 = '+(km*1000)+' m.';
-  return out;},
- n=>{const out={};
-  const t=2+((n*31)%3),m=(n*53)%59,s=3+((n*17)%4),tot=(t*60+m)*s;
-  out.en='Una actividad dura '+t+' horas y '+m+' minutos por sesión. ¿Cuántos minutos en total duran '+s+' sesiones iguales?';
-  out.r=num(tot)+' minutos';
-  out.dis=[num(t*60+m)+' minutos',num(t*s*60+m)+' minutos',num(tot+s*15)+' minutos'];
-  out.exp='Cada sesión dura '+(t*60+m)+' minutos; '+s+' sesiones duran '+s+' × '+(t*60+m)+' = '+tot+' minutos.';
-  return out;},
- n=>{const out={};
-  const m=3+((n*43)%197),p=2000+((n*67)%9000);
-  out.en='Cada cuaderno cuesta $'+num(p)+'. ¿Cuánto cuestan '+m+' cuadernos?';
-  out.r='$'+num(m*p);
-  out.dis=['$'+num(p+m*1000),'$'+num(p-m*1000),'$'+num(m*p/3)];
-  out.exp=m+' × $'+num(p)+' = $'+num(m*p)+'.';
-  return out;},
- n=>{const out={};
-  const g=8+((n*59)%197),kg=1+((n*13)%9);
-  out.en='Un paquete pesa '+g+' g y el otro '+kg+' kg. ¿Cuántos gramos pesan juntos?';
-  out.r=num(g+kg*1000)+' g';
-  out.dis=[num(g+kg)+' g',num(kg*100)+' g',num(g*1000)+' g'];
-  out.exp='1 kg = 1000 g; '+g+' + '+(kg*1000)+' = '+(g+kg*1000)+' g.';
-  return out;},
- n=>{const out={};
-  const v=50000+((n*71)%200000),p=3+((n*37)%9),c=f2(v*p/100);
-  out.en='De una venta de $'+num(v)+', la comisión es '+p+' %. ¿Cuánto recibe de comisión el vendedor?';
-  out.r='$'+num(c);
-  out.dis=['$'+num(p),'$'+num(f2(p/100)),'$'+num(v*p)];
-  out.exp=p+' % de $'+num(v)+' = '+p+' × $'+num(v)+' ÷ 100 = $'+num(c)+'.';
-  return out;},
- n=>{const out={};
-  const km=20+((n*37)%83)*2,min=55+(n*13)%4*15;
-  const hora=min/60,v=f2(km/hora);
-  out.en='Un carro recorre '+km+' km en '+min+' minutos. ¿Cuál es su velocidad promedio en km/h?';
-  out.r=num(v)+' km/h';
-  out.dis=[num(f2(km*hora))+' km/h',num(km*2)+' km/h',num(f2(km/hora*2))+' km/h'];
-  out.exp='Velocidad = distancia ÷ tiempo; '+min+' min = '+f2(hora)+' h; '+km+' ÷ '+f2(hora)+' = '+num(v)+' km/h.';
-  return out;},
- n=>{const out={};
-  const x=2+((n*23)%197);
-  out.en='Si 3 cuadernos cuestan $'+num(x*3000)+', ¿cuánto cuestan 5 cuadernos al mismo precio unitario?';
-  out.r='$'+num(x*5000);
-  out.dis=['$'+num(x*3000),'$'+num(x*3000*5),'$'+num(x*3000*3/5)];
-  out.exp='Cada cuaderno cuesta $'+num(x*1000)+'; 5 cuadernos = $'+num(x*5000)+'.';
-  return out;}
-];
-
-/* ====== Ciencias Naturales: conversiones y cálculos verificables ====== */
-const FAM_CN=[
- n=>{const out={};const c=2+((n*37)%277);
-  out.en='Para una práctica, un estudiante mide '+c+' °C. ¿A cuántos kelvin equivale?';
-  out.r=num(c+273)+' K';
-  out.dis=[num(c)+' K',num(c+100)+' K',num(273-c)+' K'];
-  out.exp='K = °C + 273; '+c+' + 273 = '+(c+273)+' K.';
-  return out;},
- n=>{const out={};const m=20+((n*37)%880),v=4+((n*11)%46),d=f2(m/v);
-  out.en='Un objeto tiene una masa de '+num(m)+' g y un volumen de '+v+' cm³. ¿Cuál es su densidad en g/cm³?';
-  out.r=num(d);
-  out.dis=[num(f2(m+v)),num(f2(Math.abs(m-v))),num(f2(m/v+2))];
-  out.exp='Densidad = masa ÷ volumen = '+m+' ÷ '+v+' = '+num(d)+' g/cm³.';
-  return out;},
- n=>{const out={};const ml=250+((n*37)%750),tot=1000+((n*53)%2000);
-  out.en='De una botella con '+num(tot)+' mL de solución se usan '+ml+' mL. ¿Cuántos mililitros quedan?';
-  out.r=num(tot-ml)+' mL';
-  out.dis=[num(tot+ml)+' mL',num(ml)+' mL',num(tot)+' mL'];
-  out.exp=num(tot)+' − '+ml+' = '+(tot-ml)+' mL.';
-  return out;},
- n=>{const out={};const s=2+((n*37)%257),t3=2+((n*41)%9),tot=s*t3;
-  out.en='En un cultivo, la población de bacterias se triplica cada hora. Si empieza con '+s+' bacterias, ¿cuántas hay después de '+t3+' horas?';
-  out.r=num(s*Math.pow(3,t3));
-  out.dis=[num(s*3),num(s*t3*3),num(s*3+t3)];
-  out.exp='Se multiplica por 3 cada hora: '+s+' × 3^'+t3+' = '+(s*Math.pow(3,t3))+'.';
-  return out;},
- n=>{const out={};const pp=40+((n*37)%197),sp=5+((n*23)%20),right=num(pp+sp)+' Mbps';
-  out.en='El plan básico de internet de una casa ofrece '+pp+' Mbps de descarga. Al mejorarlo, la velocidad sube '+sp+' Mbps. ¿Cuál es la velocidad total?';
-  out.r=right;
-  out.dis=[num(pp*sp)+' Mbps',num(pp-sp)+' Mbps',num(pp)+' Mbps'];
-  out.exp=num(pp)+' + '+sp+' = '+(pp+sp)+' Mbps.';
-  return out;},
- n=>{const out={};const SUB=['limón','jugo de naranja','vinagre','leche','agua de mar','jabón líquido','amoniaco','refresco de cola','lluvia ácida','agua destilada','detergente','bicarbonato de sodio'];
-  const ph=f2(((n*37)%139)/10),sust=SUB[(n*23)%SUB.length];
-  out.en='El pH de '+sust+' para este cálculo es '+ph+' (escala 0 a 14). ¿Cómo se clasifica esa disolución?';
-  out.r=ph<7?'Ácida (menor que 7)':(ph===7?'Neutra (igual a 7)':'Básica (mayor que 7)');
-  out.dis=ph<7?['Neutra (igual a 7)','Básica (mayor que 7)','Salina']:(ph===7?['Ácida (menor que 7)','Básica (mayor que 7)','Salina']:['Neutra (igual a 7)','Ácida (menor que 7)','Salina']);
-  out.exp='pH menor que 7 indica acidez; mayor que 7, basicidad; 7 es neutro.';
-  return out;},
- n=>{const out={};const pp=60+((n*37)%120),sp=3+((n*11)%9);
-  out.en='Un cuerpo recorre '+pp+' cm por segundo durante '+sp+' segundos. ¿Cuántos centímetros recorre en total?';
-  out.r=num(pp*sp)+' cm';
-  out.dis=[num(pp+sp)+' cm',num(pp-sp)+' cm',num(pp)+' cm'];
-  out.exp='Distancia = velocidad × tiempo = '+pp+' × '+sp+' = '+(pp*sp)+' cm.';
-  return out;},
- n=>{const out={};const k2=2+((n*37)%277);
-  out.en='Una habitación mide '+k2+' m por '+k2+' m. ¿Cuántos metros cuadrados tiene su piso?';
-  out.r=num(k2*k2)+' m²';
-  out.dis=[num(k2*k2+k2)+' m²',num(k2*k2-k2)+' m²',num(Math.max(0,k2*k2-1))+' m²'];
-  out.exp='Área de un cuadrado = lado² = '+k2+'² = '+(k2*k2)+' m².';
-  return out;}
-];
-
-/* ====== Sociales y Ciudadanas: 10 escenarios × 20 personas × 10 lugares = 2000 >= cuota 1429 ====== */
-const SOC_P=['Ana','Camilo','Daniela','Esteban','Fernanda','Julián','Laura','Mateo','Nicolás','Valentina','Katherin','Yulian','Marcela','Andrés','Paola','Cristian','Diana','Sebastián','Luz','Hernán'];
-const SOC_L=['en la esquina de su barrio','en el aula de clase','en la fila del banco','en el parque vecinal','en la terminal de transporte','en la tienda escolar','en la biblioteca pública','en una reunión comunitaria','en el servicio de urgencias','en la oficina de tránsito'];
-const SOC=[
- {s:'encuentra una billetera con documentos y dinero',ok:'Intentar entregarla a su dueño o a las autoridades',m:['Guardarla hasta que alguien la reclame','Vender lo que hay dentro','Botarla a la basura'],x:'La honradez y el respeto por los bienes ajenos implican devolver lo encontrado.'},
- {s:'ve que alguien arroja basura',ok:'Llamar amablemente la atención y recoger la basura si es posible',m:['Arrojar más basura','Gritar insultos','Grabar sin permiso y difundir la imagen'],x:'La convivencia se apoya en el diálogo respetuoso y el cuidado del espacio público.'},
- {s:'es testigo de acoso a un compañero',ok:'Informar a un adulto o autoridad responsable',m:['Reírse del acoso','Ignorarlo siempre','Publicar el video en redes'],x:'Denunciar el acoso ante responsables protege a la víctima y a la comunidad.'},
- {s:'debe decidir en una votación escolar',ok:'Informarse sobre cada propuesta antes de votar',m:['Votar por el más popular sin leer propuestas','Abstenerse siempre','Copiar el voto de su amigo'],x:'La participación informada es esencial para una decisión democrática.'},
- {s:'recibe por error un billete falso',ok:'Acudir al banco o a las autoridades para informarlo',m:['Usarlo para pagar en otra tienda','Venderlo','Guardarlo para usarlo después'],x:'Circular billetes falsos es delito; lo correcto es informarlo al banco o a la autoridad.'},
- {s:'termina de comer en un espacio público',ok:'Disponer el residuo en una caneca o llevárselo',m:['Botarlo al suelo','Enterrarlo en el parque','Dejarlo en la silla'],x:'El cuidado del ambiente exige manejar los residuos adecuadamente.'},
- {s:'compra un producto dañado en un establecimiento',ok:'Solicitar el cambio o el reembolso presentando el recibo',m:['Romper el producto en la tienda','Amenazar al vendedor','Devolverlo sin avisar a nadie'],x:'Los consumidores tienen derecho a reclamo con las garantías legales.'},
- {s:'escucha un rumor dañino sobre un compañero',ok:'No difundirlo y hablar directamente con él si le preocupa',m:['Difundirlo en el grupo','Confirmarlo con más personas','Burlarse'],x:'Difundir rumores agrede la dignidad; el buen trato exige no propagarlos.'},
- {s:'usa el transporte público y ve a una persona mayor de pie',ok:'Cederle el asiento',m:['Ocupar dos puestos','Poner las piernas en el asiento libre','Subir el volumen del audio'],x:'Ceder el asiento es un gesto de respeto y ayuda mutua.'},
- {s:'encuentra una fila desordenada al entrar a un evento',ok:'Esperar su turno y respetar el orden de llegada',m:['Colarse por delante','Empujar para entrar primero','Comprar el puesto de otro'],x:'El respeto por las filas garantiza equidad en el acceso a servicios.'}
-];
-const socFam=i=>{
- const esc=SOC[i%SOC.length];
- const per=SOC_P[Math.floor(i/SOC.length)%SOC_P.length];
- const lug=SOC_L[Math.floor(i/(SOC.length*SOC_P.length))%SOC_L.length];
- return{en:per+' '+esc.s+' '+lug+'. ¿Cuál es la actuación más adecuada?',r:esc.ok,dis:esc.m,exp:esc.x};
-};
-
-/* ====== Lectura Crítica: 15 pares × 12 personas × 12 tiempos = 2160 >= cuota 1429 ====== */
-const LEC_P=['Marta','Óscar','Paula','Ricardo','Sofía','Tomás','Elena','Jorge','Clara','Andés','Vera','Simón'];
-const LEC_T=['Ayer','La semana pasada','El lunes','Hace un mes','El viernes','El miércoles','En la mañana','Hace poco','El otro día','Recientemente','A principios de año','Durante el recreo'];
-const LEC=[
- {a:'estudió toda la noche',b:'aprobó el examen',con:'de modo que',mal:['aunque','sin embargo','mientras que'],x:'La segunda oración es consecuencia de la primera: conector consecutivo.'},
- {a:'estaba agotado',b:'terminó el partido',con:'aunque',mal:['porque','de modo que','por lo tanto'],x:'Concesión: algo contrario no impidió que sucediera.'},
- {a:'perdió el bus',b:'llegó tarde a la reunión',con:'por lo tanto',mal:['sin embargo','aunque','mientras'],x:'La segunda oración es la consecuencia natural de la primera.'},
- {a:'ahorró durante meses',b:'compró su bicicleta sin deuda',con:'de modo que',mal:['aunque','sin embargo','porque'],x:'El ahorro fue la causa; la compra, el resultado: conector consecutivo.'},
- {a:'le encanta el ruido de la ciudad',b:'prefiere el campo los fines de semana',con:'sin embargo',mal:['por lo tanto','de modo que','porque'],x:'Contraste entre dos gustos: conector adversativo.'},
- {a:'terminó la tarea antes de salir',b:'pudo descansar tranquila',con:'de modo que',mal:['aunque','sin embargo','mientras que'],x:'Consecuencia: al terminar antes, pudo descansar.'},
- {a:'no escuchó la alarma',b:'llegó tarde al colegio',con:'porque',mal:['sin embargo','de modo que','mientras que'],x:'La causa de llegar tarde fue no escuchar la alarma: conector causal.'},
- {a:'llovió desde temprano',b:'las calles amanecieron mojadas',con:'de modo que',mal:['aunque','sin embargo','porque'],x:'Consecuencia observable de la lluvia.'},
- {a:'practicaba todos los días',b:'mejoró su tiempo al nadar',con:'porque',mal:['sin embargo','aunque','mientras que'],x:'La práctica constante explica (causa) la mejora.'},
- {a:'había preparado la presentación',b:'se dañó el proyector',con:'sin embargo',mal:['por lo tanto','de modo que','porque'],x:'Contraste entre la preparación y el contratiempo.'},
- {a:'el semáforo estaba en rojo',b:'los carros se detuvieron',con:'de modo que',mal:['aunque','sin embargo','porque'],x:'La regla de tránsito generó la consecuencia de detenerse.'},
- {a:'no le gustaba leer',b:'encontró un libro imposible de soltar',con:'hasta que',mal:['por lo tanto','de modo que','sin embargo'],x:'La serie de eventos avanza «hasta que» aparece el cambio.'},
- {a:'el colegio quedó en obra',b:'las clases empezaron virtuales',con:'de modo que',mal:['aunque','sin embargo','porque'],x:'Consecuencia de la obra: pasar a modalidad virtual.'},
- {a:'el equipo ganó el torneo',b:'se lesionó su capitán',con:'sin embargo',mal:['de modo que','porque','por lo tanto'],x:'Contraste entre el buen resultado y el contratiempo.'},
- {a:'había mucha niebla',b:'el vuelo se retrasó',con:'de modo que',mal:['aunque','sin embargo','porque'],x:'La niebla (causa) originó el retraso (efecto).'}
-];
-const lecFam=i=>{
- const p=LEC[i%LEC.length];
- const per=LEC_P[Math.floor(i/LEC.length)%LEC_P.length];
- const t=LEC_T[Math.floor(i/(LEC.length*LEC_P.length))%LEC_T.length];
- return{en:t+', '+per+' '+p.a+' ___ '+p.b+'. ¿Qué conector completa correctamente?',r:p.con,dis:p.mal,exp:p.x};
-};
-
-/* ====== Inglés: 26 plantillas × 3 tiempos × 2 numeros × 12 sujetos = 1872 >= cuota 1429 ====== */
-const ING_3SG=['She','He','My cousin','That student','Maria','Laura','The engineer','Daniel','My neighbor','Cristina','The teacher','Andrés'];
-const ING_PL=['My friends','They','The students','We','Carlos and Teo','The teachers','The workers','My parents','The tourists','Laura and Sara','The kids','Daniela and I'];
-const ING=[
- {v:'go',s3:'goes',pp:'went',rs:'to the market every day',ps:'to the market yesterday',fs:'to the market next week'},
- {v:'study',s3:'studies',pp:'studied',rs:'English at school',ps:'for the test last night',fs:'at the university next year'},
- {v:'write',s3:'writes',pp:'wrote',rs:'a letter every month',ps:'an email this morning',fs:'the report tomorrow'},
- {v:'play',s3:'plays',pp:'played',rs:'soccer on weekends',ps:'basketball after class',fs:'in the tournament next month'},
- {v:'eat',s3:'eats',pp:'ate',rs:'fruit every day',ps:'lunch at noon',fs:'dinner with us tomorrow'},
- {v:'read',s3:'reads',pp:'read',rs:'the news online',ps:'a novel last week',fs:'the guidelines tonight'},
- {v:'clean',s3:'cleans',pp:'cleaned',rs:'the classroom on Fridays',ps:'the kitchen after lunch',fs:'the yard on Sunday'},
- {v:'visit',s3:'visits',pp:'visited',rs:'her grandmother often',ps:'the museum on Tuesday',fs:'the coast in December'},
- {v:'buy',s3:'buys',pp:'bought',rs:'fresh bread here',ps:'new shoes yesterday',fs:'a laptop next month'},
- {v:'run',s3:'runs',pp:'ran',rs:'every morning',ps:'five kilometers on Saturday',fs:'the marathon next spring'},
- {v:'teach',s3:'teaches',pp:'taught',rs:'math in this school',ps:'history for years',fs:'physics next semester'},
- {v:'watch',s3:'watches',pp:'watched',rs:'a movie on Sundays',ps:'the match last night',fs:'the ceremony tomorrow'},
- {v:'cook',s3:'cooks',pp:'cooked',rs:'dinner on weekdays',ps:'rice and chicken for lunch',fs:'a special dish for the party'},
- {v:'call',s3:'calls',pp:'called',rs:'her friend every evening',ps:'the doctor this morning',fs:'the office in the afternoon'},
- {v:'travel',s3:'travels',pp:'traveled',rs:'by bus every semester',ps:'to the capital last month',fs:'abroad next summer'},
- {v:'finish',s3:'finishes',pp:'finished',rs:'his homework early',ps:'the project yesterday',fs:'the course by December'},
- {v:'help',s3:'helps',pp:'helped',rs:'with the chores',ps:'at the canteen last Friday',fs:'with the festival next week'},
- {v:'dance',s3:'dances',pp:'danced',rs:'at school parties',ps:'all night at the wedding',fs:'in the recital next month'},
- {v:'sing',s3:'sings',pp:'sang',rs:'in the choir on Sundays',ps:'a ballad at the event',fs:'at the festival next month'},
- {v:'drive',s3:'drives',pp:'drove',rs:'to work every day',ps:'the family car last week',fs:'the new route tomorrow'},
- {v:'swim',s3:'swims',pp:'swam',rs:'in the pool on Tuesdays',ps:'in the river last summer',fs:'in the tournament in April'},
- {v:'paint',s3:'paints',pp:'painted',rs:'portraits on weekends',ps:'the fence last Saturday',fs:'a mural next month'},
- {v:'open',s3:'opens',pp:'opened',rs:'the shop at seven',ps:'the package an hour ago',fs:'a new store in May'},
- {v:'close',s3:'closes',pp:'closed',rs:'the window at night',ps:'the deal this morning',fs:'the season in October'},
- {v:'send',s3:'sends',pp:'sent',rs:'the newsletter monthly',ps:'the invoice last week',fs:'the invitations tomorrow'},
- {v:'repair',s3:'repairs',pp:'repaired',rs:'bikes on Saturdays',ps:'the roof last month',fs:'the machines next week'}
-];
-const ingFam=i=>{
- const item=ING[i%ING.length];
- const per=Math.floor(i/ING.length)%3;              /* 0 presente · 1 pasado · 2 futuro */
- const plural=per===0?Math.floor(i/ING.length/3)%2===1:Math.floor(i/ING.length/3)%2===1;
- const tok=Math.floor(i/(ING.length*6))%12;
- const suj=plural?ING_PL[tok]:ING_3SG[tok];
- const correct=per===0?(plural?item.v:item.s3):(per===1?item.pp:'will '+item.v);
- const rest=per===0?item.rs:(per===1?item.ps:item.fs);
- const didv='did '+item.v;
- const cand=[item.s3,item.v,item.pp,didv,'to '+item.v].filter(x=>x!==correct&&x!=='');
- const dis=[];const vi=new Set();
- for(const c of cand){if(!vi.has(c)){vi.add(c);dis.push(c)}}
- return{en:suj+' ___ '+rest+'.',r:correct,dis:dis,exp:per===0?(plural?'Presente simple con sujeto plural: se usa el verbo base.':'Presente simple: tercera persona singular añade -s.'):(per===1?'Pasado simple: forma del verbo en pasado.':'Futuro con will: will + verbo base.')};
-};
-
-/* ====== Comunicación Escrita: 16 plantillas × 12 temas × 8 adverbiales = 1536 >= cuota 1429 ====== */
-const CE_T=['informe','artículo','comunicado','ensayo','reglamento','anexo','boletín','folleto','resumen','borrador','acta','memoria'];
-const CE_A=['a tiempo','con anticipación','en la fecha indicada','sin demoras','antes del viernes','despues de la reunion','al final del mes','con copia al coordinador'];
-const CE=[
- {tpl:'El {t} se envió {a}; ___, no obtuvo respuesta.',c:'sin embargo',m:['por lo tanto','de modo que','porque'],x:'Contraste entre el envío y la falta de respuesta: conector adversativo.'},
- {tpl:'No se aprobó el {t} que llegó {a}, ___ faltaba la firma.',c:'porque',m:['sin embargo','de modo que','mientras que'],x:'La falta de firma es la causa: conector causal.'},
- {tpl:'Recibido {a}, el {t} explica los objetivos; ___, propone un plan.',c:'además',m:['aunque','mientras','luego que'],x:'Añade información: conector aditivo.'},
- {tpl:'El {t} se publica ___ el equipo lo apruebe y se confirme que se entregó {a}.',c:'siempre que',m:['porque','aunque','sin embargo'],x:'Condición necesaria: conector condicional.'},
- {tpl:'El {t} se archivó ___ la fecha límite y se avisó {a}.',c:'antes de',m:['después de','durante','entre'],x:'Anterioridad temporal respecto de la fecha límite.'},
- {tpl:'___ las instrucciones, el {t} debe entregarse {a} e imprimirse dos veces.',c:'Según',m:['Porque','Aunque','De modo que'],x:'«Según» introduce la fuente de la instrucción.'},
- {tpl:'El {t} quedó listo {a}; ___, se notificó al coordinador.',c:'de este modo',m:['sin embargo','aunque','porque'],x:'Consecuencia del avance: conector consecutivo.'},
- {tpl:'___, el {t} resolvió el problema planteado y se archivó {a}.',c:'En resumen',m:['Porque','Sin embargo','Por lo tanto'],x:'Señala la conclusión del texto.'},
- {tpl:'El {t} avanzó más rápido ___ lo previsto y llegó {a}.',c:'de lo que',m:['de que','a lo que','por lo que'],x:'Comparación apropiada: «más rápido de lo previsto».'},
- {tpl:'___ se terminó el {t}, entregado {a}, se abrió una nueva fase.',c:'Cuando',m:['Porque','Sin embargo','Aunque'],x:'Temporalidad entre dos eventos.'},
- {tpl:'A pesar de la entrega {a}, el {t} quedó incompleto, ___ decidieron extender el plazo.',c:'de modo que',m:['sin embargo','porque','aunque'],x:'Consecuencia del retraso: conector consecutivo.'},
- {tpl:'Cuide el formato, ___ el contenido del {t}, y preséntelo {a}.',c:'así como',m:['pero','porque','además de que'],x:'Añade un elemento con igual relevancia: «así como».'},
- {tpl:'El {t} se revisó dos veces {a}; ___, quedó un error menor en la página tres.',c:'no obstante',m:['de modo que','además','porque'],x:'Contraste entre la revisión y el error restante: conector adversativo.'},
- {tpl:'El formato del {t} se actualizó {a}, y ___ se aclaró cada punto.',c:'también',m:['aunque','por lo tanto','sin embargo'],x:'Suma un elemento de igual peso: conector aditivo.'},
- {tpl:'El {t} permanecerá archivado en el archivo {a}, ___ alguien solicite formalmente su consulta.',c:'hasta que',m:['porque','aunque','de lo que'],x:'Temporalidad con punto final: conector temporal.'},
- {tpl:'El {t}, repartido {a}, se redactó ___ el equipo pudiera entenderlo sin explicaciones adicionales.',c:'de modo que',m:['sin embargo','aunque','antes de que'],x:'Introduce el fin buscado: conector final (de modo que).'}
-];
-const ceFam=i=>{
- const p=CE[i%CE.length];
- const t=CE_T[Math.floor(i/CE.length)%CE_T.length];
- const a=CE_A[Math.floor(i/(CE.length*CE_T.length))%CE_A.length];
- const en=p.tpl.replace('{t}',t).replace('{a}',a);
- return{en:en,r:p.c,dis:p.m,exp:p.x};
-};
-
-/* ====== c4: rotaci\u00f3n sin repetici\u00f3n \u00b7 sembrado por usuario/\\u00e1rea \u00b7 envoltura de draw ====== */
-(function(){
-const PRE='Generada por la aplicaci\u00f3n como pr\u00e1ctica \u00b7 no oficial';
 const hsn=s=>{let h=5;for(const c of String(s))h=((h*31)+c.charCodeAt(0))>>>0;return h.toString(36)};
-const nivOf=i=>NIV[i%3];
+const PRE='Generada por la aplicación como práctica · no oficial';
+const VAR=1; /* una variante de cifras por plantilla en cada ciclo; cambian de un ciclo al siguiente */
+const mezcla=(a,rnd)=>{const o=a.slice();for(let i=o.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));const t=o[i];o[i]=o[j];o[j]=t}return o};
+const pick=(arr,n)=>arr[((n%arr.length)+arr.length)%arr.length];
 
-/* arma(area, datos{en,r,dis,exp}, nivel, competencia) \u2192 pregunta con opciones ABCD */
-const numTxt=s=>{const m=String(s).match(/-?[\d][\d.,]*/);if(!m)return null;let t=m[0];
- if(/,/.test(t))t=t.replace(/\./g,'').replace(',','.');else if(/\./.test(t))t=t.replace(/\./g,'');
- const v=parseFloat(t);return isNaN(v)?null:v};
-const arma=(a,datos,niv,comp)=>{
- const ok=String(datos.r);
- const us=new Set([ok]);
- const mal=(datos.dis||[]).filter(x=>x!=null&&String(x)!=='').slice(0,3).map(w=>{
-  let w0=String(w),k=0;
-  while(us.has(w0)&&k<9){k++;const v=numTxt(w0);
-   if(v!=null)w0=String(w).replace(/-?[\d][\d.,]*/,num(f2(v+k)));else w0=w0+' ('+k+')'}
-  us.add(w0);return w0});
- const ops=shuf([[ok,'',1]].concat(mal.map(x=>[x,'Verifica el planteamiento paso a paso.'])))
-  .map((p,i)=>({id:'ABCD'[i],texto:String(p[0]),why:p[1],c:p[2]}));
- return{id:'rs10k_'+hsn(a+datos.en),area:a,nivel:niv,competencia:comp,enunciado:datos.en,
-  opciones:ops.map(({id,texto,why})=>({id,texto,why})),respuesta:ops.find(x=>x.c).id,
-  explicacion:datos.exp,marcaContenido:PRE};
-};
-
-/* ====== famila Razonamiento Cuantitativo (plantillas propias, distintas de Matem\u00e1ticas) ====== */
-const FAM_RC=[
- n=>{const out={};const e=1+((n*17)%7),f=1+((n*23)%11),b=1+((n*31)%13),t=e*f*b;
-  out.en='Un restaurante ofrece '+e+' entradas, '+f+' platos fuertes y '+b+' bebidas. \u00bfCu\u00e1ntas combinaciones con una de cada clase son posibles?';
-  out.r=num(t)+' combinaciones';
-  out.dis=[num(e+f+b===t?t+1:e+f+b)+' combinaciones',num(e*f+b===t?t+1:e*f+b)+' combinaciones',num(e*f*b+e)+' combinaciones'];
-  out.exp='Se multiplican las opciones de cada clase: '+e+' \u00d7 '+f+' \u00d7 '+b+' = '+t+'.';
-  return out;},
- n=>{const out={};const d=1+((n*19)%197),ex=250+((n*23)%7)*300,v=500*d+ex;
-  out.en='Llegas a la tienda con $'+num(v)+' y compras '+d+' dulces de $500 cada uno. \u00bfDe cu\u00e1nto es tu cambio?';
-  out.r='$'+num(ex);
-  out.dis=['$'+num(500*d),'$'+num(v),'$'+num(500*(d+9))];
-  out.exp='Total de la compra: '+d+' \u00d7 $500 = $'+num(500*d)+'; cambio: $'+num(v)+' \u2212 $'+num(500*d)+' = $'+num(ex)+'.';
-  return out;},
- n=>{const out={};const pp=90000+((n*37)%899)*100,f1=f2(pp*0.8),fin=f2(f1*0.9);
-  out.en='Un televisor de $'+num(pp)+' recibe un descuento de 20 % y, sobre el nuevo valor, otro del 10 %. \u00bfCu\u00e1l es el precio final?';
-  out.r='$'+num(fin);
-  out.dis=['$'+num(f2(pp*0.7)),'$'+num(f1),'$'+num(f2(pp-40000))];
-  out.exp='Primero baja al 80 %: $'+num(f1)+'; luego al 90 % de eso: '+num(f1)+' \u00d7 0.9 = $'+num(fin)+'.';
-  return out;},
- n=>{const out={};const x=(n*17)%90,y=(n*23)%71,fin=f2(0.3*x+0.7*y);
-  out.en='En un curso las notas se componen as\u00ed: 30 % tareas y 70 % examen. Obtuviste '+x+' en tareas y '+y+' en el examen. \u00bfCu\u00e1l es tu nota final?';
-  out.r=num(fin);
-  out.dis=x===y?[num(Math.min(x,y)+1),num(Math.max(x,y)+2),num(Math.max(x,y)-1)]:[num(f2(x*0.7+y*0.3)===fin?fin+1:x*0.7+y*0.3),num(f2((x+y)/2)),num(Math.min(x,y))];
-  out.exp='Nota = 0.3 \u00d7 '+x+' + 0.7 \u00d7 '+y+' = '+num(f2(0.3*x+0.7*y))+'.';
-  return out;},
- n=>{const out={};const L=5+((n*17)%197),km=L*15;
-  out.en='Un veh\u00edculo recorre 300 km con 20 litros de combustible. \u00bfCu\u00e1ntos kil\u00f3metros recorrer\u00e1 con '+L+' litros, manteniendo el mismo rendimiento?';
-  out.r=num(km)+' km';
-  out.dis=[num(L*30)+' km',num(L*10)+' km',num(300+L)+' km'];
-  out.exp='Rendimiento: 300 \u00f7 20 = 15 km por litro; con '+L+' litros recorre '+L+' \u00d7 15 = '+km+' km.';
-  return out;},
- n=>{const out={};const a=1+((n*17)%9),b=1+((n*23)%71);
-  out.en='Una urna contiene '+a+' balotas rojas y '+b+' balotas azules del mismo tama\u00f1o. Si se saca una sin mirar, \u00bfcu\u00e1l es la probabilidad de que sea roja?';
-  out.r=a+' de '+(a+b);
-  out.dis=[(b===a?b+1:b)+' de '+(a+b),a+' de '+b,'1 de '+(a+b+1)];
-  out.exp='Casos favorables: '+a+' (rojas); casos totales: '+(a+b)+'; por eso la probabilidad es '+a+' de '+(a+b)+'.';
-  return out;},
- n=>{const out={};const x=10+((n*37)%71),y=5+((n*23)%43),t=1+((n*29)%5),d=(x+y)*t;
-  out.en='Dos ciclistas salen en sentidos opuestos desde el mismo punto: uno a '+x+' km/h y el otro a '+y+' km/h. \u00bfQu\u00e9 distancia los separa tras '+t+' horas?';
-  out.r=num(d)+' km';
-  out.dis=[num(Math.abs(x-y)*t)+' km',num(x*y*t)+' km',num(d+t)+' km'];
-  out.exp='Se alejan a '+x+' + '+y+' = '+(x+y)+' km/h; en '+t+' h la distancia es '+(x+y)+' \u00d7 '+t+' = '+d+' km.';
-  return out;},
- n=>{const out={};const v=100000+((n*37)%899)*100,pc=2+((n*23)%21),y=1+((n*29)%5),it=f2(v*pc*y/100);
-  out.en='Un fondo recibe un dep\u00f3sito de $'+num(v)+' a un inter\u00e9s simple del '+pc+' % anual. \u00bfCu\u00e1nto inter\u00e9s genera en '+y+' a\u00f1os?';
-  out.r='$'+num(it);
-  out.dis=['$'+num(f2(v*pc*1.5/100)),'$'+num(f2(v*pc*2.5/100)),'$'+num(v*2)];
-  out.exp='Inter\u00e9s = capital \u00d7 tasa \u00d7 tiempo \u00f7 100 = '+num(v)+' \u00d7 '+pc+' \u00d7 '+y+' \u00f7 100 = $'+num(it)+'.';
-  return out;},
- n=>{const out={};const fg=2+((n*23)%71),ex=(n*37)%79,t=fg+ex;
-  out.en='En un curso hay '+t+' estudiantes y '+fg+' usan gafas. \u00bfCu\u00e1ntos NO usan gafas?';
-  out.r=num(ex)+' estudiantes';
-  out.dis=[num(t-fg+1)+' estudiantes',num(t+fg)+' estudiantes',num(t)+' estudiantes'];
-  out.exp='No usan gafas: '+t+' \u2212 '+fg+' = '+ex+'.';
-  return out;},
- n=>{const out={};const x=10+((n*37)%71),de=1+((n*23)%43),y=x+de;
-  out.en='En enero una papeler\u00eda vendi\u00f3 '+x+' libretas y en febrero vendi\u00f3 '+y+'. \u00bfCu\u00e1ntas m\u00e1s vendi\u00f3 en febrero que en enero?';
-  out.r=num(de)+' libretas';
-  out.dis=[num(y)+' libretas',num(x+y)+' libretas',num(y-1)+' libretas'];
-  out.exp='Diferencia: '+y+' \u2212 '+x+' = '+de+' libretas.';
-  return out;},
- n=>{const out={};const b=3000+((n*17)%9)*500,m=1050+((n*23)%71)*50,d=1+((n*31)%79),tot=b+m*d;
-  out.en='Un servicio de transporte cobra $'+num(b)+' fijo de banderazo y $'+num(m)+' por kil\u00f3metro. \u00bfCu\u00e1nto cuesta un viaje de '+d+' km?';
-  out.r='$'+num(tot);
-  out.dis=['$'+num(tot*2),'$'+num(tot+b),'$'+num(m*d)];
-  out.exp='Costo = banderazo + kil\u00f3metros \u00d7 tarifa = '+num(b)+' + '+d+' \u00d7 '+num(m)+' = $'+num(tot)+'.';
-  return out;},
- n=>{const out={};const g=2000+((n*17)%90)*1000,h=1000+((n*23)%71)*500,s=((n*29)%5)*1000,v=g+h+s;
-  out.en='Ten\u00edas $'+num(v)+'. Gastaste $'+num(g)+' en el mercado y $'+num(h)+' en transporte. \u00bfCu\u00e1nto dinero te queda?';
-  out.r='$'+num(s);
-  out.dis=['$'+num(s+1000),'$'+num(s+500),'$'+num(v)];
-  out.exp='Gasto total: '+num(g)+' + '+num(h)+' = $'+num(g+h)+'; te queda $'+num(v)+' \u2212 $'+num(g+h)+' = $'+num(s)+'.';
-  return out;}
+/* ====== Matemáticas (Saber 11): n = número de variante (1, 2, 3, ...) ====== */
+const FAM_NUM=[
+ {niv:0,comp:'Porcentajes',f:n=>{const p=pick([24000,36000,48000,52000,65000,80000,96000,120000,150000,180000],n*7),d=pick([10,15,20,25,30,35,40],n*3),c=p*d/100;
+  return{en:'Un artículo cuesta '+pes(p)+' y tiene '+d+' % de descuento. ¿Cuánto se paga por él?',r:pes(p-c),
+   dis:[[pes(c),'Esa cifra es el descuento, no lo que se paga.'],[pes(p+c),'Sumaste el descuento al precio en lugar de restarlo.'],[pes(p-d),'Restaste el número del porcentaje como si fueran pesos.']],
+   exp:'El descuento es '+d+' % de '+pes(p)+' = '+pes(c)+'; se paga '+pes(p)+' − '+pes(c)+' = '+pes(p-c)+'.'}}},
+ {niv:0,comp:'Porcentajes',f:n=>{const c=pick([4000,6000,8000,12000,15000,18000,24000,30000],n*5),p=pick([10,20,25,30,40,60,75],n*3),v=c*p/100;
+  return{en:'¿Cuánto es el '+p+' % de '+pes(c)+'?',r:pes(v),
+   dis:[[pes(c*p),'Multiplicaste por '+p+' sin dividir entre 100.'],[pes(c-v),'Ese valor es lo que queda después de quitar el '+p+' %.'],[pes(v/2),'Calculaste la mitad del porcentaje pedido.']],
+   exp:p+' % de '+pes(c)+' = '+p+' × '+pes(c)+' ÷ 100 = '+pes(v)+'.'}}},
+ {niv:1,comp:'Velocidad, distancia y tiempo',f:n=>{const v=pick([40,50,60,70,80,90],n*5),t=2+(n%3),d=1+((n*2)%3);
+  const tot=v*t+v/2*d;
+  return{en:'Un bus viaja a '+v+' km/h durante '+t+' horas y después '+d+' hora'+(d>1?'s':'')+' más a la mitad de esa velocidad. ¿Cuántos kilómetros recorre en total?',r:num(tot)+' km',
+   dis:[[num(v*(t+d))+' km','Usaste la misma velocidad en todo el viaje; en el segundo tramo va a la mitad.'],[num(v*t)+' km','Solo contaste el primer tramo del viaje.'],[num(v*t+d)+' km','Sumaste las horas del segundo tramo en lugar de multiplicarlas por su velocidad.']],
+   exp:'Primer tramo: '+v+' × '+t+' = '+(v*t)+' km. Segundo tramo: '+(v/2)+' × '+d+' = '+(v/2*d)+' km. Total: '+num(tot)+' km.'}}},
+ {niv:0,comp:'Área y perímetro',f:n=>{const a=pick([8,9,12,14,15,18,20,24,25,30],n*3),b=pick([3,4,5,6,7],n*2);
+  return{en:'Un lote rectangular mide '+a+' m de largo y '+b+' m de ancho. ¿Cuál es su área?',r:num(a*b)+' m²',
+   dis:[[num(2*(a+b))+' m²','Ese valor es el perímetro (la suma de los cuatro lados), no el área.'],[num(a+b)+' m²','Sumaste el largo y el ancho; el área se obtiene multiplicándolos.'],[num(a*a)+' m²','Multiplicaste el largo por sí mismo, pero el ancho es distinto.']],
+   exp:'Área del rectángulo = largo × ancho = '+a+' × '+b+' = '+(a*b)+' m².'}}},
+ {niv:0,comp:'Promedio',f:n=>{const xs=[pick([60,64,70,72,75,80],n*2),pick([66,78,84,85,90],n*3),pick([69,81,87,93,96,99],n*5)],s=xs[0]+xs[1]+xs[2],m=f2(s/3);
+  return{en:'En tres pruebas una estudiante obtuvo '+xs[0]+', '+xs[1]+' y '+xs[2]+' puntos (sobre 100). ¿Cuál es su promedio?',r:num(m),
+   dis:[[num(s),'Sumaste los puntajes, pero faltó dividir entre 3.'],[num(Math.max(...xs)),'Ese es el puntaje más alto, no el promedio.'],[num(f2((xs[0]+xs[2])/2)),'Promediaste solo dos de los tres puntajes.'],[num(f2(s/2)),'Dividiste la suma entre 2, pero son tres puntajes.']],
+   exp:'Promedio = ('+xs.join(' + ')+') ÷ 3 = '+s+' ÷ 3 = '+num(m)+'.'}}},
+ {niv:0,comp:'Conversión de unidades',f:n=>{const km=pick([3,5,8,12,15,21,42],n*3);
+  return{en:'Una ruta de ciclismo mide '+km+' km. ¿Cuántos metros mide?',r:num(km*1000)+' m',
+   dis:[[num(km*100)+' m','Un kilómetro tiene 1.000 metros, no 100.'],[num(f2(km/1000))+' m','Dividiste; para pasar a una unidad más pequeña se multiplica.'],[num(km*10)+' m','Un kilómetro tiene 1.000 metros, no 10.']],
+   exp:'1 km = 1.000 m, así que '+km+' km = '+km+' × 1.000 = '+num(km*1000)+' m.'}}},
+ {niv:1,comp:'Medición del tiempo',f:n=>{const t=1+(n%3),m=pick([10,15,20,25,40,45],n*5),s=pick([3,4,5,6],n*3),u=t*60+m;
+  return{en:'Cada sesión de un taller dura '+t+' hora'+(t>1?'s':'')+' y '+m+' minutos. ¿Cuántos minutos duran en total '+s+' sesiones?',r:num(u*s)+' minutos',
+   dis:[[num(u)+' minutos','Ese es el tiempo de una sola sesión.'],[num(t*60*s+m)+' minutos','Multiplicaste solo las horas; los minutos también se repiten en cada sesión.'],[num((t*100+m)*s)+' minutos','Tomaste cada hora como 100 minutos; una hora tiene 60.']],
+   exp:'Cada sesión dura '+t+' × 60 + '+m+' = '+u+' minutos; '+s+' sesiones duran '+s+' × '+u+' = '+num(u*s)+' minutos.'}}},
+ {niv:0,comp:'Multiplicación en contexto',f:n=>{const m=pick([6,8,12,15,18,24],n*3),p=pick([2500,3200,3800,4500,5200],n*2);
+  return{en:'Cada cuaderno cuesta '+pes(p)+'. ¿Cuánto cuestan '+m+' cuadernos?',r:pes(m*p),
+   dis:[[pes(p+m),'Sumaste el número de cuadernos al precio; había que multiplicar.'],[pes(p*(m-1)),'Multiplicaste por un cuaderno menos de los pedidos.'],[pes(p*(m+1)),'Multiplicaste por un cuaderno más de los pedidos.']],
+   exp:m+' × '+pes(p)+' = '+pes(m*p)+'.'}}},
+ {niv:0,comp:'Conversión de unidades',f:n=>{const g=pick([250,300,450,500,750,800],n*3),kg=1+(n%4);
+  return{en:'Un paquete pesa '+g+' g y otro pesa '+kg+' kg. ¿Cuántos gramos pesan juntos?',r:num(g+kg*1000)+' g',
+   dis:[[num(g+kg)+' g','Sumaste sin convertir los kilogramos a gramos.'],[num(kg*1000)+' g','Convertiste el segundo paquete, pero olvidaste sumar el primero.'],[num(g+kg*100)+' g','Un kilogramo tiene 1.000 gramos, no 100.']],
+   exp:kg+' kg = '+num(kg*1000)+' g; '+g+' + '+num(kg*1000)+' = '+num(g+kg*1000)+' g.'}}},
+ {niv:0,comp:'Porcentajes',f:n=>{const v=pick([200000,350000,480000,600000,750000,900000],n*3),p=pick([3,4,5,6,8],n*2),c=v*p/100;
+  return{en:'Un vendedor gana el '+p+' % de comisión sobre sus ventas. Si vendió '+pes(v)+', ¿cuánto recibe de comisión?',r:pes(c),
+   dis:[[pes(v*p),'Multiplicaste por '+p+' sin dividir entre 100.'],[pes(v-c),'Ese valor es lo que queda de la venta después de descontar la comisión.'],[pes(c/10),'Dividiste entre 1.000 en lugar de entre 100.']],
+   exp:p+' % de '+pes(v)+' = '+p+' × '+pes(v)+' ÷ 100 = '+pes(c)+'.'}}},
+ {niv:1,comp:'Velocidad, distancia y tiempo',f:n=>{const h=pick([0.5,1.5,2,2.5,3],n*2),v=pick([40,50,60,70,80],n*3),km=v*h,min=h*60;
+  return{en:'Un carro recorre '+num(km)+' km en '+min+' minutos. ¿Cuál es su velocidad promedio en kilómetros por hora?',r:num(v)+' km/h',
+   dis:[[num(f2(km*h))+' km/h','Multiplicaste la distancia por el tiempo; la velocidad es distancia ÷ tiempo.'],[num(f2(km/min))+' km/h','Dividiste entre los minutos sin pasarlos a horas.'],[num(km)+' km/h','Ese número es la distancia recorrida, no la velocidad.']],
+   exp:min+' minutos = '+num(h)+' h. Velocidad = '+num(km)+' km ÷ '+num(h)+' h = '+num(v)+' km/h.'}}},
+ {niv:1,comp:'Proporcionalidad directa',f:n=>{const u=pick([1800,2200,2500,3500,4200],n*3);
+  return{en:'Si 3 libretas iguales cuestan '+pes(u*3)+', ¿cuánto cuestan 5 libretas del mismo tipo?',r:pes(u*5),
+   dis:[[pes(u*3),'Ese es el precio de 3 libretas, no de 5.'],[pes(u*15),'Multiplicaste el precio de 3 libretas por 5; primero hay que hallar el precio de una.'],[pes(u),'Ese es el precio de una sola libreta.']],
+   exp:'Una libreta cuesta '+pes(u*3)+' ÷ 3 = '+pes(u)+'; 5 libretas cuestan 5 × '+pes(u)+' = '+pes(u*5)+'.'}}},
+ {niv:2,comp:'Ecuaciones lineales',f:n=>{const k=pick([2,3,4,5],n),b=pick([5,7,9,11,13],n*2),x=pick([6,8,9,12,14,15],n*3),t=k*x+b;
+  return{en:'Si al '+(k===2?'doble':k===3?'triple':k===4?'cuádruple':'quíntuple')+' de un número se le suma '+b+', el resultado es '+t+'. ¿Cuál es el número?',r:num(x),
+   dis:[[num(f2((t+b)/k)),'Sumaste '+b+' al resultado; para despejar hay que restarlo.'],[num(t-b),'Restaste '+b+' pero faltó dividir entre '+k+'.'],[num(f2(t/k)),'Dividiste entre '+k+' sin quitar primero el '+b+'.']],
+   exp:k+'x + '+b+' = '+t+' → '+k+'x = '+(t-b)+' → x = '+(t-b)+' ÷ '+k+' = '+x+'.'}}},
+ {niv:2,comp:'Teorema de Pitágoras',f:n=>{const tr=pick([[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17],[12,16,20]],n*5);
+  return{en:'Una escalera está apoyada en una pared. Su base queda a '+tr[0]+' m de la pared y su extremo superior a '+tr[1]+' m de altura. ¿Cuánto mide la escalera?',r:tr[2]+' m',
+   dis:[[(tr[0]+tr[1])+' m','Sumaste los catetos; la escalera es la hipotenusa y cumple a² + b² = c².'],[(tr[2]*tr[2])+' m','Ese número es c²; falta sacar la raíz cuadrada.'],[(tr[1]-tr[0])+' m','Restaste los catetos; hay que usar el teorema de Pitágoras.']],
+   exp:'c² = '+tr[0]+'² + '+tr[1]+'² = '+(tr[0]*tr[0])+' + '+(tr[1]*tr[1])+' = '+(tr[2]*tr[2])+'; c = '+tr[2]+' m.'}}},
+ {niv:2,comp:'Variación porcentual',f:n=>{const x=pick([20000,40000,50000,80000,120000],n*3),p=pick([10,20,25,40,50],n*2),y=x*(1+p/100);
+  return{en:'El precio de un producto pasó de '+pes(x)+' a '+pes(y)+'. ¿En qué porcentaje aumentó?',r:p+' %',
+   dis:[[num(y-x)+' %','Ese número es el aumento en pesos, no en porcentaje.'],[num(f2((y-x)/y*100))+' %','Comparaste el aumento con el precio nuevo; se compara con el precio inicial.'],[(100+p)+' %','Ese es el precio nuevo como porcentaje del inicial, no el aumento.']],
+   exp:'Aumento: '+pes(y)+' − '+pes(x)+' = '+pes(y-x)+'. Porcentaje: '+pes(y-x)+' ÷ '+pes(x)+' × 100 = '+p+' %.'}}}
 ];
 
-/* f\u00e1brica por \u00e1rea: \\u00edndice i \u2192 pregunta (determinista, enunciado \u00fanico dentro del espacio) */
-const FAB={
- 'Matem\u00e1ticas':i=>arma('Matem\u00e1ticas',FAM_NUM[i%FAM_NUM.length](Math.floor(i/FAM_NUM.length)+1),nivOf(i),'Razonamiento cuantitativo'),
- 'Razonamiento Cuantitativo':i=>arma('Razonamiento Cuantitativo',FAM_RC[i%FAM_RC.length](Math.floor(i/FAM_RC.length)+1),nivOf(i),'Razonamiento cuantitativo'),
- 'Ciencias Naturales':i=>arma('Ciencias Naturales',FAM_CN[i%FAM_CN.length](Math.floor(i/FAM_CN.length)+1),nivOf(i),'Indagaci\u00f3n y c\u00e1lculos cient\u00edficos'),
- 'Sociales y Ciudadanas':i=>arma('Sociales y Ciudadanas',socFam(i),nivOf(i),'Convivencia y an\u00e1lisis de situaciones'),
- 'Lectura Cr\u00edtica':i=>arma('Lectura Cr\u00edtica',lecFam(i),nivOf(i),'Comprensi\u00f3n e inferencia textual'),
- 'Ingl\u00e9s':i=>arma('Ingl\u00e9s',ingFam(i),nivOf(i),'Grammar: tenses'),
- 'Comunicaci\u00f3n Escrita':i=>arma('Comunicaci\u00f3n Escrita',ceFam(i),nivOf(i),'Conectores y cohesi\u00f3n textual')
+/* ====== Razonamiento Cuantitativo (Saber Pro y TyT) ====== */
+const FAM_RC=[
+ {niv:0,comp:'Conteo',f:n=>{const e=pick([2,3,4],n),p=pick([3,4,5],n*2),b=pick([2,3,4,5],n*3);
+  return{en:'Un restaurante ofrece '+e+' entradas, '+p+' platos fuertes y '+b+' bebidas. ¿Cuántos menús distintos se pueden armar con una opción de cada clase?',r:num(e*p*b)+' menús',
+   dis:[[num(e+p+b)+' menús','Sumaste las opciones; cada elección se combina con todas las demás, por eso se multiplica.'],[num(e*p)+' menús','Olvidaste multiplicar también por las bebidas.'],[num(e*p+b)+' menús','Multiplicaste dos clases y sumaste la tercera; hay que multiplicar las tres.']],
+   exp:'Principio de multiplicación: '+e+' × '+p+' × '+b+' = '+(e*p*b)+' menús.'}}},
+ {niv:0,comp:'Operaciones en contexto',f:n=>{const d=pick([6,8,12,14,18],n*3),u=pick([500,700,800,1200],n*2),ex=pick([1500,2400,3000,3600],n*5),v=d*u+ex;
+  return{en:'Llegas a una tienda con '+pes(v)+' y compras '+d+' dulces de '+pes(u)+' cada uno. ¿Cuánto dinero te devuelven?',r:pes(ex),
+   dis:[[pes(d*u),'Ese valor es lo que cuesta la compra, no el cambio.'],[pes(v-u),'Restaste el precio de un solo dulce.'],[pes(ex+u),'Restaste un dulce menos de los que compraste.'],[pes(ex-u>0?ex-u:ex+2*u),'Calculaste la compra con un dulce de más o de menos.']],
+   exp:'Compra: '+d+' × '+pes(u)+' = '+pes(d*u)+'. Cambio: '+pes(v)+' − '+pes(d*u)+' = '+pes(ex)+'.'}}},
+ {niv:1,comp:'Porcentajes sucesivos',f:n=>{const pp=pick([600000,800000,1200000,1500000,2000000],n*3),f1=pp*0.8,fin=f1*0.9;
+  return{en:'Un televisor de '+pes(pp)+' tiene un descuento del 20 % y, sobre el nuevo precio, otro descuento del 10 %. ¿Cuál es el precio final?',r:pes(fin),
+   dis:[[pes(pp*0.7),'Sumaste los dos descuentos (30 %); el segundo se aplica sobre el precio ya rebajado.'],[pes(f1),'Solo aplicaste el primer descuento.'],[pes(pp*0.9),'Solo aplicaste el segundo descuento.']],
+   exp:'Con el 20 %: '+pes(pp)+' × 0,8 = '+pes(f1)+'. Con el 10 % sobre ese valor: '+pes(f1)+' × 0,9 = '+pes(fin)+'.'}}},
+ {niv:1,comp:'Promedio ponderado',f:n=>{const x=pick([60,70,80,90],n*3),y=pick([50,65,75,85,95],n*2),fin=f2(0.3*x+0.7*y);
+  return{en:'En un curso la nota final se calcula así: 30 % tareas y 70 % examen. Una persona obtuvo '+x+' en tareas y '+y+' en el examen. ¿Cuál es su nota final?',r:num(fin),
+   dis:[[num(f2(0.7*x+0.3*y)),'Invertiste los porcentajes de tareas y examen.'],[num(f2((x+y)/2)),'Promediaste sin tener en cuenta el peso de cada parte.'],[num(f2(0.3*x+y)),'Aplicaste el 30 % a las tareas pero no el 70 % al examen.']],
+   exp:'Nota = 0,3 × '+x+' + 0,7 × '+y+' = '+num(f2(0.3*x))+' + '+num(f2(0.7*y))+' = '+num(fin)+'.'}}},
+ {niv:0,comp:'Proporcionalidad directa',f:n=>{const L=pick([8,12,30,36,44,50],n),km=L*15;
+  return{en:'Un vehículo recorre 300 km con 20 litros de combustible. Con el mismo rendimiento, ¿cuántos kilómetros recorre con '+L+' litros?',r:num(km)+' km',
+   dis:[[num(L*20)+' km','Usaste 20 como rendimiento; el rendimiento es 300 ÷ 20 = 15 km por litro.'],[num(300+L)+' km','Sumaste los litros a la distancia; hay que usar el rendimiento por litro.'],[num(f2(km/2))+' km','Calculaste la mitad del recorrido.']],
+   exp:'Rendimiento: 300 ÷ 20 = 15 km por litro. Con '+L+' litros: '+L+' × 15 = '+num(km)+' km.'}}},
+ {niv:1,comp:'Probabilidad',f:n=>{const a=pick([2,3,4,5],n),b=pick([6,7,9,11],n*3),t=a+b;
+  return{en:'Una bolsa tiene '+a+' balotas rojas y '+b+' azules del mismo tamaño. Si se saca una sin mirar, ¿cuál es la probabilidad de que sea roja?',r:a+' de '+t,
+   dis:[[b+' de '+t,'Esa es la probabilidad de sacar una balota azul.'],[a+' de '+b,'Comparaste rojas con azules; el total son todas las balotas.'],['1 de '+t,'Contaste una sola balota roja como caso favorable.']],
+   exp:'Casos favorables: '+a+' rojas. Casos posibles: '+a+' + '+b+' = '+t+'. Probabilidad: '+a+' de '+t+'.'}}},
+ {niv:1,comp:'Velocidad, distancia y tiempo',f:n=>{const x=pick([12,15,18,20],n*3),y=pick([22,25,28,30],n*2),t=pick([2,3,4],n),d=(x+y)*t;
+  return{en:'Dos ciclistas salen del mismo punto en sentidos opuestos, uno a '+x+' km/h y otro a '+y+' km/h. ¿Qué distancia los separa después de '+t+' horas?',r:num(d)+' km',
+   dis:[[num((y-x)*t)+' km','Restaste las velocidades; al alejarse en sentidos opuestos, las distancias se suman.'],[num(x+y)+' km','Esa es la distancia que los separa después de una sola hora.'],[num(y*t)+' km','Solo contaste lo que recorre uno de los ciclistas.']],
+   exp:'Se alejan a '+x+' + '+y+' = '+(x+y)+' km/h. En '+t+' horas: '+(x+y)+' × '+t+' = '+d+' km.'}}},
+ {niv:1,comp:'Interés simple',f:n=>{const v=pick([1000000,2000000,2500000,4000000],n*3),pc=pick([4,5,6,8],n*2),y=pick([2,3,4],n),it=v*pc*y/100;
+  return{en:'Se invierten '+pes(v)+' a un interés simple del '+pc+' % anual. ¿Cuánto interés se gana en '+y+' años?',r:pes(it),
+   dis:[[pes(v*pc/100),'Ese es el interés de un solo año.'],[pes(v+it),'Ese es el dinero total al final (capital más interés), no solo el interés.'],[pes(v*pc*y),'Faltó dividir entre 100.']],
+   exp:'Interés = capital × tasa × tiempo ÷ 100 = '+pes(v)+' × '+pc+' × '+y+' ÷ 100 = '+pes(it)+'.'}}},
+ {niv:2,comp:'Proporcionalidad inversa',f:n=>{const c=pick([[4,12,6],[3,10,5],[6,10,4],[5,12,10],[8,9,6]],n*3),d2=c[0]*c[1]/c[2];
+  return{en:'Si '+c[0]+' personas terminan un trabajo en '+c[1]+' días, ¿en cuántos días lo terminan '+c[2]+' personas que trabajan al mismo ritmo?',r:num(d2)+' días',
+   dis:[[num(f2(c[1]*c[2]/c[0]))+' días','Usaste una proporción directa; con más personas el trabajo tarda menos (proporción inversa).'],[num(c[1])+' días','El número de días cambia cuando cambia el número de personas.'],[num(c[1]+c[0]-c[2])+' días','Restaste personas a días; la relación correcta es inversa: personas × días es constante.']],
+   exp:'El trabajo total es '+c[0]+' × '+c[1]+' = '+(c[0]*c[1])+' días-persona. Con '+c[2]+' personas: '+(c[0]*c[1])+' ÷ '+c[2]+' = '+num(d2)+' días.'}}},
+ {niv:0,comp:'Operaciones en contexto',f:n=>{const b=pick([4000,4500,5000],n),m=pick([1200,1500,1800,2000],n*3),d=pick([4,6,8,10,12],n*2),tot=b+m*d;
+  return{en:'Un taxi cobra '+pes(b)+' fijos al iniciar el viaje y '+pes(m)+' por cada kilómetro. ¿Cuánto cuesta un viaje de '+d+' km?',r:pes(tot),
+   dis:[[pes(m*d),'Olvidaste sumar el cobro fijo del inicio.'],[pes(b+m),'Ese es el costo de un viaje de un solo kilómetro.'],[pes((b+m)*d),'Multiplicaste también el cobro fijo por los kilómetros; ese se paga una sola vez.'],[pes(b+m*(d-1)),'Contaste un kilómetro menos de los recorridos.']],
+   exp:'Costo = '+pes(b)+' + '+d+' × '+pes(m)+' = '+pes(b)+' + '+pes(m*d)+' = '+pes(tot)+'.'}}},
+ {niv:0,comp:'Operaciones en contexto',f:n=>{const g=pick([18000,25000,32000,40000],n*3),h=pick([6000,7500,9000,12000],n*2),s=pick([5000,8000,10000,15000],n),v=g+h+s;
+  return{en:'Tenías '+pes(v)+'. Gastaste '+pes(g)+' en el mercado y '+pes(h)+' en transporte. ¿Cuánto dinero te queda?',r:pes(s),
+   dis:[[pes(g+h),'Ese valor es lo que gastaste, no lo que te queda.'],[pes(v-g),'Restaste solo el gasto del mercado.'],[pes(v-h),'Restaste solo el gasto de transporte.']],
+   exp:'Gastos: '+pes(g)+' + '+pes(h)+' = '+pes(g+h)+'. Queda: '+pes(v)+' − '+pes(g+h)+' = '+pes(s)+'.'}}},
+ {niv:1,comp:'Porcentajes',f:n=>{const N=pick([200,400,500,800,1200],n*3),p=pick([15,35,45,60,65],n*2),si=N*p/100;
+  return{en:'En una encuesta a '+num(N)+' personas, el '+p+' % dijo que usa la bicicleta para ir al trabajo. ¿Cuántas personas NO la usan?',r:num(N-si)+' personas',
+   dis:[[num(si)+' personas','Esas son las personas que sí usan la bicicleta.'],[num(N-p)+' personas','Restaste el porcentaje como si fuera un número de personas.'],[num(N*(100-p))+' personas','Faltó dividir entre 100.']],
+   exp:'Usan bicicleta: '+p+' % de '+num(N)+' = '+num(si)+'. No la usan: '+num(N)+' − '+num(si)+' = '+num(N-si)+'.'}}},
+ {niv:2,comp:'Promedio',f:n=>{const M=pick([70,75,80,85],n*3),a=pick([62,68,74],n),b=pick([81,86,90],n*2),c=pick([77,79,83],n*5),x=4*M-a-b-c;
+  return{en:'El promedio de cuatro puntajes es '+M+'. Tres de ellos son '+a+', '+b+' y '+c+'. ¿Cuál es el cuarto puntaje?',r:num(x),
+   dis:[[num(M),'Ese es el promedio, no el puntaje que falta.'],[num(f2((a+b+c)/3)),'Promediaste los tres puntajes conocidos; el cuarto se halla con la suma total.'],[num(4*M-a-b),'Restaste solo dos de los tres puntajes conocidos.']],
+   exp:'La suma de los cuatro es 4 × '+M+' = '+(4*M)+'. El cuarto es '+(4*M)+' − '+a+' − '+b+' − '+c+' = '+x+'.'}}}
+];
+
+/* ====== Ciencias Naturales (Saber 11) ====== */
+const PH=[['jugo de limón',2],['vinagre',3],['jugo de naranja',3.5],['café',5],['leche',6.5],['agua destilada',7],['sangre humana',7.4],['agua de mar',8],['clara de huevo',8],['jabón de manos',10],['amoníaco de limpieza',11.5],['lluvia ácida',4.5]];
+const FAM_CN=[
+ {niv:0,comp:'Temperatura',f:n=>{const c=pick([4,15,25,37,60,80,100],n*3);
+  return{en:'En una práctica de laboratorio un termómetro marca '+c+' °C. ¿A cuántos kelvin equivale esa temperatura?',r:num(c+273)+' K',
+   dis:[[num(c)+' K','La escala kelvin no tiene los mismos valores que la Celsius: hay que sumar 273.'],[num(c+100)+' K','Sumaste 100; para pasar de °C a K se suma 273.'],[num(273-c)+' K','Restaste la temperatura de 273; hay que sumarla.']],
+   exp:'K = °C + 273, así que '+c+' + 273 = '+(c+273)+' K.'}}},
+ {niv:1,comp:'Densidad',f:n=>{const d=pick([0.8,1.2,2.5,2.7,7.9],n*3),v=pick([10,20,40,50],n*2),m=f2(d*v);
+  return{en:'Un objeto tiene una masa de '+num(m)+' g y ocupa un volumen de '+v+' cm³. ¿Cuál es su densidad?',r:num(d)+' g/cm³',
+   dis:[[num(f2(v/m))+' g/cm³','Dividiste el volumen entre la masa; la densidad es masa ÷ volumen.'],[num(f2(m*v))+' g/cm³','Multiplicaste la masa por el volumen; hay que dividir.'],[num(f2(m+v))+' g/cm³','Sumaste masa y volumen; la densidad es un cociente.']],
+   exp:'Densidad = masa ÷ volumen = '+num(m)+' g ÷ '+v+' cm³ = '+num(d)+' g/cm³.'}}},
+ {niv:1,comp:'Concentración de soluciones',f:n=>{const g=pick([5,10,15,20,30],n*3),V=pick([250,500,2000],n*2),c=f2(g/(V/1000));
+  return{en:'Se disuelven '+g+' g de sal en agua hasta completar '+num(V)+' mL de solución. ¿Cuál es la concentración en gramos por litro?',r:num(c)+' g/L',
+   dis:[[num(f2(g/V))+' g/L','No pasaste los mililitros a litros antes de dividir.'],[num(f2(g*V/1000))+' g/L','Multiplicaste la masa por el volumen; la concentración es masa ÷ volumen.'],[num(g)+' g/L','Esa es la masa de sal; falta dividirla entre el volumen en litros.']],
+   exp:num(V)+' mL = '+num(V/1000)+' L. Concentración = '+g+' g ÷ '+num(V/1000)+' L = '+num(c)+' g/L.'}}},
+ {niv:2,comp:'Crecimiento de poblaciones',f:n=>{const s=pick([2,4,5,10],n*3),t=pick([2,3,4],n),fin=s*Math.pow(3,t);
+  return{en:'En un cultivo, la población de bacterias se triplica cada hora. Si al comienzo hay '+s+' bacterias, ¿cuántas habrá después de '+t+' horas?',r:num(fin),
+   dis:[[num(s*3*t),'Multiplicaste por 3 y por las horas; la población se multiplica por 3 en cada hora (3 elevado a '+t+').'],[num(s*Math.pow(2,t)),'Usaste duplicación; el enunciado dice que se triplica.'],[num(s+3*t),'Sumaste en lugar de multiplicar.'],[num(s*Math.pow(3,t-1)),'Contaste una hora menos de las que pasaron.']],
+   exp:'Cada hora se multiplica por 3: '+s+' × 3^'+t+' = '+s+' × '+Math.pow(3,t)+' = '+num(fin)+'.'}}},
+ {niv:0,comp:'Ácidos y bases',f:n=>{const x=pick(PH,n*5),ph=x[1],cl=ph<7?'Ácida':ph===7?'Neutra':'Básica';
+  const ops={'Ácida':'Ácida, porque su pH es menor que 7','Neutra':'Neutra, porque su pH es igual a 7','Básica':'Básica, porque su pH es mayor que 7'};
+  const otros=Object.keys(ops).filter(k=>k!==cl);
+  return{en:'Una muestra de '+x[0]+' tiene un pH aproximado de '+num(ph)+'. ¿Cómo se clasifica?',r:ops[cl],
+   dis:[[ops[otros[0]],'En la escala de pH, menos de 7 es ácido, 7 es neutro y más de 7 es básico.'],[ops[otros[1]],'En la escala de pH, menos de 7 es ácido, 7 es neutro y más de 7 es básico.'],['Depende de la cantidad de muestra que se mida','El pH no depende de la cantidad de muestra, sino de la concentración de iones de hidrógeno.']],
+   exp:'Con pH '+num(ph)+', la muestra es '+cl.toLowerCase()+': menos de 7 es ácido, 7 es neutro y más de 7 es básico.'}}},
+ {niv:0,comp:'Movimiento',f:n=>{const v=pick([2,3,4,5,8],n*3),t=pick([6,10,15,20],n*2);
+  return{en:'Un carrito de juguete se mueve en línea recta a '+v+' m/s constantes durante '+t+' s. ¿Qué distancia recorre?',r:num(v*t)+' m',
+   dis:[[num(v+t)+' m','Sumaste velocidad y tiempo; la distancia es velocidad × tiempo.'],[num(v)+' m','Esa es la distancia recorrida en un solo segundo.'],[num(f2(t/v))+' m','Dividiste el tiempo entre la velocidad; hay que multiplicarlos.']],
+   exp:'Distancia = velocidad × tiempo = '+v+' m/s × '+t+' s = '+(v*t)+' m.'}}},
+ {niv:1,comp:'Electricidad',f:n=>{const R=pick([10,20,30,40,60],n*3),I=pick([0.5,1.5,2,3],n*2),V=f2(R*I);
+  return{en:'Por una resistencia de '+R+' Ω circula una corriente de '+num(I)+' A. Según la ley de Ohm, ¿cuál es el voltaje entre sus extremos?',r:num(V)+' V',
+   dis:[[num(f2(R/I))+' V','Dividiste la resistencia entre la corriente; el voltaje es V = I × R.'],[num(f2(R+I))+' V','Sumaste resistencia y corriente; la ley de Ohm las multiplica.'],[num(f2(I/R))+' V','Dividiste la corriente entre la resistencia; el voltaje es V = I × R.']],
+   exp:'Ley de Ohm: V = I × R = '+num(I)+' A × '+R+' Ω = '+num(V)+' V.'}}},
+ {niv:1,comp:'Fuerza y movimiento',f:n=>{const m=pick([2,5,8,10,20],n*3),a=pick([3,4,6],n*2);
+  return{en:'Sobre un objeto de '+m+' kg actúa una fuerza neta que le produce una aceleración de '+a+' m/s². ¿Cuál es el valor de esa fuerza?',r:num(m*a)+' N',
+   dis:[[num(f2(m/a))+' N','Dividiste masa entre aceleración; la segunda ley de Newton es F = m × a.'],[num(m+a)+' N','Sumaste masa y aceleración; hay que multiplicarlas.'],[num(m*a*10)+' N','Multiplicaste además por la gravedad, que no interviene: la aceleración ya está dada.']],
+   exp:'Segunda ley de Newton: F = m × a = '+m+' kg × '+a+' m/s² = '+(m*a)+' N.'}}}
+];
+
+/* ====== Sociales y Ciudadanas (Saber 11): cada situación una sola vez, sin nombres ====== */
+const SOC=[
+ {niv:0,en:'En la biblioteca pública, una persona encuentra en el piso una billetera con documentos y dinero. ¿Cuál es la actuación más adecuada?',ok:'Entregarla al personal de la biblioteca o buscar al dueño con los datos de los documentos',m:[['Guardarla hasta que alguien pregunte por ella','Quedarse con la billetera, aunque sea un tiempo, impide que su dueño la recupere.'],['Tomar el dinero y dejar los documentos en el piso','Apropiarse del dinero ajeno es un hurto, aunque se dejen los documentos.'],['Dejarla donde estaba para no meterse en problemas','Ignorarla aumenta el riesgo de que alguien más se la quede.']],x:'La honradez y el respeto por los bienes ajenos exigen procurar que lo encontrado vuelva a su dueño.'},
+ {niv:0,en:'En el parque del barrio, alguien arroja una bolsa de basura en el césped. ¿Cuál es la reacción más adecuada de quien lo ve?',ok:'Llamarle la atención con respeto y sugerirle usar la caneca',m:[['Gritarle insultos delante de todos','Los insultos agravan el conflicto y no promueven el cuidado del parque.'],['Grabarlo sin permiso y publicar el video','Difundir la imagen sin permiso afecta su dignidad y no resuelve el problema.'],['Arrojar también basura, ya que el parque está sucio','Repetir la conducta empeora el daño al espacio público.']],x:'La convivencia se apoya en el diálogo respetuoso y en el cuidado del espacio público.'},
+ {niv:0,en:'Durante el descanso, un estudiante ve que varios compañeros acosan a otro de forma repetida. ¿Qué debería hacer?',ok:'Informar a un docente o a otra persona adulta responsable',m:[['Reírse para no quedar excluido del grupo','Celebrar el acoso lo refuerza y aumenta el daño a la víctima.'],['No hacer nada porque no es asunto suyo','El silencio permite que el acoso continúe.'],['Publicar un video del acoso en redes sociales','Difundirlo expone aún más a la víctima.']],x:'Denunciar el acoso ante personas responsables protege a la víctima y a la comunidad escolar.'},
+ {niv:0,en:'Se acerca la elección del personero estudiantil. ¿Cuál es la forma más responsable de participar?',ok:'Conocer las propuestas de cada candidato antes de votar',m:[['Votar por el candidato más popular sin leer sus propuestas','La popularidad no dice nada sobre la calidad de las propuestas.'],['Abstenerse porque un solo voto no cambia nada','La abstención renuncia a influir en una decisión que afecta a todos.'],['Votar igual que el mejor amigo','El voto es personal y debe basarse en el propio análisis.']],x:'La participación informada es la base de una decisión democrática.'},
+ {niv:1,en:'Una persona se da cuenta de que recibió un billete falso como parte de un cambio. ¿Qué es lo correcto?',ok:'Informarlo en un banco o ante las autoridades',m:[['Usarlo para pagar en otra tienda','Hacer circular un billete falso a sabiendas es un delito.'],['Venderlo por menos de su valor','Comerciar con billetes falsos también es un delito.'],['Guardarlo para usarlo cuando nadie se dé cuenta','Guardarlo para pagar con él después sigue siendo hacerlo circular.']],x:'Circular moneda falsa es un delito; lo correcto es informarlo para que se retire de circulación.'},
+ {niv:0,en:'Un grupo de estudiantes termina de comer en una salida al río. ¿Qué deben hacer con sus residuos?',ok:'Recogerlos y llevarlos hasta una caneca o de regreso a casa',m:[['Enterrarlos cerca de la orilla','Los residuos enterrados contaminan el suelo y el agua.'],['Dejarlos en una bolsa junto al río','La bolsa puede romperse o arrastrarse al agua.'],['Arrojarlos al río para que se los lleve la corriente','Contamina el río y afecta a las comunidades y especies que dependen de él.']],x:'El cuidado del ambiente exige manejar adecuadamente los residuos que cada persona produce.'},
+ {niv:1,en:'Una persona compró un electrodoméstico que dejó de funcionar a la semana. ¿Cuál es la actuación más adecuada?',ok:'Reclamar la garantía en el establecimiento presentando la factura',m:[['Romper el producto frente al vendedor','La agresión no hace valer sus derechos y puede generarle responsabilidades.'],['Amenazar al vendedor con publicar su dirección','Las amenazas no son un mecanismo legítimo de reclamo.'],['Botarlo y comprar otro sin decir nada','Renuncia a un derecho que la ley le reconoce como consumidor.']],x:'Quienes compran un producto defectuoso tienen derecho a la garantía; el reclamo con la factura es la vía adecuada.'},
+ {niv:1,en:'En un grupo de chat circula un rumor ofensivo sobre una compañera. ¿Qué es lo más adecuado?',ok:'No reenviarlo y pedir en el grupo que dejen de difundirlo',m:[['Reenviarlo a otros grupos para saber si es cierto','Reenviarlo multiplica el daño, sea cierto o no.'],['Agregar comentarios burlones en el chat','Las burlas suman agresión contra la persona afectada.'],['Confirmarlo preguntando a más personas','Indagar con otros también hace circular el rumor.']],x:'Difundir rumores afecta la dignidad de las personas; el buen trato exige frenarlos.'},
+ {niv:0,en:'En un bus lleno, una persona mayor sube y no encuentra puesto. ¿Qué es lo más adecuado?',ok:'Cederle el asiento',m:[['Poner la maleta en el puesto vacío del lado','Ocupar un puesto con objetos le quita el espacio a quien lo necesita.'],['Fingir que no la vio','La indiferencia desconoce una necesidad evidente.'],['Esperar a que otra persona se levante primero','La ayuda no depende de que otros actúen antes.']],x:'Ceder el asiento es un gesto de respeto y solidaridad con quien más lo necesita.'},
+ {niv:0,en:'A la entrada de un evento hay una fila larga y algunas personas intentan colarse. ¿Qué es lo correcto?',ok:'Esperar el turno y respetar el orden de llegada',m:[['Colarse también, ya que otros lo hacen','Que otros incumplan la norma no la vuelve justa.'],['Empujar para entrar más rápido','Empujar pone en riesgo a los demás y rompe la convivencia.'],['Pagarle a alguien de adelante para quedarse con su puesto','Comprar el puesto perjudica a quienes llegaron antes.']],x:'Respetar las filas garantiza un acceso equitativo para todas las personas.'},
+ {niv:2,en:'Una persona considera que un hospital le negó un tratamiento urgente y que con eso vulneró su derecho fundamental a la salud. ¿Qué mecanismo le permite pedir a un juez una protección inmediata?',ok:'La acción de tutela',m:[['El derecho de petición','Sirve para pedir información o una respuesta a una entidad, pero no es una orden de un juez.'],['La acción popular','Protege derechos colectivos, como el ambiente sano, no un derecho individual vulnerado.'],['El referendo','Es un mecanismo de participación para aprobar o derogar normas, no para proteger a una persona.']],x:'La acción de tutela (artículo 86 de la Constitución) permite pedir a un juez la protección inmediata de los derechos fundamentales.'},
+ {niv:1,en:'Una persona quiere que la alcaldía le informe cuánto costó la obra del parque de su barrio. ¿Qué mecanismo debe usar?',ok:'El derecho de petición',m:[['La acción de tutela','La tutela protege derechos fundamentales vulnerados; para pedir información basta el derecho de petición.'],['La revocatoria del mandato','Sirve para retirar del cargo a un alcalde o gobernador, no para pedir información.'],['El cabildo abierto','Es una reunión pública del concejo para discutir asuntos de la comunidad, no una solicitud individual de información.']],x:'El derecho de petición (artículo 23 de la Constitución) permite pedir información a las entidades, que deben responder en un plazo legal.'}
+];
+
+/* ====== Lectura Crítica: conectores en oraciones completas, sin nombres ====== */
+const LEC=[
+ {niv:0,en:'La noche anterior al examen, la estudiante repasó todos los temas, ___ respondió con seguridad cada pregunta.',c:'de modo que',m:[['aunque','«Aunque» presenta un obstáculo; repasar no impide responder con seguridad, lo facilita.'],['mientras que','«Mientras que» contrapone dos hechos; aquí uno es resultado del otro.'],['a pesar de que','«A pesar de que» indica un obstáculo superado, pero repasar es la causa del buen resultado.']],x:'Responder con seguridad es consecuencia de haber repasado: se necesita un conector consecutivo.'},
+ {niv:1,en:'El equipo estaba agotado después de tres partidos seguidos; ___, jugó la final con gran energía.',c:'aun así',m:[['por lo tanto','«Por lo tanto» anuncia una consecuencia, y jugar con energía no es consecuencia del agotamiento.'],['por eso','«Por eso» presenta un efecto; aquí el resultado contradice lo esperado.'],['en consecuencia','«En consecuencia» indica un efecto lógico, y lo esperable tras el agotamiento era lo contrario.']],x:'Jugar con energía ocurre a pesar del agotamiento: se necesita un conector concesivo.'},
+ {niv:0,en:'El conductor perdió el último bus de la noche; ___, tuvo que caminar hasta su casa.',c:'por lo tanto',m:[['sin embargo','«Sin embargo» marca un contraste, pero caminar es la consecuencia de perder el bus.'],['no obstante','«No obstante» marca un contraste; aquí hay una relación de causa y efecto.'],['en cambio','«En cambio» compara dos situaciones opuestas, que no aparecen en la oración.']],x:'Caminar es la consecuencia de haber perdido el bus: se necesita un conector consecutivo.'},
+ {niv:0,en:'La familia ahorró una parte del sueldo durante un año; ___, pudo comprar la nevera sin endeudarse.',c:'gracias a eso',m:[['aun así','«Aun así» supone que el ahorro era un obstáculo, y en realidad hizo posible la compra.'],['en cambio','«En cambio» opone dos ideas; aquí una es el resultado de la otra.'],['sin embargo','«Sin embargo» marca contraste, pero la compra es resultado del ahorro.']],x:'El ahorro permitió la compra: se necesita un conector de causa y efecto.'},
+ {niv:1,en:'A muchos jóvenes les gusta el ruido y el movimiento de la ciudad; ___, otros prefieren la tranquilidad del campo.',c:'en cambio',m:[['por lo tanto','Que a unos les guste la ciudad no causa que otros prefieran el campo.'],['por eso','«Por eso» presenta una consecuencia, y aquí se comparan dos preferencias opuestas.'],['así que','«Así que» introduce una consecuencia; la oración contrasta dos gustos.']],x:'La oración contrasta dos preferencias: se necesita un conector adversativo.'},
+ {niv:0,en:'La alarma no sonó en la mañana, ___ el estudiante llegó tarde al colegio.',c:'por eso',m:[['aunque','«Aunque» presenta un obstáculo que no impide algo; aquí la alarma explica la llegada tarde.'],['pese a que','«Pese a que» indica concesión; aquí hay una relación de causa y efecto.'],['mientras que','«Mientras que» contrapone dos hechos; uno es la causa del otro.']],x:'Llegar tarde es la consecuencia de que la alarma no sonara: se necesita un conector consecutivo.'},
+ {niv:1,en:'El estudiante llegó tarde al colegio ___ la alarma no sonó en la mañana.',c:'porque',m:[['aunque','«Aunque» expresa concesión; que la alarma no sonara explica el retraso.'],['de modo que','«De modo que» presentaría la alarma como consecuencia del retraso, y es al revés.'],['por lo tanto','«Por lo tanto» anuncia una consecuencia; aquí la segunda parte es la causa.']],x:'La segunda parte explica la causa de la primera: se necesita un conector causal.'},
+ {niv:1,en:'Durante años no le gustó leer novelas ___ encontró una que no pudo dejar de leer.',c:'hasta que',m:[['porque','«Porque» presenta una causa, y encontrar la novela no explica el disgusto anterior.'],['así que','«Así que» presenta una consecuencia, y encontrar la novela no fue efecto de no leer.'],['por lo tanto','«Por lo tanto» anuncia una consecuencia; aquí se marca el momento en que algo cambia.']],x:'«Hasta que» marca el momento en que termina una situación: el disgusto por leer duró hasta encontrar esa novela.'},
+ {niv:0,en:'El grupo preparó la exposición con mucho cuidado; ___, el proyector se dañó y tuvieron que improvisar.',c:'sin embargo',m:[['por lo tanto','El daño del proyector no es consecuencia de la preparación.'],['así que','«Así que» presenta una consecuencia, y el daño fue un imprevisto.'],['gracias a eso','Improvisar no fue un beneficio de la preparación, sino un contratiempo.']],x:'El daño del proyector contrasta con la buena preparación: se necesita un conector adversativo.'},
+ {niv:0,en:'El semáforo cambió a rojo, ___ los carros se detuvieron.',c:'así que',m:[['aunque','«Aunque» indica un obstáculo; la luz roja es justamente la razón para detenerse.'],['porque','Con «porque», el semáforo habría cambiado a causa de los carros, y es al revés.'],['a pesar de que','«A pesar de que» indica concesión; aquí hay causa y efecto.']],x:'Los carros se detuvieron como consecuencia de la luz roja: se necesita un conector consecutivo.'},
+ {niv:1,en:'Las obras del colegio no terminaron a tiempo; ___, las clases empezaron de forma virtual.',c:'en consecuencia',m:[['no obstante','«No obstante» marca contraste; las clases virtuales son el efecto de las obras sin terminar.'],['en cambio','«En cambio» compara dos situaciones opuestas, que no aparecen en la oración.'],['aun así','«Aun así» supone un obstáculo superado; aquí hay una consecuencia.']],x:'Las clases virtuales son el efecto de que las obras no terminaran: se necesita un conector consecutivo.'},
+ {niv:1,en:'El equipo ganó el campeonato; ___, perdió a su capitán por una lesión en la final.',c:'no obstante',m:[['por consiguiente','La lesión no fue consecuencia de ganar el campeonato.'],['por eso','«Por eso» presenta un efecto, y la lesión no es resultado de la victoria.'],['así que','«Así que» introduce una consecuencia; aquí se contrasta lo bueno con lo malo.']],x:'La lesión contrasta con la victoria: se necesita un conector adversativo.'},
+ {niv:2,en:'Había tanta niebla en el aeropuerto ___ el vuelo salió con dos horas de retraso.',c:'que',m:[['como','«Tanto… como» compara dos cantidades; aquí se expresa una consecuencia.'],['porque','La estructura «tanta… que» exige «que»; «porque» rompe la construcción.'],['aunque','«Aunque» indica un obstáculo; el retraso es consecuencia de la niebla.']],x:'La estructura «tanto (tanta)… que» expresa una consecuencia por intensidad: tanta niebla que el vuelo se retrasó.'},
+ {niv:1,en:'El texto expone primero las causas de la contaminación del río; ___, describe sus efectos en la comunidad.',c:'luego',m:[['por el contrario','«Por el contrario» contradice lo anterior; aquí solo se ordena la exposición.'],['sin embargo','«Sin embargo» marca contraste, y describir los efectos continúa la misma línea.'],['es decir','«Es decir» aclara lo anterior; los efectos son una parte nueva del texto.']],x:'El conector ordena las partes del texto en secuencia: primero las causas, luego los efectos.'},
+ {niv:2,en:'Las abejas polinizan una gran parte de los cultivos; ___, su desaparición afectaría la producción de alimentos.',c:'por consiguiente',m:[['no obstante','«No obstante» marca contraste; la afectación es una consecuencia de la polinización.'],['en cambio','«En cambio» compara dos ideas opuestas, que no aparecen aquí.'],['aun así','«Aun así» supone un obstáculo superado; aquí se deduce una consecuencia.']],x:'De la importancia de las abejas se deduce el efecto de su desaparición: se necesita un conector consecutivo.'}
+];
+
+/* ====== Inglés: 26 verbos × 4 usos, sujeto fijo por pregunta (sin nombres propios) ====== */
+const ING_SG=['She','He','My cousin','The engineer','My neighbor','The teacher'];
+const ING_PL=['They','We','My friends','The students','My parents','The workers'];
+const ING=[
+ {v:'go',s3:'goes',pp:'went',ing:'going',irr:1,rs:'to the market every day',ps:'to the market yesterday',fs:'to the market next week'},
+ {v:'study',s3:'studies',pp:'studied',ing:'studying',rs:'English at school',ps:'for the test last night',fs:'at the university next year'},
+ {v:'write',s3:'writes',pp:'wrote',ing:'writing',irr:1,rs:'a letter every month',ps:'an email yesterday morning',fs:'the report tomorrow'},
+ {v:'play',s3:'plays',pp:'played',ing:'playing',rs:'soccer on weekends',ps:'basketball after class yesterday',fs:'in the tournament next month'},
+ {v:'eat',s3:'eats',pp:'ate',ing:'eating',irr:1,rs:'fruit every day',ps:'lunch at noon yesterday',fs:'dinner with us tomorrow'},
+ {v:'read',s3:'reads',pp:'read',ing:'reading',irr:1,rs:'the news online every morning',ps:'a novel last week',fs:'the guidelines tonight'},
+ {v:'clean',s3:'cleans',pp:'cleaned',ing:'cleaning',rs:'the classroom on Fridays',ps:'the kitchen last Sunday',fs:'the yard next Sunday'},
+ {v:'visit',s3:'visits',pp:'visited',ing:'visiting',rs:'the library on Saturdays',ps:'the museum last Tuesday',fs:'the coast in December'},
+ {v:'buy',s3:'buys',pp:'bought',ing:'buying',irr:1,rs:'fresh bread every morning',ps:'new shoes yesterday',fs:'a laptop next month'},
+ {v:'run',s3:'runs',pp:'ran',ing:'running',irr:1,rs:'in the park every morning',ps:'five kilometers last Saturday',fs:'the marathon next year'},
+ {v:'teach',s3:'teaches',pp:'taught',ing:'teaching',irr:1,rs:'math at this school',ps:'history at that school in 2019',fs:'physics next semester'},
+ {v:'watch',s3:'watches',pp:'watched',ing:'watching',rs:'a movie on Sundays',ps:'the match last night',fs:'the ceremony tomorrow'},
+ {v:'cook',s3:'cooks',pp:'cooked',ing:'cooking',rs:'dinner on weekdays',ps:'rice and chicken yesterday',fs:'a special dish for the party tomorrow'},
+ {v:'call',s3:'calls',pp:'called',ing:'calling',rs:'a friend every evening',ps:'the doctor yesterday afternoon',fs:'the office in the afternoon'},
+ {v:'travel',s3:'travels',pp:'traveled',ing:'traveling',rs:'by bus every semester',ps:'to the capital last month',fs:'abroad next summer'},
+ {v:'finish',s3:'finishes',pp:'finished',ing:'finishing',rs:'the homework early every day',ps:'the project yesterday',fs:'the course in December'},
+ {v:'help',s3:'helps',pp:'helped',ing:'helping',rs:'with the chores every weekend',ps:'at the school fair last Friday',fs:'with the festival next week'},
+ {v:'dance',s3:'dances',pp:'danced',ing:'dancing',rs:'at school parties',ps:'all night at the wedding last Saturday',fs:'in the recital next month'},
+ {v:'sing',s3:'sings',pp:'sang',ing:'singing',irr:1,rs:'in the choir on Sundays',ps:'a song at the event last night',fs:'at the festival next month'},
+ {v:'drive',s3:'drives',pp:'drove',ing:'driving',irr:1,rs:'to work every day',ps:'the family car last week',fs:'to the coast tomorrow'},
+ {v:'swim',s3:'swims',pp:'swam',ing:'swimming',irr:1,rs:'in the pool on Tuesdays',ps:'in the river last summer',fs:'in the competition next April'},
+ {v:'paint',s3:'paints',pp:'painted',ing:'painting',rs:'portraits on weekends',ps:'the fence last Saturday',fs:'a mural next month'},
+ {v:'open',s3:'opens',pp:'opened',ing:'opening',rs:'the shop at seven every day',ps:'the package an hour ago',fs:'a new store next May'},
+ {v:'close',s3:'closes',pp:'closed',ing:'closing',rs:'the windows every night',ps:'the door five minutes ago',fs:'the office early tomorrow'},
+ {v:'send',s3:'sends',pp:'sent',ing:'sending',irr:1,rs:'a newsletter every month',ps:'the invoice last week',fs:'the invitations tomorrow'},
+ {v:'repair',s3:'repairs',pp:'repaired',ing:'repairing',rs:'bikes on Saturdays',ps:'the roof last month',fs:'the machines next week'}
+];
+const W_ING='Sin un auxiliar (am, is, are, was, were) la forma terminada en -ing no forma un tiempo verbal completo.';
+const W_TO='El infinitivo con «to» no puede funcionar como el verbo principal de la oración.';
+/* uso: 0 presente singular · 1 presente plural · 2 pasado · 3 futuro */
+const ingItem=(k,uso)=>{const it=ING[k],sg=ING_SG[(k+uso)%ING_SG.length],pl=ING_PL[(k+uso*2)%ING_PL.length];
+ if(uso===0)return{niv:0,en:sg+' ___ '+it.rs+'.',r:it.s3,dis:[[it.v,'Con he, she, it o un sujeto singular, el presente simple lleva -s o -es.'],[it.ing,W_ING],['to '+it.v,W_TO]],exp:'Presente simple con sujeto singular de tercera persona: el verbo lleva -s o -es ('+it.s3+').'};
+ if(uso===1)return{niv:0,en:pl+' ___ '+it.rs+'.',r:it.v,dis:[[it.s3,'Con un sujeto plural el presente simple usa el verbo sin -s.'],[it.ing,W_ING],['to '+it.v,W_TO]],exp:'Presente simple con sujeto plural: se usa el verbo en su forma base ('+it.v+').'};
+ const su=uso===2?sg:pl;
+ if(uso===2){const pres=it.s3===it.pp?it.v:it.s3;return{niv:it.irr?2:1,en:su+' ___ '+it.ps+'.',r:it.pp,dis:[[pres,'La expresión de tiempo indica que la acción ya pasó: se usa el pasado simple.'],[it.ing,W_ING],['will '+it.v,'«Will» expresa futuro, pero la oración habla de algo que ya ocurrió.']],exp:'Pasado simple: la expresión de tiempo indica una acción terminada'+(it.irr?'. «'+it.v+'» es irregular: su pasado es «'+it.pp+'».':' («'+it.pp+'»).')}}
+ return{niv:1,en:su+' ___ '+it.fs+'.',r:'will '+it.v,dis:[['will '+it.s3,'Después de «will» el verbo va en su forma base, sin -s.'],[it.pp===it.v?'to '+it.v:it.pp,it.pp===it.v?W_TO:'La expresión de tiempo indica una acción futura; el pasado no corresponde.'],[it.ing,W_ING]],exp:'Futuro con «will»: will + verbo en forma base (will '+it.v+').'};
+};
+const ING_ITEMS=[];for(let k=0;k<ING.length;k++)for(let u=0;u<4;u++)ING_ITEMS.push([k,u]);
+
+/* ====== Comunicación Escrita: oraciones completas, cada una una sola vez ====== */
+const CE=[
+ {niv:0,en:'El informe se envió con una semana de anticipación; ___, nadie respondió.',c:'sin embargo',m:[['por lo tanto','«Por lo tanto» anuncia una consecuencia, y no recibir respuesta no es efecto de enviar a tiempo.'],['de modo que','«De modo que» indica consecuencia; aquí hay un resultado inesperado.'],['es decir','«Es decir» introduce una aclaración, no un contraste.']],x:'Nadie respondió pese a que el informe llegó a tiempo: se necesita un conector adversativo.'},
+ {niv:0,en:'No se aprobó el reglamento ___ le faltaba la firma del rector.',c:'porque',m:[['sin embargo','«Sin embargo» marca contraste; la falta de firma es la causa de la no aprobación.'],['de modo que','«De modo que» presentaría la falta de firma como efecto, y es la causa.'],['aunque','«Aunque» indica un obstáculo que no impide algo; aquí la falta de firma sí lo impidió.']],x:'La falta de firma explica por qué no se aprobó: se necesita un conector causal.'},
+ {niv:0,en:'El artículo explica los objetivos del proyecto; ___, propone un plan para cumplirlos.',c:'además',m:[['en cambio','«En cambio» opone dos ideas, pero el plan complementa los objetivos.'],['por el contrario','«Por el contrario» contradice lo anterior; aquí se suma información.'],['aun así','«Aun así» supone un obstáculo previo que no existe en la oración.']],x:'El plan se suma a la explicación de los objetivos: se necesita un conector aditivo.'},
+ {niv:1,en:'El boletín se publicará ___ el comité lo apruebe.',c:'siempre que',m:[['porque','«Porque» va con indicativo («porque lo aprobó») y presenta una causa; aquí se plantea una condición.'],['aunque','Con «aunque» la aprobación no importaría, lo contrario de lo que se quiere decir.'],['sin embargo','«Sin embargo» une ideas en contraste y no puede introducir una condición.']],x:'La publicación depende de la aprobación: se necesita un conector condicional.'},
+ {niv:0,en:'Para cumplir el plazo, el ensayo debía entregarse ___ la fecha límite.',c:'antes de',m:[['después de','Entregar después de la fecha límite incumple el plazo.'],['a partir de','«A partir de» señala el comienzo de un periodo, no un límite.'],['desde','«Desde» marca un punto de partida; el plazo exige terminar antes.']],x:'Cumplir un plazo significa entregar antes de la fecha límite: se necesita un conector de anterioridad.'},
+ {niv:1,en:'___ las instrucciones del docente, el resumen no debe superar una página.',c:'Según',m:[['Porque','«Porque» introduce una causa y necesita un verbo conjugado después.'],['Aunque','«Aunque» introduce una concesión y necesita un verbo conjugado después.'],['Por lo tanto','«Por lo tanto» anuncia una consecuencia; aquí se cita la fuente de la regla.']],x:'«Según» introduce la fuente de la instrucción.'},
+ {niv:0,en:'El folleto quedó listo antes del evento; ___, se repartió desde la entrada.',c:'por eso',m:[['sin embargo','No hay contraste entre tener listo el folleto y repartirlo.'],['en cambio','«En cambio» compara dos ideas opuestas; aquí una es consecuencia de la otra.'],['aunque','«Aunque» expresa una concesión; repartir el folleto es consecuencia de tenerlo listo.']],x:'Repartir el folleto fue posible porque estaba listo: se necesita un conector consecutivo.'},
+ {niv:1,en:'El texto presenta tres argumentos a favor del reciclaje. ___, concluye que reciclar beneficia a toda la comunidad.',c:'En síntesis',m:[['En cambio','«En cambio» introduce una idea opuesta, no la conclusión.'],['Por ejemplo','«Por ejemplo» introduce un caso particular, no la idea que resume el texto.'],['Sin embargo','«Sin embargo» marca contraste, y la conclusión sigue la línea de los argumentos.']],x:'La última oración resume lo dicho: se necesita un conector de conclusión.'},
+ {niv:2,en:'La obra avanzó más rápido ___ se había previsto.',c:'de lo que',m:[['de que','En las comparaciones con «más» ante un verbo conjugado se usa «de lo que», no «de que».'],['que lo que','«Más rápido que lo que» no es la forma correcta; la norma pide «de lo que».'],['a lo que','«A lo que» no forma comparaciones de cantidad.']],x:'En la comparación «más… de lo que + verbo» se usa «de lo que»: más rápido de lo que se había previsto.'},
+ {niv:0,en:'___ terminó la revisión del acta, el equipo empezó la siguiente fase.',c:'Cuando',m:[['Porque','«Porque» presenta una causa; la oración ordena dos hechos en el tiempo.'],['Aunque','«Aunque» expresa una concesión que no existe en la oración.'],['Sin embargo','«Sin embargo» no puede introducir una oración subordinada como esta.']],x:'La oración ordena dos hechos en el tiempo: se necesita un conector temporal.'},
+ {niv:1,en:'El informe quedó incompleto por falta de datos; ___, el comité decidió ampliar el plazo.',c:'en consecuencia',m:[['no obstante','«No obstante» marca contraste; ampliar el plazo es un efecto del informe incompleto.'],['por ejemplo','«Por ejemplo» introduce un caso, no un efecto.'],['en cambio','«En cambio» opone dos ideas; aquí una causa produce un efecto.']],x:'Ampliar el plazo es consecuencia del informe incompleto: se necesita un conector consecutivo.'},
+ {niv:1,en:'Al redactar la carta, cuide la ortografía ___ la claridad de las ideas.',c:'así como',m:[['pero','«Pero» opone ideas; aquí se suman dos recomendaciones.'],['porque','«Porque» introduciría una causa, que no aparece en la oración.'],['sino','«Sino» corrige una negación anterior, y la oración no tiene negación.']],x:'Se suman dos recomendaciones de igual peso: «así como» añade un elemento.'},
+ {niv:0,en:'El artículo se revisó dos veces; ___, conservó un error en la tercera página.',c:'no obstante',m:[['de modo que','El error no es consecuencia de revisar dos veces.'],['además','«Además» suma información en la misma dirección, no un resultado inesperado.'],['por consiguiente','«Por consiguiente» anuncia una consecuencia lógica; aquí ocurre algo contrario a lo esperado.']],x:'Que quede un error contrasta con la doble revisión: se necesita un conector adversativo.'},
+ {niv:0,en:'El comunicado anunció el cambio de horario y ___ explicó sus razones.',c:'también',m:[['aunque','«Aunque» introduciría una concesión, no un elemento más.'],['sin embargo','«Sin embargo» marca contraste; aquí se suma información.'],['por lo tanto','Explicar las razones no es una consecuencia de anunciar el cambio.']],x:'El comunicado hace dos cosas: se necesita un conector aditivo.'},
+ {niv:1,en:'La memoria del proyecto permanecerá en el archivo ___ alguien solicite consultarla.',c:'hasta que',m:[['porque','«Porque» presenta una causa; aquí se marca el momento en que termina una situación.'],['aunque','«Aunque» expresa una concesión, no un límite de tiempo.'],['de modo que','«De modo que» presenta una consecuencia, y la solicitud no es efecto de archivar.']],x:'«Hasta que» marca el momento en que termina la situación descrita.'},
+ {niv:1,en:'El instructivo se redactó con frases cortas ___ cualquier persona pudiera entenderlo.',c:'para que',m:[['aunque','«Aunque» supone un obstáculo; las frases cortas buscan facilitar la lectura.'],['porque','«Porque» va con indicativo y presentaría una causa, no un propósito.'],['sin embargo','«Sin embargo» marca contraste y no introduce un propósito.']],x:'Las frases cortas tienen un propósito: se necesita un conector final.'}
+];
+
+/* arma(area, datos{en,r,dis:[[texto,por qué]],exp}, nivel, competencia) → pregunta ABCD */
+const arma=(a,d,niv,comp)=>{
+ const ok=String(d.r),us=new Set([ok]),mal=[];
+ for(const x of d.dis||[]){const t=String(x[0]);if(!t||us.has(t))continue;us.add(t);mal.push([t,String(x[1]||'')])}
+ if(mal.length<3)return null;
+ const ops=shuf([[ok,'',1]].concat(mal.slice(0,3).map(x=>[x[0],x[1],0]))).map((p,i)=>({id:'ABCD'[i],texto:p[0],why:p[1],c:p[2]}));
+ return{id:'rs10k_'+hsn(a+'|'+d.en+'|'+ok),area:a,nivel:NIVX[niv],competencia:comp,enunciado:d.en,
+  opciones:ops.map(({id,texto,why})=>({id,texto,why})),respuesta:ops.find(x=>x.c).id,explicacion:d.exp,marcaContenido:PRE};
 };
 
-/* copia local del token de marca del banco real */
-const realesCache={};
-const reales=a=>{if(!realesCache[a])realesCache[a]=(typeof BANK!=='undefined'?BANK:[]).filter(q=>q.area===a);return realesCache[a]};
+/* plantillas por área: lista de generadores (variante → pregunta) y cuántas variantes por ciclo */
+const numFam=(a,F)=>F.map(fm=>({niv:fm.niv,vars:VAR,g:v=>arma(a,fm.f(v+1),fm.niv,fm.comp)}));
+const txtFam=(a,L,comp)=>L.map(it=>({niv:it.niv,vars:1,g:()=>arma(a,{en:it.en,r:it.ok||it.c,dis:it.m,exp:it.x},it.niv,comp)}));
+const PLANT={
+ 'Matemáticas':numFam('Matemáticas',FAM_NUM),
+ 'Razonamiento Cuantitativo':numFam('Razonamiento Cuantitativo',FAM_RC),
+ 'Ciencias Naturales':numFam('Ciencias Naturales',FAM_CN),
+ 'Sociales y Ciudadanas':txtFam('Sociales y Ciudadanas',SOC,'Convivencia y participación ciudadana'),
+ 'Lectura Crítica':txtFam('Lectura Crítica',LEC,'Conectores y relaciones entre ideas'),
+ 'Inglés':ING_ITEMS.map(([k,u])=>{const d=ingItem(k,u);return{niv:d.niv,vars:1,g:()=>arma('Inglés',d,d.niv,'Grammar: verb tenses')}}),
+ 'Comunicación Escrita':txtFam('Comunicación Escrita',CE,'Conectores y cohesión textual')
+};
+/* espacio de preguntas generadas distintas por área (para pruebas y auditorías) */
+const espacio=a=>{const P=PLANT[a]||[],o=[];for(let v=0;v<VAR;v++)P.forEach((p,j)=>{if(v<p.vars)o.push([j,v])});return o};
+const FAB={};Object.keys(PLANT).forEach(a=>{const E=espacio(a);FAB[a]=i=>{const e=E[((i%E.length)+E.length)%E.length];return PLANT[a][e[0]].g(e[1])}});
+const UNICAS={};Object.keys(PLANT).forEach(a=>{UNICAS[a]=espacio(a).length});
 
-/* orden(a, semilla): mezcla determinista del espacio con banco fijo intercalado */
-const orden=(a,sd)=>{
- const C=CUOTA[a],rnd=mb32(Math.floor(sd*7919)+17),re=reales(a);
- const R=Math.min(re.length,Math.floor(C*0.2));
- const idx=[];for(let i=0;i<C-R;i++)idx.push(i);
- for(let i=idx.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));const t=idx[i];idx[i]=idx[j];idx[j]=t}
- const cyc=idx.map(i=>({f:i}));
- if(R>0){
-  const rid=[];for(let j=0;j<re.length;j++)rid.push(j);
-  for(let i=rid.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));const t=rid[i];rid[i]=rid[j];rid[j]=t}
-  const step=C/R,usa=new Set();
-  for(let j=0;j<R;j++){
-   let p=Math.floor(j*step+Math.floor(rnd()*step*0.5));
-   if(usa.has(p))p=(p+1)%C;
-   if(usa.has(p))continue;
-   usa.add(p);cyc[p]={r:re[rid[j]]};
-  }
+/* banco curado del examen y, en Pro/TyT, preguntas de práctica del examen; sin duplicados */
+const firma=q=>String(q.enunciado||'').trim().toLowerCase()+'|'+(q.opciones||[]).map(o=>String(o.texto).trim().toLowerCase()).sort().join('|');
+const exAct=()=>{try{return(typeof S!=='undefined'&&S&&S.exam)||'Saber 11'}catch(e){return'Saber 11'}};
+const curadas=(ex,a)=>(typeof BANK!=='undefined'&&Array.isArray(BANK)?BANK:[]).filter(q=>q&&q.area===a&&q.examen===ex);
+const practica=(ex,a)=>{if(ex==='Saber 11')return[];const X=(typeof XQ!=='undefined'&&Array.isArray(XQ))?XQ:[];return X.filter(q=>q&&q.area===a)};
+const PLANT_EX={'Saber 11':['Matemáticas','Lectura Crítica','Ciencias Naturales','Sociales y Ciudadanas','Inglés'],'Saber Pro':['Lectura Crítica','Razonamiento Cuantitativo','Comunicación Escrita','Inglés'],'Saber TyT':['Lectura Crítica','Razonamiento Cuantitativo','Comunicación Escrita','Inglés']};
+const reales=a=>curadas('Saber 11',a);
+
+/* forma de una pregunta: el enunciado sin nombres propios ni cifras. Dos preguntas con la
+   misma forma son «la misma con otro nombre u otros números»: en cada ciclo sale una sola,
+   y las demás se turnan en los ciclos siguientes. */
+const forma=q=>String(q.area)+'|'+String(q.enunciado||'').replace(/\b[A-ZÁÉÍÓÚÑ][a-záéíóúñü]+\b/g,'N').replace(/\$?\d[\d.,:]*/g,'#').toLowerCase().replace(/\s+/g,' ').trim();
+const semilla=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
+
+/* orden(ex, a, semilla, ronda): ciclo determinista. Primero el banco curado del examen, luego
+   la práctica del examen y al final las plantillas; dentro de cada parte, de Básico a Avanzado.
+   Cada elemento es {r:pregunta, n:nivel}. */
+const nivIdx=q=>{const i=NIVX.indexOf(q.nivel);return i<0?1:i};
+const orden=(ex,a,sd,ronda)=>{
+ if(typeof a==='undefined'||typeof a==='number'){ronda=sd;sd=a;a=ex;ex='Saber 11'} /* compatibilidad: orden(area, semilla) */
+ ronda=ronda||0;
+ const rnd=mb32(Math.floor((sd||1)*7919)+17),vistos=new Set(),items=[];
+ const add=(q,tier)=>{if(!q)return;const f=firma(q);if(vistos.has(f))return;vistos.add(f);items.push({q,tier})};
+ curadas(ex,a).forEach(q=>add(q,0));
+ practica(ex,a).forEach(q=>add(q,1));
+ if((PLANT_EX[ex]||[]).includes(a))(PLANT[a]||[]).forEach(p=>add(p.g(ronda),2));
+ const grupos=new Map();
+ for(const it of items){const k=forma(it.q);if(!grupos.has(k))grupos.set(k,[]);grupos.get(k).push(it)}
+ const elegidos=[];
+ for(const [k,L] of grupos){
+  const t=Math.min(...L.map(x=>x.tier));
+  const cand=mezcla(L.filter(x=>x.tier===t).sort((x,y)=>String(x.q.id).localeCompare(String(y.q.id))),mb32(semilla(k)));
+  elegidos.push(cand[ronda%cand.length]);
  }
- return cyc;
+ return [0,1,2].flatMap(t=>[0,1,2].flatMap(n=>mezcla(elegidos.filter(x=>x.tier===t&&nivIdx(x.q)===n),rnd))).map(x=>({r:x.q,n:nivIdx(x.q)}));
 };
+const sacar=(ex,a,t)=>t&&t.r?Object.assign({},t.r):null;
 
-/* tomar(a,n,k): saca k del ciclo sembrado del usuario (u.b10k[area]={s,p}), filtra nivel y re-siembra al agotar */
+/* tomar(a,n,k): k preguntas del ciclo del usuario para el examen actual; n = nivel (opcional) */
 const tomar=(a,n,k)=>{
  k=Math.max(1,Math.floor(k||1));
- const C=CUOTA[a];
- const u=typeof U==='function'?U():null;
- if(!u||!FAB[a]||!C)return D0(a,n,k);
+ const ex=exAct(),u=typeof U==='function'?U():null;
+ if(!u)return D0(a,n,k);
  u.b10k=u.b10k||{};
- const st=u.b10k[a]||(u.b10k[a]={s:1+Math.floor(Math.random()*99997),p:0});
- let cyc=orden(a,st.s),p=st.p%C,out=[],ys=new Set(),guard=0;
- while(out.length<k&&guard<=C*2+10){
-  if(p>=C){p=0;st.s=(st.s+1)%99991;cyc=orden(a,st.s);st.res=1}
-  guard++;
-  const t=cyc[p];p++;
-  const q=t.r?Object.assign({},t.r):FAB[a](t.f);
-  if(!q||!q.enunciado||!q.opciones||q.opciones.length!==4)continue;
-  const key=q.enunciado;
-  if(ys.has(key))continue;
-  if(n!=null&&q.nivel!==NIV[n])continue;
-  ys.add(key);out.push(q);
+ const key=ex+'|'+a;
+ const st=u.b10k[key]||(u.b10k[key]={s:1+Math.floor(Math.random()*99997),p:0,r:0});
+ let cyc=orden(ex,a,st.s,st.r||0);
+ if(!cyc.length)return D0(a,n,k);
+ const out=[],ys=new Set();
+ const empuja=q=>{if(!q||!q.enunciado||!q.opciones||q.opciones.length!==4)return false;if(ys.has(q.enunciado))return false;ys.add(q.enunciado);out.push(q);return true};
+ if(n==null){
+  let p=st.p||0,guard=0;
+  while(out.length<k&&guard<=cyc.length*2+10){
+   if(p>=cyc.length){p=0;st.s=(st.s+1)%99991;st.r=(st.r||0)+1;cyc=orden(ex,a,st.s,st.r)}
+   guard++;empuja(sacar(ex,a,cyc[p]));p++;
+  }
+  st.p=p;
+ }else{
+  /* nivel fijo (diagnóstico, simulacros, recuperar vidas): puntero propio por nivel, sin mover el camino */
+  const L=cyc.filter(t=>t.n===n);
+  if(L.length){st.q=st.q||{};let p=st.q[n]||0,guard=0;
+   while(out.length<k&&guard<=L.length*2+5){if(p>=L.length)p=0;guard++;empuja(sacar(ex,a,L[p]));p++}
+   st.q[n]=p}
  }
- st.p=p%C;
- if(out.length<k)out=out.concat(D0(a,n,k-out.length));
+ if(out.length<k)for(const q of D0(a,n,k-out.length)){if(out.length>=k)break;empuja(q)}
  if(typeof save==='function')try{save()}catch(e){}
  return out;
 };
 
 const TOTAL=Math.round(Object.keys(CUOTA).reduce((s,a)=>s+CUOTA[a],0));
-window.RS10K={tomar,orden,fabrica:FAB,cuota:CUOTA,total:TOTAL,reales,arma};
+window.RS10K={tomar,orden,fabrica:FAB,cuota:CUOTA,total:TOTAL,unicas:UNICAS,plantillas:PLANT,reales,arma,curadas,practica};
 
-/* envoltura global: los flujos (les, diag, sim, rev, vid, ds, des...) pasan por aqu\u00ed */
-const D0=window.draw;
+/* envoltura global: lecciones, diagnóstico, simulacros, repaso y retos pasan por aquí */
+const D0=typeof window.draw==='function'?window.draw:function(){return[]};
 window.draw=function(a,n,k){
- if(typeof a!=='string'||!FAB[a])return D0(a,n,k);
+ if(typeof a!=='string')return D0(a,n,k);
+ const ex=exAct();
+ if(!curadas(ex,a).length&&!practica(ex,a).length&&!((PLANT_EX[ex]||[]).includes(a)&&PLANT[a]))return D0(a,n,k);
  const o=tomar(a,n,k||5);
- if(a==='Ingl\u00e9s'&&k>=5&&o.length>2&&Math.random()<.4)o[o.length-1]=escucha(n);
+ if(a==='Inglés'&&k>=5&&o.length>2&&Math.random()<.4&&typeof escucha==='function')o[o.length-1]=escucha(n);
  return o;
 };
-})();
 })();
 </script>
 <DIVV22><div data-v22-wrap aria-hidden="true"></div>
@@ -6443,6 +6377,51 @@ st.textContent='.rs100h{font-size:.88em;margin:6px 0 0}.rs100h.err{color:var(--b
 document.head.appendChild(st);
 window.RS100={sugerencia:sugerencia,claveOk:claveOk,nombreError:nombreError,correoError:correoError};
 setTimeout(function(){pintarAyudas(false);avisar()},0);
+})();
+
+/* ---- M3 (5-dic): avisos de progreso que se puede perder ----
+   1) Si el navegador no deja guardar (modo privado estricto, almacenamiento lleno o bloqueado),
+      un aviso visible lo dice en el momento, no solo en Perfil. Se quita solo si el guardado vuelve.
+   2) A mitad de una lección: al intentar recargar o cerrar, el navegador pide confirmación; y si la
+      página se recarga igual, al volver se explica que ese avance no se guardó y en qué pregunta iba. */
+(function(){
+'use strict';
+if(window.self!==window.parent)return;
+var MARCA='retosaber.leccionViva',CERRADO=false;
+function banda(id,rol,texto,boton){
+  var v=document.getElementById(id);if(v)v.remove();
+  var d=document.createElement('div');d.id=id;d.setAttribute('role',rol);d.className='rsm3';
+  var p=document.createElement('p');p.textContent=texto;d.appendChild(p);
+  var b=document.createElement('button');b.type='button';b.textContent=boton||'Entendido';
+  b.addEventListener('click',function(){d.remove();if(id==='rs-sin-guardar')CERRADO=true});d.appendChild(b);
+  document.body.appendChild(d);return d}
+var st=document.createElement('style');st.id='rsm3css';
+st.textContent='.rsm3{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:120;max-width:560px;margin:0 auto;display:flex;gap:10px;align-items:center;'
+ +'background:#fef3c7;color:#78350f;border:1px solid #d97706;border-radius:12px;padding:10px 12px;box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:14px;line-height:1.35}'
+ +'.rsm3 p{margin:0;flex:1}.rsm3 button{flex:none;background:#78350f;color:#fff;border:0;border-radius:8px;padding:8px 12px;font-weight:700;min-height:40px;cursor:pointer}';
+document.head.appendChild(st);
+function sinGuardar(){
+  if(CERRADO||document.getElementById('rs-sin-guardar'))return;
+  banda('rs-sin-guardar','alert','Tu navegador no deja guardar el progreso (modo privado o almacenamiento lleno). Lo que hagas ahora se perderá al cerrar. Libera espacio o abre el juego en una ventana normal; en Perfil puedes descargar una copia.')}
+window.addEventListener('rs-guardado',function(e){
+  if(e.detail&&e.detail.ok){var v=document.getElementById('rs-sin-guardar');if(v)v.remove();CERRADO=false}else sinGuardar()});
+function viva(){try{var L=S.L;return !!(L&&!L.end&&L.qs&&L.qs.length&&(L.i>0||L.chk)&&S.view==='app')}catch(e){return false}}
+function datos(){var L=S.L,k=String(L.k||''),a=(k.match(/(?:^|\|)([^|]+)\|L\|/)||[])[1]||'';
+  return{area:a,i:Math.min((L.i||0)+1,L.qs.length),n:L.qs.length,kind:L.kind,t:Date.now()}}
+window.addEventListener('beforeunload',function(e){
+  if(!viva())return;
+  try{sessionStorage.setItem(MARCA,JSON.stringify(datos()))}catch(er){}
+  e.preventDefault();e.returnValue='';return ''});
+window.addEventListener('pagehide',function(){if(viva()){try{sessionStorage.setItem(MARCA,JSON.stringify(datos()))}catch(er){}}});
+function alVolver(){
+  var m=null;try{m=JSON.parse(sessionStorage.getItem(MARCA)||'null');sessionStorage.removeItem(MARCA)}catch(e){}
+  if(!m||!m.n||Date.now()-m.t>30*60*1000)return;
+  try{if(S.L)return}catch(e){}
+  var que=m.kind==='diag'?'el diagnóstico':'una lección'+(m.area?' de '+m.area:'');
+  banda('rs-leccion-perdida','status','La página se recargó a mitad de '+que+' (ibas en la pregunta '+m.i+' de '+m.n+'). Ese avance no se guarda: vuelve a empezarla desde el camino.')}
+if(document.readyState==='complete')setTimeout(alVolver,0);else window.addEventListener('load',function(){setTimeout(alVolver,0)});
+try{if(mem)setTimeout(sinGuardar,0)}catch(e){}
+window.RSM3={viva:viva,sinGuardar:sinGuardar};
 })();
 </script>
 <style id="rs94btn">

@@ -5,12 +5,15 @@
 const fs = require('fs');
 const path = require('path');
 const src = fs.readFileSync(path.join(__dirname, '..', 'supabase/functions/enviar-push/reglas.js'), 'utf8');
-const R = new Function(src.replace(/^export /gm, '') + '\nreturn { FRANJAS, reglasFranja, mensaje };')();
+const R = new Function(src.replace(/^export /gm, '') + '\nreturn { FRANJAS, reglasFranja, mensaje, endpointPermitido };')();
 let fallos = 0;
 const ok = (n, c) => { console.log((c ? '✓ ' : '✗ ') + n); if (!c) fallos++; };
 const P = o => Object.assign({ uid: 'u-1', streak: 0, last: 0, pr: 0, pf: 'normal' }, o);
 const H = 20425; // un dia cualquiera (dias UTC desde 1970)
 
+ok('A10: acepta solo los servicios de push conocidos',
+  ['https://fcm.googleapis.com/fcm/send/a', 'https://updates.push.services.mozilla.com/wpush/v2/a', 'https://web.push.apple.com/Q', 'https://wns2-par02p.notify.windows.com/w/?token=a'].every(R.endpointPermitido) &&
+  !['http://fcm.googleapis.com/x', 'https://atacante.example.com/x', 'https://fcm.googleapis.com.atacante.example/x', 'https://notify.windows.com.atacante.example/x', 'https://169.254.169.254/x', null, 'https://fcm.googleapis.com/' + 'a'.repeat(3000)].some(R.endpointPermitido));
 ok('tres franjas: manana, tarde y racha', R.FRANJAS.join() === 'manana,tarde,racha');
 ok('nadie recibe avisos si ya estudio hoy', R.FRANJAS.every(f => !R.reglasFranja(f, P({ last: H, streak: 5 }), H)));
 ok('activo ayer: recibe manana y tarde', R.reglasFranja('manana', P({ last: H - 1 }), H) && R.reglasFranja('tarde', P({ last: H - 1 }), H));

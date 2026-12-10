@@ -31,9 +31,9 @@
 //   C) Directo (solo con SERVICE_ROLE, retrocompatible con v68):
 //        {"usuario":"<uuid>","titulo":"...","cuerpo":"...","url":"..."}
 
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.119.2'
 import webpush from 'npm:web-push@3.6.7'
-import { FRANJAS, reglasFranja, mensaje } from './reglas.js'
+import { FRANJAS, reglasFranja, mensaje, endpointPermitido } from './reglas.js'
 type PerfilPush = { uid: string; streak: number; last: number; pr: number; pf: string }
 
 const VAPID_PUBLICA = Deno.env.get('VAPID_PUBLICA')!
@@ -118,6 +118,7 @@ async function enviarAUsuario(
   let enviados = 0
   const caducadas: string[] = []
   await Promise.all(subs.map(async (s: { endpoint: string; claves: { p256dh: string; auth: string } }) => {
+    if (!endpointPermitido(s.endpoint)) return // A10: nunca pedir a una direccion desconocida
     const r = await enviarConReintentos({ endpoint: s.endpoint, keys: s.claves }, carga)
     if (r === 'ok') enviados++
     else if (r === 'caducada') caducadas.push(s.endpoint)
