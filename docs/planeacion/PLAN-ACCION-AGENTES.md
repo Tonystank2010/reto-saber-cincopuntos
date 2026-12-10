@@ -116,6 +116,13 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   cambio remoto. Esto no autoriza por sí solo a aplicarlo.
   *Avance (3 de diciembre):* procedimiento escrito en `supabase/BACKUP.md` (PR [#153](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/153)).
   Queda abierta hasta que la dueña haga un respaldo real y pruebe restaurarlo en una base local.
+  *Avance (10 de diciembre):* ensayo completo de recuperacion en Postgres local (estructura
+  desde las migraciones, comparada con produccion, y datos exportados, borrados y restaurados
+  identicos); respaldo sin instalar nada en `supabase/respaldos/exportar-datos.sql` y
+  `restaurar-datos.sql` (`supabase/BACKUP.md`, seccion 6). El ensayo encontro que en produccion
+  una cuenta nueva podia registrarse como profesor; la correccion esta en
+  `supabase/migrations/20261210150000_rol_solo_estudiante_y_alinear.sql` (pendiente de aplicar).
+  Para cerrar: la dueña guarda su primer respaldo real con `exportar-datos.sql`.
 - [x] **H4.** Solo el dueño decide si la liga es pública para `anon` o solo para usuarios con sesión
   (afecta M2); los agentes no infieren ni registran la decisión hasta confirmación.
   *Decisión (confirmada por el dueño):* solo para usuarios con sesión.

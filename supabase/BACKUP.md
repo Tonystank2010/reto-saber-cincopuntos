@@ -150,16 +150,60 @@ XP coinciden con lo esperado.
 
 ## 5. Estado de la prueba de este procedimiento
 
-- El flujo de comandos (`supabase db dump --role-only/--data/--use-copy`,
-  `supabase start`, `supabase db reset`, restauración con `psql` y las
-  verificaciones SQL) está documentado según el comportamiento de la CLI
-  de Supabase y la estructura real del repo (`migrations/`,
-  `respaldos/`).
-- **La ejecución real no se pudo correr desde el entorno de los agentes:**
-  el sandbox no tiene la CLI de Supabase ni Docker (requisito de
-  `supabase start`). La prueba completa —dump del proyecto, restauración
-  local y verificación sección 4— corresponde a la dueña en su máquina,
-  como primer paso para cerrar el hito H3 del plan.
-- Lo que sí quedó verificado en el repo: la convención de
-  `supabase/respaldos/` y el orden de `supabase/migrations/` que usa
-  `supabase db reset`.
+- La ruta con la CLI (secciones 2 y 3) requiere la CLI de Supabase y Docker
+  en el computador de la duena; no se ha ejecutado.
+- **La ruta sin instalar nada (seccion 6) se probo completa el 10-dic-2026**
+  en Postgres local, y es la recomendada con el plan gratuito.
+
+---
+
+## 6. Respaldo y recuperacion sin instalar nada (plan gratuito)
+
+### 6.1 Guardar los datos (2 minutos, solo lectura)
+
+1. Supabase > SQL Editor > New query > pegar `supabase/respaldos/exportar-datos.sql` > Run.
+2. Copiar la celda `respaldo` completa y guardarla en el computador de la
+   duena como `respaldo-reto-saber-AAAA-MM-DD.json`, fuera del repositorio.
+   Contiene correos y claves cifradas: no subirla a GitHub, ni a un chat, ni
+   a un correo.
+3. Hacerlo antes de cada migracion y, durante el piloto, una vez por semana.
+
+### 6.2 Recuperar
+
+1. Estructura: en una base nueva, aplicar en orden todos los archivos de
+   `supabase/migrations/` (con `20261210150000` la base queda igual a
+   produccion; ver 6.3).
+2. Datos: `supabase/respaldos/restaurar-datos.sql` con el respaldo pegado
+   donde dice `PEGAR_AQUI_EL_RESPALDO`. Solo agrega lo que falta, va en una
+   transaccion, apaga las guardias de `perfiles` solo durante la carga y al
+   final comprueba tabla por tabla; si falta algo, no guarda nada.
+
+### 6.3 Ensayo del 10-dic-2026 (Postgres 16 local con pg_cron)
+
+- **Estructura:** las 19 migraciones se aplican sin errores sobre una base
+  vacia (con roles, `auth` y `vault` simulados). Se comparo una huella de
+  tablas, columnas, funciones (cuerpo, definer, search_path y EXECUTE),
+  politicas, triggers, restricciones, privilegios y tareas de cron contra
+  produccion (consulta de solo lectura):
+  - antes de `20261210150000` aparecieron estas diferencias: el nombre de
+    `perfiles.creado_en`, el tipo u obligatoriedad de otras 5 columnas, el
+    EXECUTE de 4 funciones de trigger y el cuerpo de `handle_new_user`;
+  - despues, la huella es igual salvo `handle_new_user` (la correccion de
+    seguridad, pendiente de aplicar) y `rls_auto_enable` (funcion propia de
+    Supabase, no del proyecto). Los cuerpos de las senales solo difieren en
+    los comentarios.
+  - Las 7 pruebas pgTAP de `supabase/tests/` pasan sobre esa base (134 casos).
+- **Datos:** con datos inventados (3 cuentas con identidades, perfiles con
+  plan desarrollador y puntos por encima del tope, progreso, push, duelo,
+  tarea, operaciones de puntos y auditoria) se exporto con
+  `exportar-datos.sql`, se borro todo, se restauro con `restaurar-datos.sql`
+  y las 10 tablas quedaron identicas byte a byte (huella md5 por tabla).
+  Repetir la restauracion no duplica nada; las guardias de `perfiles` quedan
+  encendidas; un texto que no es un respaldo se rechaza sin guardar nada.
+- **Produccion:** `exportar-datos.sql` se valido con `EXPLAIN` (sin leer
+  datos) y las columnas de `auth.users` y `auth.identities` que usa la
+  restauracion existen.
+
+### 6.4 Lo que falta para cerrar H3
+
+La duena guarda su primer respaldo real (6.1). Con eso H3 queda cumplida.
