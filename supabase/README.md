@@ -34,9 +34,10 @@ Claude o Mistral lo comprueban con una consulta de solo lectura.
 | `20261204120000_uso_diario.sql` | T6: uso diario agregado (`rs_uso_diario()`) | Aplicada por la duena y verificada por Claude (4-dic) | PR 169; `docs/piloto/LISTO-PARA-PILOTO.md` |
 | `20261205100000_push_endpoint_auditoria.sql` | M2 de Mistral (PR 182): CHECK del endpoint de push y auditoria de rol, plan y baneo | **No aplicar sola**: su CHECK le niega permiso a los estudiantes y los avisos dejan de poder activarse. Si ya se aplico, aplicar enseguida la siguiente | Probado en Postgres 16 local: `permission denied for function rs_endpoint_push_ok` |
 | `20261205120000_push_endpoint_correccion.sql` | M2b: retira los objetos de la anterior y deja el CHECK sin funcion y la auditoria en `privado` | **Pendiente**: revisar, hacer backup y aplicar despues de 20261205100000 (o en su lugar) | Prueba `supabase/tests/push_endpoint_auditoria.sql` (18 casos, incluye la insercion de un estudiante con sesion) |
+| `20261210100000_definer_a_privado.sql` | M10: cuerpos de `rs_registrar_puntos` y `rs_mi_plan` en `privado` (definer, `search_path = ''`) con envoltorios publicos SECURITY INVOKER; quita los dos avisos del linter | **Pendiente**: revisar, hacer backup y aplicar; idempotente, no depende de las migraciones 20261205100000/120000 | Prueba `supabase/tests/definer_a_privado.sql` (25 casos: permisos de las 4 funciones y un estudiante con sesion que suma puntos) |
 
 Pruebas pgTAP en `supabase/tests/` (solo en local o en una base desechable): `rls.sql`,
-`demo_control.sql`, `uso_diario.sql` y `push_endpoint_auditoria.sql`.
+`demo_control.sql`, `uso_diario.sql`, `push_endpoint_auditoria.sql` y `definer_a_privado.sql`.
 
 ## Variante React (src/) — laboratorio, NO se publica
 
