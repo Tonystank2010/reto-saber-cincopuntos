@@ -6824,27 +6824,214 @@ render=function(){
    registrar la cuenta (trigger en auth.users, migracion 20261211100000): saltarse esta
    comprobacion en el navegador no deja crear la cuenta en la nube. */
 var cliLl=null;
+function aviso(msg,campo){try{
+  document.querySelectorAll('#app [aria-invalid="true"][data-rs102]').forEach(function(x){x.removeAttribute('aria-invalid');x.removeAttribute('data-rs102')});
+  var p=document.getElementById('rs102err'),bt=document.querySelector('#app [data-a="new"]');
+  if(!msg){if(p)p.remove();return}
+  if(!p&&bt){p=document.createElement('p');p.id='rs102err';p.className='err';p.setAttribute('role','alert');bt.parentNode.insertBefore(p,bt.nextSibling)}
+  if(p)p.textContent=msg;
+  if(campo){campo.setAttribute('aria-invalid','true');campo.setAttribute('data-rs102','1');try{campo.focus()}catch(e){}}
+}catch(e){}}
 function cliente(){try{var c=window.RS_NUBE||{};if(!c.url||!c.clave||!window.supabase)return null;
   if(!cliLl)cliLl=window.supabase.createClient(c.url,c.clave,{auth:{persistSession:false,autoRefreshToken:false,storageKey:'rs-llave'}});return cliLl}catch(e){return null}}
 try{
   var NEWL=A.new;
   A.new=async function(){
-    var el=document.getElementById('llave');
-    if(!el||typeof S==='undefined'||S.at!=='new')return NEWL.apply(this,arguments);
-    var ll=el.value.trim().toUpperCase();el.value=ll;
-    if(!/^RS-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(ll))return NEWL.apply(this,arguments);
+    if(typeof S==='undefined'||S.at!=='new')return NEWL.apply(this,arguments);
+    /* Lo nuevo del registro se valida aqui, sin volver a pintar el formulario (no se borra lo escrito) */
+    /* primero los campos de siempre (los marca el registro v100); lo nuevo se revisa despues */
+    var nm0=(document.getElementById('nm')||{}).value||'',em0=(document.getElementById('em')||{}).value||'',pw0=(document.getElementById('pw')||{}).value||'';
+    if(nm0.trim().length<2||nm0.indexOf('@')>=0||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em0.trim())||pw0.length<8||!/[a-z]/i.test(pw0)||!/\d/.test(pw0))return NEWL.apply(this,arguments);
+    var ex=document.querySelector('input[name="rsex"]:checked'),gr=document.getElementById('gr'),ed=document.querySelector('input[name="rsedad"]:checked'),acu=document.getElementById('acu'),em=document.getElementById('em');
+    var el=document.getElementById('llave'),ll=el?el.value.trim().toUpperCase():'';if(el)el.value=ll;
+    var malo=!ex?[document.querySelector('input[name="rsex"]'),'Elige qué prueba vas a estudiar: Saber 11, Saber Pro o Saber TyT.']
+      :el&&!/^RS-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(ll)?[el,'Escribe la llave de acceso tal como te la entregaron (RS-XXXX-XXXX-XXXX).']
+      :gr&&!gr.value?[gr,'Elige tu curso o nivel.']
+      :document.getElementById('rsedad')&&!ed?[document.querySelector('input[name="rsedad"]'),'Indica si tienes 18 años o más o menos de 18.']
+      :ed&&ed.value==='men'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(acu&&acu.value.trim())?[acu,'Escribe el correo de tu acudiente: es obligatorio si tienes menos de 18 años.']
+      :ed&&ed.value==='men'&&acu&&em&&acu.value.trim().toLowerCase()===em.value.trim().toLowerCase()?[acu,'El correo del acudiente debe ser distinto al tuyo.']:null;
+    if(malo){aviso(malo[1],malo[0]);return}
+    aviso('');
+    if(!el)return NEWL.apply(this,arguments);
     var sb=cliente(),ok=false,fallo=false;
     if(!sb)fallo=true;
     else{try{var r=await sb.rpc('rs_llave_valida',{p_codigo:ll});if(r&&r.error)fallo=true;else ok=r&&r.data===true}catch(e){fallo=true}}
-    if(!ok){
-      var F=S.f||{};S.f=Object.assign({},F,{ll:ll,nm:(document.getElementById('nm')||{}).value||F.nm,em:(document.getElementById('em')||{}).value||F.em});
-      S.err=fallo?'No pudimos comprobar la llave de acceso. Revisa tu conexión a internet e inténtalo de nuevo.':'Esa llave de acceso no sirve: puede estar mal escrita, vencida o ya usada. Pide una nueva a la administradora.';
-      render();try{var e2=document.getElementById('llave');if(e2){e2.setAttribute('aria-invalid','true');e2.focus()}}catch(e){}
-      return;
-    }
+    if(!ok){aviso(fallo?'No pudimos comprobar la llave de acceso. Revisa tu conexión a internet e inténtalo de nuevo.':'Esa llave de acceso no sirve: puede estar mal escrita, vencida o ya usada. Pide una nueva a la administradora.',el);return}
     return NEWL.apply(this,arguments);
   };
 }catch(e){}
+})();
+</script>
+<style id="rs-herr">
+/* v102: herramientas traidas de la beta (prueba antes y despues, calculo mental), pulidas */
+.rh-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.rh-tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px;border-radius:14px;min-height:96px;white-space:normal;line-height:1.25}
+.rh-tile i{font-style:normal;font-size:22px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.18)}
+.rh-tile small{font-weight:600;opacity:.9}
+.rh-a{background:linear-gradient(160deg,#2563eb,#1d4ed8)!important;color:#fff!important}
+.rh-b{background:linear-gradient(160deg,#7c3aed,#6d28d9)!important;color:#fff!important}
+.rh-modal{position:fixed;inset:0;z-index:9000;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 12px;background:rgba(2,8,30,.6)}
+.rh-modal>section{width:100%;max-width:620px;background:var(--cd);color:var(--tx);border:1px solid var(--br);border-radius:20px;padding:18px 16px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.rh-modal h2{margin:0 0 6px;font-size:21px}
+.rh-modal .rh-x{float:right}
+.rh-op{display:block;width:100%;margin:6px 0;text-align:left;font-weight:600;white-space:normal}
+.rh-op.ok{border-color:#16a34a!important;background:rgba(22,163,74,.14)!important;color:var(--tx)!important}
+.rh-op.no{border-color:#e11d48!important;background:rgba(225,29,72,.12)!important;color:var(--tx)!important}
+.rh-barra{height:10px;border-radius:99px;background:var(--br);overflow:hidden;margin:6px 0 12px}
+.rh-barra i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#2563eb);transition:width .25s linear}
+.rh-cmp{list-style:none;padding:0;margin:10px 0}
+.rh-cmp li{margin:10px 0}
+.rh-cmp .f{display:grid;grid-template-columns:62px 1fr 44px;gap:8px;align-items:center;font-size:13px}
+.rh-cmp .b{height:12px;border-radius:99px;background:var(--br);overflow:hidden}
+.rh-cmp .b i{display:block;height:100%;border-radius:99px}
+.rh-cmp .an i{background:#94a3b8}.rh-cmp .ah i{background:#16a34a}
+.rh-reloj{font-size:44px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums}
+.rh-calc{font-size:22px;font-weight:800;text-align:center;margin:10px 0}
+.rh-in{display:flex;gap:8px}.rh-in input{flex:1;font-size:22px;text-align:center}
+.rh-fb{text-align:center;min-height:24px;font-weight:700}
+.rh-fb.ok{color:#16a34a}.rh-fb.no{color:#e11d48}
+.rh-hist{display:flex;align-items:flex-end;gap:6px;height:60px;margin:8px 0}
+.rh-hist span{flex:1;background:linear-gradient(180deg,#a78bfa,#7c3aed);border-radius:6px 6px 2px 2px;min-height:4px}
+@media (prefers-reduced-motion:reduce){.rh-barra i{transition:none}}
+</style>
+<script>
+/* v102 (11-dic-2026, pedido de la duena): de la beta al juego, pulidas.
+   (1) Prueba antes y despues: 10 preguntas de la prueba de la cuenta (2 por area: una basica o
+       intermedia y una avanzada). La de "despues" usa EXACTAMENTE las mismas preguntas que la de
+       entrada (comparacion justa) y se abre 7 dias despues. Resultado por area, antes contra ahora.
+   (2) Calculo mental: 60 s sin calculadora (porcentajes, fracciones, regla de tres y variaciones);
+       la dificultad sube con la racha de aciertos, se puede saltar, guarda la mejor marca y el
+       historial. Todo vive en la cuenta (u.pad, u.calc): viaja con el progreso a la nube. */
+(function(){
+function e(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function usu(){try{return U()}catch(_){return null}}
+function azar(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.random()*(i+1)|0;var t=b[i];b[i]=b[j];b[j]=t}return b}
+function examen(){var u=usu();return (u&&u.examen)||(typeof S!=='undefined'&&S.exam)||'Saber 11'}
+function banco(){try{return (typeof BANK!=='undefined'&&BANK)||[]}catch(_){return []}}
+function usable(q){return q&&q.opciones&&q.opciones.length===4&&!q.audio&&!q.graf&&q.enunciado}
+function areasDe(ex){var v={},o=[];banco().forEach(function(q){if(q.examen===ex&&!v[q.area]){v[q.area]=1;o.push(q.area)}});return o}
+function pool(ex,a,niv){return banco().filter(function(q){return usable(q)&&q.examen===ex&&q.area===a&&(!niv||niv.indexOf(q.nivel)>=0)})}
+function hoy(){return new Date().toISOString().slice(0,10)}
+function mmss(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function guardar(){try{save()}catch(_){}}
+
+/* ---------- ventana ---------- */
+var MOD=null;
+function ventana(html){cerrar(true);MOD=document.createElement('div');MOD.className='rh-modal';
+  MOD.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="rh-tit"><button type="button" class="g rh-x" data-rh-x="1">Cerrar</button><div data-rh-c="1"></div></section>';
+  document.body.appendChild(MOD);cuerpo(html);
+  MOD.addEventListener('click',function(ev){if(ev.target===MOD||ev.target.closest('[data-rh-x]'))cerrar()})}
+function cuerpo(html){if(!MOD)return;var c=MOD.querySelector('[data-rh-c]');c.innerHTML=html;var h=c.querySelector('h2');if(h){h.id='rh-tit';h.tabIndex=-1;try{h.focus()}catch(_){}}}
+function cerrar(sin){if(MOD&&MOD.parentNode)MOD.parentNode.removeChild(MOD);MOD=null;if(!sin)try{render()}catch(_){}}
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&MOD)cerrar()});
+
+/* ---------- (1) prueba antes y despues ---------- */
+var ESPERA=7;
+function estadoPad(u,ex){u.pad=u.pad||{};var p=u.pad[ex];return p&&Array.isArray(p.ids)&&p.int&&p.int.length?p:null}
+function armar(ex){var ids=[];areasDe(ex).forEach(function(a){var b=azar(pool(ex,a,['Básico','Intermedio']))[0],c=azar(pool(ex,a,['Avanzado']))[0];if(b)ids.push(b.id);if(c)ids.push(c.id)});return ids}
+function preguntas(ex,ids){var m={};banco().forEach(function(q){m[q.id]=q});var qs=[];ids.forEach(function(id){var q=m[id];if(q&&usable(q))qs.push(q)});
+  /* si el banco cambio y falta alguna, se completa con otra del mismo examen */
+  if(qs.length<ids.length){var r=armar(ex);r.forEach(function(id){if(qs.length<ids.length&&!qs.some(function(q){return q.id===id})&&m[id])qs.push(m[id])})}return qs}
+function diasDesde(f){var a=new Date(f+'T12:00:00'),b=new Date(hoy()+'T12:00:00');return Math.round((b-a)/864e5)}
+function pad(){
+  var u=usu();if(!u)return;var ex=examen(),p=estadoPad(u,ex);
+  if(!p){ventana('<h2>Prueba antes y después</h2><p>Diez preguntas de <b>'+e(ex)+'</b>, dos por área: una básica o intermedia y una avanzada. Sin tiempo límite.</p><p>Hoy mides tu punto de partida. En '+ESPERA+' días podrás repetir <b>las mismas diez preguntas</b> y ver cuánto avanzaste en cada área.</p><p class="mu">Es una práctica, no un puntaje oficial ni una predicción del resultado.</p><div class="row"><button type="button" data-rh-ini="1">Empezar la prueba de entrada</button></div>');
+    MOD.querySelector('[data-rh-ini]').addEventListener('click',function(){var ids=armar(ex);correr(ex,ids,'Prueba de entrada',null)});return}
+  var pri=p.int[0],ult=p.int[p.int.length-1],d=diasDesde(ult.f),falta=Math.max(0,ESPERA-d);
+  ventana('<h2>Prueba antes y después</h2><p>Tu prueba de entrada: <b>'+pri.ok+' de '+pri.n+'</b> el '+e(pri.f)+'.'+(p.int.length>1?' Último intento: <b>'+ult.ok+' de '+ult.n+'</b> el '+e(ult.f)+'.':'')+'</p>'+
+   (falta?'<p>Podrás repetirla en <b>'+falta+(falta===1?' día':' días')+'</b>. Mientras tanto, practica en el camino: así la comparación muestra lo que aprendiste y no lo que recuerdas de la prueba.</p>':'<p>Ya puedes hacer la prueba de salida con las mismas diez preguntas.</p>')+
+   resumenAreas(pri,p.int.length>1?ult:null)+
+   '<div class="row">'+(falta?'':'<button type="button" data-rh-ini="1">Hacer la prueba de salida</button>')+'</div>');
+  var b=MOD.querySelector('[data-rh-ini]');if(b)b.addEventListener('click',function(){correr(ex,p.ids,'Prueba de salida',pri)});
+}
+function resumenAreas(antes,ahora){
+  var a=Object.keys(antes.a||{});if(!a.length)return '';
+  return '<ul class="rh-cmp">'+a.map(function(k){var x=antes.a[k],y=ahora&&ahora.a[k];
+    var pa=x.n?Math.round(x.ok/x.n*100):0,ph=y&&y.n?Math.round(y.ok/y.n*100):null;
+    return '<li><b>'+e(k)+'</b><div class="f an"><span>Antes</span><span class="b"><i style="width:'+pa+'%"></i></span><span>'+x.ok+'/'+x.n+'</span></div>'+
+     (ph==null?'':'<div class="f ah"><span>Ahora</span><span class="b"><i style="width:'+ph+'%"></i></span><span>'+y.ok+'/'+y.n+'</span></div>')+'</li>'}).join('')+'</ul>'}
+function correr(ex,ids,tit,antes){
+  var qs=preguntas(ex,ids);if(!qs.length){cuerpo('<h2>'+e(tit)+'</h2><p>No hay preguntas disponibles para '+e(ex)+' en este momento.</p>');return}
+  qs=azar(qs);var i=0,ok=0,res=[],t0=Date.now();
+  function pinta(){var q=qs[i];
+    cuerpo('<h2>'+e(tit)+'</h2><div class="rh-barra" aria-hidden="true"><i style="width:'+Math.round(i/qs.length*100)+'%"></i></div><p class="mu">'+(i+1)+' de '+qs.length+' · '+e(q.area)+'</p><p data-rh-q="1">'+e(q.enunciado)+'</p>'+
+     q.opciones.map(function(o){return '<button type="button" class="opt rh-op" data-o="'+e(o.id)+'"><b>'+e(o.id)+'.</b> '+e(o.texto)+'</button>'}).join('')+'<button type="button" class="g rh-op" data-o="?">No lo sé</button>');
+    Array.prototype.forEach.call(MOD.querySelectorAll('.rh-op'),function(b){b.addEventListener('click',function(){responde(b.dataset.o)})})}
+  function responde(sel){var q=qs[i],bien=sel===q.respuesta;if(bien)ok++;res.push({a:q.area,ok:bien});
+    Array.prototype.forEach.call(MOD.querySelectorAll('.rh-op'),function(b){b.disabled=true;if(b.dataset.o===q.respuesta)b.classList.add('ok');else if(b.dataset.o===sel)b.classList.add('no')});
+    var o=q.opciones.filter(function(x){return x.id===sel})[0],d=document.createElement('div');
+    d.innerHTML='<p><b>'+(bien?'¡Correcto!':sel==='?'?'Sin problema: así sabemos qué repasar.':'No era esa.')+'</b> '+e(bien?(q.explicacion||''):((o&&o.why)||''))+'</p>'+(bien?'':'<p class="mu">'+e(q.explicacion||'')+'</p>')+'<div class="row"><button type="button" data-rh-sig="1">'+(i<qs.length-1?'Siguiente':'Ver resultado')+'</button></div>';
+    MOD.querySelector('[data-rh-c]').appendChild(d);var s=d.querySelector('[data-rh-sig]');try{s.focus()}catch(_){}
+    s.addEventListener('click',function(){i++;if(i<qs.length)pinta();else fin()})}
+  function fin(){var u=usu();if(!u)return;var a={};res.forEach(function(r){a[r.a]=a[r.a]||{ok:0,n:0};a[r.a].n++;if(r.ok)a[r.a].ok++});
+    var reg={f:hoy(),ok:ok,n:res.length,a:a,seg:Math.round((Date.now()-t0)/1000)};
+    u.pad=u.pad||{};if(!antes)u.pad[ex]={ids:ids.slice(),int:[reg]};else{u.pad[ex].int.push(reg);if(u.pad[ex].int.length>12)u.pad[ex].int.splice(1,1)}guardar();
+    var debil=Object.keys(a).sort(function(x,y){return a[x].ok/a[x].n-a[y].ok/a[y].n}).slice(0,2);
+    var dif=antes?ok-antes.ok:0;
+    cuerpo('<h2>'+(antes?(dif>0?'¡Subiste '+dif+(dif===1?' pregunta':' preguntas')+'!':dif===0?'Te mantuviste':'Esta vez bajó un poco'):'Tu punto de partida')+'</h2><p><b>'+ok+' de '+res.length+'</b> en '+mmss(reg.seg)+(antes?' · antes: '+antes.ok+' de '+antes.n:'')+'.</p>'+
+     resumenAreas(antes||reg,antes?reg:null)+
+     '<p>Para practicar primero: <b>'+debil.map(e).join('</b> y <b>')+'</b>.</p>'+
+     (antes?(dif<0?'<p class="mu">Es normal que varíe de un día a otro. Repite en una semana.</p>':''):'<p class="mu">Vuelve en '+ESPERA+' días para la prueba de salida con estas mismas preguntas.</p>')+
+     '<div class="row"><button type="button" data-rh-x="1">Listo</button></div>')}
+  pinta();
+}
+
+/* ---------- (2) calculo mental ---------- */
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function r(a,b){return a+(Math.random()*(b-a+1)|0)}
+var TIPOS=['porcentaje','fraccion','regla','variacion'];
+function problema(nivel){
+  var t=nivel<2?r(0,1):nivel<4?r(0,2):r(0,3);
+  if(t===0){var P=nivel<2?[10,20,25,50]:[5,10,15,20,25,30,40,50,75],p=P[r(0,P.length-1)],n=r(2,nivel<2?20:60)*20;while(p*n%100)n+=20;return {k:0,t:'¿Cuánto es el '+p+' % de '+fmt(n)+'?',a:p*n/100}}
+  if(t===1){var B=nivel<2?[2,4,5,10]:[2,3,4,5,8,10],b=B[r(0,B.length-1)],a=r(1,b-1),n2=b*r(2,nivel<2?15:40);return {k:1,t:'¿Cuánto es '+a+'/'+b+' de '+fmt(n2)+'?',a:a*n2/b}}
+  if(t===2){var c=r(2,6),u=r(2,20)*500,m=r(2,9);while(m===c)m=r(2,9);return {k:2,t:'Si '+c+' cuadernos cuestan $'+fmt(c*u)+', ¿cuánto cuestan '+m+'?',a:m*u}}
+  var pr=r(2,40)*1000,pc=[10,20,25,50][r(0,3)],sube=Math.random()<0.5;
+  return {k:3,t:'Un precio de $'+fmt(pr)+(sube?' sube el ':' baja el ')+pc+' %. ¿Cuál es el nuevo precio?',a:sube?pr*(100+pc)/100:pr*(100-pc)/100};
+}
+var TRUCO=['10 % es correr la coma un lugar; 5 % es la mitad de eso; 25 % es la cuarta parte.','Para 3/4 de algo: divide entre 4 y multiplica por 3.','Regla de tres: primero halla cuánto vale UNO (divide) y luego multiplica.','Si sube 20 %, multiplica por 1,2; si baja 20 %, por 0,8.'];
+function calc(){
+  var u=usu();if(!u)return;u.calc=u.calc||{mejor:0,hist:[]};var C=u.calc;
+  var h=(C.hist||[]).slice(-7),mx=Math.max(1,Math.max.apply(null,h.map(function(x){return x.ok}).concat([1])));
+  ventana('<h2>Cálculo mental</h2><p>En las pruebas Saber no hay calculadora. Responde todas las que puedas en <b>60 segundos</b>: porcentajes, fracciones, regla de tres y variaciones. Si aciertas seguido, suben de nivel.</p><p class="mu">Tu mejor marca: <b>'+(C.mejor|0)+'</b> correctas.</p>'+
+   (h.length?'<div class="rh-hist" role="img" aria-label="Últimos intentos: '+h.map(function(x){return x.ok}).join(', ')+'">'+h.map(function(x){return '<span style="height:'+Math.round(x.ok/mx*100)+'%" title="'+e(x.f)+': '+x.ok+'"></span>'}).join('')+'</div><p class="mu">Tus últimos '+h.length+' intentos.</p>':'')+
+   '<div class="row"><button type="button" data-rh-ini="1">Empezar</button></div>');
+  MOD.querySelector('[data-rh-ini]').addEventListener('click',function(){
+    var dur=60000,fin=Date.now()+dur,ok=0,mal=0,rach=0,niv=0,p=problema(0),malK=[0,0,0,0],tick,acabo=false;
+    function pinta(msg,cl){
+      cuerpo('<h2>Cálculo mental</h2><div class="rh-reloj" data-rh-seg="1" aria-label="segundos restantes">60</div><div class="rh-barra"><i data-rh-bar="1" style="width:100%"></i></div><p class="rh-calc">'+e(p.t)+'</p>'+
+       '<form class="rh-in" data-rh-f="1"><input inputmode="numeric" autocomplete="off" aria-label="Tu respuesta" data-rh-in="1"><button type="submit">OK</button></form>'+
+       '<p class="rh-fb '+(cl||'')+'" aria-live="polite">'+(msg||'')+'</p><p class="mu" style="text-align:center">Correctas: <b>'+ok+'</b> · Incorrectas: '+mal+' · Nivel '+(niv+1)+'</p><div class="row" style="justify-content:center"><button type="button" class="g" data-rh-salta="1">Saltar</button></div>');
+      actualizar();var f=MOD.querySelector('[data-rh-f]'),inp=MOD.querySelector('[data-rh-in]');try{inp.focus()}catch(_){}
+      f.addEventListener('submit',function(ev){ev.preventDefault();if(acabo)return;var raw=String(inp.value).trim();if(!raw)return;var v=+raw.replace(/[^\d]/g,'');
+        if(v===p.a){ok++;rach++;if(rach%3===0&&niv<5)niv++;p=problema(niv);pinta('¡Bien!','ok')}else{mal++;rach=0;malK[p.k]++;var era=p.a;p=problema(niv);pinta('Era '+fmt(era)+'.','no')}});
+      MOD.querySelector('[data-rh-salta]').addEventListener('click',function(){if(acabo)return;rach=0;var era=p.a;p=problema(niv);pinta('Saltada: era '+fmt(era)+'.','')});
+    }
+    function actualizar(){if(!MOD)return;var left=Math.max(0,fin-Date.now()),el=MOD.querySelector('[data-rh-seg]'),bar=MOD.querySelector('[data-rh-bar]');if(el)el.textContent=Math.ceil(left/1000);if(bar)bar.style.width=(left/dur*100)+'%'}
+    pinta('');
+    tick=setInterval(function(){if(!MOD){clearInterval(tick);return}actualizar();if(Date.now()>=fin){clearInterval(tick);acabo=true;terminar()}},200);
+    function terminar(){var uu=usu();if(!uu)return;var CC=uu.calc=uu.calc||{mejor:0,hist:[]};var rec=ok>(CC.mejor|0);if(rec)CC.mejor=ok;CC.hist=(CC.hist||[]).concat([{f:hoy(),ok:ok,mal:mal}]).slice(-30);guardar();
+      var peor=malK.indexOf(Math.max.apply(null,malK)),tip=mal?TRUCO[peor]:TRUCO[r(0,3)];
+      cuerpo('<h2>'+(rec?'¡Nueva mejor marca!':'¡Tiempo!')+'</h2><p class="rh-reloj">'+ok+'</p><p style="text-align:center">correctas · '+mal+' incorrectas · nivel '+(niv+1)+'</p><p>'+(rec?'Superaste tu marca anterior.':'Tu mejor marca sigue en <b>'+CC.mejor+'</b>.')+'</p><p class="mu"><b>Truco:</b> '+e(tip)+'</p><div class="row"><button type="button" data-rh-otra="1">Otra vez</button><button type="button" class="g" data-rh-x="1">Listo</button></div>');
+      MOD.querySelector('[data-rh-otra]').addEventListener('click',calc)}
+  });
+}
+
+/* ---------- acceso: tarjeta en el Camino ---------- */
+window.RSHERR={pad:pad,calc:calc};
+function tarjeta(){var u=usu();if(!u)return '';var ex=examen(),p=estadoPad(u,ex),C=u.calc||{};
+  var sub=p?(function(){var d=Math.max(0,ESPERA-diasDesde(p.int[p.int.length-1].f));return d?'Salida en '+d+(d===1?' día':' días'):'Ya puedes medir tu avance'})():'Mide tu punto de partida';
+  return '<div class="card" data-rh="1"><b>Herramientas de práctica</b><div class="rh-tiles"><button type="button" class="rh-tile rh-a" data-a="rhpad"><i aria-hidden="true">⟦diana⟧</i><b>Prueba antes y después</b><small>'+e(sub)+'</small></button><button type="button" class="rh-tile rh-b" data-a="rhcalc"><i aria-hidden="true">⟦relojarena⟧</i><b>Cálculo mental</b><small>60 s · mejor marca: '+(C.mejor|0)+'</small></button></div></div>'}
+try{A.rhpad=function(){pad()};A.rhcalc=function(){calc()}}catch(_){}
+function poner(){try{
+  if(typeof S==='undefined'||S.view!=='app'||S.L||S.R||S.tab!=='camino')return;
+  var main=document.querySelector('#app main');if(!main)return;var html=tarjeta();if(!html)return;
+  var old=main.querySelector('[data-rh]');if(old){if(old._h===html)return;old.remove()}
+  var d=document.createElement('div');d.innerHTML=html;var n=d.firstChild;n._h=html;
+  var pie=main.lastElementChild;if(pie&&pie.tagName==='P')main.insertBefore(n,pie);else main.appendChild(n);
+  try{if(window.RS35&&RS35.iconos)RS35.iconos(n)}catch(_){}
+}catch(_){}}
+var R0=render;render=function(){var x=R0.apply(this,arguments);poner();return x};window.render=render;
+var pend=0;try{new MutationObserver(function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;poner()})}).observe(document.getElementById('app'),{childList:true})}catch(_){}
 })();
 </script>
 <style id="rs94btn">

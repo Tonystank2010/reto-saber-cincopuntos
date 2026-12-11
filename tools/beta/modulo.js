@@ -43,9 +43,8 @@ function poner(main,id,html){
 }
 
 /* ---------- 2. Laboratorio: acceso a las ideas nuevas ---------- */
+/* 11-dic: «Prueba antes y después» y «Cálculo mental» pasaron al juego (Camino › Herramientas de práctica). */
 var HERR=[
- ['diag','bt-c2','◎','Prueba antes y después','Diagnóstico de 10 preguntas'],
- ['calc','bt-c4','÷','Cálculo mental','60 segundos sin calculadora'],
  ['ev','bt-c3','❝','Toca la evidencia','Lectura crítica con pruebas'],
  ['reves','bt-c6','⇄','Pregunta al revés','De la respuesta a la pregunta'],
  ['dudas','bt-c1','?','Mis dudas','Lo que acertaste dudando o adivinando'],
