@@ -460,8 +460,8 @@ function board(w,l,fr,me){return BOTS.map(n=>({n,xp:Math.round((120+hash(n+w+l)%
 function roll(u){for(const[k,v]of Object.entries(mkU('','')))if(!(k in u))u[k]=v;if(u.wk===wk())return;const k=board(u.wk,u.liga,1,[{n:u.name,xp:u.wxp,me:1}]).findIndex(x=>x.me);
  if(k<3&&u.liga<2)u.liga++;else if(k>=7&&u.liga>0)u.liga--;u.wk=wk();u.wxp=0;save()}
 function touch(u){if(u.last!==day()){const g=day()-u.last;if(u.streak&&g===2&&(u.pr||0)>0){u.pr--;u.streak++}else{u.streak=u.last===day()-1?u.streak+1:1}u.last=day()}}
-const tleft=u=>{const m=Math.max(0,Math.ceil((u.vt+864e5-Date.now())/6e4));return Math.floor(m/60)+' h '+m%60+' min'};
-function vidas(u){if(u.vt&&Date.now()>=u.vt+864e5){u.v=5;u.vt=0;u.vr=0;save()}}
+const tleft=u=>{vidas(u);const m=Math.max(0,Math.ceil((u.vt+864e5-Date.now())/6e4));return Math.floor(m/60)+' h '+m%60+' min'};
+function vidas(u){if(u.v>=5&&u.vt){u.vt=0;save()}if(u.v<5&&!u.vt){u.vt=Date.now();save()}if(u.vt&&Date.now()>=u.vt+864e5){u.v=5;u.vt=0;u.vr=0;save()}}
 function canPlay(u){vidas(u);if(u.v>0)return 1;S.tab='camino';S.L=null;render();alert('Te quedaste sin vidas. '+(u.vr<3?'Haz una evaluación para recuperar una vida o espera ':'Espera ')+tleft(u)+' para recuperarlas todas.')}
 function vEnd(L){const u=U();return`<div class="card"><h2>${L.end.st?'¡Recuperaste una vida!':'No alcanzaste los 3 aciertos'}</h2><p>Aciertos: ${L.ok} de 5. ${L.end.st?`Ahora tienes ${u.v} vida(s).`:(u.vr<3?'Puedes intentarlo de nuevo con otra evaluación.':'')}</p><button data-a="home">Continuar</button></div>`}
 function revUp(u,id,ok){const x=u.rev.find(y=>y.q.id===id);if(!x)return;
@@ -473,7 +473,7 @@ function fin(){const u=U(),L=S.L;if(L.kind==='les')touch(u);let xp=0,st=0;
   L.bad.forEach(b=>{if(!u.rev.some(x=>x.q.id===b.q.id))u.rev.push({q:b.q,pk:b.pick,cf:b.cf,box:0,due:Date.now()})})}else xp=L.ok*5;xpAdd(u,xp)}
  if(L.kind==='les'&&(u.x2|0)>0){xp*=2;u.x2=(u.x2|0)-1}L.end={xp,st};cuenta(L);save()}
 function answer(sel,to){const L=S.L,q=L.qs[L.i],u=U(),ok=sel===q.respuesta;L.chk=1;L.sel=sel;L.to=to;u.tot++;est(q,ok);say(ok?'Respuesta correcta.':sel==='?'?'Marcaste no lo sé.':sel===null?'Se acabó el tiempo.':'Respuesta incorrecta.');
- if(ok){L.ok++;u.ok++;fcn(q,1)}else{L.bad.push({q,pick:sel,cf:L.cf});fcn(q,0);if(L.kind==='les'){u.v=Math.max(0,u.v-1);if(!u.v){u.vt=Date.now();L.dead=1}}}
+ if(ok){L.ok++;u.ok++;fcn(q,1)}else{L.bad.push({q,pick:sel,cf:L.cf});fcn(q,0);if(L.kind==='les'){u.v=Math.max(0,u.v-1);if(!u.vt)u.vt=Date.now();if(!u.v)L.dead=1}}
  if(L.kind==='diag')L.hist.push({a:q.area,ok:ok?1:0});if(L.kind==='rev')revUp(u,q.id,ok);save()}
 setInterval(()=>{const L=S.L;if(L&&L.kind==='les'&&L.cr&&!L.end){const c=document.getElementById('crono');if(c)c.textContent=mmss((Date.now()-L.cr)/1000)}},500);
 setInterval(()=>{const L=S.L;if(!L||L.end||L.chk||!L.t0||L.intro||L.kind==='rev')return;const s=TL()-(Date.now()-L.t0)/1000,b=document.getElementById('tm');
@@ -707,7 +707,11 @@ function tiendaTab(u){const mon=Math.max(0,(u.xp|0)+(u.bono|0)-(u.gasto|0)),it=(
    ['a:18','Lápiz en la oreja','Listo para resolver cualquier pregunta.',350],
    ['a:19','Sombrero aguadeño','Sombrero blanco de cinta negra, de tierra cafetera.',680],
    ['a:20','Libro flotante','Un libro abierto que flota junto a tu avatar.',550]]]];
- return`<div class="card rs55shop"><b>⟦tienda⟧ Tienda de monedas</b><p class="mu">Cambia tus monedas por ayudas, colores y artículos para el avatar. Tienes <b>${mon}</b> monedas: cada punto de XP que ganas te da una moneda.</p></div>`+
+ /* v118: paquetes de monedas con dinero real. Solo se puede pagar cuando RS_PAGOS.activo y hay precio configurado;
+    las monedas las acredita el servidor al confirmar el pago, nunca el navegador. */
+ const PG=window.RS_PAGOS||{},PQ=[100,500,1000,2000,5000,10000],pgOn=!!(PG.activo&&PG.precios);
+ const pgH=`<div class="card rs118pg" data-rs118pg><b>⟦estrella⟧ Comprar monedas</b><p class="mu">${pgOn?'Elige un paquete y paga de forma segura. Las monedas llegan cuando se confirma el pago.':'Los pagos se activan próximamente. Estos son los paquetes que tendrás disponibles.'}</p><div class="rs118g">${PQ.map(n=>{const pr=pgOn&&PG.precios[n];return`<button class="rs118p" data-a="rs118pagar" data-v="${n}" ${pr?'':'disabled'} aria-label="Paquete de ${n.toLocaleString('es-CO')} monedas${pr?': $'+Number(pr).toLocaleString('es-CO')+' pesos':': próximamente'}"><b>${n.toLocaleString('es-CO')}</b><span>monedas</span><small>${pr?'$'+Number(pr).toLocaleString('es-CO'):'Próximamente'}</small></button>`}).join('')}</div><p class="mu">Las monedas son para la tienda del juego (avatar y ayudas). No cambian tus puntos, tu liga ni tu puntaje.</p></div>`;
+ return`<style id="rs118css">.rs118g{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}.rs118p{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0;padding:12px 8px;min-width:0;white-space:normal}.rs118p b{font-size:20px}.rs118p span,.rs118p small{font-size:13px}.rs118p:disabled{opacity:.8}</style><div class="card rs55shop"><b>⟦tienda⟧ Tienda de monedas</b><p class="mu">Cambia tus monedas por ayudas, colores y artículos para el avatar. Tienes <b>${mon}</b> monedas: cada punto de XP que ganas te da una moneda.</p></div>`+pgH+
   secs.map(s=>`<div class="card"><b>${s[0]}</b>${s[1].map(x=>fila(x[0],x[1],x[2],x[3],x[4])).join('')}</div>`).join('')}
 function render0(){const app=document.getElementById('app'),u=U();
  if(S.view==='auth'||!u){S.view='auth';app.innerHTML=auth();return}
@@ -740,7 +744,7 @@ function diagRes(d,h){const c=sc(d),pv=h&&h.length>1?h[h.length-2].s:null,tot=AR
  return`<div class="row" style="justify-content:center">${radar(c,pv)}</div>`+AR.map(a=>{const x=d[a]||{ok:0,tot:1};return`<div class="lg"><span>${esc(a)}</span>${c[a]}/100 · ${NIV[rec(x.ok/x.tot)]}</div>`}).join('')+`<p><b>Puntaje de la plataforma: ${tot} / 500</b> (suma de las cinco áreas).<br><span class="mu">Resultado provisional: se actualiza con cada evaluación.${pv?' La línea punteada es tu evaluación anterior.':''} ${S.exam==='Saber 11'?`Estimado tipo ICFES (ponderado, no oficial ni predictivo): ${ic} / 500.`:''}</span></p>`}
 function canPlay(u){if(!u.reto)return 1;if(u.v<=0&&Date.now()>=u.vt+864e5){u.v=5;save()}if(u.v>0)return 1;const m=Math.ceil((u.vt+864e5-Date.now())/6e4);alert(`Te quedaste sin vidas. Vuelven en ${Math.floor(m/60)} h ${m%60} min.`)}
 function answer(sel,to){const L=S.L,q=L.qs[L.i],u=U(),ok=sel===q.respuesta;L.chk=1;L.sel=sel;L.to=to;u.tot++;est(q,ok);say(ok?'Respuesta correcta.':sel==='?'?'Marcaste no lo sé.':sel===null?'Se acabó el tiempo.':'Respuesta incorrecta.');
- if(ok){L.ok++;u.ok++;fcn(q,1)}else{L.bad.push({q,pick:sel,cf:L.cf});fcn(q,0);if(L.kind==='les'&&sel!=='?'){u.v=Math.max(0,u.v-1);if(!u.v){if(!u.vt)u.vt=Date.now();L.dead=1}}}
+ if(ok){L.ok++;u.ok++;fcn(q,1)}else{L.bad.push({q,pick:sel,cf:L.cf});fcn(q,0);if(L.kind==='les'&&sel!=='?'){u.v=Math.max(0,u.v-1);if(!u.vt)u.vt=Date.now();if(!u.v)L.dead=1}}
  if(L.kind==='diag')L.hist.push({a:q.area,ok:ok?1:0});if(L.kind==='rev')revUp(u,q.id,ok);save()}
 /* v102: cronometro en las lecciones (ya no hay cuenta regresiva por pregunta).
    Estrellas = la menor entre las de aciertos (5 = 3, 4 = 2, 3 = 1) y las de tiempo:
@@ -775,7 +779,8 @@ Object.assign(A,{
  pz:()=>{const L=S.L,u=U();ST(u).dg={qs:L.qs,i:L.i+1,hist:L.hist,ok:L.ok};S.L=null;save();render()},
  dgr:()=>{const d=ST(U()).dg;S.L=mk('diag',d.qs,{i:d.i,hist:d.hist,ok:d.ok});render()},
  diag:()=>{const u=U();if(canPlay(u)){ST(u).dg=null;S.L=mk('diag',AR.flatMap(a=>draw(a,null,10)));render()}},
- vid:()=>{const u=U();vidas(u);if(u.v>0||u.vr>=3)return;S.L=mk('vid',AR.map(a=>draw(a,null,1)[0]),{});render()},
+ vid:()=>{const u=U();vidas(u);if(u.v>=5||u.vr>=3)return;S.L=mk('vid',AR.map(a=>draw(a,null,1)[0]),{});render()},
+ rs118pagar:v=>{const PG=window.RS_PAGOS||{};if(!(PG.activo&&PG.precios&&PG.precios[v]&&typeof PG.iniciar==='function'))return;try{PG.iniciar(+v)}catch(e){}},
  sug:v=>{const p=v.split('|');S.area=p[0];S.niv=null;S.etapa=Math.max(0,Math.min(NETAPAS-1,+p[1]||0));S.tab='camino';render()},
  dgini:v=>{const u=U(),s=ST(u),d=s.diag||{};if(v==='1'){s.ini='intel';s.sk={};AR.forEach(a=>{const x=d[a];if(x&&x.tot){const g=etRec(x.ok/x.tot)*POR_ETAPA;if(g>0)s.sk[a]=g}})}else{s.ini='inicio';s.sk={}}
   save();S.L=null;S.R=null;S.area=null;S.etapa=null;S.tab='camino';render()},
@@ -4058,7 +4063,8 @@ function ventana(u){
     c='<h3>'+I('corazon')+' Vidas</h3>'+cor(u)+'<div class="rs42cen">'+
       (u.v>=5&&!u.vt?'<p>Tus corazones estan llenos. A por ello.</p>':'<p>Siguiente vida en '+tleft(u)+'</p>')+
       '<button class="rs42pr" data-a="rs42buy" data-v="vi" '+(monedas(u)<PRECIO.vi||u.v>=5?'disabled':'')+'>Recuperar todas por '+PRECIO.vi+' monedas</button>'+
-      (u.v>0?'':'<button data-a="vid">Modo practica (no gasta vidas)</button>')+'</div>';
+      (u.v>=5?'':'<button class="rs118vp" data-a="vid" '+((u.vr|0)>=3?'disabled':'')+'>Practica para ganar vidas</button>'+
+       '<p class="mu rs118vm">'+((u.vr|0)>=3?'Ya recuperaste las 3 vidas posibles con práctica. El resto vuelve en '+tleft(u)+'.':'Haz una lección de 5 preguntas (3 aciertos para aprobar) y recuperas 1 vida. Puedes recuperar hasta 3 vidas así: llevas '+(u.vr|0)+' de 3. No gasta vidas.')+'</p>')+'</div>';
   }else if(S.rs42==='racha'){
     c='<h3>'+I('fuego')+' Racha</h3><div class="rs42cen"><div class="rs42big">'+(u.streak|0)+'</div><p>'+((u.streak|0)===1?'dia de racha':'dias de racha')+'</p>'+
       semana(u)+
