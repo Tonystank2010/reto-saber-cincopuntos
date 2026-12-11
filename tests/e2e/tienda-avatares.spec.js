@@ -5,7 +5,7 @@ import { createLocalAccount } from './local-account.js'
 test('tienda: los articulos nuevos se compran y se pueden poner en el avatar', async ({ page }) => {
   await createLocalAccount(page, 'E2E tienda')
   await page.evaluate(() => { U().xp = 20000; save(); S.tab = 'tienda'; render() })
-  const nuevos = { 'a:15': 'bi', 'a:16': 'or', 'a:17': 'me', 'a:18': 'la', 'a:19': 'ag', 'a:20': 'li' }
+  const nuevos = { 'a:15': 'bi', 'a:16': 'or', 'a:17': 'me', 'a:18': 'la', 'a:19': 'ag', 'a:20': 'li', 'a:27': 'an', 'a:28': 'cl', 'a:29': 'gm' }
   for (const k of Object.keys(nuevos)) await page.evaluate((k) => A.rs42buy(k), k)
   await page.evaluate(() => A.rs42buy('c:#7c3aed'))
   const avit = await page.evaluate(() => DB.pref.avit)
