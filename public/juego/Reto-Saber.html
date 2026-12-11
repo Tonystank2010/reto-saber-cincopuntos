@@ -1769,7 +1769,10 @@ document.addEventListener('keydown',function(e){
    El archivo descargado se abre con doble clic y funciona sin internet. */
 (function(){
 'use strict';
+/* v109 (11-dic, pedido de la duena): solo el desarrollador ve y usa la descarga del juego. */
+function esDev(){try{return !!(window.rsEsDev&&window.rsEsDev())}catch(e){return false}}
 function descargarJuego(){
+ if(!esDev())return;
  const nombre='Reto-Saber.html';
  const guardar=t=>{
   const a=document.createElement('a');
@@ -1813,6 +1816,7 @@ try{Object.assign(A,{'t25d':descargarJuego})}catch(e){}
 function tarjeta(){return `<div class="card" data-v25="1"><b>⟦disquete⟧ Descargar el juego</b><p class="mu">Guarda Reto 5aber como un solo archivo HTML para jugar sin internet en cualquier computador o tablet: doble clic y listo, ni siquiera necesita navegador en línea. Para computador con app propia (Windows/Mac/Linux), mira la carpeta «desktop» del repositorio.</p>${S.t25m?`<p class="${S.t25e?'err':'mu'}">${esc(S.t25m)}</p>`:''}<div class="row"><button class="g" data-a="t25d">Descargar el juego (un solo archivo)</button></div></div>`}
 function instalar(){try{
  if(!S||S.view!=='app'||S.tab!=='perfil')return;
+ if(!esDev()){document.querySelectorAll('[data-v25c]').forEach(x=>x.remove());return}
  if(document.querySelector('[data-v25]'))return;
  let ref=document.querySelector('.card[data-v22]');
  if(!ref){const cards=document.querySelectorAll('.card');cards.forEach(c=>{if(/Copia de seguridad de mi cuenta/.test(c.textContent||''))ref=c})}
