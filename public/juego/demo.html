@@ -5671,7 +5671,8 @@ var notif=()=>{try{
 }catch(e){}};
 try{Object.assign(A,{rs63notif:notif})}catch(e){}
 
-function chequeoRacha(){
+function chequeoRacha(){return /* v122: un solo aviso de racha (el del servidor, 17:30); este del juego se retiro para no duplicarlo */
+
   try{
     var u=U();if(!u||!DB.pref||DB.pref.notif!==1)return;
     if(typeof window.Notification==='undefined'||Notification.permission!=='granted')return;
@@ -6656,7 +6657,7 @@ function tarjeta(u){
  const activo=(ON68===null?(S.pushOn|0):ON68)===1;
  if(!soportado())return `<div class="card" data-rs68="push"><b>Permitir notificaciones</b><p class="mu">Tu navegador no soporta notificaciones.</p></div>`;
  const pf=(u&&u.pf)==='pocas'?'pocas':'normal';
- const frec=activo?`<p class="mu" style="margin:8px 0 4px">¿Cuántos avisos quieres?</p><div class="row" style="flex-wrap:wrap;gap:6px"><button class="chip${pf==='normal'?' on':''}" data-a="pushf" data-v="normal" aria-pressed="${pf==='normal'}">Hasta 3 al día</button><button class="chip${pf==='pocas'?' on':''}" data-a="pushf" data-v="pocas" aria-pressed="${pf==='pocas'}">Solo si mi racha está en peligro</button></div><p class="mu" style="margin-top:6px">Los avisos llegan entre las 9 a. m. y las 5:30 p. m. Si ya estudiaste hoy no recibes ninguno, y si dejas de entrar llegan cada vez menos.</p>`:'';
+ const frec=activo?`<p class="mu" style="margin:8px 0 4px">¿Cuántos avisos quieres?</p><div class="row" style="flex-wrap:wrap;gap:6px"><button class="chip${pf==='normal'?' on':''}" data-a="pushf" data-v="normal" aria-pressed="${pf==='normal'}">Hasta 5 al día</button><button class="chip${pf==='pocas'?' on':''}" data-a="pushf" data-v="pocas" aria-pressed="${pf==='pocas'}">Solo si mi racha está en peligro</button></div><p class="mu" style="margin-top:6px">Los avisos llegan entre las 9 a. m. y las 5:30 p. m. Si ya estudiaste hoy no recibes ninguno, y si dejas de entrar llegan cada vez menos.</p>`:'';
  return `<div class="card" data-rs68="push"><b>Permitir notificaciones</b>${activo?'<p class="mu">Activadas en este dispositivo.</p>':''}${S.t68m?`<p class="mu">${esc(S.t68m)}</p>`:''}<div class="row">${activo?'<button class="g" data-a="pushoff">Desactivar</button>':'<button data-a="pushon">Permitir</button>'}</div>${frec}</div>`;
 }
 try{Object.assign(A,{
