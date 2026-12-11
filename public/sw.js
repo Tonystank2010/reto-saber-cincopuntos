@@ -1,7 +1,7 @@
 // Service worker de Reto 5aber · Cinco Puntos: guarda la app para abrirla sin conexión.
 // Requiere HTTPS y se actualiza al cambiar el cache name.
 // Las navegaciones son network-first: el usuario siempre recibe la versión nueva si hay internet.
-const V = 'rscp-v103'
+const V = 'rscp-v104'
 const BASE = new URL('./', self.location.href).pathname
 const ARCH = ['', 'index.html', 'landing.html', 'juego/Reto-Saber.html', 'juego/banco-rs68.js', 'manifest.json', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'vendor/supabase.js', 'legal/terminos.html', 'legal/privacidad.html', 'legal/cookies.html', 'legal/quienes-somos.html']
 self.addEventListener('install', e => e.waitUntil(
