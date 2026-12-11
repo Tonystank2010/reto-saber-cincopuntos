@@ -23,6 +23,8 @@ test('las páginas públicas cargan sin violaciones de CSP', async ({ page }) =>
 test('el juego funciona con la CSP obligatoria', async ({ page }) => {
   const violaciones = vigilar(page)
   await createLocalAccount(page, 'E2E csp')
+  // v112: la pestana Carreras solo existe con Saber Pro o Saber TyT
+  await page.evaluate(() => { U().examen = 'Saber Pro'; save(); render() })
   for (const tab of ['camino', 'repaso', 'carreras', 'liga', 'perfil']) {
     await page.locator(`nav button[data-a="tab"][data-v="${tab}"]`).click()
     await page.waitForTimeout(300)

@@ -700,8 +700,10 @@ function tiendaTab(u){const mon=Math.max(0,(u.xp|0)-(u.gasto|0)),it=(DB.pref&&DB
 function render0(){const app=document.getElementById('app'),u=U();
  if(S.view==='auth'||!u){S.view='auth';app.innerHTML=auth();return}
  vidas(u);
+ /* v112: con Saber 11 elegido no hay pestana Carreras (es de Saber Pro y TyT); el desarrollador ve todo */
+ const sinCar=(()=>{try{return !!(window.rsExamFijo&&rsExamFijo()==='Saber 11')&&!(window.rsEsDev&&rsEsDev())}catch(e){return false}})();if(sinCar&&S.tab==='carreras')S.tab='camino';
  const m=S.L?lesson():S.R?reader(u):S.tab==='camino'?camino(u):S.tab==='cuentos'?cuentos(u):S.tab==='carreras'?carreras(u):S.tab==='repaso'?repaso(u):S.tab==='liga'?liga(u):S.tab==='tienda'?tiendaTab(u):perfil(u);
- const tb=[['camino','⟦camino⟧','Camino'],['tienda','⟦tienda⟧','Tienda'],['repaso','⟦repaso⟧','Repaso'],['carreras','⟦carreras⟧','Carreras']].concat([['liga','⟦liga⟧','Liga']],[['perfil','⟦perfil⟧','Perfil']]).map(t=>`<button class="${S.tab===t[0]?'on':''}" data-a="tab" data-v="${t[0]}" aria-label="${t[2]}"><span>${t[1]}</span>${t[2]}</button>`).join('');
+ const tb=[['camino','⟦camino⟧','Camino'],['tienda','⟦tienda⟧','Tienda'],['repaso','⟦repaso⟧','Repaso']].concat(sinCar?[]:[['carreras','⟦carreras⟧','Carreras']],[['liga','⟦liga⟧','Liga']],[['perfil','⟦perfil⟧','Perfil']]).map(t=>`<button class="${S.tab===t[0]?'on':''}" data-a="tab" data-v="${t[0]}" aria-label="${t[2]}"><span>${t[1]}</span>${t[2]}</button>`).join('');
  app.innerHTML=`<main><div class="top"><b>⟦perfil⟧ ${esc(u.name)}</b><span class="rs42st"><button class="stb" data-a="rs42v" aria-label="Vidas: toca para ver tus vidas">⟦corazon⟧ ${u.v}</button><button class="stb" data-a="rs42r" aria-label="Racha de dias">⟦fuego⟧ ${u.streak}</button><button class="stb" data-a="rs42m" aria-label="Misiones del dia">⟦diana⟧ ${u.mis&&u.mis.ok&&u.mis.d===day()?u.mis.ok.length:0}</button></span></div>${m}${S.L?'':note}</main>${S.L?'':`<nav>${tb}</nav>`}`;const pa=document.querySelector('.path'),dd=pa&&[...pa.querySelectorAll('.dot')].find(d=>!d.disabled&&d.textContent!=='✓');if(dd)pa.scrollLeft=dd.offsetLeft-pa.clientWidth/2}
 
 /* ---- v4: pentágono, modo estudio/reto, no lo sé, bloques, Cuentos ---- */
