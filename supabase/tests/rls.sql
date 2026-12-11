@@ -30,6 +30,9 @@
 -- =====================================================================
 
 begin;
+-- 20261211100000: el registro exige llave; estas pruebas crean usuarios directo (se deshace al final)
+do $$ begin if exists (select 1 from pg_trigger where tgname = 'on_auth_user_llave') then
+  execute 'alter table auth.users disable trigger on_auth_user_llave'; end if; end $$;
 
 create extension if not exists pgtap with schema extensions;
 select set_config('search_path', 'public, extensions', true);

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { llenarRegistroV102 } from './local-account.js'
 
 // v100 (4-dic): registro claro. Si algo falta se marca el campo sin borrar lo escrito,
 // se sugiere el correo bien escrito y la contrasena pide 8 caracteres, letra y numero.
@@ -23,7 +24,7 @@ test('el registro marca los errores sin borrar lo escrito y sugiere el correo', 
   await expect(page.locator('#em')).toHaveValue('ana.prueba@gmail.com')
 
   await page.locator('#pw').fill('Clave123')
-  await page.locator('input[name="rsex"][value="Saber 11"]').check()
+  await llenarRegistroV102(page)
   await page.locator('#cn').check()
   await page.locator('button[data-a="new"]').click()
   await page.waitForFunction(() => { try { return S.view === 'app' } catch (e) { return false } })

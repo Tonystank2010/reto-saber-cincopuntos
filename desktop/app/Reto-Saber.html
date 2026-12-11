@@ -478,13 +478,18 @@ const A={
  rev:()=>{const u=U(),d=u.rev.filter(x=>x.due<=Date.now());S.L=mk('rev',(d.length?d:u.rev).slice(0,5).map(x=>x.q),{t0:0});render()},
  pick:v=>{if(!S.L.chk){S.L.sel=v;render()}},
  go:()=>{const L=S.L;if(!L.chk)answer(L.sel,0);else if(L.dead||L.i>=L.qs.length-1)fin();else{L.i++;L.sel=null;L.chk=0;L.to=0;L.t0=(L.kind==='rev'||L.kind==='les')?0:Date.now()}render()},
- new:async()=>{const g=i=>document.getElementById(i).value,nm=g('nm').replace(/\s+/g,' ').trim(),em=g('em').trim().toLowerCase(),pw=g('pw'),exEl=document.querySelector('input[name="rsex"]:checked'),ex=exEl?exEl.value:'';S.f={nm,em,ex};
+ new:async()=>{const g=i=>{const e=document.getElementById(i);return e?e.value:''},nm=g('nm').replace(/\s+/g,' ').trim(),em=g('em').trim().toLowerCase(),pw=g('pw'),exEl=document.querySelector('input[name="rsex"]:checked'),ex=exEl?exEl.value:'',edEl=document.querySelector('input[name="rsedad"]:checked'),ed=edEl?edEl.value:'',acu=g('acu').trim().toLowerCase(),gr=g('gr'),ll=g('llave').trim().toUpperCase(),hayLl=!!document.getElementById('llave');S.f={nm,em,ex,ed,acu,gr,ll};
   if(!['Saber 11','Saber Pro','Saber TyT'].includes(ex))S.err='Elige qué prueba vas a estudiar: Saber 11, Saber Pro o Saber TyT.';
+  else if(hayLl&&!/^RS-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(ll))S.err='Escribe la llave de acceso tal como te la entregaron (RS-XXXX-XXXX-XXXX).';
+  else if(!gr)S.err='Elige tu curso o nivel.';
+  else if(ed!=='may'&&ed!=='men')S.err='Indica si tienes 18 años o más o menos de 18.';
+  else if(ed==='men'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(acu))S.err='Escribe el correo de tu acudiente: es obligatorio si tienes menos de 18 años.';
+  else if(ed==='men'&&acu===em)S.err='El correo del acudiente debe ser distinto al tuyo.';
   else if(nm.length<2||nm.length>24)S.err='El nombre de usuario debe tener entre 2 y 24 caracteres.';
   else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))S.err='Escribe un correo válido.';
   else if(pw.length<6)S.err='La contraseña debe tener al menos 6 caracteres.';
   else if(DB.users[em])S.err='Ese correo ya tiene una cuenta. Entra con él.';
-  else{const u=mkU(nm,em,g('gr'));u.examen=ex;u.salt=Math.random().toString(36).slice(2);u.ph=await phNueva(pw,u.salt);u.phv=u.ph.slice(0,3)==='p2.'?2:0;DB.users[em]=u;DB.cur=em;S.view='app';S.tab='camino';S.err='';save()}render()},
+  else{const u=mkU(nm,em,g('gr'));u.examen=ex;u.menor=ed==='men'?1:0;if(ed==='men')u.acu=acu;window.RS_REG={nombre:nm,grado:gr,llave:hayLl?ll:'',menor:ed==='men',acudiente:ed==='men'?acu:'',examen:ex};u.salt=Math.random().toString(36).slice(2);u.ph=await phNueva(pw,u.salt);u.phv=u.ph.slice(0,3)==='p2.'?2:0;DB.users[em]=u;DB.cur=em;S.view='app';S.tab='camino';S.err='';save()}render()},
  in:async()=>{const em=document.getElementById('em').value.trim().toLowerCase(),u=DB.users[em];S.f={em};const pw=document.getElementById('pw').value;
   if(u&&u.ph===await(u.phv===2?H2(pw,u.salt):H(pw,u.salt))){
    if(u.phv!==2&&window.crypto&&crypto.subtle){try{u.salt=Math.random().toString(36).slice(2);u.ph=await H2(pw,u.salt);u.phv=2;save()}catch(e){}}
@@ -515,7 +520,7 @@ const LEGAL=(location.origin&&location.origin.indexOf('http')===0)?location.orig
 function auth(){const t=`<div class="row"><button class="chip ${S.at==='in'?'on':''}" data-a="at" data-v="in">Entrar</button><button class="chip ${S.at==='new'?'on':''}" data-a="at" data-v="new">Crear cuenta</button></div>`;
  const F=S.f||{},em=`<label>Correo electrónico<input id="em" type="email" autocomplete="email" value="${esc(F.em||'')}"></label><br><br>`,pw=`<label>Contraseña<input id="pw" type="password" autocomplete="${S.at==='in'?'current':'new'}-password"></label><br><br>`;
  const b=S.at==='in'?em+pw+'<button data-a="in">Entrar</button><p class="mu">No hay recuperación de contraseña en la app.</p>'
- :`<fieldset id="rsex" class="rsex"><legend>¿Qué prueba vas a estudiar? <span class="mu">(obligatorio)</span></legend>${['Saber 11','Saber Pro','Saber TyT'].map(x=>`<label><input type="radio" name="rsex" value="${x}" ${F.ex===x?'checked':''}> ${x}</label>`).join('')}<p class="mu">Solo verás esta prueba en tu camino y en la ficha para imprimir.</p></fieldset><br><label>Nombre de usuario (el que quieras)<input id="nm" maxlength="24" autocomplete="nickname" value="${esc(F.nm||'')}"></label><br><br>${em}${pw}<label>Grado o nivel (opcional)<select id="gr"><option value="">Prefiero no decirlo</option><option>9.º</option><option>10.º</option><option>11.º</option><option>Universitario</option><option>Técnico o tecnólogo</option></select></label><br><br><label style="display:flex;gap:8px;align-items:flex-start;font-weight:500"><input id="cn" type="checkbox" style="width:auto;min-height:0;margin-top:4px"> Tengo 18 años o más, o cuento con la autorización de mi acudiente. Acepto los <a href="${LEGAL}/legal/terminos.html" target="_blank" rel="noopener">Términos y condiciones</a> y la <a href="${LEGAL}/legal/privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>. Entiendo que mis datos (usuario, correo, grado y progreso) se guardan en este dispositivo y, si uso la nube, en la nube del juego, y que puedo borrarlos desde Perfil.</label><br><button data-a="new">Crear cuenta y jugar</button>`;
+ :`<fieldset id="rsex" class="rsex"><legend>¿Qué prueba vas a estudiar? <span class="mu">(obligatorio)</span></legend>${['Saber 11','Saber Pro','Saber TyT'].map(x=>`<label><input type="radio" name="rsex" value="${x}" ${F.ex===x?'checked':''}> ${x}</label>`).join('')}<p class="mu">Solo verás esta prueba en tu camino y en la ficha para imprimir.</p></fieldset><br>${window.RS_NUBE&&RS_NUBE.url&&RS_NUBE.clave?`<label>Llave de acceso <span class="mu">(obligatoria)</span><input id="llave" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="RS-XXXX-XXXX-XXXX" value="${esc(F.ll||'')}"></label><p class="mu">Por ahora solo se entra con una llave que entrega la administradora de Reto 5aber. Cada llave sirve para una cuenta.</p><br>`:''}<label>Nombre de usuario (el que quieras)<input id="nm" maxlength="24" autocomplete="nickname" value="${esc(F.nm||'')}"></label><br><br>${em}${pw}<label>Curso o nivel <span class="mu">(obligatorio)</span><select id="gr"><option value="">Elige tu curso</option>${['9.º','10.º','11.º','Técnico o tecnólogo','Universitario','Egresado'].map(x=>`<option ${F.gr===x?'selected':''}>${x}</option>`).join('')}</select></label><br><br><fieldset id="rsedad" class="rsex"><legend>¿Qué edad tienes? <span class="mu">(obligatorio)</span></legend><label><input type="radio" name="rsedad" value="may" ${F.ed==='may'?'checked':''}> 18 años o más</label><label><input type="radio" name="rsedad" value="men" ${F.ed==='men'?'checked':''}> Menos de 18 años</label><label class="rsacu">Correo de tu acudiente (madre, padre o tutor)<input id="acu" type="email" autocomplete="off" value="${esc(F.acu||'')}"></label><p class="mu rsacu">Le escribiremos para que autorice tu cuenta y, cada semana, le contaremos cuántos días practicaste y cómo van tus aciertos.</p></fieldset><br><label style="display:flex;gap:8px;align-items:flex-start;font-weight:500"><input id="cn" type="checkbox" style="width:auto;min-height:0;margin-top:4px"> Tengo 18 años o más, o cuento con la autorización de mi acudiente. Acepto los <a href="${LEGAL}/legal/terminos.html" target="_blank" rel="noopener">Términos y condiciones</a> y la <a href="${LEGAL}/legal/privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>. Entiendo que mis datos (usuario, correo, grado y progreso) se guardan en este dispositivo y, si uso la nube, en la nube del juego, y que puedo borrarlos desde Perfil.</label><br><button data-a="new">Crear cuenta y jugar</button>`;
  return`<main><h1>Reto 5aber</h1>${t}<div class="card">${b}${S.err?`<p class="err">${esc(S.err)}</p>`:''}</div><div class="card mu">⟦alerta⟧ La contraseña se guarda cifrada con un hash y, si eliges recordarlas, cifrada además con una clave de este dispositivo. Si activas la nube, tu correo y tu progreso se guardan también en la nube del juego y puedes borrarlos desde Perfil › Ajustes. No hay verificación de correo ni recuperación de contraseña.</div>${note}</main>`}
 const POR_ETAPA=26,ETAPAS=['Despegue','Fundamentos','Práctica','Constancia','Avance','Reto','Nivel fuerte','Maestría','Élite','Cima','Dominio'],NETAPAS=ETAPAS.length;
 const CU_POS=[3,5,8,10,13,15,18,20,23,25];
@@ -624,7 +629,7 @@ function camino0(u){const ex=CAT.examenes.filter(e=>{const f=window.rsExamFijo&&
 function repaso0(u){const d=u.rev.filter(x=>x.due<=Date.now()).length;
  return`<div class="card"><b>Repaso</b><p>${u.rev.length?`Tienes <b>${u.rev.length}</b> pregunta(s) para repasar, <b>${d}</b> lista(s) hoy. Aquí no hay tiempo límite ni se gastan vidas, y te explico cada error.`:'No tienes errores por repasar. Las preguntas que falles aparecerán aquí.'}</p><button data-a="rev" ${u.rev.length?'':'disabled'}>${d||!u.rev.length?'Repasar ahora':'Adelantar repaso'}</button></div>`}
 function liga(u){const rows=Object.values(DB.users).filter(x=>x!==u&&x.liga===u.liga&&x.wk===wk()).map(x=>({n:x.name,xp:x.wxp})).concat([{n:u.name,xp:u.wxp,me:1}]),b=board(wk(),u.liga,(dow()+1)/7,rows);
- return`<div class="card"><b>⟦liga⟧ Liga ${LG[u.liga]}</b><p class="mu">Los 3 primeros suben y los 3 últimos bajan al cerrar la semana. Con la nube activa compites contra cuentas reales sincronizadas (marca nube); las demás son cuentas de este dispositivo o rivales de ejemplo.</p>${b.map((x,i)=>`<div class="lg ${x.me?'me':''} ${i<3?'up':i>=b.length-3?'dn':''}"><b>${i+1}</b><span>${esc(x.n)}${x.me?' (tú)':x.rs?' · nube':''}</span>${x.xp} XP${x.me?'':` <button class="g rs41d" data-a="rs41d" data-v="${encodeURIComponent(x.n)}" aria-label="Duelo contra ${esc(x.n)}">Duelo</button>`}</div>`).join('')}</div>`}
+ return`<div class="card"><b>⟦liga⟧ Liga ${LG[u.liga]}</b><p class="mu">Los 3 primeros suben y los 3 últimos bajan al cerrar la semana. Con la nube activa compites contra estudiantes reales; si no, contra cuentas de este dispositivo o rivales de ejemplo.</p>${b.map((x,i)=>`<div class="lg ${x.me?'me':''} ${i<3?'up':i>=b.length-3?'dn':''}"><b>${i+1}</b><span>${esc(x.n)}${x.me?' (tú)':''}</span>${x.xp} XP${x.me?'':` <button class="g rs41d" data-a="rs41d" data-v="${encodeURIComponent(x.n)}" aria-label="Duelo contra ${esc(x.n)}">Duelo</button>`}</div>`).join('')}</div>`}
 function perfil0(u){return`<div class="card"><b>${esc(u.name)}</b> <span class="mu">${esc(u.email)} ${esc(u.grado)}</span><p>⟦estrella⟧ ${Math.max(0,(u.xp|0)-(u.gasto||0))} monedas · ⟦fuego⟧ racha ${u.streak} (${u.pr||0} protector(es)) · ⟦corazon⟧ ${u.v}/5 · ⟦medalla⟧ ${LG[u.liga]}<br>Aciertos: ${u.ok} de ${u.tot}${u.tot?` (${Math.round(u.ok/u.tot*100)}%)`:''}</p></div>
 ${ST(u).diag?`<div class="card"><b>Examen de conocimientos básicos</b>${diagRes(ST(u).diag,ST(u).hist)}<button class="g" data-a="diag">Repetir el examen</button></div>`:''}
 <div class="card"><div class="row"><button class="g" data-a="out">Cerrar sesión</button><button class="g" data-a="del">Eliminar cuenta</button></div><p class="mu">${(window.RS27&&RS27.sesion&&RS27.sesion())?'Tu progreso se guarda en la nube: entra con el mismo correo en otro dispositivo y lo verás igual.':'Esta cuenta todavía no está conectada a la nube. Para verla en el celular o en otro computador, cierra sesión y entra con tu correo y contraseña.'}${mem?' ⟦alerta⟧ Tu navegador bloqueó el guardado: el progreso se perderá al cerrar.':''}</p></div>${window.RS68?window.RS68.tarjeta(u):''}`}
@@ -905,7 +910,8 @@ function fcn(q,ok){const u=U();u.fc=u.fc||{};u.fc[q.competencia]=ok?0:(u.fc[q.co
 function extra(q,L){let h='';const u=U();if(L.sel!==q.respuesta){
  if(L.cf==='s')h+='<div class="fb no"><b>Estabas seguro y fallaste.</b> Estos errores son los más valiosos: suelen ser ideas equivocadas, no descuidos. Revisa la explicación con calma.</div>';
  const n=(u.fc||{})[q.competencia]||0;if(n>=3){const g=glosFor(q);h+=`<div class="fb"><b>Probemos otra forma de verlo</b> <span class="mu">(${n} fallos seguidos en «${esc(q.competencia)}»)</span><br>${g?esc(g[0]+': '+g[1]):'Resuelve primero una versión más sencilla y verifica cada paso.'}<br><span class="mu">Te sugerimos practicar el nivel Básico de ${esc(q.area)} antes de seguir.</span></div>`}}return h}
-function cfUi(L){return`<div class="row" style="margin:6px 0;align-items:center"><span class="mu">¿Qué tan seguro estás?</span>${[['s','Seguro'],['d','Dudo'],['a','Adivino']].map(c=>`<button class="chip ${L.cf===c[0]?'on':''}" data-a="cf" data-v="${c[0]}">${c[1]}</button>`).join('')}</div>`}
+/* v102: sin «¿Qué tan seguro estás?»; solo queda «No lo sé» */
+function cfUi(L){return""}
 function introView(L){const a=L.intro[0],n=Math.max(0,Math.min(NETAPAS-1,+L.intro[1]||0)),etq=Math.max(0,Math.min(2,Math.floor(n*3/NETAPAS))),l=GLD[a]||[],t=l.filter(g=>g[2]===etq).slice(0,3),s=t.length?t:l.slice(0,2);
  return`<div class="top"><button class="g" data-a="home" aria-label="Salir">✕</button><b>${esc(a)} · Etapa ${n+1}: ${ETAPAS[n]}</b></div><div class="card"><b>Antes de empezar</b><p class="mu">Repasa estos conceptos. Cuando empieces, comienza el tiempo.</p>${s.map(g=>`<div class="fb"><b>${esc(g[0])}</b><br>${esc(g[1])}</div>`).join('')}<div class="row"><button data-a="ini">Empezar</button><button class="g" data-a="ini">Saltar</button></div></div>`}
 function leer(){return'<button class="g" data-a="lee" style="min-height:36px;margin:4px 0">⟦altavoz⟧ Leer en voz alta</button>'}
@@ -1992,6 +1998,8 @@ function entrarEnLaNube(modo,em,pw){
     var gEl=function(i){var e=document.getElementById(i);return e?e.value:''};
     var nm=gEl('nm').replace(/\s+/g,' ').trim(),gr=gEl('gr').trim();
     meta={};if(nm)meta.nombre=nm;if(gr)meta.grado=gr;
+    /* v102: llave de acceso, examen y acudiente (el servidor exige la llave y, si es menor, el correo del acudiente) */
+    var rg=window.RS_REG||{};if(!meta.nombre&&rg.nombre)meta.nombre=rg.nombre;if(!meta.grado&&rg.grado)meta.grado=rg.grado;if(rg.llave)meta.llave=rg.llave;if(rg.examen)meta.examen=rg.examen;if(rg.menor){meta.menor='true';meta.acudiente=rg.acudiente}
   }
   cloudAuth(modo,em,pw,meta).then(function(r){
     if(r&&r.data&&r.data.session){uid=r.data.session.user.id;pendiente=true;iniciarSincronizacion();}
@@ -4186,7 +4194,7 @@ function tarjeta(){
     var mm=miniMarc(u,c.n);
     return '<div class="rs46r"><span class="ic">'+I(c.rs?'duelo':'movil')+'</span>'
       +'<span class="tx"><b>'+esc(c.n)+'</b><span>'
-      +(c.rs?'Rival real (nube)':'De este dispositivo')
+      +(c.rs?'Rival real':'De este dispositivo')
       +' \u00b7 '+ (c.wxp) +' XP de la semana'+suf+(mm?' | marcador '+mm:'')+'</span></span>'
       +'<button class="bt" data-a="rs41d" data-v="'+encodeURIComponent(c.n)+'" title="Duelo contra '+esc(c.n)+'">'+I('duelo')+' Duelo</button></div>';
   }).join('');
@@ -6744,7 +6752,11 @@ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.targe
 #app .rsex{border:2px solid var(--br);border-radius:12px;padding:10px 12px;margin:0}
 #app .rsex legend{font-weight:700;padding:0 4px}
 #app .rsex label{display:flex;align-items:center;gap:8px;font-weight:600;margin:6px 0;cursor:pointer}
-#app .rsex input{width:auto;min-height:0;margin:0}
+#app .rsex input[type=radio]{width:auto;min-height:0;margin:0}
+#app .rsex label.rsacu{display:none;flex-direction:column;align-items:stretch;margin-top:10px}
+#app .rsex p.rsacu{display:none}
+#app #rsedad:has(input[value=men]:checked) .rsacu{display:flex}
+#app #rsedad:has(input[value=men]:checked) p.rsacu{display:block}
 #app .rsex-el{display:grid;gap:10px;margin-top:12px}
 #app .rsex-el button{font-size:1.05em;padding:14px}
 </style>
@@ -6806,6 +6818,32 @@ render=function(){
   limpiar(document.getElementById('app'));
   return r;
 };
+/* v102: llave de acceso. Antes de crear la cuenta se pregunta al servidor si la llave sirve
+   (rpc rs_llave_valida: solo responde si o no). El servidor la vuelve a exigir y la gasta al
+   registrar la cuenta (trigger en auth.users, migracion 20261211100000): saltarse esta
+   comprobacion en el navegador no deja crear la cuenta en la nube. */
+var cliLl=null;
+function cliente(){try{var c=window.RS_NUBE||{};if(!c.url||!c.clave||!window.supabase)return null;
+  if(!cliLl)cliLl=window.supabase.createClient(c.url,c.clave,{auth:{persistSession:false,autoRefreshToken:false,storageKey:'rs-llave'}});return cliLl}catch(e){return null}}
+try{
+  var NEWL=A.new;
+  A.new=async function(){
+    var el=document.getElementById('llave');
+    if(!el||typeof S==='undefined'||S.at!=='new')return NEWL.apply(this,arguments);
+    var ll=el.value.trim().toUpperCase();el.value=ll;
+    if(!/^RS-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(ll))return NEWL.apply(this,arguments);
+    var sb=cliente(),ok=false,fallo=false;
+    if(!sb)fallo=true;
+    else{try{var r=await sb.rpc('rs_llave_valida',{p_codigo:ll});if(r&&r.error)fallo=true;else ok=r&&r.data===true}catch(e){fallo=true}}
+    if(!ok){
+      var F=S.f||{};S.f=Object.assign({},F,{ll:ll,nm:(document.getElementById('nm')||{}).value||F.nm,em:(document.getElementById('em')||{}).value||F.em});
+      S.err=fallo?'No pudimos comprobar la llave de acceso. Revisa tu conexión a internet e inténtalo de nuevo.':'Esa llave de acceso no sirve: puede estar mal escrita, vencida o ya usada. Pide una nueva a la administradora.';
+      render();try{var e2=document.getElementById('llave');if(e2){e2.setAttribute('aria-invalid','true');e2.focus()}}catch(e){}
+      return;
+    }
+    return NEWL.apply(this,arguments);
+  };
+}catch(e){}
 })();
 </script>
 <style id="rs94btn">
