@@ -46,3 +46,22 @@ for (const ancho of [320, 1100]) {
     expect(fuera).toBe(0)
   })
 }
+
+// v117 (11-dic): Premium da 1500 monedas de bonificacion, una sola vez.
+test('premium: bonificacion unica de 1500 monedas', async ({ page }) => {
+  await createLocalAccount(page, 'E2E bono')
+  const r = await page.evaluate(() => {
+    RS27.sesion = () => 'uid'
+    const mo = () => Math.max(0, (U().xp|0) + (U().bono|0) - (U().gasto|0)), m0 = mo()
+    RS79.plan = 'pro'; RS79bono()
+    const mPro = mo()
+    RS79.plan = 'premium'; RS79bono(); RS79bono()
+    return { m0, mPro, m1: mo(), xp: U().xp }
+  })
+  expect(r.mPro).toBe(r.m0)
+  expect(r.m1).toBe(r.m0 + 1500)
+  expect(r.xp).toBe(0)
+  await page.evaluate(() => { S.tab = 'perfil'; S.ptab = 'prog'; render() })
+  await page.locator('[data-pl79="premium"] summary').click()
+  await expect(page.locator('[data-pl79="premium"] .pl79-bn')).toContainText('1500 monedas')
+})

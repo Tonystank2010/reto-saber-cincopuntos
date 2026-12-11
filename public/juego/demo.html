@@ -643,7 +643,7 @@ function repaso0(u){const d=u.rev.filter(x=>x.due<=Date.now()).length;
  return`<div class="card"><b>Repaso</b><p>${u.rev.length?`Tienes <b>${u.rev.length}</b> pregunta(s) para repasar, <b>${d}</b> lista(s) hoy. Aquí no hay tiempo límite ni se gastan vidas, y te explico cada error.`:'No tienes errores por repasar. Las preguntas que falles aparecerán aquí.'}</p><button data-a="rev" ${u.rev.length?'':'disabled'}>${d||!u.rev.length?'Repasar ahora':'Adelantar repaso'}</button></div>`}
 function liga(u){const rows=Object.values(DB.users).filter(x=>x!==u&&x.liga===u.liga&&x.wk===wk()).map(x=>({n:x.name,xp:x.wxp})).concat([{n:u.name,xp:u.wxp,me:1}]),b=board(wk(),u.liga,(dow()+1)/7,rows);
  return`<div class="card"><b>⟦liga⟧ Liga ${LG[u.liga]}</b><p class="mu">Los 3 primeros suben y los 3 últimos bajan al cerrar la semana. Con la nube activa compites contra estudiantes reales; si no, contra cuentas de este dispositivo o rivales de ejemplo.</p>${b.map((x,i)=>`<div class="lg ${x.me?'me':''} ${i<3?'up':i>=b.length-3?'dn':''}"><b>${i+1}</b><span>${esc(x.n)}${x.me?' (tú)':''}</span>${x.xp} XP${x.me?'':` <button class="g rs41d" data-a="rs41d" data-v="${encodeURIComponent(x.n)}" aria-label="Duelo contra ${esc(x.n)}">Duelo</button>`}</div>`).join('')}</div>`}
-function perfil0(u){return`<div class="card"><b>${esc(u.name)}</b> <span class="mu">${esc(u.email)} ${esc(u.grado)}</span><p>⟦estrella⟧ ${Math.max(0,(u.xp|0)-(u.gasto||0))} monedas · ⟦fuego⟧ racha ${u.streak} (${u.pr||0} protector(es)) · ⟦corazon⟧ ${u.v}/5 · ⟦medalla⟧ ${LG[u.liga]}<br>Aciertos: ${u.ok} de ${u.tot}${u.tot?` (${Math.round(u.ok/u.tot*100)}%)`:''}</p></div>
+function perfil0(u){return`<div class="card"><b>${esc(u.name)}</b> <span class="mu">${esc(u.email)} ${esc(u.grado)}</span><p>⟦estrella⟧ ${Math.max(0,(u.xp|0)+(u.bono|0)-(u.gasto||0))} monedas · ⟦fuego⟧ racha ${u.streak} (${u.pr||0} protector(es)) · ⟦corazon⟧ ${u.v}/5 · ⟦medalla⟧ ${LG[u.liga]}<br>Aciertos: ${u.ok} de ${u.tot}${u.tot?` (${Math.round(u.ok/u.tot*100)}%)`:''}</p></div>
 ${ST(u).diag?`<div class="card"><b>Examen de conocimientos básicos</b>${diagRes(ST(u).diag,ST(u).hist)}<button class="g" data-a="diag">Repetir el examen</button></div>`:''}
 <div class="card"><div class="row"><button class="g" data-a="out">Cerrar sesión</button><button class="g" data-a="del">Eliminar cuenta</button></div><p class="mu">${(window.RS27&&RS27.sesion&&RS27.sesion())?'Tu progreso se guarda en la nube: entra con el mismo correo en otro dispositivo y lo verás igual.':'Esta cuenta todavía no está conectada a la nube. Para verla en el celular o en otro computador, cierra sesión y entra con tu correo y contraseña.'}${mem?' ⟦alerta⟧ Tu navegador bloqueó el guardado: el progreso se perderá al cerrar.':''}</p></div>${window.RS68?window.RS68.tarjeta(u):''}`}
 function fb(q,sel,to){if(sel===q.respuesta)return`<div class="fb ok"><b>¡Correcto!</b><br>${esc(q.explicacion)}</div>`;
@@ -666,7 +666,7 @@ function lesson(){const L=S.L,q=L.qs[L.i],u=U();
  const o=q.opciones.map(p=>{let c=L.sel===p.id?'sel':'';if(L.chk)c=p.id===q.respuesta?'ok':L.sel===p.id?'no':'';return`<button class="opt ${c}" data-a="pick" data-v="${p.id}"><b>${p.id}.</b> ${esc(p.texto)}</button>`}).join('');
  const tm=L.kind==='les'&&L.cr?`<p class="rscr" aria-label="Cronómetro de la lección">⟦reloj⟧ <b id="crono">${mmss((Date.now()-L.cr)/1000)}</b> <span class="mu">· 3 estrellas: todo bien en menos de ${mmss(CR_META(L.qs.length)[0])}</span></p>`:L.t0&&!L.chk?`<div class="bar tm"><i id="tm" style="width:100%"></i></div><span id="ts" class="mu">${TL()} s</span>`:'';
  return`<div class="top"><button class="g" data-a="home" aria-label="Salir">✕</button><div class="bar" style="flex:1"><i style="width:${(L.i+(L.chk?1:0))/L.qs.length*100}%"></i></div>${L.kind==='les'?`<b>⟦corazon⟧ ${u.v}</b>`:''}</div><div class="card"><p class="mu">${L.kind==='diag'?'Examen de conocimientos básicos · ':''}${esc(q.area)} · ${esc(q.competencia)} · ${L.i+1}/${L.qs.length}</p>${tm}<p>${esc(q.enunciado)}</p>${q.graf?barras(q.graf):''}${q.audio?audioUi(q):''}${q.audio?'':leer()}${o}${L.chk?fb(q,L.sel,L.to)+extra(q,L)+rep(q):cfUi(L)+idk(L,q)}<button data-a="go" ${L.sel||L.chk?'':'disabled'}>${L.chk?(L.dead||L.i>=L.qs.length-1?'Terminar':'Continuar'):'Comprobar'}</button><p class="mu">${esc(q.marcaContenido)}</p><p class="mu">Atajos: teclas 1 a 4 para responder, Enter para continuar.</p></div>`}
-function tiendaTab(u){const mon=Math.max(0,(u.xp|0)-(u.gasto|0)),it=(DB.pref&&DB.pref.avit)||{},I=n=>{try{return(window.RS35&&RS35.ico(n))||''}catch(e){return''}};
+function tiendaTab(u){const mon=Math.max(0,(u.xp|0)+(u.bono|0)-(u.gasto|0)),it=(DB.pref&&DB.pref.avit)||{},I=n=>{try{return(window.RS35&&RS35.ico(n))||''}catch(e){return''}};
  const fila=(k,n,d,p,extra)=>{const ll=k.indexOf('c:')===0?'c'+k.slice(2):(k.indexOf('a:')===0?({7:'m',8:'d',9:'s',10:'f',11:'b',12:'t',13:'g',14:'l',15:'bi',16:'or',17:'me',18:'la',19:'ag',20:'li'})[+k.slice(2)]:null);
   const pl79=(()=>{try{return (window.RS79&&window.RS79.plan)||'basico'}catch(e){return'basico'}})();
   const incl=(k.indexOf('c:')===0)?(pl79==='pro'||pl79==='premium'||pl79==='educativo'||pl79==='desarrollador'):(k.indexOf('a:')===0)?(pl79==='premium'||pl79==='desarrollador'):false;
@@ -3988,7 +3988,7 @@ function css(){
 }
 
 /* ---------- 2) helpers de monedas ---------- */
-function monedas(u){return Math.max(0,(u.xp|0)-(u.gasto|0))}
+function monedas(u){return Math.max(0,(u.xp|0)+(u.bono|0)-(u.gasto|0))}
 function I(n){try{return(window.RS35&&RS35.ico(n))||''}catch(e){return''}}
 function pool(){if(!DB.pref)DB.pref={};if(!DB.pref.avit)DB.pref.avit={};return DB.pref.avit}
 function tengo(llave){return !!(DB.pref&&DB.pref.avit&&DB.pref.avit[llave])}
@@ -5501,11 +5501,11 @@ function miPerfil(){
         try{if(DB.cur!==em0){limpiarSup();return}}catch(e){}
         if(r&&r.data){
           sup59.rol=r.data.rol||'';sup59.grado=r.data.grado||'';sup59.plan=normalizarPlan79(r.data.plan);if(sup59.rol!=='estudiante'&&sup59.rol!=='profesor')sup59.rol='estudiante';
-          window.RS79.rol=sup59.rol;window.RS79.plan=sup59.plan;
+          window.RS79.rol=sup59.rol;window.RS79.plan=sup59.plan;try{window.RS79bono&&RS79bono()}catch(e){}
           c.rpc('rs_mi_plan').then(function(rp){
             try{if(DB.cur!==em0){limpiarSup();return}}catch(e){}
             var p=rp&&rp.data?normalizarPlan79(rp.data):'';
-            if(p&&p!==sup59.plan){sup59.plan=p;window.RS79.plan=p;repintarSup();try{window.RS63UI&&RS63UI.inyectar&&RS63UI.inyectar()}catch(e){}}
+            if(p&&p!==sup59.plan){sup59.plan=p;window.RS79.plan=p;try{window.RS79bono&&RS79bono()}catch(e){}repintarSup();try{window.RS63UI&&RS63UI.inyectar&&RS63UI.inyectar()}catch(e){}}
           }).catch(function(){});
           if(r.data.baneado)return;
           traerSup(true);repintarSup();
@@ -6434,6 +6434,10 @@ var normalizarPlan79=window.RS79norm||function(p){return String(p||'basico').tri
 function plan79(){try{if(!miSesion())return'basico';return normalizarPlan79((window.RS79&&window.RS79.plan)||'basico')}catch(e){return'basico'}}
 function rol79(){try{return (window.RS79&&window.RS79.rol)||''}catch(e){return''}}
 function email79(){try{return (window.RS79&&window.RS79.email)||''}catch(e){return''}}
+/* v117: bonificacion unica de 1500 monedas al tener plan Premium (u.bono suma a las monedas; no cuenta para XP ni ligas) */
+var BONO_PREMIUM79=1500;
+function bonoPremium79(){try{if(plan79()!=='premium')return;var u=U();if(!u||u.bonoPrem)return;u.bonoPrem=1;u.bono=(u.bono|0)+BONO_PREMIUM79;save();render()}catch(e){}}
+window.RS79bono=bonoPremium79;
 function esDev79(){try{return !!miSesion()&&plan79()==='desarrollador'}catch(e){return false}}
 /* v111 (11-dic, pedido de la duena): tarjeta Mi plan con el diseno elegido, adaptada al
    juego: icono y color por plan, etiqueta Actual, sin flechas (no hay compra todavia),
@@ -6445,7 +6449,7 @@ var PL79={
     i:'<path d="M3 9.5L12 4l9 5.5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/>'},
   pro:{n:'Pro',c:'#7c3aed',d:'Todos los colores premium de la tienda.',
     i:'<path d="M4 17l-1-9 5 4 4-6 4 6 5-4-1 9z"/><path d="M5 20h14"/>'},
-  premium:{n:'Premium',c:'#d97706',d:'Todo lo de Pro, más los artículos de avatar premium.',
+  premium:{n:'Premium',c:'#d97706',d:'Todo lo de Pro, más los artículos de avatar premium y 1500 monedas de bonificación.',
     i:'<path d="M7 4h10l4 5-9 11L3 9z"/><path d="M3 9h18M9.5 4L8 9l4 11 4-11-1.5-5"/>'},
   desarrollador:{n:'Desarrollador',c:'#0891b2',d:'Todos los beneficios, supervisión y baneo. Solo se otorga desde la base de datos.',
     i:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>'}};
@@ -6454,7 +6458,7 @@ var BEN79={
   basico:['Camino por etapas en las 5 áreas, con lecciones y repaso','Examen de conocimientos básicos con etapa recomendada por área','Simulacros y resultados por área','Cuentos en español y en inglés dentro del camino','Herramientas de práctica: prueba antes y después, cálculo mental, álbum de Colombia y por turnos','Ligas semanales, racha y vidas','Tienda y avatar con monedas que ganas jugando'],
   educativo:['Todo lo del plan Básico','Todo lo del plan Pro para cada estudiante del grupo','Panel del profesor para ver el avance de sus estudiantes','Exportar el avance del grupo en CSV','Pensado para colegios e instituciones'],
   pro:['Todo lo del plan Básico','Todos los colores premium de la tienda, sin gastar monedas'],
-  premium:['Todo lo del plan Pro','Todos los artículos de avatar premium, sin gastar monedas'],
+  premium:['Todo lo del plan Pro','Todos los artículos de avatar premium, sin gastar monedas','Bonificación de 1500 monedas, una sola vez, al activar el plan'],
   desarrollador:['Todos los beneficios de los demás planes','Todas las pruebas, pestañas y cursos del juego','Panel de supervisión con baneo','Herramientas de desarrollo','Solo se otorga desde la base de datos']};
 function ico79(k,t){var x=PL79[k];return '<svg viewBox="0 0 24 24" width="'+t+'" height="'+t+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+x.i+'</svg>'}
 function planCss79(){
