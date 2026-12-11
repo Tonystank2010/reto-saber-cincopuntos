@@ -73,7 +73,7 @@ test('cuenta sin llave: pide una llave y se libera al activarla con la cuenta en
 
   await b.locator('#rsllv').fill('RS-NUEV-A000-0001')
   await b.locator('button[data-a="llvok"]').click()
-  await expect(b.locator('[data-banmsg]')).toContainText('cuenta en la nube')
+  await expect(b.locator('[data-banmsg]')).toContainText(/contraseña|conexión con tu cuenta/)
 
   // con sesion en la nube (simulada) la llave se reclama
   await page.evaluate(() => {

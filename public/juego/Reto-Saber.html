@@ -976,7 +976,8 @@ function impCuenta(d){if(!d||d.reto_saber!=='cuenta'||!d.cuenta)return'El archiv
 function polView(){const BASE=new URL('../',location.href).href.replace(/\/$/,'');
 document.getElementById('app').innerHTML=`<main><button class="g" data-a="polx">← Volver</button><h1>Privacidad y términos</h1><div class="card"><p class="mu">Resumen en lenguaje claro, versión 1 (v72). Los documentos completos están publicados en el sitio web y aplican a toda la plataforma.</p><h3>Qué datos se tratan</h3><p>Nombre de usuario, correo, grado (opcional) y progreso académico (puntos, racha, lecciones, errores). No se piden documento, dirección, teléfono, fotos ni datos sensibles. Si activas notificaciones, se guarda la suscripción de avisos; no incluye contenido de mensajes.</p><h3>Dónde viven y quién los ve</h3><p>En este dispositivo y, si usas la nube, en Supabase con control de acceso por filas: tú ves lo tuyo, tu profesor ve el progreso de los estudiantes de su grado (nunca su correo) y el administrador gestiona la plataforma. No se venden datos ni se usan para publicidad.</p><h3>Menores de edad</h3><p>Para crear cuenta debes ser mayor de 18 años o contar con la autorización de tu acudiente. Se recogen solo los datos mínimos, con protección reforzada (Ley 1581 de 2012, arts. 7 y 26).</p><h3>Tus derechos</h3><p>Puedes conocer, descargar, rectificar y borrar tus datos: copia de seguridad y «Borrar mis datos de la nube» en Ajustes. Las notificaciones se desactivan cuando quieras. Marco legal: Ley 1581 de 2012, Decreto 1377 de 2013 y Ley 1988 de 2019 (Colombia). Ante un reclamo sin respuesta puedes acudir a la Superintendencia de Industria y Comercio.</p><div class="row"><a class="g" href="${BASE}/legal/terminos.html" target="_blank" rel="noopener">Términos y condiciones</a><a class="g" href="${BASE}/legal/privacidad.html" target="_blank" rel="noopener">Política de privacidad</a><a class="g" href="${BASE}/legal/cookies.html" target="_blank" rel="noopener">Cookies y almacenamiento</a></div></div></main>`}
 
-function render(){const u=U();if(S.pol){polView();return}if(S.view==='app'&&u){if(!u.onb&&u.tot>0){u.onb=1;save()}if(!u.onb&&esEscritorio()){onbView();return}}render0();insignia()}
+function venceRacha(u){/* v123: una racha de dias anteriores que ya se rompio no se muestra como encendida */if(u&&(u.streak|0)>0){const g=day()-(u.last|0);if(g>=2&&!(g===2&&(u.pr|0)>0)){u.streak=0;try{save()}catch(e){}}}}
+function render(){const u=U();venceRacha(u);if(S.pol){polView();return}if(S.view==='app'&&u){if(!u.onb&&u.tot>0){u.onb=1;save()}if(!u.onb&&esEscritorio()){onbView();return}}render0();insignia()}
 /* 3-dic: numero sobre el icono de la app instalada = preguntas de repaso pendientes para hoy (0 lo borra) */
 function insignia(){try{if(!('setAppBadge' in navigator))return;const u=S.view==='app'&&U();const n=u&&Array.isArray(u.rev)?u.rev.filter(x=>x&&x.due<=Date.now()).length:0;const r=n>0?navigator.setAppBadge(n):navigator.clearAppBadge();if(r&&r.catch)r.catch(()=>{})}catch(e){}}
 function ap(){const p=DB.pref||{};document.documentElement.setAttribute('data-th',p.th||'');if(p.fondo)document.documentElement.setAttribute('data-fondo',String(p.fondo).slice(0,16));document.body.style.fontSize=[16,18,21][p.fs||0]+'px';document.body.classList.toggle('lf',!!p.lf)}
@@ -4069,7 +4070,7 @@ function ventana(u){
   }else if(S.rs42==='racha'){
     c='<h3>'+I('fuego')+' Racha</h3><div class="rs42cen"><div class="rs42big">'+(u.streak|0)+'</div><p>'+((u.streak|0)===1?'dia de racha':'dias de racha')+'</p>'+
       semana(u)+
-      '<p class="mu">Protecciones disponibles: '+(u.pr|0)+'</p>'+
+      ((u.streak|0)>0&&(u.last|0)!==day()?'<p class="mu">Hoy aun no la has sumado: haz una leccion para mantenerla.</p>':'')+'<p class="mu">Protecciones disponibles: '+(u.pr|0)+'</p>'+
       '<button class="rs42pr" data-a="rs42buy" data-v="pr" '+(monedas(u)<PRECIO.pr||(u.pr|0)>=3?'disabled':'')+'>Comprar protector, '+PRECIO.pr+' monedas</button>'+
       '<p class="mu">Con un protector, fallar un dia no rompe tu racha.</p></div>';
   }else if(S.rs42==='mis'){
@@ -7560,11 +7561,11 @@ function tarjeta(){var u=usu();if(!u)return '';var ex=examen(),p=estadoPad(u,ex)
   return '<div class="card" data-rh="1"><b>Herramientas de práctica</b><div class="rh-tiles"><button type="button" class="rh-tile rh-a" data-a="rhpad"><i aria-hidden="true">⟦diana⟧</i><b>Prueba antes y después</b><small>'+e(sub)+'</small></button><button type="button" class="rh-tile rh-b" data-a="rhcalc"><i aria-hidden="true">⟦relojarena⟧</i><b>Cálculo mental</b><small>60 s · mejor marca: '+(C.mejor|0)+'</small></button><button type="button" class="rh-tile rh-c" data-a="rhalb"><i aria-hidden="true">⟦bandera⟧</i><b>Álbum de Colombia</b><small>'+abiertas(u)+' de '+LAM.length+' láminas'+(abiertas(u)>(u.alb|0)?' · ¡hay nuevas!':'')+'</small></button><button type="button" class="rh-tile rh-d" data-a="rhtur"><i aria-hidden="true">⟦perfil⟧</i><b>Por turnos</b><small>Dos personas, un equipo</small></button></div></div>'}
 try{A.rhpad=function(){pad()};A.rhcalc=function(){calc()};A.rhalb=function(){album()};A.rhtur=function(){turnos()}}catch(_){}
 function poner(){try{
-  if(typeof S==='undefined'||S.view!=='app'||S.L||S.R||S.tab!=='camino')return;
+  if(typeof S==='undefined'||S.view!=='app'||S.L||S.R||S.tab!=='repaso')return;
   var main=document.querySelector('#app main');if(!main)return;var html=tarjeta();if(!html)return;
   var old=main.querySelector('[data-rh]');if(old){if(old._h===html)return;old.remove()}
   var d=document.createElement('div');d.innerHTML=html;var n=d.firstChild;n._h=html;
-  var pie=main.lastElementChild;if(pie&&pie.tagName==='P')main.insertBefore(n,pie);else main.appendChild(n);
+  var top=main.querySelector('.top');if(top&&top.nextSibling)main.insertBefore(n,top.nextSibling);else main.appendChild(n);
   try{if(window.RS35&&RS35.iconos)RS35.iconos(n)}catch(_){}
 }catch(_){}}
 var R0=render;render=function(){var x=R0.apply(this,arguments);poner();return x};window.render=render;
@@ -7580,7 +7581,7 @@ var T={
   ['Tu ruta de lecciones','Cada etapa tiene 26 lecciones. Toca la lección que brilla para seguir donde vas.'],
   ['Cuentos de lectura','Cada 2 o 3 lecciones aparece un cuento de lectura crítica. En los cuentos no hay tiempo: lee con calma.'],
   ['Estrellas por aciertos y tiempo','Las lecciones tienen cronómetro. Ganas más estrellas si aciertas todo y terminas a buen ritmo.'],
-  ['Herramientas de práctica','Al final del Camino están la prueba de antes y después, el cálculo mental, el álbum de Colombia y el modo por turnos.']]],
+  ['Herramientas de práctica','En la pestaña Repaso están la prueba de antes y después, el cálculo mental, el álbum de Colombia y el modo por turnos.']]],
  tienda:['Tienda',[
   ['Tus monedas','Cada punto de XP que ganas te da una moneda. Las ves arriba, en la tarjeta de la tienda.'],
   ['Objetos','El protector de racha, recuperar vidas y doble de monedas te ayudan a jugar.'],
@@ -7683,7 +7684,22 @@ try{A.llvok=async function(){
   var el=document.getElementById('rsllv'),m=document.querySelector('[data-banmsg]'),ll=el?el.value.trim().toUpperCase():'';
   function di(t){if(m)m.textContent=t}
   if(!/^RS-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(ll)){di('Escribe la llave tal como te la entregaron (RS-XXXX-XXXX-XXXX).');try{el&&el.focus()}catch(_){}return}
-  var cs=sesionLlv();if(!cs){di('Para activar la llave necesitas internet y tu cuenta en la nube: cierra sesión y vuelve a entrar con internet.');return}
+  var cs=sesionLlv();
+  if(!cs){/* v123: sin sesion en la nube: se intenta recuperar la sesion guardada y, si no hay, se pide la contrasena aqui mismo (sin cerrar sesion) */
+    var cl=null;try{cl=window.RS27&&RS27.cliente&&RS27.cliente()}catch(_){}
+    if(!cl||!cl.auth){di('No hay conexión con tu cuenta en la nube. Revisa tu internet e inténtalo de nuevo.');return}
+    try{var gs=await cl.auth.getSession();if(gs&&gs.data&&gs.data.session)cs=cl}catch(_){}
+    if(!cs){
+      var pw=document.getElementById('rsllvpw');
+      if(!pw){pw=document.createElement('input');pw.type='password';pw.id='rsllvpw';pw.autocomplete='current-password';pw.placeholder='Tu contraseña';pw.setAttribute('aria-label','Tu contraseña');if(el&&el.parentNode)el.parentNode.insertBefore(pw,el.nextSibling);
+        di('Escribe tu contraseña para conectar tu cuenta y vuelve a pulsar Activar.');try{pw.focus()}catch(_){}return}
+      var uu=U(),em=uu&&uu.email;if(!pw.value||!em){di('Escribe tu contraseña para conectar tu cuenta.');try{pw.focus()}catch(_){}return}
+      di('Conectando tu cuenta…');
+      try{var si=await cl.auth.signInWithPassword({email:em,password:pw.value});pw.value='';
+        if(si&&si.error){di('No pudimos conectar tu cuenta: revisa tu contraseña e internet.');return}
+        cs=cl}catch(_){di('No pudimos conectar tu cuenta. Revisa tu internet e inténtalo de nuevo.');return}
+    }
+  }
   if(ocupLlv)return;ocupLlv=1;di('Activando…');
   try{var r=await cs.rpc('rs_reclamar_llave',{p_codigo:ll});
     if(r&&!r.error&&r.data===true){genLlv++;var u=U();u.llave=ll;delete u.llvOff;delete u.sinLlave;if(u.ban&&u.ban.m==='Llave revocada')delete u.ban;try{save()}catch(_){}
@@ -7694,7 +7710,7 @@ try{A.llvok=async function(){
 /* v119: Enter en la llave (y en los campos de una tarjeta con un solo boton principal) pulsa ese boton */
 try{document.addEventListener('keydown',function(ev){try{if(ev.key!=='Enter'||ev.shiftKey||ev.altKey||ev.ctrlKey||ev.metaKey||ev.isComposing)return;
   var el=ev.target;if(!el||el.tagName!=='INPUT'||el.type==='checkbox'||el.type==='radio'||el.type==='file')return;
-  if(el.id==='rsllv'){ev.preventDefault();var b=document.querySelector('[data-a="llvok"]');if(b&&!b.disabled)b.click();return}
+  if(el.id==='rsllv'||el.id==='rsllvpw'){ev.preventDefault();var b=document.querySelector('[data-a="llvok"]');if(b&&!b.disabled)b.click();return}
   if(S.view!=='app'||el.closest('[data-ban]'))return;
   var c=el.closest('.card,section,form');if(!c)return;var bs=[].filter.call(c.querySelectorAll('button[data-a]'),function(x){return!x.disabled&&!x.classList.contains('g')});
   if(bs.length===1){ev.preventDefault();bs[0].click()}}catch(_){}},false)}catch(_){}
