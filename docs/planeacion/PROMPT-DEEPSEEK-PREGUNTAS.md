@@ -41,4 +41,6 @@ Después:
 2. Un docente revisa el contenido.
 3. Solo entonces se pasa al banco.
 
+Validador automático (sin gastar créditos): `node tools/validar-lote.cjs lote.json` revisa formato, reparto de claves, marca Icfes, nombres, duplicados y parecidos contra los dos bancos.
+
 Temas prioritarios: ver `COBERTURA-TEMAS-SABER11.md`.
