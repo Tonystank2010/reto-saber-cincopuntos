@@ -7089,7 +7089,10 @@ try{
     if(!sb)fallo=true;
     else{try{var r=await sb.rpc('rs_llave_valida',{p_codigo:ll});if(r&&r.error)fallo=true;else ok=r&&r.data===true}catch(e){fallo=true}}
     if(!ok){aviso(fallo?'No pudimos comprobar la llave de acceso. Revisa tu conexión a internet e inténtalo de nuevo.':'Esa llave de acceso no sirve: puede estar mal escrita, vencida o ya usada. Pide una nueva a la administradora.',el);return}
-    return NEWL.apply(this,arguments);
+    var res=await NEWL.apply(this,arguments);
+    /* v108: la cuenta local recuerda su llave para revisar despues si sigue activa */
+    try{var cu=U();if(cu&&S.view==='app'&&!cu.llave){cu.llave=ll;save()}}catch(e){}
+    return res;
   };
 }catch(e){}
 })();
@@ -7121,6 +7124,8 @@ try{
 .rs-ban .card{text-align:center;border:2px solid #e11d48}
 .rs-ban-i{font-size:34px;margin:0}
 .rs-ban .row{justify-content:center}
+.rs-llv{display:flex;flex-direction:column;gap:6px;text-align:left;font-weight:700;margin:12px 0 8px}
+.rs-llv input{font:inherit;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:10px 12px;border-radius:10px;border:2px solid #cbd5e1;min-width:0}
 .fb-res h2{margin:0;font-size:24px}
 .fb-top{display:flex;gap:14px;align-items:center;margin-bottom:12px}
 .fb-ring{width:96px;height:96px;flex:0 0 96px}
@@ -7606,16 +7611,64 @@ var pend2=0;try{new MutationObserver(function(){if(pend2)return;pend2=1;requestA
    vigente (lo pone RS27.verificarBaneo con rs_mi_baneo) el juego no se puede usar, aunque
    no haya internet. Al llegar la fecha de fin se desbloquea solo. */
 (function(){
-function activo(u){var b=u&&u.ban;if(!b)return null;if(b.h&&!(Date.parse(b.h)>Date.now()))return null;return b}
+function activo(u){if(u&&u.llvOff)return{h:null,m:'Llave revocada',loc:1};if(u&&u.sinLlave)return{h:null,m:'Sin llave',sin:1};var b=u&&u.ban;if(!b)return null;if(b.h&&!(Date.parse(b.h)>Date.now()))return null;return b}
 function e(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function fecha(iso){try{return new Date(iso).toLocaleString('es-CO',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})}catch(_){return String(iso)}}
 function pantalla(b){
-  var llave=b.m==='Llave revocada';
-  return '<main class="rs-ban"><section class="card" data-ban="1" role="alert"><p class="rs-ban-i" aria-hidden="true">⟦candado⟧</p><h2>'+(llave?'Tu acceso fue retirado':'Tu cuenta está suspendida')+'</h2>'+
-   (llave?'<p>La llave con la que creaste esta cuenta ya no está activa, así que no puedes usar Reto 5aber.</p>'
+  var llave=b.m==='Llave revocada'||!!b.sin;
+  return '<main class="rs-ban"><section class="card" data-ban="1" role="alert"><p class="rs-ban-i" aria-hidden="true">⟦candado⟧</p><h2>'+(b.sin?'Necesitas una llave de acceso':llave?'Tu acceso fue retirado':'Tu cuenta está suspendida')+'</h2>'+
+   (b.sin?'<p>Esta cuenta no tiene llave de acceso. Para seguir usando Reto 5aber escribe la llave que te entregaron.</p>'+campoLlave()
+   :llave?'<p>La llave con la que creaste esta cuenta ya no está activa, así que no puedes usar Reto 5aber.</p><p>Si te entregaron una llave nueva, escríbela aquí.</p>'+campoLlave()
          :(b.h?'<p>Podrás volver a jugar el <b>'+e(fecha(b.h))+'</b>.</p>':'<p>La suspensión no tiene fecha de fin.</p>')+(b.m?'<p class="mu">Motivo: '+e(b.m)+'</p>':''))+
    '<p class="mu">Tu progreso no se borra. Si crees que es un error, habla con tu docente o con quien te dio la llave de acceso.</p><div class="row"><button data-a="banrev">Revisar de nuevo</button><button class="g" data-a="out">Cerrar sesión</button></div><p class="mu" data-banmsg="1" aria-live="polite"></p></section></main>';
 }
+/* v108 (11-dic, pedido de la duena): la llave tambien manda en el juego local. La cuenta
+   guarda su llave (u.llave) y el juego pregunta al servidor si sigue activa (rpc
+   rs_llave_estado, migracion 20261211140000) al abrir y cada 5 minutos con internet. Si esta
+   apagada o borrada, el juego queda bloqueado en ese dispositivo aunque no haya internet
+   (u.llvOff); una cuenta sin llave (u.sinLlave) tambien. Con una llave nueva
+   (rpc rs_reclamar_llave, exige sesion en la nube) se desbloquea. Sin servidor o con error de
+   red no se cambia nada. No aplica al demo, al desarrollador ni a los profesores. */
+var cliLlv=null,revLlv=0,curLlv=null;
+function campoLlave(){return '<label class="rs-llv" for="rsllv">Llave de acceso<input id="rsllv" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="17" placeholder="RS-XXXX-XXXX-XXXX"></label><button data-a="llvok">Activar llave</button>'}
+function nubeLlv(){try{var c=window.RS_NUBE||{};if(!c.url||!c.clave||!window.supabase)return null;
+  if(!cliLlv)cliLlv=window.supabase.createClient(c.url,c.clave,{auth:{persistSession:false,autoRefreshToken:false,storageKey:'rs-llave-local'}});return cliLlv}catch(_){return null}}
+function sesionLlv(){try{return window.RS27&&RS27.sesion&&RS27.sesion()&&RS27.cliente&&RS27.cliente()||null}catch(_){return null}}
+function exentoLlv(){try{if(window.RS_DEMO)return true;if(window.rsEsDev&&rsEsDev())return true;return !!(window.RS79&&RS79.rol==='profesor')}catch(_){return false}}
+function marcar(u,k,v){var a=!!u[k];if(v)u[k]=1;else delete u[k];if(a!==!!v){try{save()}catch(_){}try{render()}catch(_){}}}
+async function revisarLlave(){
+  if(revLlv)return;revLlv=1;
+  try{
+    if(typeof S==='undefined'||S.view!=='app')return;var cur=DB.cur,u=U();if(!u)return;
+    if(exentoLlv()){marcar(u,'llvOff',0);marcar(u,'sinLlave',0);return}
+    var sb=nubeLlv();if(!sb)return;
+    if(!u.llave){
+      var cs=sesionLlv();
+      if(cs){var m=await cs.rpc('rs_mi_llave');if(DB.cur!==cur||!m||m.error)return;
+        if(m.data){u.llave=String(m.data);try{save()}catch(_){}}else{marcar(u,'sinLlave',1);return}}
+      else{var p=await sb.rpc('rs_llave_estado',{p_codigo:''});if(DB.cur!==cur)return;
+        if(p&&!p.error&&typeof p.data==='string')marcar(u,'sinLlave',1);return}
+    }
+    marcar(u,'sinLlave',0);
+    var r=await sb.rpc('rs_llave_estado',{p_codigo:u.llave});
+    if(DB.cur!==cur||!r||r.error||typeof r.data!=='string')return;
+    marcar(u,'llvOff',r.data==='activa'?0:1);
+  }catch(_){}finally{revLlv=0}
+}
+try{A.llvok=async function(){
+  var el=document.getElementById('rsllv'),m=document.querySelector('[data-banmsg]'),ll=el?el.value.trim().toUpperCase():'';
+  function di(t){if(m)m.textContent=t}
+  if(!/^RS-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(ll)){di('Escribe la llave tal como te la entregaron (RS-XXXX-XXXX-XXXX).');try{el&&el.focus()}catch(_){}return}
+  var cs=sesionLlv();if(!cs){di('Para activar la llave necesitas internet y tu cuenta en la nube: cierra sesión y vuelve a entrar con internet.');return}
+  di('Activando…');
+  try{var r=await cs.rpc('rs_reclamar_llave',{p_codigo:ll});
+    if(r&&!r.error&&r.data===true){var u=U();u.llave=ll;delete u.llvOff;delete u.sinLlave;if(u.ban&&u.ban.m==='Llave revocada')delete u.ban;try{save()}catch(_){}
+      try{window.RS27&&RS27.verificarBaneo&&RS27.verificarBaneo()}catch(_){}render();return}
+    di(r&&r.error?'No pudimos activar la llave. Revisa tu conexión e inténtalo de nuevo.':'Esa llave no sirve: puede estar mal escrita, apagada, vencida o ya usada. Pide una nueva.')
+  }catch(_){di('No pudimos activar la llave. Revisa tu conexión e inténtalo de nuevo.')}
+}}catch(_){}
+setTimeout(revisarLlave,6000);setInterval(revisarLlave,300000);
+try{window.addEventListener('online',function(){setTimeout(revisarLlave,1500)})}catch(_){}
 function poner(){try{
   if(typeof S==='undefined'||S.view!=='app')return false;var u=null;try{u=U()}catch(_){}var b=activo(u);if(!b)return false;
   var app=document.getElementById('app');if(!app)return true;var h=pantalla(b);
@@ -7625,10 +7678,10 @@ function poner(){try{
 var R0=render;render=function(){var app=document.getElementById('app');if(app)app._ban=null;var u=null;try{u=U()}catch(_){}
   if(typeof S!=='undefined'&&S.view==='app'&&activo(u)){S.L=null;S.R=null;poner();return}
   return R0.apply(this,arguments)};window.render=render;
-try{A.banrev=function(){var m=document.querySelector('[data-banmsg]');if(m)m.textContent='Revisando…';try{window.RS27&&RS27.verificarBaneo&&RS27.verificarBaneo()}catch(_){}
-  setTimeout(function(){var m2=document.querySelector('[data-banmsg]');if(m2)m2.textContent='Tu cuenta sigue suspendida. Si te levantaron la suspensión, revisa que tengas internet.'},4000)}}catch(_){}
-var vio=0;setInterval(function(){try{var u=U(),b=activo(u);if(b){vio=1;return}if(vio){vio=0;render()}}catch(_){}},30000);
-window.RSBAN={activo:activo,pantalla:pantalla};
+try{A.banrev=function(){var m=document.querySelector('[data-banmsg]');if(m)m.textContent='Revisando…';try{window.RS27&&RS27.verificarBaneo&&RS27.verificarBaneo()}catch(_){}revisarLlave();
+  setTimeout(function(){var m2=document.querySelector('[data-banmsg]');if(m2&&m2.textContent==='Revisando…')m2.textContent='Sigues sin acceso. Si ya te lo devolvieron, revisa que tengas internet.'},4000)}}catch(_){}
+var vio=0;setInterval(function(){try{if(typeof S!=='undefined'&&S.view==='app'&&DB.cur!==curLlv){curLlv=DB.cur;revisarLlave()}var u=U(),b=activo(u);if(b){vio=1;return}if(vio){vio=0;render()}}catch(_){}},30000);
+window.RSBAN={activo:activo,pantalla:pantalla,revisarLlave:revisarLlave};
 })();
 
 </script>

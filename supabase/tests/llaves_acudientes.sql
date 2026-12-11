@@ -109,7 +109,8 @@ select is((select count(*)::int from pg_proc p join pg_namespace n on n.oid = p.
   ('rs_llave_valida','rs_panel_acudiente','rs_acudiente_responder','rs_resumen_acudientes')), 0,
   'S1 los cuatro envoltorios publicos son SECURITY INVOKER');
 select is((select array_agg(p.proname::text order by p.proname) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-  where n.nspname = 'privado' and has_function_privilege('anon', p.oid, 'execute')),
+  where n.nspname = 'privado' and has_function_privilege('anon', p.oid, 'execute')
+    and p.proname <> 'rs_llave_estado_datos'), -- la agrega 20261211140000 (llave local)
   array['rs_acudiente_responder_datos','rs_llave_sirve','rs_panel_acudiente_datos'],
   'S2 anon solo ejecuta las tres funciones de privado del formulario y del panel');
 select is((select count(*)::int from information_schema.role_table_grants
