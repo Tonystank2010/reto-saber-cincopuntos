@@ -178,3 +178,19 @@ test('registro: correo similar a uno existente se considera usado', async ({ pag
   expect(r[0]).toBe(r[1])
   expect(r[2]).not.toBe(r[3])
 })
+
+// v130 (11-dic): desde la pantalla de la llave se puede eliminar del dispositivo una cuenta que solo existe aqui.
+test('pantalla de llave: eliminar la cuenta local con dos toques', async ({ page }) => {
+  const estado = { v: 'no_existe' }
+  await crearCuenta(page, estado)
+  await page.evaluate(() => { delete U().llave; save() })
+  await page.evaluate(() => RSBAN.revisarLlave())
+  const b = page.locator('[data-ban]')
+  await expect(b).toContainText('Necesitas una llave de acceso')
+  const n0 = await page.evaluate(() => Object.keys(DB.users).length)
+  await b.locator('[data-a="rs130del"]').click()
+  expect(await page.evaluate(() => Object.keys(DB.users).length)).toBe(n0)
+  await b.locator('[data-a="rs130del"]').click()
+  expect(await page.evaluate(() => Object.keys(DB.users).length)).toBe(n0 - 1)
+  await expect(page.locator('[data-ban]')).toHaveCount(0)
+})

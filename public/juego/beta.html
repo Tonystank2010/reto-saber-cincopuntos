@@ -7653,7 +7653,7 @@ function pantalla(b){
    (b.sin?'<p>Esta cuenta no tiene llave de acceso. Para seguir usando Reto 5aber escribe la llave que te entregaron.</p>'+campoLlave()
    :llave?'<p>La llave con la que creaste esta cuenta ya no está activa, así que no puedes usar Reto 5aber.</p><p>Si te entregaron una llave nueva, escríbela aquí.</p>'+campoLlave()
          :(b.h?'<p>Podrás volver a jugar el <b>'+e(fecha(b.h))+'</b>.</p>':'<p>La suspensión no tiene fecha de fin.</p>')+(b.m?'<p class="mu">Motivo: '+e(b.m)+'</p>':''))+
-   '<p class="mu">Tu progreso no se borra. Si crees que es un error, habla con tu docente o con quien te dio la llave de acceso.</p><div class="row"><button data-a="banrev">Revisar de nuevo</button><button class="g" data-a="out">Cerrar sesión</button></div><p class="mu" data-banmsg="1" aria-live="polite"></p></section></main>';
+   '<p class="mu">Tu progreso no se borra. Si crees que es un error, habla con tu docente o con quien te dio la llave de acceso.</p><div class="row"><button data-a="banrev">Revisar de nuevo</button><button class="g" data-a="out">Cerrar sesión</button>'+((b.sin||llave)?'<button class="g" data-a="rs130del">Eliminar esta cuenta de este dispositivo</button>':'')+'</div><p class="mu" data-banmsg="1" aria-live="polite"></p></section></main>';
 }
 /* v108 (11-dic, pedido de la duena): la llave tambien manda en el juego local. La cuenta
    guarda su llave (u.llave) y el juego pregunta al servidor si sigue activa (rpc
@@ -7688,6 +7688,10 @@ async function revisarLlave(){
     marcar(u,'llvOff',r.data==='activa'?0:1);
   }catch(_){}finally{revLlv=0}
 }
+/* v130: desde la pantalla de la llave se puede quitar del dispositivo una cuenta que solo existe aqui (dos toques, sin confirm) */
+try{A.rs130del=function(){var bt=document.querySelector('[data-a="rs130del"]'),m=document.querySelector('[data-banmsg]');if(!bt)return;
+  if(!bt.dataset.c){bt.dataset.c='1';bt.textContent='Pulsa otra vez para eliminarla';if(m)m.textContent='Se borra de este dispositivo la cuenta y su progreso. Si ya existe en la nube, no se toca.';return}
+  try{var cur=DB.cur;if(cur&&DB.users[cur]){delete DB.users[cur]}delete DB.rec;DB.cur=null;S.view='auth';S.at='new';S.L=null;S.err='';save();render()}catch(e){}}}catch(_){}
 try{A.llvok=async function(){
   var el=document.getElementById('rsllv'),m=document.querySelector('[data-banmsg]'),ll=el?el.value.trim().toUpperCase():'';
   function di(t){if(m)m.textContent=t}
