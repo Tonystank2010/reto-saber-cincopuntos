@@ -1,0 +1,94 @@
+import { test, expect } from '@playwright/test'
+
+// v108 (11-dic): la llave tambien manda en el juego local. Si la llave se apaga o se borra,
+// el juego queda bloqueado en ese dispositivo, aun sin internet; una cuenta sin llave tambien.
+// Se usa una nube de prueba simulada (nunca la real).
+const json = body => r => r.fulfill({ status: 200, contentType: 'application/json', body })
+
+async function crearCuenta(page, estado) {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'RS_NUBE', { configurable: true, value: { url: 'https://prueba-e2e.supabase.co', clave: 'test-key' } })
+  })
+  await page.route('**/rest/v1/rpc/rs_llave_valida', json('true'))
+  await page.route('**/rest/v1/rpc/rs_llave_estado', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(estado.v) }))
+  await page.goto('/juego/Reto-Saber.html')
+  await page.waitForLoadState('networkidle')
+  await page.getByRole('button', { name: 'Crear cuenta', exact: true }).click()
+  await page.locator('#nm').waitFor()
+  await page.locator('input[name="rsex"][value="Saber 11"]').check()
+  await page.locator('#llave').fill('rs-prue-ba00-0000')
+  await page.locator('#nm').fill('Ana Local')
+  await page.locator('#em').fill('ana.local@reto.test')
+  await page.locator('#pw').fill('Clave123')
+  await page.locator('#gr').selectOption('11.º')
+  await page.locator('input[name="rsedad"][value="may"]').check()
+  await page.locator('#cn').check()
+  await page.locator('button[data-a="new"]').click()
+  await page.waitForFunction(() => { try { return S.view === 'app' } catch (e) { return false } })
+  const saltar = page.locator('button[data-a="rs52skip"]')
+  if (await saltar.isVisible().catch(() => false)) await saltar.click()
+}
+
+test('llave apagada: bloquea el juego local, sigue bloqueado sin internet y se libera al reactivarla', async ({ page }) => {
+  const estado = { v: 'activa' }
+  await crearCuenta(page, estado)
+  expect(await page.evaluate(() => U().llave)).toBe('RS-PRUE-BA00-0000')
+  await page.evaluate(() => RSBAN.revisarLlave())
+  await expect(page.locator('[data-ban]')).toHaveCount(0)
+
+  estado.v = 'desactivada'
+  await page.evaluate(() => RSBAN.revisarLlave())
+  const b = page.locator('[data-ban]')
+  await expect(b).toContainText('Tu acceso fue retirado')
+  await expect(b.locator('#rsllv')).toBeVisible()
+  await expect(page.locator('nav')).toHaveCount(0)
+
+  // sin internet: sigue bloqueado
+  await page.unroute('**/rest/v1/rpc/rs_llave_estado')
+  await page.route('**/rest/v1/rpc/rs_llave_estado', r => r.abort())
+  await page.reload()
+  await expect(page.locator('[data-ban]')).toContainText('Tu acceso fue retirado')
+  await page.evaluate(() => RSBAN.revisarLlave())
+  await expect(page.locator('[data-ban]')).toContainText('Tu acceso fue retirado')
+
+  // la duena la vuelve a activar
+  await page.unroute('**/rest/v1/rpc/rs_llave_estado')
+  await page.route('**/rest/v1/rpc/rs_llave_estado', json('"activa"'))
+  await page.locator('[data-ban] button[data-a="banrev"]').click()
+  await expect(page.locator('[data-ban]')).toHaveCount(0)
+  await expect(page.locator('nav')).toBeVisible()
+})
+
+test('cuenta sin llave: pide una llave y se libera al activarla con la cuenta en la nube', async ({ page }) => {
+  const estado = { v: 'no_existe' }
+  await crearCuenta(page, estado)
+  await page.evaluate(() => { delete U().llave; save() })
+  await page.evaluate(() => RSBAN.revisarLlave())
+  const b = page.locator('[data-ban]')
+  await expect(b).toContainText('Necesitas una llave de acceso')
+
+  await b.locator('#rsllv').fill('mala')
+  await b.locator('button[data-a="llvok"]').click()
+  await expect(b.locator('[data-banmsg]')).toContainText('tal como te la entregaron')
+
+  await b.locator('#rsllv').fill('RS-NUEV-A000-0001')
+  await b.locator('button[data-a="llvok"]').click()
+  await expect(b.locator('[data-banmsg]')).toContainText('cuenta en la nube')
+
+  // con sesion en la nube (simulada) la llave se reclama
+  await page.evaluate(() => {
+    RS27.sesion = () => 'uid-prueba'
+    RS27.cliente = () => ({ rpc: async (f, a) => ({ data: f === 'rs_reclamar_llave' && a.p_codigo === 'RS-NUEV-A000-0001', error: null }) })
+  })
+  await b.locator('button[data-a="llvok"]').click()
+  await expect(page.locator('[data-ban]')).toHaveCount(0)
+  expect(await page.evaluate(() => U().llave)).toBe('RS-NUEV-A000-0001')
+})
+
+test('el profesor no queda bloqueado por la llave', async ({ page }) => {
+  const estado = { v: 'desactivada' }
+  await crearCuenta(page, estado)
+  await page.evaluate(() => { RS79.rol = 'profesor'; return RSBAN.revisarLlave() })
+  await expect(page.locator('[data-ban]')).toHaveCount(0)
+  await expect(page.locator('nav')).toBeVisible()
+})

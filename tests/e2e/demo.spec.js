@@ -118,7 +118,8 @@ test('en la demo solo hay lecciones: los cuentos quedan bloqueados', async ({ pa
   await crearCuenta(page)
 
   // Los cuentos estan en el mapa de Lectura Critica: se ven atenuados y no abren.
-  await page.evaluate(() => { S.tab = 'camino'; S.area = 'Lectura Crítica'; render() })
+  // v102: el cuento aparece tras la lección 3; se marcan superadas para que se vea en el mapa
+  await page.evaluate(() => { const u = U(); for (let i = 0; i < 3; i++) u.done['Lectura Crítica|L|' + i] = 2; S.tab = 'camino'; S.area = 'Lectura Crítica'; render() })
   const cuento = page.locator('#app [data-a="ro"]').first()
   await expect(cuento).toHaveAttribute('aria-disabled', 'true')
   await cuento.dispatchEvent('click')

@@ -14,8 +14,7 @@ cobra nada y no se muestran precios** (P06/P08: los planes pagos siguen fuera de
 
 ## 2. Quién participa
 
-- `[POR DEFINIR: número de personas del grupo]` (la recomendación de P03 es un grupo
-  pequeño de Saber 11, desde el 15 de diciembre).
+- **15 estudiantes de Saber 11** (decisión de la dueña, 10-dic; P03 y P04).
 - `[POR DEFINIR: institución o canal por donde se invita]`.
 - Si participa un menor de edad, se requiere la autorización del acudiente (sección 4).
 
@@ -27,7 +26,12 @@ nuevos con datos de personas:
 - A docentes: `docs/piloto/INVITACION-DOCENTES.md` (para los dos docentes revisores, P09).
 - A estudiantes: `docs/piloto/GUIA-ESTUDIANTES.md` (cómo instalar la app en el celular,
   entrar, y qué es la app: práctica, no es del Icfes ni oficial).
-- `[POR DEFINIR: fecha de inicio y fecha de cierre de la beta]`.
+- **Duración: 3 días seguidos** (decisión de la dueña, 10-dic).
+  `[POR DEFINIR: fecha de inicio]`; la de cierre es dos días después.
+- Con 3 días, la señal de regreso (`SENALES.md`) tiene dos oportunidades por persona
+  (día 1 a 2 y día 2 a 3). El umbral del 40 % equivale a **al menos 6 de los 15**
+  volviendo al día siguiente alguna vez. Conviene empezar un lunes, martes o miércoles
+  para que los 3 días caigan entre semana.
 
 ## 4. Consentimiento
 
@@ -96,10 +100,12 @@ Solo lo necesario para que la app funcione (minimización, Ley 1581 de 2012). Se
 
 ## 9. Antes de empezar (lista de la dueña)
 
-- [ ] `[POR DEFINIR: grupo, fechas y canal de invitación]`.
+- [x] Grupo y duración: 15 estudiantes de Saber 11 durante 3 días.
+- [ ] `[POR DEFINIR: fecha de inicio y canal de invitación]`.
 - [ ] Consentimientos firmados de los menores (y revisión jurídica de los términos).
-- [ ] Backup de la base de datos antes de iniciar (H3) y restauración probada.
-- [ ] Migraciones `20261205100000` + `20261205120000` y `20261210130000` aplicadas (las
-      señales del piloto necesitan `rs_senales`).
+- [x] Respaldo y restauración probados (H3, 10-dic). Repetir `supabase/respaldos/exportar-datos.sql`
+      el día antes de empezar.
+- [x] Migraciones `20261205100000` + `20261205120000`, `20261210130000` y `20261210150000`
+      aplicadas y verificadas (10-dic).
 - [ ] Avisos push desplegados con el filtro de endpoints (si se van a usar en la beta).
 - [ ] Contacto de soporte publicado `[POR DEFINIR: correo]`.

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel del acudiente — Reto 5aber</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--azul:#1d4ed8;--tinta:#0f172a;--gris:#5b6b80;--fondo:#f6f7fb;--tarjeta:#fff;--borde:#e3e6ee;--verde:#15803d}
+@media(prefers-color-scheme:dark){:root{--tinta:#e5e9f2;--gris:#9aa7bd;--fondo:#0f172a;--tarjeta:#16213a;--borde:#243252;--azul:#60a5fa;--verde:#4ade80}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--tinta);background:var(--fondo);line-height:1.55}
+header{background:linear-gradient(135deg,#1d4ed8,#2563eb);color:#fff;padding:28px 16px 40px}
+header div,main{max-width:720px;margin:0 auto}
+header small{font-weight:800;letter-spacing:.5px;opacity:.9}
+h1{font-size:clamp(24px,5vw,32px);margin-top:6px}
+main{padding:0 16px 40px}
+.card{background:var(--tarjeta);border:1px solid var(--borde);border-radius:16px;padding:18px;margin:-20px 0 30px;box-shadow:0 6px 18px rgba(15,23,42,.06)}
+.card+.card{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px}
+.dato{border:1px solid var(--borde);border-radius:12px;padding:12px}
+.dato b{display:block;font-size:28px;font-variant-numeric:tabular-nums}
+.dato span{color:var(--gris);font-size:14px}
+.mu{color:var(--gris);font-size:14px}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;background:var(--azul);color:#fff;min-height:44px}
+button.g{background:transparent;color:var(--azul);border:2px solid var(--azul)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.ok{color:var(--verde);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+th,td{border-bottom:1px solid var(--borde);padding:8px 6px;text-align:left}
+</style>
+</head>
+<body>
+<header><div><small>RETO 5ABER · CINCO PUNTOS</small><h1>Panel del acudiente</h1></div></header>
+<main><div id="app" class="card" aria-live="polite"><p>Cargando…</p></div>
+<p class="mu">Este panel solo muestra cuántos días practicó y cómo van sus aciertos. No muestra respuestas, mensajes ni datos de contacto. Más información en la <a href="legal/privacidad.html">Política de privacidad</a>.</p></main>
+<script>
+(function(){
+/* Misma nube del juego (clave publica: solo puede llamar las funciones permitidas a anon). */
+var NUBE={url:'https://ifvfqjveresbgrupfqae.supabase.co',clave:'sb_publishable_gl6cOdnj_uAPIe0JYvrFfw_m3DQVX23'};
+var app=document.getElementById('app');
+var t=new URLSearchParams(location.search).get('t')||'';
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function rpc(fn,body){return fetch(NUBE.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':NUBE.clave,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+function pct(a,b){return b?Math.round(a/b*100)+' %':'—'}
+function pintar(d){
+  if(!d){app.innerHTML='<h2>Enlace no válido</h2><p class="mu">Revisa que abriste el enlace completo del correo. Si el problema sigue, escribe a la administradora de Reto 5aber.</p>';return}
+  var semanas=(d.semanas||[]).slice().reverse();
+  app.innerHTML='<h2>'+esc(d.nombre||'Estudiante')+'</h2><p class="mu">'+esc([d.grado,d.examen].filter(Boolean).join(' · '))+'</p>'+
+   (d.autorizado?'<p class="ok">Resumen semanal por correo: activado.</p>':'<p><b>¿Autoriza la cuenta y el resumen semanal?</b> Su estudiante se registró como menor de 18 años e indicó este correo como acudiente. Con su autorización le enviaremos cada semana un resumen de su práctica.</p>')+
+   '<div class="grid"><div class="dato"><b>'+(d.dias_7|0)+'</b><span>días de práctica en los últimos 7 días</span></div>'+
+   '<div class="dato"><b>'+(d.respuestas_semana|0)+'</b><span>preguntas respondidas esta semana</span></div>'+
+   '<div class="dato"><b>'+pct(d.aciertos_semana|0,d.respuestas_semana|0)+'</b><span>de aciertos esta semana</span></div>'+
+   '<div class="dato"><b>'+pct(d.aciertos_total|0,d.respuestas_total|0)+'</b><span>de aciertos desde el inicio</span></div></div>'+
+   (semanas.length?'<table><thead><tr><th>Semana</th><th>Días</th><th>Preguntas</th><th>Aciertos</th></tr></thead><tbody>'+semanas.map(function(s){return'<tr><td>'+esc(s.semana)+'</td><td>'+(s.dias|0)+'</td><td>'+(s.respuestas|0)+'</td><td>'+pct(s.aciertos|0,s.respuestas|0)+'</td></tr>'}).join('')+'</tbody></table>':'')+
+   '<div class="row">'+(d.autorizado?'<button class="g" data-r="0">Dejar de recibir el resumen</button>':'<button data-r="1">Autorizo y quiero el resumen semanal</button>')+'</div>';
+}
+function cargar(){if(!/^[0-9a-f-]{36}$/i.test(t)){pintar(null);return}rpc('rs_panel_acudiente',{p_token:t}).then(pintar).catch(function(){app.innerHTML='<p>No pudimos cargar el panel. Revisa tu conexión e inténtalo de nuevo.</p>'})}
+app.addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(!b)return;b.disabled=true;rpc('rs_acudiente_responder',{p_token:t,p_autoriza:b.getAttribute('data-r')==='1'}).then(cargar).catch(function(){b.disabled=false;alert('No se pudo guardar. Inténtalo de nuevo.')})});
+cargar();
+})();
+</script>
+</body>
+</html>
