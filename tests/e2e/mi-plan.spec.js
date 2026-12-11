@@ -21,3 +21,28 @@ for (const ancho of [320, 1100]) {
     expect(fuera).toBe(0)
   })
 }
+
+// v116 (11-dic): al tocar un plan se ven todos sus beneficios; solo uno abierto a la vez.
+for (const ancho of [320, 1100]) {
+  test(`mi plan: tocar un plan muestra sus beneficios (${ancho}px)`, async ({ page }) => {
+    await createLocalAccount(page, 'E2E ben ' + ancho)
+    await page.setViewportSize({ width: ancho, height: 900 })
+    await page.evaluate(() => { S.tab = 'perfil'; S.ptab = 'prog'; render() })
+    const c = page.locator('[data-rs79pl]')
+    for (const k of ['educativo', 'pro', 'premium']) await expect(c.locator(`[data-pl79="${k}"] .pl79-bn`)).toBeHidden()
+    await c.locator('[data-pl79="premium"] summary').click()
+    await expect(c.locator('[data-pl79="premium"] .pl79-bn')).toBeVisible()
+    await expect(c.locator('[data-pl79="premium"] .pl79-bn')).toContainText('artículos de avatar premium')
+    await c.locator('[data-pl79="educativo"] summary').click()
+    await expect(c.locator('[data-pl79="educativo"] .pl79-bn')).toContainText('Panel del profesor')
+    await expect(c.locator('[data-pl79="premium"] .pl79-bn')).toBeHidden()
+    await c.locator('[data-pl79="pro"] summary').focus()
+    await page.keyboard.press('Enter')
+    await expect(c.locator('[data-pl79="pro"] .pl79-bn')).toContainText('colores premium')
+    const fuera = await page.evaluate(() => {
+      const card = document.querySelector('[data-rs79pl]'), r = card.getBoundingClientRect()
+      return [...card.querySelectorAll('*')].filter(e => { const q = e.getBoundingClientRect(); return q.width && (q.right > r.right + 0.5 || q.left < r.left - 0.5) }).length
+    })
+    expect(fuera).toBe(0)
+  })
+}
