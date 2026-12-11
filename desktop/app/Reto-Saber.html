@@ -7282,23 +7282,6 @@ try{
 .fb-tip.ok>i{background:rgba(245,158,11,.18);color:#d97706}
 .fb-mon{font-weight:800;margin:6px 0 10px}
 @media (prefers-reduced-motion:no-preference){@keyframes fbq{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}.fb-q{animation:fbq .35s ease both}.fb-q:nth-child(2){animation-delay:.08s}.fb-q:nth-child(3){animation-delay:.16s}.fb-q:nth-child(4){animation-delay:.24s}.fb-q:nth-child(5){animation-delay:.32s}}
-.rh-e{background:linear-gradient(160deg,#0891b2,#0e7490)!important;color:#fff!important}
-.rh-f{background:linear-gradient(160deg,#db2777,#be185d)!important;color:#fff!important}
-.rh-g{background:linear-gradient(160deg,#4f46e5,#4338ca)!important;color:#fff!important}
-.rh-texto{line-height:1.6}
-.rh-frase{cursor:pointer;border-radius:6px;padding:1px 2px;border-bottom:2px dotted var(--br)}
-.rh-frase:hover,.rh-frase:focus-visible{background:rgba(59,130,246,.12)}
-.rh-frase.sel{background:rgba(250,204,21,.35);border-bottom-color:#ca8a04}
-.rh-frase.ev{background:rgba(22,163,74,.2);border-bottom-color:#16a34a}
-.rh-op.sel{border-color:var(--ac)!important;background:rgba(59,130,246,.12)!important;color:var(--tx)!important}
-.rh-tx{width:100%;min-height:180px;font-size:16px;line-height:1.5;box-sizing:border-box}
-.rh-cheq label{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
-.rh-plan{list-style:none;padding:0;margin:8px 0 0}
-.rh-plan li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-top:1px solid var(--br)}
-.rh-plan li small{grid-column:1/-1}
-.rh-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-.rh-chips button{font-size:14px;padding:6px 10px}
-.rh-nota{background:rgba(250,204,21,.16);border-left:4px solid #ca8a04;padding:8px 10px;border-radius:8px;margin:8px 0}
 .rs-tut{border:2px solid var(--ac)!important;background:linear-gradient(160deg,rgba(59,130,246,.12),rgba(59,130,246,.02)),var(--cd)!important}
 .rs-tut-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .rs-tut-t{margin:8px 0;line-height:1.4}
@@ -7520,156 +7503,13 @@ function turnos(){
   });
 }
 
-/* ---------- (5) toca la evidencia: textos de practica originales ---------- */
-var TEXTOS=[
- {t:'La huerta escolar',f:['Hace dos años, un colegio convirtió un patio sin uso en una huerta.','Al principio, solo cinco estudiantes se encargaban de regar las plantas.','Con el tiempo, cada curso adoptó un cultivo y llevó un registro semanal de su crecimiento.','Este año, la cosecha de tomate y cilantro alcanzó para tres semanas de ensaladas en el restaurante escolar.','La rectora afirma que lo más valioso no es la cosecha, sino que los estudiantes aprendieron a medir, registrar y comparar datos.'],
-  p:'Según la rectora, ¿cuál es el principal aporte de la huerta?',o:['Que la cosecha alcanzó para tres semanas de ensaladas.','Que los estudiantes aprendieron a medir, registrar y comparar datos.','Que el patio dejó de estar sin uso.','Que cada curso adoptó un cultivo.'],r:1,ev:4,
-  x:'La última frase dice qué es «lo más valioso» para la rectora. Las demás opciones son hechos ciertos del texto, pero no responden a lo que ella considera más importante.'},
- {t:'Ciclistas y cruces',f:['En muchas ciudades, el número de personas que va en bicicleta al trabajo ha crecido en la última década.','Sin embargo, crecer en número no significa que las vías sean seguras.','Un estudio local encontró que la mayoría de los accidentes ocurren en cruces sin señalización.','Por eso, los autores recomiendan señalizar los cruces antes que construir nuevas ciclorrutas.','La idea es sencilla: arreglar primero donde ocurre el problema.'],
-  p:'¿Qué recomiendan los autores del estudio?',o:['Construir nuevas ciclorrutas de inmediato.','Reducir el número de ciclistas en la ciudad.','Señalizar los cruces antes de construir más ciclorrutas.','Prohibir la bicicleta en los cruces.'],r:2,ev:3,
-  x:'La cuarta frase empieza con «Por eso, los autores recomiendan…»: es la evidencia directa. Las otras opciones no aparecen en el texto.'},
- {t:'Antes de salir',f:['Una estudiante revisó tres veces el pronóstico antes de salir de su casa.','Guardó en la maleta un impermeable y unas medias de repuesto.','Al llegar a la parada, vio a varias personas mirando el cielo con preocupación.','Ella sonrió: esa mañana no tendría que correr a buscar refugio.'],
-  p:'¿Qué se puede inferir del texto?',o:['Ella olvidó revisar el pronóstico.','Ella esperaba lluvia y se preparó para ella.','Las demás personas llevaban impermeable.','Ese día hizo un sol intenso.'],r:1,ev:1,
-  x:'Es una inferencia: el texto no dice «iba a llover», pero el impermeable y las medias de repuesto muestran que se preparó para la lluvia.'},
- {t:'La biblioteca del barrio',f:['La biblioteca del barrio abría solo tres tardes por semana.','Los vecinos propusieron que algunos jóvenes la atendieran como voluntarios los sábados.','En el primer mes, los préstamos de libros se duplicaron.','Sin embargo, la mayoría de los nuevos lectores eran niños que antes no tenían con quién ir entre semana.','Para la junta del barrio, eso demuestra que el problema nunca fue la falta de interés, sino el horario.'],
-  p:'¿Qué conclusión saca la junta del barrio?',o:['Que los niños no estaban interesados en leer.','Que el horario era lo que impedía a muchos usar la biblioteca.','Que los voluntarios saben más que los bibliotecarios.','Que hay que comprar más libros.'],r:1,ev:4,
-  x:'La última frase dice qué demuestra la experiencia para la junta: el problema era el horario. Que los préstamos se duplicaran es un dato, no la conclusión.'},
- {t:'Agua en el colegio',f:['Un grupo de estudiantes midió cuánta agua se perdía por las llaves dañadas del colegio.','Durante una semana pusieron un recipiente bajo cada llave que goteaba.','Al final, sumaron más de doscientos litros perdidos.','Con esos datos, el consejo estudiantil pidió a la rectoría cambiar los empaques.','El arreglo costó menos que el agua que se perdía en un solo mes.'],
-  p:'¿Por qué fue convincente la petición del consejo estudiantil?',o:['Porque la rectoría ya sabía del problema.','Porque se basó en datos medidos por los mismos estudiantes.','Porque las llaves eran nuevas.','Porque el colegio no tenía agua.'],r:1,ev:3,
-  x:'La cuarta frase dice «Con esos datos…»: la petición se apoyó en la medición. Las opciones A, C y D no aparecen en el texto o lo contradicen.'}];
-function evidencia(n){
-  var u=usu();if(!u)return;n=(n|0)%TEXTOS.length;var T=TEXTOS[n],sel=null,eleg=null;
-  u.evid=u.evid&&typeof u.evid==='object'?u.evid:{ok:0,hechos:0};
-  function pinta(fin){
-    cuerpo('<h2>Toca la evidencia</h2><p class="mu">Texto '+(n+1)+' de '+TEXTOS.length+' · '+e(T.t)+'. Elige la respuesta y luego toca la frase del texto que la sostiene.</p><p class="rh-texto">'+
-     T.f.map(function(f,i){var c='rh-frase'+(fin&&i===T.ev?' ev':'')+(sel===i?' sel':'');return '<span class="'+c+'" role="button" tabindex="0" aria-pressed="'+(sel===i)+'" data-rh-fr="'+i+'">'+e(f)+'</span>'}).join(' ')+'</p><p><b>'+e(T.p)+'</b></p>'+
-     T.o.map(function(o,i){var c='opt rh-op'+(fin?(i===T.r?' ok':(i===eleg?' no':'')):(i===eleg?' sel':''));return '<button type="button" class="'+c+'" data-rh-op="'+i+'" aria-pressed="'+(i===eleg)+'"'+(fin?' disabled':'')+'><b>'+'ABCD'[i]+'.</b> '+e(o)+'</button>'}).join('')+
-     (fin?'<p><b>'+(eleg===T.r?'Respuesta correcta':'La respuesta era la '+'ABCD'[T.r])+'</b> · '+(sel===T.ev?'¡y encontraste la evidencia!':'la evidencia es la frase en verde.')+'</p><p>'+e(T.x)+'</p><p class="mu">Llevas '+u.evid.ok+' de '+u.evid.hechos+' con respuesta y evidencia correctas.</p><div class="row"><button type="button" data-rh-sig="1">Siguiente texto</button></div>':
-      '<p class="mu">'+(eleg===null?'1. Elige una opción. ':'')+(sel===null?'2. Toca la frase que la sostiene.':'')+'</p><div class="row"><button type="button" data-rh-ok="1"'+(eleg===null||sel===null?' disabled':'')+'>Comprobar</button></div>'));
-    Array.prototype.forEach.call(MOD.querySelectorAll('[data-rh-fr]'),function(s){function t(){if(fin)return;sel=+s.dataset.rhFr;pinta(false)}s.addEventListener('click',t);s.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();t()}})});
-    Array.prototype.forEach.call(MOD.querySelectorAll('[data-rh-op]'),function(b){b.addEventListener('click',function(){eleg=+b.dataset.rhOp;pinta(false)})});
-    var ok=MOD.querySelector('[data-rh-ok]');if(ok)ok.addEventListener('click',function(){u.evid.hechos++;if(eleg===T.r&&sel===T.ev)u.evid.ok++;guardar();pinta(true)});
-    var sg=MOD.querySelector('[data-rh-sig]');if(sg){try{sg.focus()}catch(_){}sg.addEventListener('click',function(){evidencia(n+1)})}
-  }
-  if(!MOD)ventana('');pinta(false);
-}
-
-/* ---------- (6) pregunta al reves: de la respuesta a la pregunta ---------- */
-function reves(){
-  var u=usu();if(!u)return;var ex=examen();
-  var todas=banco().filter(function(q){return usable(q)&&q.examen===ex});
-  var base=azar(todas.filter(function(q){var c=q.opciones.filter(function(o){return o.id===q.respuesta})[0];return c&&String(c.texto).length>=4})).slice(0,5);
-  var cort=function(s){s=String(s);return s.length>220?s.slice(0,217)+'…':s};
-  var qs=base.map(function(q){
-    var otras=azar(todas.filter(function(x){return x.area===q.area&&x.id!==q.id&&x.enunciado!==q.enunciado})).slice(0,3);if(otras.length<3)return null;
-    var mez=azar([q].concat(otras)),c=q.opciones.filter(function(o){return o.id===q.respuesta})[0];
-    return {area:q.area,txt:c.texto,op:mez.map(function(x){return cort(x.enunciado)}),r:mez.indexOf(q)};
-  }).filter(Boolean);
-  if(!qs.length){ventana('<h2>Pregunta al revés</h2><p>No hay preguntas suficientes para '+e(ex)+' en este momento.</p>');return}
-  var i=0,ok=0;
-  function pinta(){var q=qs[i];
-    cuerpo('<h2>Pregunta al revés</h2><div class="rh-barra" aria-hidden="true"><i style="width:'+Math.round(i/qs.length*100)+'%"></i></div><p class="mu">'+(i+1)+' de '+qs.length+' · '+e(q.area)+'</p><p>La respuesta correcta es: <b>«'+e(q.txt)+'»</b>. ¿A cuál de estas preguntas corresponde?</p>'+
-     q.op.map(function(o,j){return '<button type="button" class="opt rh-op" data-o="'+j+'"><b>'+'ABCD'[j]+'.</b> '+e(o)+'</button>'}).join(''));
-    Array.prototype.forEach.call(MOD.querySelectorAll('.rh-op'),function(b){b.addEventListener('click',function(){responde(+b.dataset.o)})})}
-  function responde(s){var q=qs[i],bien=s===q.r;if(bien)ok++;
-    Array.prototype.forEach.call(MOD.querySelectorAll('.rh-op'),function(b){b.disabled=true;if(+b.dataset.o===q.r)b.classList.add('ok');else if(+b.dataset.o===s)b.classList.add('no')});
-    var d=document.createElement('div');d.innerHTML='<p><b>'+(bien?'¡Correcto!':'Era la '+'ABCD'[q.r]+'.')+'</b> Fíjate en qué pide cada enunciado: eso es la mitad del trabajo.</p><div class="row"><button type="button" data-rh-sig="1">'+(i<qs.length-1?'Siguiente':'Ver resultado')+'</button></div>';
-    MOD.querySelector('[data-rh-c]').appendChild(d);var sg=d.querySelector('[data-rh-sig]');try{sg.focus()}catch(_){}
-    sg.addEventListener('click',function(){i++;if(i<qs.length)pinta();else fin()})}
-  function fin(){u.rev2=u.rev2&&typeof u.rev2==='object'?u.rev2:{mejor:0,rondas:0};u.rev2.rondas++;if(ok>(u.rev2.mejor|0))u.rev2.mejor=ok;guardar();
-    cuerpo('<h2>'+ok+' de '+qs.length+'</h2><p>Entrenar al revés ayuda a leer con cuidado qué pide cada enunciado antes de buscar la respuesta.</p><p class="mu">Mejor ronda: '+u.rev2.mejor+' de 5.</p><div class="row"><button type="button" data-rh-otra="1">Otra ronda</button><button type="button" class="g" data-rh-x="1">Listo</button></div>');
-    MOD.querySelector('[data-rh-otra]').addEventListener('click',reves)}
-  ventana('');pinta();
-}
-
-/* ---------- (7) escritura guiada (Comunicacion escrita de Saber Pro y TyT) ---------- */
-var TEMAS=['¿Debería ser obligatorio el servicio social para graduarse de la universidad? Toma una posición y defiéndela.','¿El celular en el aula ayuda o perjudica el aprendizaje? Argumenta tu respuesta.','¿Las ciudades deberían dar prioridad al transporte público sobre el carro particular? Defiende tu posición.','¿Deberían los colegios enseñar finanzas personales como materia obligatoria? Argumenta tu posición.'];
-var CHEQ=['Escribí una tesis clara en el primer párrafo.','Di al menos dos argumentos con ejemplos o datos.','Respondí a una posible objeción.','Usé conectores (además, sin embargo, por lo tanto).','Cerré con una conclusión que retoma la tesis.','Revisé ortografía y puntuación.'];
-function palabras(s){return (String(s).trim().match(/\S+/g)||[]).length}
-function escritura(n){
-  var u=usu();if(!u)return;n=(n|0)%TEMAS.length;u.esc=u.esc&&typeof u.esc==='object'?u.esc:{};var g=u.esc[n]||{t:'',c:[]};
-  ventana('<h2>Escritura guiada</h2><p class="mu">Para la prueba de Comunicación escrita de Saber Pro y Saber TyT. Escribe entre 150 y 300 palabras y revisa tu texto con la lista. No hay corrección automática: la lista te ayuda a autoevaluarte.</p><p><b>Tema '+(n+1)+' de '+TEMAS.length+':</b> '+e(TEMAS[n])+'</p><textarea class="rh-tx" data-rh-tx="1" maxlength="4000" aria-label="Tu texto">'+e(g.t)+'</textarea><p class="mu" data-rh-pal="1" aria-live="polite"></p><div class="rh-cheq">'+
-   CHEQ.map(function(c,i){return '<label><input type="checkbox" data-rh-ch="'+i+'"'+(g.c.indexOf(i)>=0?' checked':'')+'> '+e(c)+'</label>'}).join('')+'</div><p data-rh-res="1" class="rh-prog"></p><div class="row"><button type="button" class="g" data-rh-otro="1">Otro tema</button></div><p class="mu">Tu texto se guarda con tu progreso.</p>');
-  var tx=MOD.querySelector('[data-rh-tx]'),pal=MOD.querySelector('[data-rh-pal]'),res=MOD.querySelector('[data-rh-res]'),tmo=0;
-  function upd(){var w=palabras(tx.value),c=[].map.call(MOD.querySelectorAll('[data-rh-ch]:checked'),function(x){return +x.dataset.rhCh});
-    pal.textContent=w+' palabras'+(w<150?' · te faltan '+(150-w)+' para el mínimo':w>300?' · te pasaste por '+(w-300):' · buena extensión');
-    res.textContent='Lista: '+c.length+' de '+CHEQ.length+(c.length===CHEQ.length&&w>=150&&w<=300?' · ¡Texto completo!':'');
-    u.esc[n]={t:String(tx.value).slice(0,4000),c:c};clearTimeout(tmo);tmo=setTimeout(guardar,600)}
-  tx.addEventListener('input',upd);[].forEach.call(MOD.querySelectorAll('[data-rh-ch]'),function(x){x.addEventListener('change',upd)});upd();
-  MOD.querySelector('[data-rh-otro]').addEventListener('click',function(){clearTimeout(tmo);guardar();escritura(n+1)});
-}
-
-/* ---------- (8) aciertos por area de cada cuenta (para el plan semanal) ---------- */
-try{var AN0=answer;answer=function(sel){var L=S.L,q=L&&L.qs&&L.qs[L.i],r=AN0.apply(this,arguments);
-  try{if(q&&L.kind!=='sim'&&q.area){var u=usu();if(u){u.ra=u.ra&&typeof u.ra==='object'?u.ra:{};var k=(q.examen||examen())+'|'+q.area,a=u.ra[k]||(u.ra[k]=[0,0]);a[0]++;if(sel===q.respuesta)a[1]++}}}catch(_){}
-  return r};window.answer=answer}catch(_){}
-
-/* ---------- (9) mi plan semanal hacia la fecha del examen ---------- */
-function planHTML(u){
-  var ex=examen(),areas=areasDe(ex);if(!areas.length)return '';
-  var tit='<b>⟦calendario⟧ Mi plan semanal · '+e(ex)+'</b>';
-  if(!u.fex)return '<div class="card" data-rhplan="1">'+tit+'<p class="mu">Guarda la fecha de tu examen en «Mi examen» y aquí verás cuántas semanas faltan y cuántas lecciones hacer de cada área esta semana.</p></div>';
-  var t=new Date(u.fex+'T00:00:00'),h=new Date();h.setHours(0,0,0,0);var dias=Math.round((t-h)/864e5);if(isNaN(dias))return '';
-  if(dias<0)return '<div class="card" data-rhplan="1">'+tit+'<p class="mu">La fecha guardada ya pasó. Actualízala en «Mi examen».</p></div>';
-  var sem=Math.max(1,Math.ceil(dias/7)),meta=Math.max(5,Math.min(15,Math.ceil(30/sem)+3)),ra=u.ra||{};
-  var ps=areas.map(function(a){var r=ra[ex+'|'+a],p=r&&r[0]>=3?r[1]/r[0]:0.5;return {a:a,p:p,d:!!(r&&r[0]>=3),w:1.5-p}});
-  var tw=ps.reduce(function(s,x){return s+x.w},0),tot=0;ps.forEach(function(x){x.l=Math.max(1,Math.round(meta*x.w/tw));tot+=x.l});
-  ps.sort(function(a,b){return a.p-b.p});
-  return '<div class="card" data-rhplan="1">'+tit+'<p>Faltan <b>'+dias+(dias===1?' día':' días')+'</b> ('+sem+(sem===1?' semana':' semanas')+'). Meta de esta semana: <b>'+tot+' lecciones</b>, más en lo que más te cuesta.</p><ul class="rh-plan">'+
-   ps.map(function(x){return '<li><b>'+e(x.a)+'</b><span>'+x.l+(x.l===1?' lección':' lecciones')+'</span><small class="mu">'+(x.d?'aciertos '+Math.round(x.p*100)+' %':'sin datos todavía')+'</small></li>'}).join('')+'</ul></div>';
-}
-
-/* ---------- (10) ¿por que falle? dentro de la leccion, y tu error mas comun en Repaso ---------- */
-var CAUSAS=[['rapido','Leí muy rápido','Subraya qué te preguntan antes de mirar las opciones y vuelve a leer la última línea del enunciado.'],
- ['tema','No sabía el tema','Lee la explicación y practica esa competencia en el Camino; anota la idea clave en una frase.'],
- ['calculo','Me confundí en el cálculo','Escribe cada paso y compara el resultado con una estimación rápida antes de elegir.'],
- ['trampa','La otra opción me convenció','Antes de elegir, busca la frase del texto que respalda la opción; si no está, descártala.']];
-var YA={};
-function causaUI(){try{
-  var L=S.L;if(!L||!L.chk||L.end||!L.qs)return;var q=L.qs[L.i];if(!q||!q.opciones||L.sel===q.respuesta||L.sel==='?'||L.sel==null)return;
-  var main=document.querySelector('#app main'),card=main&&main.querySelector('.card'),go=card&&card.querySelector('button[data-a="go"]');if(!go||card.querySelector('[data-rhcausa]'))return;
-  var k=q.id+'#'+L.i,ya=YA[k],d=document.createElement('div');d.setAttribute('data-rhcausa','1');
-  d.innerHTML=ya?'<p class="rh-nota">Anotado: '+e(ya[1])+'. '+e(ya[2])+'</p>':'<p class="mu" style="margin:8px 0 4px">¿Por qué fallaste? (opcional)</p><div class="rh-chips">'+CAUSAS.map(function(c){return '<button type="button" class="g" data-rhc="'+c[0]+'">'+e(c[1])+'</button>'}).join('')+'</div>';
-  card.insertBefore(d,go);
-  Array.prototype.forEach.call(d.querySelectorAll('[data-rhc]'),function(b){b.addEventListener('click',function(){
-    var c=CAUSAS.filter(function(x){return x[0]===b.dataset.rhc})[0],u=usu();if(!c||!u)return;
-    u.causas=u.causas&&typeof u.causas==='object'?u.causas:{};u.causas[c[0]]=(u.causas[c[0]]|0)+1;guardar();YA[k]=c;
-    d.innerHTML='<p class="rh-nota">Anotado: '+e(c[1])+'. '+e(c[2])+'</p>'})});
-}catch(_){}}
-function errorHTML(u){
-  var cs=u.causas||{},tot=0,max=null;CAUSAS.forEach(function(c){var n=cs[c[0]]|0;tot+=n;if(n&&(!max||n>(cs[max[0]]|0)))max=c});
-  if(!tot)return '<div class="card" data-rherr="1"><b>⟦idea⟧ ¿Por qué fallo?</b><p class="mu">Cuando falles una pregunta en una lección, toca la causa. Aquí verás tu error más común y un consejo para evitarlo.</p></div>';
-  return '<div class="card" data-rherr="1"><b>⟦idea⟧ Tu error más común: '+e(max[1].toLowerCase())+'</b><p>'+e(max[2])+'</p><p class="mu">'+CAUSAS.map(function(c){return e(c[1])+': '+(cs[c[0]]|0)}).join(' · ')+'</p></div>';
-}
-/* Aviso suave si una pregunta se lleva mas de 75 segundos */
-var RJ={L:null,i:-1,t0:0,av:0};
-setInterval(function(){try{
-  var L=S.L;if(!L||L.end||!L.qs||L.intro){RJ.L=null;return}
-  if(RJ.L!==L||RJ.i!==L.i){RJ={L:L,i:L.i,t0:Date.now(),av:0};return}
-  if(L.chk||RJ.av||Date.now()-RJ.t0<75000)return;
-  var main=document.querySelector('#app main'),card=main&&main.querySelector('.card'),go=card&&card.querySelector('button[data-a="go"]');if(!go||card.querySelector('[data-rhreloj]'))return;
-  var p=document.createElement('p');p.className='rh-nota';p.setAttribute('data-rhreloj','1');
-  p.textContent='Llevas más de un minuto en esta pregunta. En el examen conviene elegir la opción más probable y seguir: luego vuelves si te sobra tiempo.';
-  card.insertBefore(p,go);RJ.av=1;
-}catch(_){}},3000);
-
 /* ---------- acceso: tarjeta en el Camino ---------- */
-window.RSHERR={pad:pad,calc:calc,album:album,turnos:turnos,evidencia:evidencia,reves:reves,escritura:escritura,planHTML:planHTML,errorHTML:errorHTML,LAM:LAM,TEXTOS:TEXTOS,CAUSAS:CAUSAS};
+window.RSHERR={pad:pad,calc:calc,album:album,turnos:turnos,LAM:LAM};
 function tarjeta(){var u=usu();if(!u)return '';var ex=examen(),p=estadoPad(u,ex),C=u.calc||{};
   var sub=p?(function(){var d=Math.max(0,ESPERA-diasDesde(p.int[p.int.length-1].f));return d?'Salida en '+d+(d===1?' día':' días'):'Ya puedes medir tu avance'})():'Mide tu punto de partida';
-  return '<div class="card" data-rh="1"><b>Herramientas de práctica</b><div class="rh-tiles"><button type="button" class="rh-tile rh-a" data-a="rhpad"><i aria-hidden="true">⟦diana⟧</i><b>Prueba antes y después</b><small>'+e(sub)+'</small></button><button type="button" class="rh-tile rh-b" data-a="rhcalc"><i aria-hidden="true">⟦relojarena⟧</i><b>Cálculo mental</b><small>60 s · mejor marca: '+(C.mejor|0)+'</small></button><button type="button" class="rh-tile rh-c" data-a="rhalb"><i aria-hidden="true">⟦bandera⟧</i><b>Álbum de Colombia</b><small>'+abiertas(u)+' de '+LAM.length+' láminas'+(abiertas(u)>(u.alb|0)?' · ¡hay nuevas!':'')+'</small></button><button type="button" class="rh-tile rh-d" data-a="rhtur"><i aria-hidden="true">⟦perfil⟧</i><b>Por turnos</b><small>Dos personas, un equipo</small></button><button type="button" class="rh-tile rh-e" data-a="rhev"><i aria-hidden="true">⟦dedo⟧</i><b>Toca la evidencia</b><small>Lectura crítica con pruebas</small></button><button type="button" class="rh-tile rh-f" data-a="rhrev"><i aria-hidden="true">⟦brujula⟧</i><b>Pregunta al revés</b><small>De la respuesta a la pregunta</small></button><button type="button" class="rh-tile rh-g" data-a="rhesc"><i aria-hidden="true">⟦cuaderno⟧</i><b>Escritura guiada</b><small>Texto con lista de chequeo</small></button></div></div>'}
-try{A.rhpad=function(){pad()};A.rhcalc=function(){calc()};A.rhalb=function(){album()};A.rhtur=function(){turnos()};A.rhev=function(){evidencia(0)};A.rhrev=function(){reves()};A.rhesc=function(){escritura(0)}}catch(_){}
-function ins(main,sel,html){var old=main.querySelector(sel);if(old){if(old._h===html)return;old.remove()}if(!html)return;
-  var d=document.createElement('div');d.innerHTML=html;var n=d.firstChild;n._h=html;
-  var pie=main.lastElementChild;if(pie&&pie.tagName==='P')main.insertBefore(n,pie);else main.appendChild(n);
-  try{if(window.RS35&&RS35.iconos)RS35.iconos(n)}catch(_){}}
-function extras(){try{
-  if(typeof S==='undefined'||S.view!=='app')return;if(S.L){causaUI();return}if(S.R)return;
-  var main=document.querySelector('#app main'),u=usu();if(!main||!u)return;
-  if(S.tab==='camino')ins(main,'[data-rhplan]',planHTML(u));
-  if(S.tab==='repaso')ins(main,'[data-rherr]',errorHTML(u));
-}catch(_){}}
-function poner(){extras();try{
+  return '<div class="card" data-rh="1"><b>Herramientas de práctica</b><div class="rh-tiles"><button type="button" class="rh-tile rh-a" data-a="rhpad"><i aria-hidden="true">⟦diana⟧</i><b>Prueba antes y después</b><small>'+e(sub)+'</small></button><button type="button" class="rh-tile rh-b" data-a="rhcalc"><i aria-hidden="true">⟦relojarena⟧</i><b>Cálculo mental</b><small>60 s · mejor marca: '+(C.mejor|0)+'</small></button><button type="button" class="rh-tile rh-c" data-a="rhalb"><i aria-hidden="true">⟦bandera⟧</i><b>Álbum de Colombia</b><small>'+abiertas(u)+' de '+LAM.length+' láminas'+(abiertas(u)>(u.alb|0)?' · ¡hay nuevas!':'')+'</small></button><button type="button" class="rh-tile rh-d" data-a="rhtur"><i aria-hidden="true">⟦perfil⟧</i><b>Por turnos</b><small>Dos personas, un equipo</small></button></div></div>'}
+try{A.rhpad=function(){pad()};A.rhcalc=function(){calc()};A.rhalb=function(){album()};A.rhtur=function(){turnos()}}catch(_){}
+function poner(){try{
   if(typeof S==='undefined'||S.view!=='app'||S.L||S.R||S.tab!=='camino')return;
   var main=document.querySelector('#app main');if(!main)return;var html=tarjeta();if(!html)return;
   var old=main.querySelector('[data-rh]');if(old){if(old._h===html)return;old.remove()}
@@ -7690,8 +7530,7 @@ var T={
   ['Tu ruta de lecciones','Cada etapa tiene 26 lecciones. Toca la lección que brilla para seguir donde vas.'],
   ['Cuentos de lectura','Cada 2 o 3 lecciones aparece un cuento de lectura crítica. En los cuentos no hay tiempo: lee con calma.'],
   ['Estrellas por aciertos y tiempo','Las lecciones tienen cronómetro. Ganas más estrellas si aciertas todo y terminas a buen ritmo.'],
-  ['Herramientas de práctica','Al final del Camino están la prueba de antes y después, el cálculo mental, el álbum de Colombia, el modo por turnos, Toca la evidencia, Pregunta al revés y Escritura guiada.'],
-  ['Mi plan semanal','Si guardas la fecha de tu examen, el plan te dice cuántas lecciones hacer de cada área esta semana.']]],
+  ['Herramientas de práctica','Al final del Camino están la prueba de antes y después, el cálculo mental, el álbum de Colombia y el modo por turnos.']]],
  tienda:['Tienda',[
   ['Tus monedas','Cada punto de XP que ganas te da una moneda. Las ves arriba, en la tarjeta de la tienda.'],
   ['Objetos','El protector de racha, recuperar vidas y doble de monedas te ayudan a jugar.'],
@@ -7699,8 +7538,7 @@ var T={
  repaso:['Repaso',[
   ['Tus errores vuelven','Las preguntas que fallas regresan días después para que las fijes.'],
   ['Cuatro accesos','Ver errores, Practicar, Consultar y Ver consejos están en los cuadros de arriba.'],
-  ['Tu rendimiento','La gráfica cambia entre Días, Semana y Mes. Toca una barra para ver el detalle.'],
-  ['¿Por qué fallo?','Cuando fallas en una lección puedes tocar la causa. Aquí verás tu error más común y un consejo.']]],
+  ['Tu rendimiento','La gráfica cambia entre Días, Semana y Mes. Toca una barra para ver el detalle.']]],
  carreras:['Carreras',[
   ['Elige un área','Arriba están las áreas o carreras: toca la que quieres practicar.'],
   ['Etapas en orden','Todo empieza en Fundamentos. La siguiente etapa se abre cuando superas la anterior.']]],
