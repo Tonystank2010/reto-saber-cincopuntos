@@ -43,14 +43,12 @@ function poner(main,id,html){
 }
 
 /* ---------- 2. Laboratorio: acceso a las ideas nuevas ---------- */
-/* 11-dic: «Prueba antes y después» y «Cálculo mental» pasaron al juego (Camino › Herramientas de práctica). */
+/* 11-dic: «Prueba antes y después», «Cálculo mental», «Álbum de Colombia» y «Por turnos» pasaron al juego (Camino › Herramientas de práctica). */
 var HERR=[
  ['ev','bt-c3','❝','Toca la evidencia','Lectura crítica con pruebas'],
  ['reves','bt-c6','⇄','Pregunta al revés','De la respuesta a la pregunta'],
  ['dudas','bt-c1','?','Mis dudas','Lo que acertaste dudando o adivinando'],
  ['escr','bt-c5','✎','Escritura guiada','Texto con lista de chequeo'],
- ['album','bt-c3','▦','Álbum de Colombia','Láminas por tus aciertos'],
- ['turnos','bt-c2','⇆','Por turnos','Dos personas, un equipo'],
  ['nube','bt-c4','☁','Ideas con servidor','Lo que viene después']];
 function labHTML(){
   return '<div class="card" data-bt="lab"><b>Laboratorio de la beta</b><p class="mu">Ideas nuevas para probar. Lo que hagas aquí se guarda solo en este dispositivo.</p><div class="bt-lab">'+

@@ -87,3 +87,35 @@ test('la leccion muestra cronometro y las estrellas dependen de aciertos y tiemp
   expect(fin).toEqual({ st: 2, sa: 3, stt: 2 })
   await expect(page.locator('#app')).toContainText('por tiempo: 2')
 })
+
+test('album de Colombia: una lamina cada 20 aciertos y marca las nuevas', async ({ page }) => {
+  await createLocalAccount(page, 'E2E album')
+  await page.evaluate(() => { U().ok = 47; save(); S.tab = 'camino'; render() })
+  await expect(page.locator('[data-a="rhalb"]')).toContainText('2 de 24')
+  await expect(page.locator('[data-a="rhalb"]')).toContainText('hay nuevas')
+  await page.locator('[data-a="rhalb"]').click()
+  await expect(page.locator('.rh-lam:not(.off)')).toHaveCount(2)
+  await expect(page.locator('.rh-lam .nv')).toHaveCount(2)
+  await expect(page.locator('.rh-modal')).toContainText('Te faltan 13 aciertos')
+  expect(await page.evaluate(() => U().alb)).toBe(2)
+  await page.locator('.rh-modal [data-rh-x]').click()
+  await page.locator('[data-a="rhalb"]').click()
+  await expect(page.locator('.rh-lam .nv')).toHaveCount(0)
+})
+
+test('por turnos: 8 preguntas alternando nombres, sin tocar el progreso', async ({ page }) => {
+  await createLocalAccount(page, 'E2E turnos')
+  const antes = await page.evaluate(() => JSON.stringify({ ok: U().ok, tot: U().tot, xp: U().xp }))
+  await page.evaluate(() => { S.tab = 'camino'; render() })
+  await page.locator('[data-a="rhtur"]').click()
+  await page.fill('[data-rh-n1]', 'Ana')
+  await page.fill('[data-rh-n2]', 'Luis')
+  await page.locator('[data-rh-ini]').click()
+  for (let i = 0; i < 8; i++) {
+    await expect(page.locator('.rh-modal h2')).toHaveText('Turno de ' + (i % 2 ? 'Luis' : 'Ana'))
+    await page.locator('.rh-op:not([disabled])').first().click()
+    await page.locator('[data-rh-sig]').click()
+  }
+  await expect(page.locator('.rh-modal h2')).toContainText('Equipo:')
+  expect(await page.evaluate(() => JSON.stringify({ ok: U().ok, tot: U().tot, xp: U().xp }))).toBe(antes)
+})

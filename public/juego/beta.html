@@ -7005,6 +7005,22 @@ try{
 .rh-tile small{font-weight:600;opacity:.9}
 .rh-a{background:linear-gradient(160deg,#2563eb,#1d4ed8)!important;color:#fff!important}
 .rh-b{background:linear-gradient(160deg,#7c3aed,#6d28d9)!important;color:#fff!important}
+.rh-c{background:linear-gradient(160deg,#059669,#047857)!important;color:#fff!important}
+.rh-d{background:linear-gradient(160deg,#ea580c,#c2410c)!important;color:#fff!important}
+.rh-alb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+@media(min-width:520px){.rh-alb{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rh-lam{position:relative;border-radius:14px;padding:12px 10px;min-height:118px;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.3;color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.rh-lam b{font-size:14px}
+.rh-lam small{font-weight:800;opacity:.85;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.rh-lam.off{background:repeating-linear-gradient(135deg,var(--br),var(--br) 8px,transparent 8px,transparent 16px)!important;color:var(--mu);border:2px dashed var(--br);box-shadow:none;align-items:center;justify-content:center;text-align:center}
+.rh-lam .nv{position:absolute;top:-8px;right:-6px;background:#facc15;color:#422006;font-weight:900;font-size:11px;padding:2px 8px;border-radius:99px;transform:rotate(6deg)}
+.rh-prog{font-weight:700}
+.rh-turno{display:flex;gap:8px;margin:8px 0 4px}
+.rh-turno span{flex:1;text-align:center;padding:8px;border-radius:12px;border:2px solid var(--br);font-weight:700}
+.rh-turno span.on{border-color:var(--ac);background:var(--acA1,rgba(99,102,241,.12))}
+.rh-nom{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.rh-nom input{min-width:0}
+@media (prefers-reduced-motion:no-preference){@keyframes rhlam{0%{transform:rotateY(90deg) scale(.8)}100%{transform:none}}.rh-lam.nueva{animation:rhlam .6s ease both}}
 .rh-modal{position:fixed;inset:0;z-index:9000;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 12px;background:rgba(2,8,30,.6)}
 .rh-modal>section{width:100%;max-width:620px;background:var(--cd);color:var(--tx);border:1px solid var(--br);border-radius:20px;padding:18px 16px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .rh-modal h2{margin:0 0 6px;font-size:21px}
@@ -7151,12 +7167,77 @@ function calc(){
   });
 }
 
+/* ---------- (3) album de Colombia: una lamina cada 20 aciertos ---------- */
+var CADA=20,PAL=['#0ea5e9','#16a34a','#d97706','#7c3aed','#db2777','#0d9488'];
+var LAM=[['Valle de Cocora','Quindío','Allí crece la palma de cera, el árbol nacional de Colombia.'],
+ ['Caño Cristales','Meta','En temporada, una planta acuática tiñe el río de rojo, amarillo y verde.'],
+ ['Desierto de la Tatacoa','Huila','Zona seca famosa por sus cielos despejados para mirar estrellas.'],
+ ['Sierra Nevada de Santa Marta','Caribe','Es la montaña junto al mar más alta del mundo.'],
+ ['Chigüiro','Llanos Orientales','Es el roedor más grande del mundo.'],
+ ['Cóndor de los Andes','Andes','Aparece en el escudo de Colombia.'],
+ ['Oso de anteojos','Andes','Es el único oso nativo de Suramérica.'],
+ ['Rana dorada','Pacífico','Vive en la selva del Pacífico y es una de las ranas más venenosas del planeta.'],
+ ['Río Amazonas','Amazonas','Pasa por Leticia, en el extremo sur del país.'],
+ ['San Andrés','Caribe insular','Su mar es conocido como el «mar de los siete colores».'],
+ ['Ciudad Perdida','Magdalena','La construyeron los tayronas en la Sierra Nevada, siglos antes de la llegada de los españoles.'],
+ ['Ballenas jorobadas','Pacífico','Cada año llegan al Pacífico colombiano a tener sus crías.'],
+ ['Orquídea Cattleya','Flor nacional','La Cattleya trianae es la flor nacional de Colombia.'],
+ ['Catedral de Sal','Cundinamarca','En Zipaquirá, construida dentro de una mina de sal.'],
+ ['Cartagena amurallada','Bolívar','Su centro histórico y sus murallas son Patrimonio de la Humanidad.'],
+ ['San Agustín','Huila','Parque arqueológico con cientos de estatuas talladas en piedra.'],
+ ['Piedra del Peñol','Antioquia','Una roca gigante a la que se sube por más de 700 escalones.'],
+ ['Salto del Tequendama','Cundinamarca','El río Bogotá cae desde más de 150 metros de altura.'],
+ ['Isla Gorgona','Cauca','Parque nacional en el Pacífico; antes fue una cárcel.'],
+ ['Paisaje Cultural Cafetero','Eje Cafetero','Las fincas de café y sus pueblos son Patrimonio de la Humanidad.'],
+ ['Aves de Colombia','Todo el país','Colombia es el país con más especies de aves del mundo.'],
+ ['Carnaval de Barranquilla','Atlántico','La UNESCO lo declaró Patrimonio Oral e Inmaterial de la Humanidad.'],
+ ['Delfín rosado','Amazonas','Vive en los ríos de la Amazonía y cambia de color con la edad.'],
+ ['Laguna de Guatavita','Cundinamarca','Allí nació la leyenda de El Dorado, de la ceremonia muisca.']];
+function abiertas(u){return Math.min(LAM.length,Math.floor((u.ok|0)/CADA))}
+function album(){
+  var u=usu();if(!u)return;var n=abiertas(u),vistas=Math.min(u.alb|0,n),falta=n<LAM.length?CADA-((u.ok|0)%CADA):0;
+  ventana('<h2>Álbum de Colombia</h2><p>Cada <b>'+CADA+' aciertos</b> en el juego destapas una lámina. Tienes <b>'+n+' de '+LAM.length+'</b>.</p>'+
+   '<div class="rh-barra" aria-hidden="true"><i style="width:'+Math.round(n/LAM.length*100)+'%"></i></div>'+
+   (falta?'<p class="rh-prog">Te faltan '+falta+(falta===1?' acierto':' aciertos')+' para la próxima lámina.</p>':'<p class="rh-prog">¡Completaste el álbum!</p>')+
+   '<div class="rh-alb">'+LAM.map(function(l,i){
+     if(i>=n)return '<div class="rh-lam off">Lámina '+(i+1)+'<br>por descubrir</div>';
+     var nueva=i>=vistas;
+     return '<div class="rh-lam'+(nueva?' nueva':'')+'" style="background:linear-gradient(160deg,'+PAL[i%PAL.length]+','+PAL[(i+2)%PAL.length]+')">'+(nueva?'<span class="nv">¡Nueva!</span>':'')+'<small>'+(i+1)+' · '+e(l[1])+'</small><b>'+e(l[0])+'</b><span>'+e(l[2])+'</span></div>'}).join('')+'</div>'+
+   '<p class="mu">Es una colección: no se compra ni da ventajas.</p>');
+  if((u.alb|0)!==n){u.alb=n;guardar()}
+}
+
+/* ---------- (4) por turnos: dos personas, un mismo equipo ---------- */
+function turnos(){
+  var u=usu();if(!u)return;var ex=examen();
+  ventana('<h2>Por turnos</h2><p>Para dos personas en un mismo celular o computador: se turnan 8 preguntas de <b>'+e(ex)+'</b> y suman como equipo.</p><div class="rh-nom"><input aria-label="Nombre de la persona 1" data-rh-n1="1" placeholder="Persona 1" maxlength="20"><input aria-label="Nombre de la persona 2" data-rh-n2="1" placeholder="Persona 2" maxlength="20"></div><p class="mu">Los nombres no se guardan y esta partida no cambia tu progreso.</p><div class="row"><button type="button" data-rh-ini="1">Empezar</button></div>');
+  MOD.querySelector('[data-rh-ini]').addEventListener('click',function(){
+    var nm=[(MOD.querySelector('[data-rh-n1]').value.trim()||'Persona 1'),(MOD.querySelector('[data-rh-n2]').value.trim()||'Persona 2')];
+    var qs=[];areasDe(ex).forEach(function(a){qs=qs.concat(azar(pool(ex,a,['Básico','Intermedio'])).slice(0,2))});qs=azar(qs).slice(0,8);
+    if(!qs.length){cuerpo('<h2>Por turnos</h2><p>No hay preguntas disponibles en este momento.</p>');return}
+    var i=0,pt=[0,0];
+    function pinta(){var q=qs[i],t=i%2;
+      cuerpo('<h2>Turno de '+e(nm[t])+'</h2><div class="rh-turno"><span class="'+(t===0?'on':'')+'">'+e(nm[0])+': '+pt[0]+'</span><span class="'+(t===1?'on':'')+'">'+e(nm[1])+': '+pt[1]+'</span></div><div class="rh-barra" aria-hidden="true"><i style="width:'+Math.round(i/qs.length*100)+'%"></i></div><p class="mu">'+(i+1)+' de '+qs.length+' · '+e(q.area)+'</p><p data-rh-q="1">'+e(q.enunciado)+'</p>'+
+       q.opciones.map(function(o){return '<button type="button" class="opt rh-op" data-o="'+e(o.id)+'"><b>'+e(o.id)+'.</b> '+e(o.texto)+'</button>'}).join('')+'<button type="button" class="g rh-op" data-o="?">No lo sé</button>');
+      Array.prototype.forEach.call(MOD.querySelectorAll('.rh-op'),function(b){b.addEventListener('click',function(){responde(b.dataset.o)})})}
+    function responde(sel){var q=qs[i],bien=sel===q.respuesta;if(bien)pt[i%2]++;
+      Array.prototype.forEach.call(MOD.querySelectorAll('.rh-op'),function(b){b.disabled=true;if(b.dataset.o===q.respuesta)b.classList.add('ok');else if(b.dataset.o===sel)b.classList.add('no')});
+      var d=document.createElement('div');d.innerHTML='<p><b>'+(bien?'¡Punto para el equipo!':'Esta no.')+'</b> '+e(q.explicacion||'')+'</p><p class="mu">Antes de seguir, expliquen en voz alta por qué es la '+e(q.respuesta)+'.</p><div class="row"><button type="button" data-rh-sig="1">'+(i<qs.length-1?'Pasar el turno a '+e(nm[(i+1)%2]):'Ver resultado')+'</button></div>';
+      MOD.querySelector('[data-rh-c]').appendChild(d);var s=d.querySelector('[data-rh-sig]');try{s.focus()}catch(_){}
+      s.addEventListener('click',function(){i++;if(i<qs.length)pinta();else fin()})}
+    function fin(){var tot=pt[0]+pt[1],m=qs.length;
+      cuerpo('<h2>Equipo: '+tot+' de '+m+'</h2><div class="rh-turno"><span>'+e(nm[0])+': '+pt[0]+'</span><span>'+e(nm[1])+': '+pt[1]+'</span></div><p>'+(tot>=m-1?'¡Excelente trabajo en equipo!':tot>=m/2?'Buen trabajo: repasen juntos las que fallaron.':'Vale la pena repasar estos temas juntos.')+'</p><p class="mu">Explicar en voz alta ayuda a fijar lo aprendido.</p><div class="row"><button type="button" data-rh-otra="1">Otra ronda</button><button type="button" class="g" data-rh-x="1">Listo</button></div>');
+      MOD.querySelector('[data-rh-otra]').addEventListener('click',turnos)}
+    pinta();
+  });
+}
+
 /* ---------- acceso: tarjeta en el Camino ---------- */
-window.RSHERR={pad:pad,calc:calc};
+window.RSHERR={pad:pad,calc:calc,album:album,turnos:turnos,LAM:LAM};
 function tarjeta(){var u=usu();if(!u)return '';var ex=examen(),p=estadoPad(u,ex),C=u.calc||{};
   var sub=p?(function(){var d=Math.max(0,ESPERA-diasDesde(p.int[p.int.length-1].f));return d?'Salida en '+d+(d===1?' día':' días'):'Ya puedes medir tu avance'})():'Mide tu punto de partida';
-  return '<div class="card" data-rh="1"><b>Herramientas de práctica</b><div class="rh-tiles"><button type="button" class="rh-tile rh-a" data-a="rhpad"><i aria-hidden="true">⟦diana⟧</i><b>Prueba antes y después</b><small>'+e(sub)+'</small></button><button type="button" class="rh-tile rh-b" data-a="rhcalc"><i aria-hidden="true">⟦relojarena⟧</i><b>Cálculo mental</b><small>60 s · mejor marca: '+(C.mejor|0)+'</small></button></div></div>'}
-try{A.rhpad=function(){pad()};A.rhcalc=function(){calc()}}catch(_){}
+  return '<div class="card" data-rh="1"><b>Herramientas de práctica</b><div class="rh-tiles"><button type="button" class="rh-tile rh-a" data-a="rhpad"><i aria-hidden="true">⟦diana⟧</i><b>Prueba antes y después</b><small>'+e(sub)+'</small></button><button type="button" class="rh-tile rh-b" data-a="rhcalc"><i aria-hidden="true">⟦relojarena⟧</i><b>Cálculo mental</b><small>60 s · mejor marca: '+(C.mejor|0)+'</small></button><button type="button" class="rh-tile rh-c" data-a="rhalb"><i aria-hidden="true">⟦bandera⟧</i><b>Álbum de Colombia</b><small>'+abiertas(u)+' de '+LAM.length+' láminas'+(abiertas(u)>(u.alb|0)?' · ¡hay nuevas!':'')+'</small></button><button type="button" class="rh-tile rh-d" data-a="rhtur"><i aria-hidden="true">⟦perfil⟧</i><b>Por turnos</b><small>Dos personas, un equipo</small></button></div></div>'}
+try{A.rhpad=function(){pad()};A.rhcalc=function(){calc()};A.rhalb=function(){album()};A.rhtur=function(){turnos()}}catch(_){}
 function poner(){try{
   if(typeof S==='undefined'||S.view!=='app'||S.L||S.R||S.tab!=='camino')return;
   var main=document.querySelector('#app main');if(!main)return;var html=tarjeta();if(!html)return;
@@ -7294,14 +7375,12 @@ function poner(main,id,html){
 }
 
 /* ---------- 2. Laboratorio: acceso a las ideas nuevas ---------- */
-/* 11-dic: «Prueba antes y después» y «Cálculo mental» pasaron al juego (Camino › Herramientas de práctica). */
+/* 11-dic: «Prueba antes y después», «Cálculo mental», «Álbum de Colombia» y «Por turnos» pasaron al juego (Camino › Herramientas de práctica). */
 var HERR=[
  ['ev','bt-c3','❝','Toca la evidencia','Lectura crítica con pruebas'],
  ['reves','bt-c6','⇄','Pregunta al revés','De la respuesta a la pregunta'],
  ['dudas','bt-c1','?','Mis dudas','Lo que acertaste dudando o adivinando'],
  ['escr','bt-c5','✎','Escritura guiada','Texto con lista de chequeo'],
- ['album','bt-c3','▦','Álbum de Colombia','Láminas por tus aciertos'],
- ['turnos','bt-c2','⇆','Por turnos','Dos personas, un equipo'],
  ['nube','bt-c4','☁','Ideas con servidor','Lo que viene después']];
 function labHTML(){
   return '<div class="card" data-bt="lab"><b>Laboratorio de la beta</b><p class="mu">Ideas nuevas para probar. Lo que hagas aquí se guarda solo en este dispositivo.</p><div class="bt-lab">'+
