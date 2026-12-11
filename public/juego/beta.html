@@ -516,7 +516,7 @@ document.addEventListener('keydown',e=>{
     }else if(S.L.chk&&(e.key==='Enter'||e.key===' ')){A.go();e.preventDefault()}
   }catch(e){}
 });
-const note='<p class="mu">Práctica para pruebas oficiales · Preguntas de práctica, no oficiales · Sin afiliación al ICFES.</p>';
+const note='<p class="mu">Práctica para pruebas oficiales · Preguntas de práctica creadas por Reto 5aber · Sin afiliación al ICFES.<br>Uso licenciado. Prohibida su copia o redistribución.</p>';
 const LEGAL=new URL('../',location.href).href.replace(/\/$/,'');
 function auth(){const t=`<div class="row"><button class="chip ${S.at==='in'?'on':''}" data-a="at" data-v="in">Entrar</button><button class="chip ${S.at==='new'?'on':''}" data-a="at" data-v="new">Crear cuenta</button></div>`;
  const F=S.f||{},em=`<label>Correo electrónico<input id="em" type="email" autocomplete="email" value="${esc(F.em||'')}"></label><br><br>`,pw=`<label>Contraseña<input id="pw" type="password" autocomplete="${S.at==='in'?'current':'new'}-password"></label><br><br>`;
