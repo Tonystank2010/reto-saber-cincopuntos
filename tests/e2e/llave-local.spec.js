@@ -115,3 +115,44 @@ test('llave: Enter la activa y se desbloquea al instante aunque haya una revisio
   await expect(page.locator('[data-ban]')).toHaveCount(0)
   expect(await page.evaluate(() => !!U().llvOff)).toBe(false)
 })
+
+// v126 (11-dic): cuenta que existe solo en este dispositivo: se crea en la nube con la llave y se desbloquea.
+test('llave: sin cuenta en la nube pide una contrasena valida, la crea y desbloquea', async ({ page }) => {
+  const estado = { v: 'no_existe' }
+  await crearCuenta(page, estado)
+  await page.evaluate(() => { delete U().llave; save() })
+  await page.evaluate(() => RSBAN.revisarLlave())
+  const b = page.locator('[data-ban]')
+  await page.evaluate(() => {
+    RS27.sesion = () => null
+    RS27.cliente = () => ({
+      auth: {
+        getSession: async () => ({ data: { session: null } }),
+        signInWithPassword: async () => ({ data: {}, error: { message: 'Invalid login credentials' } }),
+        signUp: async () => ({ data: { session: { user: { id: 'u1' } } }, error: null })
+      },
+      rpc: async () => ({ data: true, error: null })
+    })
+  })
+  await b.locator('#rsllv').fill('RS-NUEV-A000-0002')
+  await b.locator('button[data-a="llvok"]').click()
+  await b.locator('#rsllvpw').fill('debil')
+  await b.locator('button[data-a="llvok"]').click()
+  await expect(b.locator('[data-banmsg]')).toContainText('mayúscula')
+  await b.locator('#rsllvpw').fill('Clave1234')
+  await b.locator('button[data-a="llvok"]').click()
+  await expect(page.locator('[data-ban]')).toHaveCount(0)
+  expect(await page.evaluate(() => U().llave)).toBe('RS-NUEV-A000-0002')
+})
+
+// v127 (11-dic): "¿Olvidaste tu contraseña?" se ve siempre en Entrar (con nube) y la regla de contrasena es la del servidor.
+test('entrar: el enlace de olvide mi contrasena se ve sin escribir el correo y pide correo valido', async ({ page }) => {
+  await page.goto('/juego/Reto-Saber.html')
+  await page.evaluate(() => { window.RS_NUBE = { url: 'https://x.supabase.co', clave: 'k' }; S.view = 'auth'; S.at = 'in'; render() })
+  const olv = page.locator('[data-a="rs100olv"]')
+  await expect(olv).toBeVisible()
+  await olv.click()
+  await expect(page.locator('#rs100olvm')).toContainText('correo')
+  expect(await page.evaluate(() => RS100.claveOk('clave1234'))).toBe(false)
+  expect(await page.evaluate(() => RS100.claveOk('Clave1234'))).toBe(true)
+})

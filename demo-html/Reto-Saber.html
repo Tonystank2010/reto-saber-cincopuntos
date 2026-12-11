@@ -720,7 +720,7 @@ function render0(){const app=document.getElementById('app'),u=U();
  /* v112: con Saber 11 elegido no hay pestana Carreras (es de Saber Pro y TyT); el desarrollador ve todo */
  const sinCar=(()=>{try{return !!(window.rsExamFijo&&rsExamFijo()==='Saber 11')&&!(window.rsEsDev&&rsEsDev())}catch(e){return false}})();if(sinCar&&S.tab==='carreras')S.tab='camino';
  const m=S.L?lesson():S.R?reader(u):S.tab==='camino'?camino(u):S.tab==='cuentos'?cuentos(u):S.tab==='carreras'?carreras(u):S.tab==='repaso'?repaso(u):S.tab==='liga'?liga(u):S.tab==='tienda'?tiendaTab(u):perfil(u);
- const tb=[['camino','⟦camino⟧','Camino'],['tienda','⟦tienda⟧','Tienda'],['repaso','⟦repaso⟧','Repaso']].concat(sinCar?[]:[['carreras','⟦carreras⟧','Carreras']],[['liga','⟦liga⟧','Liga']],[['perfil','⟦perfil⟧','Perfil']]).map(t=>`<button class="${S.tab===t[0]?'on':''}" data-a="tab" data-v="${t[0]}" aria-label="${t[2]}"><span>${t[1]}</span>${t[2]}</button>`).join('');
+ const tb=[['camino','⟦camino⟧','Camino'],['tienda','⟦tienda⟧','Galería'],['repaso','⟦repaso⟧','Repaso']].concat(sinCar?[]:[['carreras','⟦carreras⟧','Carreras']],[['liga','⟦liga⟧','Liga']],[['perfil','⟦perfil⟧','Perfil']]).map(t=>`<button class="${S.tab===t[0]?'on':''}" data-a="tab" data-v="${t[0]}" aria-label="${t[2]}"><span>${t[1]}</span>${t[2]}</button>`).join('');
  app.innerHTML=`<main><div class="top"><b>⟦perfil⟧ ${esc(u.name)}</b><span class="rs42st"><button class="stb" data-a="rs42v" aria-label="Vidas: toca para ver tus vidas">⟦corazon⟧ ${u.v}</button><button class="stb" data-a="rs42r" aria-label="Racha de dias">⟦fuego⟧ ${u.streak}</button><button class="stb" data-a="rs42m" aria-label="Misiones del dia">⟦diana⟧ ${u.mis&&u.mis.ok&&u.mis.d===day()?u.mis.ok.length:0}</button></span></div>${m}${S.L?'':note}</main>${S.L?'':`<nav>${tb}</nav>`}`;const pa=document.querySelector('.path'),dd=pa&&[...pa.querySelectorAll('.dot')].find(d=>!d.disabled&&d.textContent!=='✓');if(dd)pa.scrollLeft=dd.offsetLeft-pa.clientWidth/2}
 
 /* ---- v4: pentágono, modo estudio/reto, no lo sé, bloques, Cuentos ---- */
@@ -781,6 +781,7 @@ Object.assign(A,{
  dgr:()=>{const d=ST(U()).dg;S.L=mk('diag',d.qs,{i:d.i,hist:d.hist,ok:d.ok});render()},
  diag:()=>{const u=U();if(canPlay(u)){ST(u).dg=null;S.L=mk('diag',AR.flatMap(a=>draw(a,null,10)));render()}},
  vid:()=>{const u=U();vidas(u);if(u.v>=5||u.vr>=3)return;S.L=mk('vid',AR.map(a=>draw(a,null,1)[0]),{});render()},
+ rs125plan:()=>{const PG=window.RS_PAGOS||{};if(PG.activo&&typeof PG.iniciarPlan==='function'){try{PG.iniciarPlan()}catch(e){}}},rs125tarj:()=>{const PG=window.RS_PAGOS||{};if(PG.activo&&typeof PG.registrarTarjeta==='function'){try{PG.registrarTarjeta()}catch(e){}}},
  rs118pagar:v=>{const PG=window.RS_PAGOS||{};if(!(PG.activo&&PG.precios&&PG.precios[v]&&typeof PG.iniciar==='function'))return;try{PG.iniciar(+v)}catch(e){}},
  sug:v=>{const p=v.split('|');S.area=p[0];S.niv=null;S.etapa=Math.max(0,Math.min(NETAPAS-1,+p[1]||0));S.tab='camino';render()},
  dgini:v=>{const u=U(),s=ST(u),d=s.diag||{};if(v==='1'){s.ini='intel';s.sk={};AR.forEach(a=>{const x=d[a];if(x&&x.tot){const g=etRec(x.ok/x.tot)*POR_ETAPA;if(g>0)s.sk[a]=g}})}else{s.ini='inicio';s.sk={}}
@@ -4039,7 +4040,7 @@ function tiendaCard(u){
       :('<span class="rs42ok">Comprado</span>');
     return '<div class="rs42it">'+ic+'<span class="rs42tx"><b>'+x.n+'</b><span>'+x.d+'</span></span>'+der+'</div>';
   }).join('');
-  return '<section class="rs42shop" data-rs42="1"><div class="card"><b>Tienda de monedas</b>'+
+  return '<section class="rs42shop" data-rs42="1"><div class="card"><b>Galería de monedas</b>'+
     '<span class="mu">Cambia tus monedas por ayudas o articulos para el avatar. Tienes '+monedas(u)+' monedas.</span>'+
     filas+'</div></section>';
 }
@@ -4076,7 +4077,7 @@ function ventana(u){
   }else if(S.rs42==='mis'){
     c='<h3>'+I('diana')+' Misiones del dia</h3>'+window.misionesCard(u)+(window.planCard?window.planCard(u):'')+(window.dsCard?window.dsCard(u):'');
   }else{
-    c='<h3>'+I('diana')+' Tienda</h3><p class="mu">Tienes '+monedas(u)+' monedas. Gana XP y cambialas por ayudas o articulos.</p>'+items(u).map(function(x){
+    c='<h3>'+I('diana')+' Galería</h3><p class="mu">Tienes '+monedas(u)+' monedas. Gana XP y cambialas por ayudas o articulos.</p>'+items(u).map(function(x){
       var ic=x.sw?('<span class="rs42sw" style="--sw:'+x.sw+'"></span>'):('<span class="rs42ic">'+I(x.ico)+'</span>');
       var der=x.on
         ?('<button class="rs42pr" data-a="rs42buy" data-v="'+x.k+'" '+(monedas(u)<x.p?'disabled':'')+'>'+x.p+'</button>')
@@ -4574,7 +4575,7 @@ if(typeof window==='undefined')return;
 var CARDS=[
  {ico:'camino',t:'El Camino',d:'Cada dia veras niveles nuevos en el mapa. Toca un punto para practicar preguntas de la materia elegida.'},
  {ico:'corazon',t:'Vidas y corazones',d:'Tienes 5 corazones. Cada error gasta uno, pero se recuperan solos con el tiempo. Sin corazones puedes practicar en Modo practica, que no gasta vidas.'},
- {ico:'diana',t:'Monedas y tienda',d:'Cada punto de XP que ganas te da una moneda. Con monedas compras protectores de racha, recuperas vidas o articulos para tu avatar en la Tienda.'},
+ {ico:'diana',t:'Monedas y galería',d:'Cada punto de XP que ganas te da una moneda. Con monedas compras protectores de racha, recuperas vidas o articulos para tu avatar en la Tienda.'},
  {ico:'fuego',t:'Tu racha',d:'Si estudias al menos un punto al dia, tu racha crece. Un protector de racha la salva si un dia no puedes entrar.'},
  {ico:'medalla',t:'Ligas y duelos',d:'Cada semana compites en una liga por XP. Puedes retar a otras personas a un duelo de 10 preguntas y defenderte de quien te reto.'},
  {ico:'cuentos',t:'Cuentos y clases',d:'Ademas de preguntas, hay cuentos por etapas para tu lectura y un plan nocturno: la app te arma el plan de manana segun tus puntos debiles.'}
@@ -6496,6 +6497,7 @@ function planCss79(){
     '.pl79-bn li{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;line-height:1.4;overflow-wrap:anywhere;min-width:0}',
     '.pl79-bn svg{flex:none;margin-top:2px}',
     '.pl79-ay{font-size:13px;color:var(--mu);margin:0 0 6px}',
+    '.pl125{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.pl125-b{flex:1 1 150px}.pl125-b:disabled{opacity:.55;cursor:not-allowed}.pl125-n{flex:1 1 100%;margin:2px 0 0;font-size:13px}',
     '@media(max-width:420px){.pl79-bn{margin-left:8px}}',
     '@media(prefers-reduced-motion:reduce){.pl79-fl{transition:none}}',
     '.pl79-ic{flex:none;width:44px;height:44px;border-radius:50%;border:2.5px solid currentColor;display:grid;place-items:center}',
@@ -6522,7 +6524,10 @@ function planHtml(){
   orden.forEach(function(k){var x=PL79[k],on=k===p;
     var bn=(BEN79[k]||[]).map(function(t){return '<li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="'+x.c+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>'+esc0(t)+'</span></li>'}).join('');
     h+='<li class="pl79-it'+(on?' on':'')+'"'+(on?' aria-current="true"':'')+' data-pl79="'+k+'"><details name="pl79"><summary aria-label="'+esc0(x.n)+(on?' (tu plan actual)':'')+': ver todos los beneficios"><span class="pl79-ic" style="color:'+x.c+'">'+ico79(k,22)+'</span><div class="pl79-tx"><div class="pl79-tt">'+esc0(x.n)+(on?'<span class="pl79-ac">Actual</span>':'')+'</div><p>'+esc0(x.d)+'</p></div><svg class="pl79-fl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary><ul class="pl79-bn" aria-label="Beneficios del plan '+esc0(x.n)+'">'+bn+'</ul></details></li>'});
-  h+='</ul><p class="pl79-nt"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Los planes de pago se activan próximamente. Tu progreso y tus monedas no dependen del plan.</span></p>';
+  /* v125: botones de pago visibles pero apagados hasta que haya pasarela (window.RS_PAGOS.activo con iniciarPlan/registrarTarjeta) */
+  var pgp=window.RS_PAGOS||{},pgOn=!!(pgp.activo&&typeof pgp.iniciarPlan==='function'),tope=(p==='premium'||p==='desarrollador');
+  h+='</ul><div class="pl125" data-rs125pg="1">'+(tope?'':'<button type="button" class="pl125-b" data-a="rs125plan" '+(pgOn?'':'disabled aria-disabled="true" ')+'>Actualizar mi plan</button>')+'<button type="button" class="g pl125-b" data-a="rs125tarj" '+(pgOn&&typeof pgp.registrarTarjeta==='function'?'':'disabled aria-disabled="true" ')+'>Registrar tarjeta</button>'+(pgOn?'':'<p class="mu pl125-n">Los pagos con tarjeta estar\u00e1n disponibles pronto. Mientras tanto, tu plan lo activa tu llave de acceso.</p>')+'</div>';
+  h+='<p class="pl79-nt"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Los planes de pago se activan próximamente. Tu progreso y tus monedas no dependen del plan.</span></p>';
   return h+'</div></div></section>';
 }
 function devHtml(){
@@ -6686,7 +6691,7 @@ if(window.self!==window.parent)return;
 var DOM_FREC={'gmial.com':'gmail.com','gmai.com':'gmail.com','gmal.com':'gmail.com','gamil.com':'gmail.com','gnail.com':'gmail.com','gmail.co':'gmail.com','gmail.con':'gmail.com','gmail.cm':'gmail.com','gmail.om':'gmail.com','gmaill.com':'gmail.com','hotmial.com':'hotmail.com','hotmai.com':'hotmail.com','hotmal.com':'hotmail.com','hotmail.co':'hotmail.com','hotmail.con':'hotmail.com','homail.com':'hotmail.com','outlok.com':'outlook.com','outloo.com':'outlook.com','outlook.co':'outlook.com','outlook.con':'outlook.com','yaho.com':'yahoo.com','yahooo.com':'yahoo.com','yahoo.con':'yahoo.com','iclod.com':'icloud.com','icloud.co':'icloud.com'};
 var RE_CORREO=/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
 function sugerencia(em){var p=String(em||'').trim().toLowerCase().split('@');if(p.length!==2||!p[1])return'';var d=DOM_FREC[p[1]];return d?p[0]+'@'+d:''}
-function reglasClave(pw){pw=String(pw||'');return[[pw.length>=8,'Al menos 8 caracteres'],[/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/.test(pw),'Al menos una letra'],[/\d/.test(pw),'Al menos un número']]}
+function reglasClave(pw){pw=String(pw||'');/* v127: igual que la regla del servidor (mayuscula, minuscula y numero) */return[[pw.length>=8,'Al menos 8 caracteres'],[/[a-záéíóúüñ]/.test(pw),'Una letra minúscula'],[/[A-ZÁÉÍÓÚÜÑ]/.test(pw),'Una letra mayúscula'],[/\d/.test(pw),'Al menos un número']]}
 function claveOk(pw){return reglasClave(pw).every(function(r){return r[0]})}
 function nombreError(nm){nm=String(nm||'').replace(/\s+/g,' ').trim();if(nm.length<2)return'Escribe un nombre de usuario de 2 a 24 caracteres.';if(nm.length>24)return'El nombre de usuario puede tener hasta 24 caracteres.';if(nm.indexOf('@')>=0)return'No uses tu correo como nombre de usuario: los demás jugadores lo verían en la Liga.';return''}
 function correoError(em){em=String(em||'').trim();if(!em)return'Escribe tu correo electrónico.';if(/\s/.test(em))return'El correo no puede tener espacios.';if(!RE_CORREO.test(em))return'Revisa el correo: debe verse así: nombre@ejemplo.com';return''}
@@ -6715,7 +6720,7 @@ function pintarAyudas(forzar){
     var cn=$('cn');
     if(cn&&!cn.dataset.rs100){cn.dataset.rs100='1';var lb=cn.closest('label');
       if(lb){var sp=document.createElement('span');while(cn.nextSibling)sp.appendChild(cn.nextSibling);lb.appendChild(sp);lb.classList.add('rs100cn')}}
-    if(!nuevo&&hayNube()&&em&&!$('rs100olv')){
+    if(!nuevo&&hayNube()&&!$('rs100olv')){
       var bt=document.querySelector('[data-a="in"]');
       if(bt)bt.insertAdjacentHTML('afterend',' <button type="button" class="g" id="rs100olv" data-a="rs100olv">¿Olvidaste tu contraseña?</button><p class="mu" id="rs100olvm" aria-live="polite"></p>')}
     document.querySelectorAll('#app main p.mu').forEach(function(p){
@@ -6802,7 +6807,7 @@ Object.assign(A,{
       m.textContent='Si hay una cuenta con '+v+', te llegará un enlace para crear una contraseña nueva. Revisa también la carpeta de spam.'}).catch(function(){m.textContent='No se pudo enviar ahora. Inténtalo en unos minutos.'})},
   rs100nueva:async function(){
     var a=$('rs100p1'),b=$('rs100p2'),m=$('rs100pm'),sb=nube();if(!a||!b||!m)return;
-    if(!claveOk(a.value)){m.className='err';m.textContent='La contraseña necesita al menos 8 caracteres, una letra y un número.';a.focus();return}
+    if(!claveOk(a.value)){m.className='err';m.textContent='La contraseña necesita al menos 8 caracteres, una mayúscula, una minúscula y un número.';a.focus();return}
     if(a.value!==b.value){m.className='err';m.textContent='Las dos contraseñas no coinciden.';b.focus();return}
     m.className='mu';m.textContent='Guardando…';
     try{var r=await sb.auth.updateUser({password:a.value});if(r&&r.error)throw r.error;
@@ -6817,7 +6822,7 @@ Object.assign(A,{
 });
 function dialogoClave(){
   if($('rs100dlg'))return;
-  document.body.insertAdjacentHTML('beforeend','<div id="rs100dlg" role="dialog" aria-modal="true" aria-labelledby="rs100dt" style="position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9999"><div class="card" style="max-width:420px;width:100%;background:var(--cd,#fff)"><b id="rs100dt">Crea tu contraseña nueva</b><p class="mu">Al menos 8 caracteres, una letra y un número.</p><label>Contraseña nueva<input id="rs100p1" type="password" autocomplete="new-password"></label><label style="margin-top:8px;display:block">Repítela<input id="rs100p2" type="password" autocomplete="new-password"></label><div class="row" style="margin-top:10px"><button data-a="rs100nueva">Guardar contraseña</button><button class="g" data-a="rs100cerrar">Cancelar</button></div><p class="mu" id="rs100pm" aria-live="polite"></p></div></div>');
+  document.body.insertAdjacentHTML('beforeend','<div id="rs100dlg" role="dialog" aria-modal="true" aria-labelledby="rs100dt" style="position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9999"><div class="card" style="max-width:420px;width:100%;background:var(--cd,#fff)"><b id="rs100dt">Crea tu contraseña nueva</b><p class="mu">Al menos 8 caracteres, una mayúscula, una minúscula y un número.</p><label>Contraseña nueva<input id="rs100p1" type="password" autocomplete="new-password"></label><label style="margin-top:8px;display:block">Repítela<input id="rs100p2" type="password" autocomplete="new-password"></label><div class="row" style="margin-top:10px"><button data-a="rs100nueva">Guardar contraseña</button><button class="g" data-a="rs100cerrar">Cancelar</button></div><p class="mu" id="rs100pm" aria-live="polite"></p></div></div>');
   try{$('rs100p1').focus()}catch(e){}
 }
 var st=document.createElement('style');
@@ -7582,7 +7587,7 @@ var T={
   ['Cuentos de lectura','Cada 2 o 3 lecciones aparece un cuento de lectura crítica. En los cuentos no hay tiempo: lee con calma.'],
   ['Estrellas por aciertos y tiempo','Las lecciones tienen cronómetro. Ganas más estrellas si aciertas todo y terminas a buen ritmo.'],
   ['Herramientas de práctica','En la pestaña Repaso están la prueba de antes y después, el cálculo mental, el álbum de Colombia y el modo por turnos.']]],
- tienda:['Tienda',[
+ tienda:['Galería',[
   ['Tus monedas','Cada punto de XP que ganas te da una moneda. Las ves arriba, en la tarjeta de la tienda.'],
   ['Objetos','El protector de racha, recuperar vidas y doble de monedas te ayudan a jugar.'],
   ['Colores y avatares','Compra colores y artículos para tu avatar. Después póntelos en Perfil, Personalización.']]],
@@ -7684,7 +7689,7 @@ try{A.llvok=async function(){
   var el=document.getElementById('rsllv'),m=document.querySelector('[data-banmsg]'),ll=el?el.value.trim().toUpperCase():'';
   function di(t){if(m)m.textContent=t}
   if(!/^RS-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(ll)){di('Escribe la llave tal como te la entregaron (RS-XXXX-XXXX-XXXX).');try{el&&el.focus()}catch(_){}return}
-  var cs=sesionLlv();
+  var cs=sesionLlv(),nuevaLlv=0;
   if(!cs){/* v123: sin sesion en la nube: se intenta recuperar la sesion guardada y, si no hay, se pide la contrasena aqui mismo (sin cerrar sesion) */
     var cl=null;try{cl=window.RS27&&RS27.cliente&&RS27.cliente()}catch(_){}
     if(!cl||!cl.auth){di('No hay conexión con tu cuenta en la nube. Revisa tu internet e inténtalo de nuevo.');return}
@@ -7695,8 +7700,20 @@ try{A.llvok=async function(){
         di('Escribe tu contraseña para conectar tu cuenta y vuelve a pulsar Activar.');try{pw.focus()}catch(_){}return}
       var uu=U(),em=uu&&uu.email;if(!pw.value||!em){di('Escribe tu contraseña para conectar tu cuenta.');try{pw.focus()}catch(_){}return}
       di('Conectando tu cuenta…');
-      try{var si=await cl.auth.signInWithPassword({email:em,password:pw.value});pw.value='';
-        if(si&&si.error){di('No pudimos conectar tu cuenta: revisa tu contraseña e internet.');return}
+      var pv0=pw.value;try{var si=await cl.auth.signInWithPassword({email:String(em).trim().toLowerCase(),password:pv0});pw.value='';
+        if(si&&si.error){var me=String(si.error.message||'').toLowerCase();
+          if(me.indexOf('invalid')>=0){/* v126: la cuenta no existe en la nube (se creo solo en este dispositivo): se crea ahora con la llave, si la contrasena cumple la regla del servidor */
+            var pv=pv0,okp=pv.length>=8&&/[a-z]/.test(pv)&&/[A-Z]/.test(pv)&&/[0-9]/.test(pv);
+            if(!okp){pw.value='';di('Tu cuenta todavía no existe en la nube. Escribe una contraseña nueva de mínimo 8 caracteres con una mayúscula, una minúscula y un número, y pulsa Activar para crearla.');try{pw.focus()}catch(_){}return}
+            var nm=(uu&&uu.name)||'',gr=(uu&&uu.grado)||'',mt={llave:ll};if(nm)mt.nombre=nm;if(gr)mt.grado=gr;
+            di('Creando tu cuenta en la nube…');
+            var su=await cl.auth.signUp({email:String(em).trim().toLowerCase(),password:pv,options:{data:mt}});nuevaLlv=1;
+            if(su&&su.error){di('No pudimos crear tu cuenta en la nube: '+(/password/i.test(String(su.error.message))?'la contraseña no cumple la regla (8+, mayúscula, minúscula y número).':'revisa tu internet e inténtalo de nuevo.'));return}
+            if(!(su&&su.data&&su.data.session)){di('Te enviamos un correo para confirmar tu cuenta. Ábrelo y luego vuelve a pulsar Activar.');return}
+            cs=cl;si=null}
+          else{di(me.indexOf('confirm')>=0?'Falta confirmar tu correo: abre el mensaje que te enviamos y vuelve a intentarlo.'
+            :me.indexOf('rate')>=0||me.indexOf('many')>=0?'Demasiados intentos. Espera unos minutos y vuelve a probar.'
+            :'No pudimos conectar tu cuenta. Revisa tu internet e inténtalo de nuevo.');return}}
         cs=cl}catch(_){di('No pudimos conectar tu cuenta. Revisa tu internet e inténtalo de nuevo.');return}
     }
   }
@@ -7704,6 +7721,7 @@ try{A.llvok=async function(){
   try{var r=await cs.rpc('rs_reclamar_llave',{p_codigo:ll});
     if(r&&!r.error&&r.data===true){genLlv++;var u=U();u.llave=ll;delete u.llvOff;delete u.sinLlave;if(u.ban&&u.ban.m==='Llave revocada')delete u.ban;try{save()}catch(_){}
       try{window.RS27&&RS27.verificarBaneo&&RS27.verificarBaneo()}catch(_){}render();return}
+    if(nuevaLlv&&r&&!r.error){/* la cuenta nueva ya pudo consumir la llave al registrarse: se pregunta al servidor */ ocupLlv=0;try{await RSBAN.revisarLlave()}catch(_){}if(!document.querySelector('[data-ban]')){render();return}}
     di(r&&r.error?'No pudimos activar la llave. Revisa tu conexión e inténtalo de nuevo.':'Esa llave no sirve: puede estar mal escrita, apagada, vencida o ya usada. Pide una nueva.')
   }catch(_){di('No pudimos activar la llave. Revisa tu conexión e inténtalo de nuevo.')}finally{ocupLlv=0}
 }}catch(_){}
