@@ -10,7 +10,7 @@ test('la landing publica carga en la raiz y enlaza al juego', async ({ page }) =
   await page.goto('/')
   await expect(page).toHaveTitle(/Reto 5aber/)
   await expect(page.locator('h1')).toContainText('Prepárate para las pruebas oficiales')
-  const cta = page.locator('a.btn-play', { hasText: 'Jugar ahora' }).first()
+  const cta = page.locator('a.btn-play', { hasText: 'Regístrate' }).first()
   const href = await cta.getAttribute('href')
   expect(new URL(href, page.url()).pathname).toBe('/juego/Reto-Saber.html')
   await expect(page.locator('.area h3')).toHaveText(['Saber 11', 'Saber Pro y TyT'])

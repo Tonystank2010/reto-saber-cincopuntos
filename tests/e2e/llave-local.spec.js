@@ -92,3 +92,26 @@ test('el profesor no queda bloqueado por la llave', async ({ page }) => {
   await expect(page.locator('[data-ban]')).toHaveCount(0)
   await expect(page.locator('nav')).toBeVisible()
 })
+
+// v119 (11-dic): Enter activa la llave y una revision antigua que seguia en vuelo no vuelve a bloquear.
+test('llave: Enter la activa y se desbloquea al instante aunque haya una revision vieja en vuelo', async ({ page }) => {
+  const estado = { v: 'desactivada' }
+  await crearCuenta(page, estado)
+  await page.evaluate(() => RSBAN.revisarLlave())
+  const b = page.locator('[data-ban]')
+  await expect(b).toContainText('Tu acceso fue retirado')
+  await page.evaluate(() => {
+    RS27.sesion = () => 'uid-prueba'
+    RS27.cliente = () => ({ rpc: async (f, a) => ({ data: f === 'rs_reclamar_llave' && a.p_codigo === 'RS-NUEV-A000-0002', error: null }) })
+  })
+  // una revision lenta, lanzada antes, que contestaria "desactivada" despues de reclamar
+  await page.route('**/rest/v1/rpc/rs_llave_estado', async r => { await new Promise(x => setTimeout(x, 1500)); r.fulfill({ status: 200, contentType: 'application/json', body: '"desactivada"' }) })
+  await page.evaluate(() => { window.__rev = RSBAN.revisarLlave() })
+  await b.locator('#rsllv').fill('rs-nuev-a000-0002')
+  await b.locator('#rsllv').press('Enter')
+  await expect(page.locator('[data-ban]')).toHaveCount(0, { timeout: 2000 })
+  await page.evaluate(() => window.__rev)
+  await page.waitForTimeout(300)
+  await expect(page.locator('[data-ban]')).toHaveCount(0)
+  expect(await page.evaluate(() => !!U().llvOff)).toBe(false)
+})

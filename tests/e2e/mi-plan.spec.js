@@ -32,7 +32,7 @@ for (const ancho of [320, 1100]) {
     for (const k of ['educativo', 'pro', 'premium']) await expect(c.locator(`[data-pl79="${k}"] .pl79-bn`)).toBeHidden()
     await c.locator('[data-pl79="premium"] summary').click()
     await expect(c.locator('[data-pl79="premium"] .pl79-bn')).toBeVisible()
-    await expect(c.locator('[data-pl79="premium"] .pl79-bn')).toContainText('artículos de avatar premium')
+    await expect(c.locator('[data-pl79="premium"] .pl79-bn')).toContainText('50 % de descuento')
     await c.locator('[data-pl79="educativo"] summary').click()
     await expect(c.locator('[data-pl79="educativo"] .pl79-bn')).toContainText('Panel del profesor')
     await expect(c.locator('[data-pl79="premium"] .pl79-bn')).toBeHidden()
@@ -64,4 +64,22 @@ test('premium: bonificacion unica de 1500 monedas', async ({ page }) => {
   await page.evaluate(() => { S.tab = 'perfil'; S.ptab = 'prog'; render() })
   await page.locator('[data-pl79="premium"] summary').click()
   await expect(page.locator('[data-pl79="premium"] .pl79-bn')).toContainText('1500 monedas')
+})
+
+// v119 (11-dic): Premium paga la mitad en los articulos de avatar; el desarrollador los tiene incluidos.
+test('tienda: descuento Premium en articulos y todo incluido para el desarrollador', async ({ page }) => {
+  await createLocalAccount(page, 'E2E desc')
+  for (const t of ['Omitir', 'Saltar']) { const b = page.getByRole('button', { name: t }); if (await b.count()) await b.first().click() }
+  const fila = async plan => {
+    await page.evaluate(p => { RS27.sesion = () => 'uid'; RS79.plan = p; U().xp = 5000; S.tab = 'tienda'; render() }, plan)
+    return page.locator('button[data-v="a:9"], .rs42it:has(b:text("Sombrero vueltiao"))').first().innerText()
+  }
+  expect(await fila('basico')).toContain('700')
+  const prem = await fila('premium')
+  expect(prem).toContain('350')
+  expect(await page.locator('.rs42it:has(b:text("Sombrero vueltiao")) s').innerText()).toBe('700')
+  expect(await fila('desarrollador')).toContain('Incluido en tu plan')
+  // comprar con Premium gasta 350, no 700
+  await page.evaluate(() => { RS79.plan = 'premium'; const u = U(); u.gasto = 0; u.xp = 5000; A.rs42buy('a:9') })
+  expect(await page.evaluate(() => U().gasto | 0)).toBe(350)
 })
