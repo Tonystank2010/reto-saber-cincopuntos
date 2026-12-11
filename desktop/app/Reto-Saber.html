@@ -448,6 +448,13 @@ function draw0(a,n,k){const real=BANK.filter(q=>q.area===a&&(n==null||q.nivel===
 const rec=p=>p<.4?0:p<.7?1:2;
 function diagRes(d){let s=0,w=0;const rows=AR.map(a=>{const x=d[a]||{ok:0,tot:1},p=x.ok/x.tot;s+=W[a]*p*100;w+=W[a];return`<div class="lg"><span>${esc(a)}</span>${Math.round(p*100)}% · ${NIV[rec(p)]}</div>`}).join('');
  return rows+`<p><b>Puntaje global estimado: ${Math.round(5*s/w)} / 500</b><br><span class="mu">Estimado ilustrativo, no oficial ni predictivo. Recomienda la dificultad por área.</span></p>`}
+function diagFin(u){const d=ST(u).diag||{},sk=ST(u).sk||{};
+ const fil=AR.map(a=>{const x=d[a]||{ok:0,tot:1},p=x.ok/x.tot,e=etRec(p);return`<li class="dgf-f"><b>${esc(a)}</b><span>${x.ok} de ${x.tot} · ${Math.round(p*100)}%</span><span class="dgf-e">Etapa ${e+1} · ${ETAPAS[e]}</span></li>`}).join('');
+ const ya=ST(u).ini?`<p class="mu" data-dgf-ya>Ya elegiste «${ST(u).ini==='intel'?'arrancar de forma inteligente':'empezar desde el inicio'}». Puedes cambiarlo aquí.</p>`:'';
+ return`<style id="dgfcss">.dgf-l{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}.dgf-f{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;justify-content:space-between;border:1px solid var(--bd,#3334);border-radius:10px;padding:8px 10px;overflow-wrap:anywhere}.dgf-f b{flex:1 1 140px}.dgf-e{font-weight:700;color:var(--ac)}.dgf-b{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}.dgf-b button{margin:0;white-space:normal}</style>`+
+ `<div class="card" data-dgf><h2>Examen listo</h2>${diagRes(d)}</div>`+
+ `<div class="card"><b>⟦brujula⟧ Etapa recomendada por área</b><p class="mu">Según tus aciertos en cada bloque. Arrancar de forma inteligente abre las etapas anteriores para que las repases cuando quieras, sin bloquearte.</p><ul class="dgf-l">${fil}</ul>${ya}`+
+ `<div class="dgf-b"><button class="g" data-a="dgini" data-v="0">Empezar desde el inicio</button><button data-a="dgini" data-v="1">Arrancar de forma inteligente</button></div></div>`}
 function hash(s){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%100003;return h}
 function board(w,l,fr,me){return BOTS.map(n=>({n,xp:Math.round((120+hash(n+w+l)%380)*fr)})).concat(me).sort((a,b)=>b.xp-a.xp)}
 function roll(u){for(const[k,v]of Object.entries(mkU('','')))if(!(k in u))u[k]=v;if(u.wk===wk())return;const k=board(u.wk,u.liga,1,[{n:u.name,xp:u.wxp,me:1}]).findIndex(x=>x.me);
@@ -527,7 +534,11 @@ const CU_POS=[3,5,8,10,13,15,18,20,23,25];
 const leccDe=a=>Math.ceil(((window.RS10K&&RS10K.cuota&&RS10K.cuota[a])||1429)/5);
 const preExam=()=>S.exam==='Saber 11'?'':S.exam+'|';
 const leccHechas=(u,a)=>{const p=preExam();let n=0;for(let gi=0,m=leccDe(a);gi<m;gi++)if(u.done[p+a+'|L|'+gi])n++;return n};
-const primeraPend=(u,a)=>{const p=preExam(),m=leccDe(a);for(let gi=0;gi<m;gi++)if(!u.done[p+a+'|L|'+gi])return gi;return m};
+const primeraPend=(u,a)=>{const p=preExam(),m=leccDe(a);for(let gi=skDe(u,a);gi<m;gi++)if(!u.done[p+a+'|L|'+gi])return gi;return m};
+/* v115: inicio inteligente tras el examen de conocimientos basicos: etapa recomendada por area y
+   leccion desde la que arranca cada area (ST(u).sk). Las lecciones anteriores quedan abiertas para repasar. */
+const etRec=p=>p<.3?0:p<.5?1:p<.7?2:p<.85?3:4;
+const skDe=(u,a)=>{const k=ST(u).sk;return k&&k[a]?Math.min(k[a]|0,leccDe(a)-1):0};
 const etapaDe=(u,a)=>Math.min(NETAPAS-1,Math.floor(Math.min(primeraPend(u,a),leccDe(a)-1)/POR_ETAPA));
 /* v90: mapa de retos con forma de cerebro de circuitos (solo dibujo; se calcula una vez) */
 let CER90='';
@@ -582,7 +593,7 @@ function camino0(u){const ex=CAT.examenes.filter(e=>{const f=window.rsExamFijo&&
   /* v91: camino de lecciones como ruta de estaciones (lista vertical de tarjetas con riel a la izquierda) */
   const cnx=(a,b)=>`<div class="cnx rs91c${b.lk?' rs67off':''}${a.ok?' ok':''}" aria-hidden="true"></div>`;
   const items=[];
-  const nodo=(gi)=>{const k=K(gi),lk=gi>0&&!u.done[K(gi-1)],st=u.done[k]||0,hoy=gi===pend;
+  const sk=skDe(u,S.area),nodo=(gi)=>{const k=K(gi),lk=gi>0&&gi>sk&&!u.done[K(gi-1)],st=u.done[k]||0,hoy=gi===pend;
    const sub=hoy?'Tu siguiente lección':lk?'Supera la anterior para abrirla':st?(st===3?'Superada · puntaje perfecto':'Superada · puedes mejorarla'):'Disponible';
    items.push({lk:lk,ok:!!st,h:`<div class="node rs91n${hoy?' rs67h':''}${st?' ok':''}${lk?' lk':''}"><button class="dot ${lk?'lk':''}${hoy?' hoy':''}" ${lk?'disabled':''} data-a="les" data-v="${esc(S.area+'|'+e+'|'+gi)}" aria-label="Lección ${gi+1}${lk?' (bloqueada: supera la anterior)':hoy?' (tu siguiente lección)':''}"><span class="rs91m">${lk?'⟦candado⟧':st?'✓':gi+1}</span><span class="rs91t"><b>Lección ${gi+1}</b><small>${sub}</small></span>${hoy?'<span class="rs77emp">EMPEZAR</span>':`<span class="rs91s" aria-label="${st} de 3 estrellas">${'★'.repeat(st)}<i class="rs90e">${'☆'.repeat(3-st)}</i></span>`}</button></div>`});
    const lc92=S.area==='Lectura Crítica',in92=S.area==='Inglés';
@@ -597,9 +608,10 @@ function camino0(u){const ex=CAT.examenes.filter(e=>{const f=window.rsExamFijo&&
    if(des>=tt)break;
    let hechas=0;for(let gi=des;gi<has;gi++)if((u.done[K(gi)]|0)>0)hechas++;
    const tot=has-des,completa=hechas===tot,enCurso=j===ea;
-   const est=completa?'ok':enCurso?'cur':'lk';
-   const stt=completa?'¡COMPLETADO!':enCurso?'EN CURSO':'BLOQUEADA';
-   const acc=completa?`<span class="rs64btns"><button class="g" data-a="les" data-v="${esc(S.area+'|'+j+'|'+des)}">Repasar</button></span>`
+   const sal=!completa&&!enCurso&&des<skDe(u,S.area);
+   const est=completa||sal?'ok':enCurso?'cur':'lk';
+   const stt=completa?'¡COMPLETADO!':enCurso?'EN CURSO':sal?'SALTADA · ABIERTA':'BLOQUEADA';
+   const acc=completa||sal?`<span class="rs64btns"><button class="g" data-a="les" data-v="${esc(S.area+'|'+j+'|'+des)}">Repasar</button></span>`
     :enCurso?`<span class="rs64btns"><button data-a="les" data-v="${esc(S.area+'|'+j+'|'+pend)}">Continuar</button></span>`:'';
    secs.push(`<div class="rs64et ${est}" role="button" tabindex="0" data-a="etapa" data-v="${j}" aria-expanded="${j===e}">`+
     `<span class="rs64num">${j+1}</span>`+
@@ -648,7 +660,7 @@ function finB(L,u){const n=L.qs.length,hechas=Math.min(n,L.i+1),malas=new Set((L
  return`<div class="card fb-res" data-finb="1"><div class="fb-top"><svg class="fb-ring" viewBox="0 0 80 80" role="img" aria-label="${pct} por ciento de aciertos"><circle cx="40" cy="40" r="${R}" fill="none" stroke="var(--br)" stroke-width="9"/><circle cx="40" cy="40" r="${R}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(C*pct/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">${pct}%</text></svg><div><h2>${tit}</h2><p class="mu">${esc(L.qs[0]&&L.qs[0].area||'')} · Aciertos: ${L.ok} de ${n}</p><p class="fb-st" aria-label="${st} de 3 estrellas">${'<b>★</b>'.repeat(st)}${'<i>★</i>'.repeat(3-st)}</p></div></div>
  <div class="fb-box"><b>Tus respuestas</b><div class="fb-qs">${chips}</div><p class="mu fb-sub">${nota}</p></div>${cr}${tipH}<p class="fb-mon">+${L.end.xp} monedas</p><button data-a="home">Continuar</button></div>`}
 function lesson(){const L=S.L,q=L.qs[L.i],u=U();
- if(L.intro)return introView(L);if(L.kind==='sim')return simView(L);if(L.blk)return blk();if(L.end&&L.kind==='cu')return cuEnd(L);if(L.end&&L.kind==='vid')return vEnd(L);if(L.end&&L.kind==='ds')return dsEnd(L);if(L.end&&L.kind==='les'&&L.end.st!=null)return finB(L,u)+plan(u);if(L.end){const t=L.kind==='diag'?`<h2>Examen listo</h2>${diagRes(ST(u).diag,ST(u).hist)}`:`<h2>${L.kind==='rev'?'Repaso terminado':L.dead?'Te quedaste sin vidas':L.ok>=3?'¡Lección superada!':'Sigue practicando'}</h2><p>Aciertos: ${L.ok} de ${L.qs.length}${L.kind==='les'?' · '+'★'.repeat(L.end.st)+'☆'.repeat(3-L.end.st):''}${L.kind==='les'&&L.seg!=null?`<br>⟦reloj⟧ Tiempo: ${mmss(L.seg)} · estrellas por aciertos: ${L.sa} · por tiempo: ${L.stt}<br><span class="mu">Metas de tiempo: 3 estrellas hasta ${mmss(CR_META(L.qs.length)[0])}, 2 hasta ${mmss(CR_META(L.qs.length)[1])}.</span>`:''}<br>+${L.end.xp} monedas${L.dead?'<br>Puedes recuperar vidas con una evaluación o esperar 24 horas.':''}</p>`;
+ if(L.intro)return introView(L);if(L.kind==='sim')return simView(L);if(L.blk)return blk();if(L.end&&L.kind==='cu')return cuEnd(L);if(L.end&&L.kind==='vid')return vEnd(L);if(L.end&&L.kind==='ds')return dsEnd(L);if(L.end&&L.kind==='les'&&L.end.st!=null)return finB(L,u)+plan(u);if(L.end&&L.kind==='diag')return diagFin(u);if(L.end){const t=L.kind==='diag'?`<h2>Examen listo</h2>${diagRes(ST(u).diag,ST(u).hist)}`:`<h2>${L.kind==='rev'?'Repaso terminado':L.dead?'Te quedaste sin vidas':L.ok>=3?'¡Lección superada!':'Sigue practicando'}</h2><p>Aciertos: ${L.ok} de ${L.qs.length}${L.kind==='les'?' · '+'★'.repeat(L.end.st)+'☆'.repeat(3-L.end.st):''}${L.kind==='les'&&L.seg!=null?`<br>⟦reloj⟧ Tiempo: ${mmss(L.seg)} · estrellas por aciertos: ${L.sa} · por tiempo: ${L.stt}<br><span class="mu">Metas de tiempo: 3 estrellas hasta ${mmss(CR_META(L.qs.length)[0])}, 2 hasta ${mmss(CR_META(L.qs.length)[1])}.</span>`:''}<br>+${L.end.xp} monedas${L.dead?'<br>Puedes recuperar vidas con una evaluación o esperar 24 horas.':''}</p>`;
   return`<div class="card">${t}<button data-a="home">Continuar</button></div>${L.kind==='les'?plan(u):''}`}
  const o=q.opciones.map(p=>{let c=L.sel===p.id?'sel':'';if(L.chk)c=p.id===q.respuesta?'ok':L.sel===p.id?'no':'';return`<button class="opt ${c}" data-a="pick" data-v="${p.id}"><b>${p.id}.</b> ${esc(p.texto)}</button>`}).join('');
  const tm=L.kind==='les'&&L.cr?`<p class="rscr" aria-label="Cronómetro de la lección">⟦reloj⟧ <b id="crono">${mmss((Date.now()-L.cr)/1000)}</b> <span class="mu">· 3 estrellas: todo bien en menos de ${mmss(CR_META(L.qs.length)[0])}</span></p>`:L.t0&&!L.chk?`<div class="bar tm"><i id="tm" style="width:100%"></i></div><span id="ts" class="mu">${TL()} s</span>`:'';
@@ -764,7 +776,9 @@ Object.assign(A,{
  dgr:()=>{const d=ST(U()).dg;S.L=mk('diag',d.qs,{i:d.i,hist:d.hist,ok:d.ok});render()},
  diag:()=>{const u=U();if(canPlay(u)){ST(u).dg=null;S.L=mk('diag',AR.flatMap(a=>draw(a,null,10)));render()}},
  vid:()=>{const u=U();vidas(u);if(u.v>0||u.vr>=3)return;S.L=mk('vid',AR.map(a=>draw(a,null,1)[0]),{});render()},
- sug:v=>{const p=v.split('|');S.area=p[0];S.niv=null;S.etapa=[0,Math.floor(NETAPAS*.45),Math.floor(NETAPAS*.8)][Math.max(0,Math.min(2,+p[1]||0))];S.tab='camino';render()},
+ sug:v=>{const p=v.split('|');S.area=p[0];S.niv=null;S.etapa=Math.max(0,Math.min(NETAPAS-1,+p[1]||0));S.tab='camino';render()},
+ dgini:v=>{const u=U(),s=ST(u),d=s.diag||{};if(v==='1'){s.ini='intel';s.sk={};AR.forEach(a=>{const x=d[a];if(x&&x.tot){const g=etRec(x.ok/x.tot)*POR_ETAPA;if(g>0)s.sk[a]=g}})}else{s.ini='inicio';s.sk={}}
+  save();S.L=null;S.R=null;S.area=null;S.etapa=null;S.tab='camino';render()},
  reto:()=>{const u=U();u.reto=u.reto?0:1;save();render()},
  ro:v=>{const p=String(v).split('|'),e=Math.max(0,Math.min(+p[0],3));const a=ET[e];const uu=U();const cc=(p[1]!=null&&p[1]!=='')?Math.max(0,+p[1]):Math.max(0,(typeof uu.cun==='number'?uu.cun:0));S.R={e,t:{nar:a.nar,res:a.res,enu:0},c:cc,i:-1,l:p[2]==='es'?'es':'en'};uu.cun=cc;save();render()},
  tg:v=>{S.R.t[v]=S.R.t[v]?0:1;if(!S.R.t.nar)stopTTS();render()},
@@ -835,7 +849,7 @@ function dsEnd(L){return`<div class="card"><h2>Desafío de la semana completado<
 function banner(u){vidas(u);let h='';
  if(u.v<=0)h+=`<div class="card">⟦corazonroto⟧ <b>Te quedaste sin vidas</b><p>${u.vr<3?`Haz una evaluación de 5 preguntas (3 aciertos para aprobar) y recupera 1 vida. Recuperadas: ${u.vr} de 3.`:'Ya recuperaste 3 vidas con evaluaciones.'} Si no la haces, todas tus vidas vuelven en ${tleft(u)}.</p>${u.vr<3?'<button data-a="vid">Evaluación para recuperar una vida</button>':''}</div>`;else if(u.vt&&u.v<5)h+=`<p class="mu">⟦corazon⟧ Tus vidas se completan en ${tleft(u)}.</p>`;
  const s=ST(u);if(s.dg)h+=`<div class="card">⟦pausa⟧ <b>Examen en pausa</b><p>Vas por la pregunta ${s.dg.i+1} de ${s.dg.qs.length}.</p><button data-a="dgr">Continuar</button></div>`;
- if(s.diag&&!s.dg){const c=sc(s.diag),o=AR.slice().sort((a,b)=>c[a]-c[b]);h+=`<div class="card">⟦brujula⟧ <b>Ruta recomendada</b> <span class="mu">(opcional)</span><p class="mu">De mayor a menor oportunidad de mejora. Tú decides si la sigues.</p>${o.map((a,i)=>{const x=s.diag[a]||{ok:0,tot:1};return`<button class="opt" data-a="sug" data-v="${esc(a+'|'+rec(x.ok/x.tot))}">${i+1}. ${esc(a)} · ${c[a]}/100 · ir a mi etapa sugerida</button>`}).join('')}</div>`;
+ if(s.diag&&!s.dg){const c=sc(s.diag),o=AR.slice().sort((a,b)=>c[a]-c[b]);h+=`<div class="card">⟦brujula⟧ <b>Ruta recomendada</b> <span class="mu">(opcional)</span><p class="mu">De mayor a menor oportunidad de mejora. Tú decides si la sigues.</p>${o.map((a,i)=>{const x=s.diag[a]||{ok:0,tot:1};return`<button class="opt" data-a="sug" data-v="${esc(a+'|'+etRec(x.ok/x.tot))}">${i+1}. ${esc(a)} · ${c[a]}/100 · ir a mi etapa sugerida (etapa ${etRec(x.ok/x.tot)+1})</button>`}).join('')}</div>`;
   const l=(s.hist||[]).slice(-1)[0];if(l&&Date.now()-l.t>12096e5)h+='<p class="mu">⟦calendario⟧ Hace más de 2 semanas que no te evalúas. Repite la evaluación desde Perfil para ver tu evolución.</p>'}
  return h}
 function evo(u){const h=ST(u).hist||[],per=S.per===undefined?30:S.per,now=Date.now(),w=per?h.filter(x=>now-x.t<=per*864e5):h;
