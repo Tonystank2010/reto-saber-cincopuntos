@@ -7802,7 +7802,7 @@ if(window.self!==window.parent)return;
 var KEY='retosaberbeta.ideas';
 var D=(function(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}})();
 D.causas=D.causas||{};D.area=D.area||{};D.conf=D.conf||[];D.dudas=D.dudas||[];D.diag=D.diag||[];
-D.esc=D.esc||{};D.calc=D.calc||{mejor:0};D.aciertos=D.aciertos|0;
+D.esc=D.esc||{};D.calc=D.calc||{mejor:0};D.aciertos=D.aciertos|0;D.rel=D.rel||{mejor:0};D.fc=D.fc||{rep:{}};D.mis=D.mis||{};
 function guardar(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
 function e(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function azar(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.random()*(i+1)|0;var t=b[i];b[i]=b[j];b[j]=t}return b}
@@ -7811,7 +7811,14 @@ function banco(){try{return (typeof BANK!=='undefined'&&BANK)||[]}catch(_){retur
 function usable(q){return q&&q.opciones&&q.opciones.length===4&&!q.audio&&!q.graf&&q.enunciado}
 function areasDe(ex){var v={};banco().forEach(function(q){if(q.examen===ex)v[q.area]=1});return Object.keys(v)}
 function pool(ex,area,niv){return banco().filter(function(q){return usable(q)&&q.examen===ex&&(!area||q.area===area)&&(!niv||q.nivel===niv)})}
-function sumaAcierto(){D.aciertos=(D.aciertos|0)+1}
+function hoy(){return new Date().toISOString().slice(0,10)}
+function sumaAcierto(area){D.aciertos=(D.aciertos|0)+1;misProg('ac',area)}
+/* Misiones del dia: tres metas que cambian cada dia; al cumplir una se suman 5 aciertos al Album */
+function misDia(){var f=hoy();if(D.mis.f!==f){var as=areasDe(examen()),n=0;for(var i=0;i<f.length;i++)n+=f.charCodeAt(i);
+  var ar=as.length?as[n%as.length]:'Matemáticas';
+  D.mis={f:f,m:[{k:'ac',meta:6,v:0,t:'Acierta 6 preguntas en cualquier herramienta'},{k:'area',a:ar,meta:3,v:0,t:'Acierta 3 preguntas de '+ar},{k:'rel',meta:1,v:0,t:'Termina un Reto relámpago'}]};guardar()}return D.mis.m}
+function misProg(k,area){try{misDia().forEach(function(m){if(m.hecha)return;
+  if(m.k===k||(m.k==='area'&&k==='ac'&&area===m.a)){m.v++;if(m.v>=m.meta){m.hecha=1;D.aciertos=(D.aciertos|0)+5}}});guardar()}catch(_){}}
 
 document.documentElement.classList.add('bt');
 
@@ -7844,6 +7851,9 @@ var HERR=[
  ['reves','bt-c6','⇄','Pregunta al revés','De la respuesta a la pregunta'],
  ['dudas','bt-c1','?','Mis dudas','Lo que acertaste dudando o adivinando'],
  ['escr','bt-c5','✎','Escritura guiada','Texto con lista de chequeo'],
+ ['rel','bt-c2','⚡','Reto relámpago','8 preguntas, 20 segundos cada una'],
+ ['fc','bt-c3','▤','Tarjetas de estudio','Voltea, recuerda y marca lo que repasar'],
+ ['mis','bt-c5','★','Misiones del día','Tres metas nuevas cada día'],
  ['nube','bt-c4','☁','Ideas con servidor','Lo que viene después']];
 function labHTML(){
   return '<div class="card" data-bt="lab"><b>Laboratorio de la beta</b><p class="mu">Ideas nuevas para probar. Lo que hagas aquí se guarda solo en este dispositivo.</p><div class="bt-lab">'+
@@ -7954,7 +7964,7 @@ function ventana(html){
 function cuerpo(html){if(!MOD)return;var c=MOD.querySelector('[data-bt-cuerpo]');c.innerHTML=html;var h=c.querySelector('h2');if(h){h.id='bt-tit';h.tabIndex=-1;h.focus()}}
 function cerrar(){if(MOD&&MOD.parentNode)MOD.parentNode.removeChild(MOD);MOD=null;try{render()}catch(_){}}
 document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&MOD)cerrar()});
-function abrir(id){({diag:diag,calc:calc,ev:evidencia,reves:reves,dudas:dudas,escr:escritura,album:album,turnos:turnos,nube:nube}[id]||function(){})()}
+function abrir(id){({diag:diag,calc:calc,ev:evidencia,reves:reves,dudas:dudas,escr:escritura,album:album,turnos:turnos,nube:nube,rel:relampago,fc:tarjetas,mis:misiones}[id]||function(){})()}
 
 /* Motor de preguntas para las herramientas */
 function cuestionario(tit,sub,qs,fin,opts){
@@ -7966,7 +7976,7 @@ function cuestionario(tit,sub,qs,fin,opts){
     Array.prototype.forEach.call(MOD.querySelectorAll('.bt-op'),function(b){b.addEventListener('click',function(){responde(b.dataset.o)})});
   }
   function responde(sel){
-    var q=qs[i],bien=sel===q.respuesta;if(bien){ok++;sumaAcierto()}res.push({q:q,ok:bien,i:i});guardar();
+    var q=qs[i],bien=sel===q.respuesta;if(bien){ok++;sumaAcierto(q.area)}res.push({q:q,ok:bien,i:i});guardar();
     Array.prototype.forEach.call(MOD.querySelectorAll('.bt-op'),function(b){b.disabled=true;if(b.dataset.o===q.respuesta)b.classList.add('ok');else if(b.dataset.o===sel)b.classList.add('no')});
     var o=q.opciones.filter(function(x){return x.id===sel})[0];
     var p=document.createElement('div');
@@ -8109,6 +8119,59 @@ function turnos(){
     cuestionario('Por turnos',ex,qs,function(ok){cuerpo('<h2>Equipo: '+ok+' de '+qs.length+'</h2><p>'+e(n[0])+': '+pt[0]+' · '+e(n[1])+': '+pt[1]+'</p><p class="mu">Comenten juntos las que fallaron: explicar en voz alta ayuda a fijar lo aprendido.</p>')},
      {quien:function(i){return n[i%2]},alResponder:function(q,bien){if(bien){var i=qs.indexOf(q);pt[i%2]++}}});
   });
+}
+
+/* Reto relampago: 8 preguntas con 20 s cada una; mas puntos por rapidez y por racha */
+function relampago(){
+  var ex=examen();
+  ventana('<h2>Reto relámpago</h2><p>8 preguntas de '+e(ex)+', 20 segundos cada una. Más puntos si respondes rápido y si encadenas aciertos. Si se acaba el tiempo, cuenta como fallada.</p><p class="mu">Tu mejor marca: '+(D.rel.mejor|0)+' puntos.</p><div class="row"><button type="button" data-bt-ini="1">Empezar</button></div>');
+  MOD.querySelector('[data-bt-ini]').addEventListener('click',function(){
+    var qs=azar(pool(ex,null,'Básico').concat(pool(ex,null,'Intermedio'))).slice(0,8),i=0,pts=0,racha=0,ok=0,t0,tick;
+    function pinta(){
+      var q=qs[i];t0=Date.now();
+      cuerpo('<h2>Reto relámpago</h2><p class="mu">Pregunta '+(i+1)+' de '+qs.length+' · Puntos: <b>'+pts+'</b> · Racha: '+racha+'</p><div class="bt-reloj" data-bt-seg="1">20</div><p class="mu">'+e(q.area)+'</p><p>'+e(q.enunciado)+'</p>'+q.opciones.map(function(o){return '<button type="button" class="bt-op" data-o="'+e(o.id)+'"><b>'+e(o.id)+'.</b> '+e(o.texto)+'</button>'}).join(''));
+      Array.prototype.forEach.call(MOD.querySelectorAll('.bt-op'),function(b){b.addEventListener('click',function(){resp(b.dataset.o)})});
+    }
+    function resp(sel){
+      clearInterval(tick);var q=qs[i],seg=(Date.now()-t0)/1000,bien=sel===q.respuesta;
+      if(bien){ok++;racha++;var g=10+Math.max(0,Math.round(20-seg))+Math.min(racha-1,5)*2;pts+=g;sumaAcierto(q.area)}else racha=0;
+      Array.prototype.forEach.call(MOD.querySelectorAll('.bt-op'),function(b){b.disabled=true;if(b.dataset.o===q.respuesta)b.classList.add('ok');else if(b.dataset.o===sel)b.classList.add('no')});
+      var p=document.createElement('div');p.innerHTML='<p><b>'+(bien?'¡Bien!':sel==null?'Se acabó el tiempo.':'No era esa.')+'</b> '+e(q.explicacion||'')+'</p><div class="row"><button type="button" data-bt-sig="1">'+(i<qs.length-1?'Siguiente':'Ver resultado')+'</button></div>';
+      MOD.querySelector('[data-bt-cuerpo]').appendChild(p);var s2=p.querySelector('[data-bt-sig]');s2.focus();
+      s2.addEventListener('click',function(){i++;if(i<qs.length)pinta();else fin()});
+    }
+    function fin(){var rec=pts>(D.rel.mejor|0);if(rec)D.rel.mejor=pts;misProg('rel');guardar();
+      cuerpo('<h2>'+pts+' puntos</h2><p>Acertaste '+ok+' de '+qs.length+'. '+(rec?'¡Nueva mejor marca!':'Tu mejor marca es '+D.rel.mejor+'.')+'</p><div class="row"><button type="button" data-bt-otra="1">Otro reto</button></div>');
+      MOD.querySelector('[data-bt-otra]').addEventListener('click',relampago)}
+    tick=setInterval(function(){if(!MOD){clearInterval(tick);return}var sg=Math.max(0,Math.ceil(20-(Date.now()-t0)/1000)),el=MOD.querySelector('[data-bt-seg]');if(el)el.textContent=sg;if(sg<=0&&!MOD.querySelector('[data-bt-sig]'))resp(null)},250);
+    pinta();
+  });
+}
+
+/* Tarjetas de estudio: se voltea, se recuerda y se marca lo que hay que repasar (primero salen esas) */
+function tarjetas(){
+  var ex=examen(),todas=pool(ex,null,null),rep=D.fc.rep,pri=azar(todas.filter(function(q){return rep[q.id]})),res=azar(todas.filter(function(q){return !rep[q.id]})),mazo=pri.concat(res).slice(0,10),i=0,sab=0;
+  if(!mazo.length){ventana('<h2>Tarjetas de estudio</h2><p>Aún no hay preguntas disponibles para este examen.</p>');return}
+  ventana('<h2>Tarjetas de estudio</h2><p>Diez tarjetas de '+e(ex)+'. Lee la pregunta, piensa tu respuesta, voltea la tarjeta y marca si la sabías. Las que marques para repasar salen primero la próxima vez.</p><p class="mu">Pendientes de repasar: '+Object.keys(rep).length+'.</p><div class="row"><button type="button" data-bt-ini="1">Empezar</button></div>');
+  MOD.querySelector('[data-bt-ini]').addEventListener('click',pinta);
+  function pinta(){
+    var q=mazo[i];
+    cuerpo('<h2>Tarjeta '+(i+1)+' de '+mazo.length+'</h2><p class="mu">'+e(q.area)+'</p><p>'+e(q.enunciado)+'</p><div class="row"><button type="button" data-bt-volt="1">Voltear la tarjeta</button></div>');
+    MOD.querySelector('[data-bt-volt]').addEventListener('click',function(){
+      var c=q.opciones.filter(function(o){return o.id===q.respuesta})[0];
+      var d=document.createElement('div');d.innerHTML='<p><b>Respuesta: '+e(q.respuesta)+'. '+e(c?c.texto:'')+'</b></p><p>'+e(q.explicacion||'')+'</p><div class="row"><button type="button" data-bt-sabia="1">La sabía</button><button type="button" class="g" data-bt-rep="1">Repasar</button></div>';
+      MOD.querySelector('[data-bt-cuerpo]').appendChild(d);d.querySelector('[data-bt-sabia]').focus();
+      d.querySelector('[data-bt-sabia]').addEventListener('click',function(){delete rep[q.id];sab++;sig()});
+      d.querySelector('[data-bt-rep]').addEventListener('click',function(){rep[q.id]=1;sig()});
+    });
+  }
+  function sig(){guardar();i++;if(i<mazo.length)pinta();else cuerpo('<h2>Tarjetas terminadas</h2><p>La sabías '+sab+' de '+mazo.length+'. Pendientes de repasar: '+Object.keys(rep).length+'.</p><div class="row"><button type="button" data-bt-otra="1">Otras diez</button></div>');if(i>=mazo.length)MOD.querySelector('[data-bt-otra]').addEventListener('click',tarjetas)}
+}
+
+/* Misiones del dia */
+function misiones(){
+  var m=misDia(),hechas=m.filter(function(x){return x.hecha}).length;
+  ventana('<h2>Misiones del día</h2><p>Tres metas que cambian cada día. Cada misión cumplida suma 5 aciertos a tu Álbum de Colombia.</p><ul class="bt-lista">'+m.map(function(x){return '<li>'+(x.hecha?'✓ ':'')+e(x.t)+' <b>('+Math.min(x.v,x.meta)+' de '+x.meta+')</b></li>'}).join('')+'</ul><p>'+(hechas===3?'¡Cumpliste las tres de hoy! Vuelve mañana.':'Cumplidas: '+hechas+' de 3.')+'</p>');
 }
 
 /* Ideas que necesitan servidor, dinero o la fase legal */
