@@ -493,6 +493,7 @@ const A={
   else if(ed==='men'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(acu))S.err='Escribe el correo de tu acudiente: es obligatorio si tienes menos de 18 años.';
   else if(ed==='men'&&acu===em)S.err='El correo del acudiente debe ser distinto al tuyo.';
   else if(nm.length<2||nm.length>24)S.err='El nombre de usuario debe tener entre 2 y 24 caracteres.';
+  else if(Object.values(DB.users).some(x=>x&&String(x.name||'').trim().toLowerCase()===nm.toLowerCase()))S.err='Ese nombre de usuario ya está utilizado. Elige otro.';
   else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))S.err='Escribe un correo válido.';
   else if(pw.length<6)S.err='La contraseña debe tener al menos 6 caracteres.';
   else if(DB.users[em]||Object.keys(DB.users).some(k=>correoBase(k)===correoBase(em)))S.err='Ese correo ya está utilizado por otra cuenta (aunque cambie algún punto, mayúscula o el +). Entra con él o usa otro correo.';
