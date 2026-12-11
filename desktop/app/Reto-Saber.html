@@ -713,8 +713,8 @@ function tiendaTab(u){const mon=Math.max(0,(u.xp|0)+(u.bono|0)-(u.gasto|0)),it=(
  /* v118: paquetes de monedas con dinero real. Solo se puede pagar cuando RS_PAGOS.activo y hay precio configurado;
     las monedas las acredita el servidor al confirmar el pago, nunca el navegador. */
  const PG=window.RS_PAGOS||{},PQ=[100,500,1000,2000,5000,10000],pgOn=!!(PG.activo&&PG.precios);
- const pgH=`<div class="card rs118pg" data-rs118pg><b>⟦estrella⟧ Comprar monedas</b><p class="mu">${pgOn?'Elige un paquete y paga de forma segura. Las monedas llegan cuando se confirma el pago.':'Los pagos se activan próximamente. Estos son los paquetes que tendrás disponibles.'}</p><div class="rs118g">${PQ.map(n=>{const pr=pgOn&&PG.precios[n];return`<button class="rs118p" data-a="rs118pagar" data-v="${n}" ${pr?'':'disabled'} aria-label="Paquete de ${n.toLocaleString('es-CO')} monedas${pr?': $'+Number(pr).toLocaleString('es-CO')+' pesos':': próximamente'}"><b>${n.toLocaleString('es-CO')}</b><span>monedas</span><small>${pr?'$'+Number(pr).toLocaleString('es-CO'):'Próximamente'}</small></button>`}).join('')}</div><p class="mu">Las monedas son para la tienda del juego (avatar y ayudas). No cambian tus puntos, tu liga ni tu puntaje.</p></div>`;
- return`<style id="rs118css">.rs118g{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}.rs118p{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0;padding:12px 8px;min-width:0;white-space:normal}.rs118p b{font-size:20px}.rs118p span,.rs118p small{font-size:13px}.rs118p:disabled{opacity:.8}</style><div class="card rs55shop"><b>⟦tienda⟧ Tienda de monedas</b><p class="mu">Cambia tus monedas por ayudas, colores y artículos para el avatar. Tienes <b>${mon}</b> monedas: cada punto de XP que ganas te da una moneda.</p></div>`+pgH+
+ const pgH=`<div class="card rs118pg" data-rs118pg><b>⟦estrella⟧ Comprar monedas</b><p class="mu">${pgOn?'Elige un paquete y paga de forma segura. Las monedas llegan cuando se confirma el pago.':'Los pagos se activan próximamente. Estos son los paquetes que tendrás disponibles.'}</p><div class="rs118g">${PQ.map(n=>{const pr=pgOn&&PG.precios[n];return`<button class="rs118p" data-a="rs118pagar" data-v="${n}" ${pr?'':'disabled'} aria-label="Paquete de ${n.toLocaleString('es-CO')} monedas${pr?': $'+Number(pr).toLocaleString('es-CO')+' pesos':': próximamente'}"><b>${n.toLocaleString('es-CO')}</b><span>monedas</span><small>${pr?'$'+Number(pr).toLocaleString('es-CO'):'Próximamente'}</small></button>`}).join('')}</div><p class="mu">Las monedas son para la galería del juego (avatar y ayudas). No cambian tus puntos, tu liga ni tu puntaje.</p></div>`;
+ return`<style id="rs118css">.rs118g{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}.rs118p{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0;padding:12px 8px;min-width:0;white-space:normal}.rs118p b{font-size:20px}.rs118p span,.rs118p small{font-size:13px}.rs118p:disabled{opacity:.8}</style><div class="card rs55shop"><b>⟦tienda⟧ Galería de monedas</b><p class="mu">Cambia tus monedas por ayudas, colores y artículos para el avatar. Tienes <b>${mon}</b> monedas: cada punto de XP que ganas te da una moneda.</p></div>`+pgH+
   secs.map(s=>`<div class="card"><b>${s[0]}</b>${s[1].map(x=>fila(x[0],x[1],x[2],x[3],x[4])).join('')}</div>`).join('')}
 function render0(){const app=document.getElementById('app'),u=U();
  if(S.view==='auth'||!u){S.view='auth';app.innerHTML=auth();return}
@@ -3349,7 +3349,7 @@ function tilesDe(k,actual){
     }
     var c2=Object.assign({},cfg());c2[k]=(k==='f')?v:v;
     if(k==='a'){var pl=esPremium('a',v);
-      if(pl&&!tengo(pl)&&!planA79())return`<button class="rs40t lb" data-a="rs40buy" data-v="a:${valor}" title="${nm} · articulo de la tienda" aria-label="${nm} (compralo en la tienda)"><span class="rs40mv" aria-hidden="true">${avatarSVG(c2,'neutro')}</span><span class="rs40lb" aria-hidden="true">${ic40('candado')}</span></button>`;
+      if(pl&&!tengo(pl)&&!planA79())return`<button class="rs40t lb" data-a="rs40buy" data-v="a:${valor}" title="${nm} · articulo de la galería" aria-label="${nm} (compralo en la galería)"><span class="rs40mv" aria-hidden="true">${avatarSVG(c2,'neutro')}</span><span class="rs40lb" aria-hidden="true">${ic40('candado')}</span></button>`;
     }
     return`<button class="rs40t${on}" data-a="rs37v" data-v="${k}:${valor}" title="${nm}" aria-label="${nombreCat(k)}: ${nm}" aria-pressed="${on?'true':'false'}"><span class="rs40mv" aria-hidden="true">${avatarSVG(c2,'neutro')}</span></button>`;
   }).join('');
@@ -3388,7 +3388,7 @@ function tilesColor(actual){
     if(tengo(ll)||planC79()){
       out.push(`<button class="rs40sw${on}" data-a="rs37v" data-v="c:${v}" title="${PREMN[i]}" aria-label="Color ${PREMN[i]}" aria-pressed="${on?'true':'false'}" style="--sw:${v}"></button>`);
     }else{
-      out.push(`<button class="rs40sw lb" data-a="rs40buy" title="${PREMN[i]} · de la tienda" aria-label="Color ${PREMN[i]}, compralo en la tienda" style="--sw:${v}"><span class="rs40lk" aria-hidden="true">${ic40('candado')}</span></button>`);
+      out.push(`<button class="rs40sw lb" data-a="rs40buy" title="${PREMN[i]} · de la galería" aria-label="Color ${PREMN[i]}, compralo en la galería" style="--sw:${v}"><span class="rs40lk" aria-hidden="true">${ic40('candado')}</span></button>`);
     }
   });
   return out.join('');
@@ -3682,7 +3682,7 @@ function inyectar(){
   if(ya&&ya.dataset.k===k)return;
   if(ya&&ya.remove)ya.remove();
   var ban=document.createElement('div');ban.className='rs39ban';ban.setAttribute('data-v39','1');ban.dataset.k=k;
-  ban.innerHTML='<b>'+esc(k)+'</b><span>'+esc(SUBT[k])+'</span>';
+  ban.innerHTML='<b>'+esc(k==='tienda'?'Galería':k)+'</b><span>'+esc(SUBT[k])+'</span>';
   top.insertAdjacentElement('afterend',ban);
  }catch(e){}
 }
@@ -4014,7 +4014,7 @@ function items(u){
     {k:'x2',ico:'estrella',n:'Doble de monedas',d:'Tu proxima leccion superada da el doble de monedas. Tienes '+(u.x2|0)+'.',p:PRECIO.x2,on:true}
   ];
   Object.keys(NCOLOR).forEach(function(v){
-    lista.push({k:'c:'+v,sw:v,n:'Color '+NCOLOR[v],d:'Color de avatar premium de la tienda.',p:PRECIO['c:'+v],on:!tengo('c'+v)});
+    lista.push({k:'c:'+v,sw:v,n:'Color '+NCOLOR[v],d:'Color de avatar premium de la galería.',p:PRECIO['c:'+v],on:!tengo('c'+v)});
   });
   lista.push({k:'a:7',ico:'ojo',n:'Bigote',d:'Articulo de avatar premium.',p:PRECIO['a:7'],on:!tengo('m')});
   lista.push({k:'a:8',ico:'estrella',n:'Diadema de estrella',d:'Articulo de avatar premium.',p:PRECIO['a:8'],on:!tengo('d')});
@@ -4199,9 +4199,9 @@ function css(){
   '.rs42m[aria-label="Ventana de vidas"] h3 svg.rsic{color:#e11d48}',
   '.rs42m[aria-label="Ventana de racha"]{border-top:5px solid #d97706}',
   '.rs42m[aria-label="Ventana de racha"] h3 svg.rsic{color:#d97706}',
-  '.rs42m[aria-label="Ventana de tienda"]{border-top:5px solid var(--ac)}',
+  '.rs42m[aria-label="Ventana de galería"]{border-top:5px solid var(--ac)}',
   '.rs42m[aria-label="Ventana de misiones"]{border-top:5px solid #f59e0b}',
-  '.rs42m[aria-label="Ventana de tienda"] h3 svg.rsic{color:var(--ac)}',
+  '.rs42m[aria-label="Ventana de galería"] h3 svg.rsic{color:var(--ac)}',
   '.rs42it{background:var(--bg)}',
   '@media(min-width:768px){.rs42m{max-width:640px;padding:28px}}'
  ].join('');
@@ -4577,7 +4577,7 @@ if(typeof window==='undefined')return;
 var CARDS=[
  {ico:'camino',t:'El Camino',d:'Cada dia veras niveles nuevos en el mapa. Toca un punto para practicar preguntas de la materia elegida.'},
  {ico:'corazon',t:'Vidas y corazones',d:'Tienes 5 corazones. Cada error gasta uno, pero se recuperan solos con el tiempo. Sin corazones puedes practicar en Modo practica, que no gasta vidas.'},
- {ico:'diana',t:'Monedas y galería',d:'Cada punto de XP que ganas te da una moneda. Con monedas compras protectores de racha, recuperas vidas o articulos para tu avatar en la Tienda.'},
+ {ico:'diana',t:'Monedas y galería',d:'Cada punto de XP que ganas te da una moneda. Con monedas compras protectores de racha, recuperas vidas o articulos para tu avatar en la Galería.'},
  {ico:'fuego',t:'Tu racha',d:'Si estudias al menos un punto al dia, tu racha crece. Un protector de racha la salva si un dia no puedes entrar.'},
  {ico:'medalla',t:'Ligas y duelos',d:'Cada semana compites en una liga por XP. Puedes retar a otras personas a un duelo de 10 preguntas y defenderte de quien te reto.'},
  {ico:'cuentos',t:'Cuentos y clases',d:'Ademas de preguntas, hay cuentos por etapas para tu lectura y un plan nocturno: la app te arma el plan de manana segun tus puntos debiles.'}
@@ -6462,7 +6462,7 @@ var PL79={
     i:'<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>'},
   educativo:{n:'Educativo',c:'#059669',d:'Para colegios: lo de Pro para todo un grupo, con panel para el profesor.',
     i:'<path d="M3 9.5L12 4l9 5.5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/>'},
-  pro:{n:'Pro',c:'#7c3aed',d:'Todos los colores premium de la tienda.',
+  pro:{n:'Pro',c:'#7c3aed',d:'Todos los colores premium de la galería.',
     i:'<path d="M4 17l-1-9 5 4 4-6 4 6 5-4-1 9z"/><path d="M5 20h14"/>'},
   premium:{n:'Premium',c:'#d97706',d:'Todo lo de Pro, más 50 % de descuento en artículos de avatar premium y 1500 monedas de bonificación.',
     i:'<path d="M7 4h10l4 5-9 11L3 9z"/><path d="M3 9h18M9.5 4L8 9l4 11 4-11-1.5-5"/>'},
@@ -6470,7 +6470,7 @@ var PL79={
     i:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>'}};
 /* v116: beneficios de cada plan; se ven al tocar el plan en «Mi plan» */
 var BEN79={
-  basico:['Camino por etapas en las 5 áreas, con lecciones y repaso','Examen de conocimientos básicos con etapa recomendada por área','Simulacros y resultados por área','Cuentos en español y en inglés dentro del camino','Herramientas de práctica: prueba antes y después, cálculo mental, álbum de Colombia y por turnos','Ligas semanales, racha y vidas','Tienda y avatar con monedas que ganas jugando'],
+  basico:['Camino por etapas en las 5 áreas, con lecciones y repaso','Examen de conocimientos básicos con etapa recomendada por área','Simulacros y resultados por área','Cuentos en español y en inglés dentro del camino','Herramientas de práctica: prueba antes y después, cálculo mental, álbum de Colombia y por turnos','Ligas semanales, racha y vidas','Galería y avatar con monedas que ganas jugando'],
   educativo:['Todo lo del plan Básico','Todo lo del plan Pro para cada estudiante del grupo','Panel del profesor para ver el avance de sus estudiantes','Exportar el avance del grupo en CSV','Pensado para colegios e instituciones'],
   pro:['Todo lo del plan Básico','Todos los colores premium de la tienda, sin gastar monedas'],
   premium:['Todo lo del plan Pro','50 % de descuento en todos los artículos de avatar premium de la tienda','Bonificación de 1500 monedas, una sola vez, al activar el plan'],
@@ -7075,14 +7075,14 @@ function tienda(main,ban){
   var mon=0,mb=main.querySelector(':scope>.rs55shop p b');if(mb)mon=parseInt(mb.textContent,10)||0;
   if(!ban.querySelector('.ns-pill'))ban.insertAdjacentHTML('beforeend','<span class="ns-pill" aria-label="Tienes '+mon+' monedas"><i class="ns-moneda" aria-hidden="true"></i>'+mon.toLocaleString('es-CO')+'</span>');
   var intro=main.querySelector(':scope>.rs55shop');if(intro)intro.classList.add('ns-oculto');
-  var secs=[['obj','Objetos','Ayudas para jugar'],['col','Colores','Colores de avatar'],['ava','Avatares','Artículos de avatar']];
-  var cards=secs.map(function(s){return tarjeta(main,s[2])});
+  var secs=[['obj','Objetos','Ayudas para jugar'],['col','Colores','Colores de avatar'],['ava','Avatares','Artículos de avatar'],['mon','Comprar monedas','']];
+  var cards=secs.map(function(s){return s[0]==='mon'?main.querySelector(':scope>.rs118pg'):tarjeta(main,s[2])});
   if(!main.querySelector('.ns-tabs')){
     var t=document.createElement('div');t.className='ns-tabs';t.setAttribute('role','group');t.setAttribute('aria-label','Secciones de la tienda');
     t.innerHTML=secs.map(function(s){return '<button type="button" data-ns-tt="'+s[0]+'" aria-pressed="'+(TT===s[0])+'">'+s[1]+'</button>'}).join('');
     main.insertBefore(t,ban.nextSibling);
   }
-  cards.forEach(function(c,i){if(!c)return;c.classList.add('ns-grid');c.classList.toggle('ns-oculto',secs[i][0]!==TT);
+  cards.forEach(function(c,i){if(!c)return;if(secs[i][0]==='mon'){c.classList.toggle('ns-oculto',TT!=='mon');return}c.classList.add('ns-grid');c.classList.toggle('ns-oculto',secs[i][0]!==TT);
     Array.prototype.forEach.call(c.querySelectorAll('.rs42pr'),function(b){var m=b.textContent.trim().match(/^(\d+)\s*monedas$/);if(!m||b.dataset.ns)return;b.dataset.ns='1';
       b.insertAdjacentHTML('beforebegin','<span class="ns-precio"><i class="ns-moneda" aria-hidden="true"></i>'+m[1]+'</span>');b.textContent='Comprar'})});
 }
