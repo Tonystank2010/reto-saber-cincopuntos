@@ -10,6 +10,8 @@ for (const ancho of [320, 1100]) {
     await page.evaluate(() => { S.tab = 'tienda'; render() })
     for (const t of ['Omitir', 'Saltar']) { const b = page.getByRole('button', { name: t }); if (await b.count()) await b.first().click() }
     await page.evaluate(() => { S.tab = 'tienda'; render() })
+    await expect(page.locator('[data-rs118pg]')).toBeHidden()
+    await page.locator('button[data-ns-tt="mon"]').click()
     const c = page.locator('[data-rs118pg]')
     await expect(c).toBeVisible()
     const b = c.locator('.rs118p')
@@ -28,6 +30,7 @@ for (const ancho of [320, 1100]) {
 test('tienda: con pasarela configurada el paquete se habilita y llama a iniciar', async ({ page }) => {
   await createLocalAccount(page, 'E2E pagos on')
   await page.evaluate(() => { window.RS_PAGOS = { activo: true, precios: { 100: 4900, 500: 19900 }, iniciar: n => { window.__pago = n } }; S.tab = 'tienda'; render() })
+  await page.locator('button[data-ns-tt="mon"]').click()
   await expect(page.locator('.rs118p').nth(1)).toBeEnabled()
   await expect(page.locator('.rs118p').nth(2)).toBeDisabled()
   await page.locator('.rs118p').nth(1).click()
