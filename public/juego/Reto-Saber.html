@@ -7062,7 +7062,9 @@ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.targe
 (function(){
 var PRUEBAS=['Saber 11','Saber Pro','Saber TyT'];
 function usu(){try{return S.view==='app'&&DB&&DB.cur?DB.users[DB.cur]:null}catch(e){return null}}
-window.rsExamFijo=function(){var u=usu();return u&&PRUEBAS.indexOf(u.examen)>=0?u.examen:null};
+/* v112: el desarrollador no queda fijo en una prueba: ve los tres caminos, la ficha de las
+   tres y todas las pestanas (pedido de la duena, 11-dic). */
+window.rsExamFijo=function(){var u=usu();if(window.rsEsDev&&window.rsEsDev())return null;return u&&PRUEBAS.indexOf(u.examen)>=0?u.examen:null};
 function aplicar(ex){
   if(S.exam===ex)return;
   S.exam=ex;S.area=null;S.niv=null;S.etapa=null;
