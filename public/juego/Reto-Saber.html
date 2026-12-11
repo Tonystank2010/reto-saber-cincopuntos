@@ -948,7 +948,7 @@ function render(){const u=U();if(S.pol){polView();return}if(S.view==='app'&&u){i
 function insignia(){try{if(!('setAppBadge' in navigator))return;const u=S.view==='app'&&U();const n=u&&Array.isArray(u.rev)?u.rev.filter(x=>x&&x.due<=Date.now()).length:0;const r=n>0?navigator.setAppBadge(n):navigator.clearAppBadge();if(r&&r.catch)r.catch(()=>{})}catch(e){}}
 function ap(){const p=DB.pref||{};document.documentElement.setAttribute('data-th',p.th||'');if(p.fondo)document.documentElement.setAttribute('data-fondo',String(p.fondo).slice(0,16));document.body.style.fontSize=[16,18,21][p.fs||0]+'px';document.body.classList.toggle('lf',!!p.lf)}
 function acc(){const p=DB.pref||{};return`<div class="card"><b>Personalización</b><div class="row" style="margin:8px 0"><button class="g" data-a="fs" data-v="-1" aria-label="Disminuir tamaño de letra">A−</button><button class="g" data-a="fs" data-v="1" aria-label="Aumentar tamaño de letra">A+</button></div><div class="row">${[['','Automático'],['light','Claro'],['dark','Oscuro']].map(t=>`<button class="chip ${(p.th||'')===t[0]?'on':''}" data-a="th" data-v="${t[0]}">${t[1]}</button>`).join('')}</div><div class="row" style="margin-top:8px"><button class="chip ${p.lf?'on':''}" data-a="lf">${p.lf?'✓ ':''}Lectura fácil (más espacio)</button></div><p class="mu">Se guarda en este dispositivo. Puedes navegar con la tecla Tab. Los aciertos y los errores se marcan también con ⟦check⟧ y ⟦cerrar⟧, no solo con color.</p></div>`}
-function est(q,ok){const u=U(),hoy=new Date().toISOString().slice(0,10);u.dd=u.dd||[];if(!u.dd.includes(hoy))u.dd.push(hoy);if(String(q.id)[0]==='g')return;
+function est(q,ok){const u=U(),hoy=new Date().toISOString().slice(0,10);u.dd=u.dd||[];if(!u.dd.includes(hoy))u.dd.push(hoy);try{u.rd=u.rd&&typeof u.rd==='object'?u.rd:{};const r=u.rd[hoy]||(u.rd[hoy]=[0,0]);r[1]++;if(ok)r[0]++;const ks=Object.keys(u.rd);if(ks.length>400)ks.sort().slice(0,ks.length-400).forEach(k=>delete u.rd[k])}catch(e){}if(String(q.id)[0]==='g')return;
  const L=S.L,ms=L&&L.q0?Math.min(Date.now()-L.q0,12e4):0,e=(DB.est=DB.est||{})[q.id]||(DB.est[q.id]=[0,0,0,0,{}]);e[0]++;if(ok)e[1]++;e[2]=(e[2]||0)+ms;e[3]=(e[3]||0)+1;e[4]=e[4]||{};
  const o=q.opciones.find(x=>x.id===(L&&L.sel)),k=o?o.texto.slice(0,60):null;if(k)e[4][k]=(e[4][k]||0)+1}
 const les0=A.les;
@@ -6692,6 +6692,17 @@ html.ns .rs39ban[data-k=tienda]::before{content:"";position:absolute;left:0;righ
 .ns-barras span.cero{background:var(--br);height:4px!important}
 .ns-ejes{display:flex;gap:8px;font-size:11px;color:var(--mu);margin-top:4px}
 .ns-ejes span{flex:1;text-align:center;min-width:10px}
+.ns-ejes span.hoy{color:var(--tx);font-weight:800}
+.ns-rv{display:inline-flex;gap:4px;padding:3px;border-radius:12px;background:var(--br)}
+.ns-rv button{padding:5px 14px;min-height:32px;border-radius:9px!important;border:0!important;box-shadow:none!important;background:transparent!important;color:var(--tx)!important;font-weight:700}
+.ns-rv button.on{background:var(--cd)!important;box-shadow:0 1px 3px rgba(0,0,0,.18)!important}
+.ns-num{height:110px;margin-top:18px}
+.ns-num span{cursor:pointer}
+.ns-num span em{position:absolute;top:-17px;left:0;right:0;text-align:center;font-style:normal;font-size:11px;font-weight:700;color:var(--tx)}
+.ns-num span.hoy{background:linear-gradient(180deg,#34d399,#059669)}
+.ns-num span.viejo{background:repeating-linear-gradient(135deg,#93c5fd,#93c5fd 4px,#bfdbfe 4px,#bfdbfe 8px)}
+.ns-num span:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.ns-det{margin:6px 0 0;font-size:13px;font-weight:700}
 /* Carreras: pestanas y etapas */
 .ns-pills{gap:8px!important}
 .ns-pills{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));overflow:visible!important;flex-wrap:wrap}
@@ -6754,6 +6765,26 @@ function anillo(p,color){p=Math.max(0,Math.min(100,Math.round(p)));var r=40,c=2*
 /* Dias de estudio por semana (u.dd: fechas con al menos una respuesta), ultimas 8 semanas */
 function semanas(u){var dd=Array.isArray(u&&u.dd)?u.dd:[],hoy=new Date();hoy.setHours(12,0,0,0);var out=[];
   for(var w=7;w>=0;w--){var n=0;for(var d=0;d<7;d++){var f=new Date(hoy.getTime()-(w*7+d)*864e5).toISOString().slice(0,10);if(dd.indexOf(f)>=0)n++}out.push(n)}return out}
+/* v104: respuestas por dia (u.rd: {fecha:[aciertos,respuestas]}); dias viejos sin conteo cuentan como estudiados (u.dd) */
+var DIAS=['D','L','M','Mi','J','V','S'];
+function fecha(d){return new Date(Date.now()-d*864e5).toISOString().slice(0,10)}
+function diaRd(u,f){var r=u&&u.rd&&u.rd[f];return r?{ok:r[0]|0,n:r[1]|0,viejo:false}:{ok:0,n:0,viejo:Array.isArray(u&&u.dd)&&u.dd.indexOf(f)>=0}}
+function serie(u,modo){var out=[];
+  if(modo==='mes'){for(var w=3;w>=0;w--){var ok=0,n=0,dias=0;for(var d=0;d<7;d++){var x=diaRd(u,fecha(w*7+d));ok+=x.ok;n+=x.n;if(x.n||x.viejo)dias++}
+      out.push({v:n,ok:ok,e:w===0?'Esta semana':w===1?'Hace 1 sem.':'Hace '+w+' sem.',hoy:w===0,t:n+' respuestas, '+ok+' correctas, '+dias+(dias===1?' día':' días')+' de estudio'})}}
+  else{for(var k=6;k>=0;k--){var f=fecha(k),y=diaRd(u,f),dw=new Date(f+'T12:00:00').getDay();
+      out.push({v:y.n,ok:y.ok,viejo:y.viejo&&!y.n,e:k===0?'Hoy':DIAS[dw],hoy:k===0,t:(k===0?'Hoy':f)+': '+(y.n?y.n+' respuestas, '+y.ok+' correctas ('+Math.round(y.ok/y.n*100)+' %)':y.viejo?'estudiaste (sin conteo de ese día)':'sin práctica')})}}
+  return out}
+function grafica(u,modo){var g=serie(u,modo),m=Math.max(1,Math.max.apply(null,g.map(function(x){return x.v})));
+  var tot=g.reduce(function(a,x){return a+x.v},0),ok=g.reduce(function(a,x){return a+x.ok},0);
+  return '<div class="ns-rv" role="group" aria-label="Periodo de la gráfica"><button type="button" data-a="nsrv" data-v="semana" aria-pressed="'+(modo!=='mes')+'"'+(modo!=='mes'?' class="on"':'')+'>Semana</button><button type="button" data-a="nsrv" data-v="mes" aria-pressed="'+(modo==='mes')+'"'+(modo==='mes'?' class="on"':'')+'>Mes</button></div>'+
+   '<p class="mu" style="margin:6px 0 0">'+(modo==='mes'?'Respuestas por semana · últimas 4 semanas':'Respuestas por día · últimos 7 días')+'</p>'+
+   '<div class="ns-barras ns-num" role="img" aria-label="'+esc2(g.map(function(x){return x.t}).join('; '))+'">'+g.map(function(x){
+     return '<span class="'+(x.v?'':x.viejo?'viejo':'cero')+(x.hoy?' hoy':'')+'" style="height:'+(x.v?Math.max(8,Math.round(x.v/m*100)):x.viejo?18:0)+'%" title="'+esc2(x.t)+'" tabindex="0"><em>'+(x.v||'')+'</em></span>'}).join('')+'</div>'+
+   '<div class="ns-ejes" aria-hidden="true">'+g.map(function(x){return '<span'+(x.hoy?' class="hoy"':'')+'>'+esc2(x.e)+'</span>'}).join('')+'</div>'+
+   '<p class="mu" style="margin:6px 0 0">'+(tot?'Total: <b>'+tot+'</b> respuestas, '+Math.round(ok/tot*100)+' % correctas. Toca una barra para ver el detalle.':'Aún no hay respuestas en este periodo.')+'</p>'}
+try{A.nsrv=function(v){S.nsrv=v==='mes'?'mes':'semana';render()}}catch(e){}
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('.ns-num span[title]');if(!b)return;var p=b.closest('.card');if(!p)return;var d=p.querySelector('.ns-det');if(!d){d=document.createElement('p');d.className='ns-det';d.setAttribute('aria-live','polite');b.parentNode.parentNode.appendChild(d)}d.textContent=b.getAttribute('title')});
 function barras(v,etq){var m=Math.max(1,Math.max.apply(null,v));
   return '<div class="ns-barras" role="img" aria-label="'+esc2(etq)+': '+v.join(', ')+'">'+v.map(function(n){return '<span class="'+(n?'':'cero')+'" style="height:'+Math.round(n/m*100)+'%"></span>'}).join('')+'</div>'+
    '<div class="ns-ejes" aria-hidden="true">'+v.map(function(_,i){return '<span>'+(i===v.length-1?'Hoy':'-'+(v.length-1-i)+'s')+'</span>'}).join('')+'</div>'}
@@ -6810,7 +6841,7 @@ function repaso(main,ban){
     var ok=u.ok|0,tot=u.tot|0,p=tot?ok/tot*100:0,er=tot?100-Math.round(p):0;
     var c=document.createElement('div');c.className='card';c.setAttribute('data-ns','rend');
     c.innerHTML='<b>Tu rendimiento</b><div class="ns-rend" style="margin-top:10px"><div class="ns-ring">'+anillo(p,'#22c55e')+'<div><b>Aciertos</b><span class="ns-leg">'+er+'% Errores</span><p class="mu" style="margin:4px 0 0">'+ok+' de '+tot+' respuestas</p></div></div>'+
-     '<div><p class="mu" style="margin:0">Días de estudio por semana</p>'+barras(semanas(u),'Días de estudio en las últimas 8 semanas')+'</div></div>';
+     '<div>'+grafica(u,S.nsrv)+'</div></div>';
     main.insertBefore(c,fila?fila.nextSibling:ban.nextSibling);
   }
 }
@@ -6866,7 +6897,7 @@ function perfil(main){
   var g=document.createElement('div');g.className='ns-pgrid';g.setAttribute('data-ns','pstats');
   g.innerHTML='<div class="card"><div class="ns-ring">'+anillo(pn,'#38bdf8')+'<div><b>Nivel '+nivel+'</b><span class="mu">Tu progreso: '+(500-xp%500)+' XP para el nivel '+(nivel+1)+'</span></div></div><div class="ns-nbar"><i style="width:'+Math.round(pn)+'%"></i></div></div>'+
    '<div class="card"><b>Estadísticas</b><ul class="ns-est"><li><span>Lecciones completadas</span><b>'+done+'</b></li><li><span>Racha actual</span><b>'+ra+(ra===1?' día':' días')+'</b></li><li><span>Puntos totales</span><b>'+xp.toLocaleString('es-CO')+' XP</b></li><li><span>Aciertos</span><b>'+p+'%</b></li></ul></div>'+
-   '<div class="card"><div class="ns-cons"><span class="bulb" aria-hidden="true">'+IC.foco+'</span><div><b>Consejos</b><p style="margin:4px 0 0">'+esc2(consejo)+'</p></div></div>'+barras(semanas(u),'Días de estudio en las últimas 8 semanas')+'</div>';
+   '<div class="card"><div class="ns-cons"><span class="bulb" aria-hidden="true">'+IC.foco+'</span><div><b>Consejos</b><p style="margin:4px 0 0">'+esc2(consejo)+'</p></div></div>'+grafica(u,S.nsrv)+'</div>';
   main.insertBefore(g,tabs.nextSibling);
   var pl=main.querySelector(':scope>[data-rs79pl]');if(pl)main.insertBefore(pl,g.nextSibling);
 }
