@@ -6692,7 +6692,7 @@ if(window.self!==window.parent)return;
 var DOM_FREC={'gmial.com':'gmail.com','gmai.com':'gmail.com','gmal.com':'gmail.com','gamil.com':'gmail.com','gnail.com':'gmail.com','gmail.co':'gmail.com','gmail.con':'gmail.com','gmail.cm':'gmail.com','gmail.om':'gmail.com','gmaill.com':'gmail.com','hotmial.com':'hotmail.com','hotmai.com':'hotmail.com','hotmal.com':'hotmail.com','hotmail.co':'hotmail.com','hotmail.con':'hotmail.com','homail.com':'hotmail.com','outlok.com':'outlook.com','outloo.com':'outlook.com','outlook.co':'outlook.com','outlook.con':'outlook.com','yaho.com':'yahoo.com','yahooo.com':'yahoo.com','yahoo.con':'yahoo.com','iclod.com':'icloud.com','icloud.co':'icloud.com'};
 var RE_CORREO=/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
 function sugerencia(em){var p=String(em||'').trim().toLowerCase().split('@');if(p.length!==2||!p[1])return'';var d=DOM_FREC[p[1]];return d?p[0]+'@'+d:''}
-function reglasClave(pw){pw=String(pw||'');return[[pw.length>=8,'Al menos 8 caracteres'],[/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/.test(pw),'Al menos una letra'],[/\d/.test(pw),'Al menos un número']]}
+function reglasClave(pw){pw=String(pw||'');/* v127: igual que la regla del servidor (mayuscula, minuscula y numero) */return[[pw.length>=8,'Al menos 8 caracteres'],[/[a-záéíóúüñ]/.test(pw),'Una letra minúscula'],[/[A-ZÁÉÍÓÚÜÑ]/.test(pw),'Una letra mayúscula'],[/\d/.test(pw),'Al menos un número']]}
 function claveOk(pw){return reglasClave(pw).every(function(r){return r[0]})}
 function nombreError(nm){nm=String(nm||'').replace(/\s+/g,' ').trim();if(nm.length<2)return'Escribe un nombre de usuario de 2 a 24 caracteres.';if(nm.length>24)return'El nombre de usuario puede tener hasta 24 caracteres.';if(nm.indexOf('@')>=0)return'No uses tu correo como nombre de usuario: los demás jugadores lo verían en la Liga.';return''}
 function correoError(em){em=String(em||'').trim();if(!em)return'Escribe tu correo electrónico.';if(/\s/.test(em))return'El correo no puede tener espacios.';if(!RE_CORREO.test(em))return'Revisa el correo: debe verse así: nombre@ejemplo.com';return''}
@@ -6721,7 +6721,7 @@ function pintarAyudas(forzar){
     var cn=$('cn');
     if(cn&&!cn.dataset.rs100){cn.dataset.rs100='1';var lb=cn.closest('label');
       if(lb){var sp=document.createElement('span');while(cn.nextSibling)sp.appendChild(cn.nextSibling);lb.appendChild(sp);lb.classList.add('rs100cn')}}
-    if(!nuevo&&hayNube()&&em&&!$('rs100olv')){
+    if(!nuevo&&hayNube()&&!$('rs100olv')){
       var bt=document.querySelector('[data-a="in"]');
       if(bt)bt.insertAdjacentHTML('afterend',' <button type="button" class="g" id="rs100olv" data-a="rs100olv">¿Olvidaste tu contraseña?</button><p class="mu" id="rs100olvm" aria-live="polite"></p>')}
     document.querySelectorAll('#app main p.mu').forEach(function(p){
@@ -6808,7 +6808,7 @@ Object.assign(A,{
       m.textContent='Si hay una cuenta con '+v+', te llegará un enlace para crear una contraseña nueva. Revisa también la carpeta de spam.'}).catch(function(){m.textContent='No se pudo enviar ahora. Inténtalo en unos minutos.'})},
   rs100nueva:async function(){
     var a=$('rs100p1'),b=$('rs100p2'),m=$('rs100pm'),sb=nube();if(!a||!b||!m)return;
-    if(!claveOk(a.value)){m.className='err';m.textContent='La contraseña necesita al menos 8 caracteres, una letra y un número.';a.focus();return}
+    if(!claveOk(a.value)){m.className='err';m.textContent='La contraseña necesita al menos 8 caracteres, una mayúscula, una minúscula y un número.';a.focus();return}
     if(a.value!==b.value){m.className='err';m.textContent='Las dos contraseñas no coinciden.';b.focus();return}
     m.className='mu';m.textContent='Guardando…';
     try{var r=await sb.auth.updateUser({password:a.value});if(r&&r.error)throw r.error;
@@ -6823,7 +6823,7 @@ Object.assign(A,{
 });
 function dialogoClave(){
   if($('rs100dlg'))return;
-  document.body.insertAdjacentHTML('beforeend','<div id="rs100dlg" role="dialog" aria-modal="true" aria-labelledby="rs100dt" style="position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9999"><div class="card" style="max-width:420px;width:100%;background:var(--cd,#fff)"><b id="rs100dt">Crea tu contraseña nueva</b><p class="mu">Al menos 8 caracteres, una letra y un número.</p><label>Contraseña nueva<input id="rs100p1" type="password" autocomplete="new-password"></label><label style="margin-top:8px;display:block">Repítela<input id="rs100p2" type="password" autocomplete="new-password"></label><div class="row" style="margin-top:10px"><button data-a="rs100nueva">Guardar contraseña</button><button class="g" data-a="rs100cerrar">Cancelar</button></div><p class="mu" id="rs100pm" aria-live="polite"></p></div></div>');
+  document.body.insertAdjacentHTML('beforeend','<div id="rs100dlg" role="dialog" aria-modal="true" aria-labelledby="rs100dt" style="position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9999"><div class="card" style="max-width:420px;width:100%;background:var(--cd,#fff)"><b id="rs100dt">Crea tu contraseña nueva</b><p class="mu">Al menos 8 caracteres, una mayúscula, una minúscula y un número.</p><label>Contraseña nueva<input id="rs100p1" type="password" autocomplete="new-password"></label><label style="margin-top:8px;display:block">Repítela<input id="rs100p2" type="password" autocomplete="new-password"></label><div class="row" style="margin-top:10px"><button data-a="rs100nueva">Guardar contraseña</button><button class="g" data-a="rs100cerrar">Cancelar</button></div><p class="mu" id="rs100pm" aria-live="polite"></p></div></div>');
   try{$('rs100p1').focus()}catch(e){}
 }
 var st=document.createElement('style');

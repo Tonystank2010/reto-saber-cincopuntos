@@ -144,3 +144,15 @@ test('llave: sin cuenta en la nube pide una contrasena valida, la crea y desbloq
   await expect(page.locator('[data-ban]')).toHaveCount(0)
   expect(await page.evaluate(() => U().llave)).toBe('RS-NUEV-A000-0002')
 })
+
+// v127 (11-dic): "¿Olvidaste tu contraseña?" se ve siempre en Entrar (con nube) y la regla de contrasena es la del servidor.
+test('entrar: el enlace de olvide mi contrasena se ve sin escribir el correo y pide correo valido', async ({ page }) => {
+  await page.goto('/juego/Reto-Saber.html')
+  await page.evaluate(() => { window.RS_NUBE = { url: 'https://x.supabase.co', clave: 'k' }; S.view = 'auth'; S.at = 'in'; render() })
+  const olv = page.locator('[data-a="rs100olv"]')
+  await expect(olv).toBeVisible()
+  await olv.click()
+  await expect(page.locator('#rs100olvm')).toContainText('correo')
+  expect(await page.evaluate(() => RS100.claveOk('clave1234'))).toBe(false)
+  expect(await page.evaluate(() => RS100.claveOk('Clave1234'))).toBe(true)
+})
