@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bocetos del final de lección</title>
+<style>
+:root{--bg:#eef2f9;--tx:#0f172a;--mu:#5b6b80;--cd:#fff;--br:#e3e6ee;--az:#2563eb;--az2:#1d4ed8;--ve:#16a34a;--am:#f59e0b;--ro:#e11d48}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1222;--tx:#e5e9f2;--mu:#9aa7bd;--cd:#16213a;--br:#243252}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);padding:24px 16px 48px}
+h1{font-size:24px;max-width:1100px;margin:0 auto 6px}
+.intro{max-width:1100px;margin:0 auto 22px;color:var(--mu)}
+.fila{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;max-width:1100px;margin:0 auto}
+.op{width:330px;max-width:100%}
+.op h2{font-size:18px;margin-bottom:4px}
+.op p.d{color:var(--mu);font-size:14px;margin-bottom:12px;min-height:60px}
+.tel{border-radius:34px;border:10px solid #111827;background:var(--bg);height:640px;overflow:hidden;position:relative;box-shadow:0 18px 40px rgba(15,23,42,.25)}
+.pant{height:100%;overflow:auto;padding:22px 16px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font:700 16px system-ui;color:#fff;background:linear-gradient(180deg,#3b82f6,#1d4ed8);box-shadow:0 4px 0 #1e3a8a;margin-top:10px;cursor:pointer}
+.btn.g{background:transparent;color:var(--az);box-shadow:none;border:2px solid var(--az)}
+/* A: celebracion */
+.a{background:radial-gradient(circle at 50% 0,#1d4ed8 0,#1e3a8a 55%,#172554 100%);color:#fff;text-align:center}
+.a h3{font-size:28px;margin:8px 0 2px}
+.a .sub{opacity:.85}
+.conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.conf i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;animation:cae 3.2s linear infinite}
+@keyframes cae{to{transform:translateY(680px) rotate(540deg)}}
+.estr{display:flex;justify-content:center;gap:6px;margin:18px 0 8px}
+.estr svg{width:62px;height:62px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3));animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
+.estr svg:nth-child(2){width:78px;height:78px;margin-top:-14px;animation-delay:.25s}
+.estr svg:nth-child(3){animation-delay:.5s}
+@keyframes pop{from{transform:scale(0) rotate(-40deg)}}
+.ava{width:96px;height:96px;margin:6px auto 0;animation:salta 1s ease-in-out infinite alternate}
+@keyframes salta{to{transform:translateY(-8px)}}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 6px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px}
+.chip b{display:block;font-size:22px}
+.chip span{font-size:12px;opacity:.85}
+.a .btn{background:linear-gradient(180deg,#fbbf24,#f59e0b);color:#3b2300;box-shadow:0 4px 0 #b45309}
+.a .btn.g{color:#fff;border-color:rgba(255,255,255,.6);background:transparent;box-shadow:none}
+/* B: tarjeta de resultados */
+.b .tit{display:flex;align-items:center;gap:12px}
+.b .tit h3{font-size:22px}
+.ring{width:120px;height:120px}
+.card{background:var(--cd);border:1px solid var(--br);border-radius:18px;padding:14px;margin-top:12px}
+.puntos{display:flex;gap:8px;margin-top:10px}
+.puntos span{flex:1;height:38px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff}
+.puntos .s{background:var(--ve)}.puntos .n{background:var(--ro)}
+.tbar{height:14px;border-radius:99px;background:var(--br);position:relative;margin:24px 0 6px}
+.tbar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#22c55e,#16a34a);width:62%}
+.tbar em{position:absolute;top:-20px;font-style:normal;font-size:11px;color:var(--mu);transform:translateX(-50%)}
+.tbar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--mu)}
+.leg{display:flex;justify-content:space-between;font-size:12px;color:var(--mu)}
+.sig{display:flex;gap:10px;align-items:center}
+.sig .ic{width:42px;height:42px;border-radius:12px;background:#ede9fe;display:grid;place-items:center;color:#7c3aed;font-weight:900}
+/* C: medalla */
+.c{text-align:center}
+.med{width:170px;height:190px;margin:4px auto 0;animation:gira 1.2s ease-out both}
+@keyframes gira{from{transform:rotateY(180deg) scale(.6);opacity:0}}
+.c h3{font-size:24px;margin-top:6px}
+.cmp{display:flex;justify-content:space-around;margin:14px 0}
+.cmp div b{display:block;font-size:22px}
+.cmp div span{font-size:12px;color:var(--mu)}
+.mejor{display:inline-block;background:#dcfce7;color:#166534;font-weight:800;font-size:13px;border-radius:999px;padding:4px 12px;margin-top:6px}
+.xp{height:12px;border-radius:99px;background:var(--br);overflow:hidden;margin-top:8px}
+.xp i{display:block;height:100%;width:72%;background:linear-gradient(90deg,#38bdf8,#2563eb);animation:llena 1.4s ease-out both}
+@keyframes llena{from{width:20%}}
+.mu{color:var(--mu);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<h1>Final de lección: tres bocetos para elegir</h1>
+<p class="intro">Los tres usan los mismos datos que ya calcula el juego: aciertos, estrellas por aciertos y por tiempo, cronómetro, monedas y racha. Las animaciones se apagan solas si el dispositivo pide "reducir movimiento". Se pueden mezclar ideas, por ejemplo el confeti de A con la barra de tiempo de B.</p>
+<div class="fila">
+
+<section class="op">
+<h2>A · Celebración</h2>
+<p class="d">Pantalla completa de fiesta: confeti, las tres estrellas saltan una por una, el avatar brinca y abajo quedan cuatro datos grandes. Es la más emotiva.</p>
+<div class="tel"><div class="pant a">
+<div class="conf" aria-hidden="true" id="conf"></div>
+<p class="sub">Matemáticas · Lección 7</p>
+<h3>¡Lección superada!</h3>
+<div class="estr" aria-label="3 estrellas">
+<svg viewBox="0 0 24 24"><path fill="#fbbf24" stroke="#b45309" stroke-width="1" d="M12 2l3 6.5 7 .8-5.2 4.7 1.5 7L12 17.4 5.7 21l1.5-7L2 9.3l7-.8z"/></svg>
+<svg viewBox="0 0 24 24"><path fill="#fbbf24" stroke="#b45309" stroke-width="1" d="M12 2l3 6.5 7 .8-5.2 4.7 1.5 7L12 17.4 5.7 21l1.5-7L2 9.3l7-.8z"/></svg>
+<svg viewBox="0 0 24 24"><path fill="#fbbf24" stroke="#b45309" stroke-width="1" d="M12 2l3 6.5 7 .8-5.2 4.7 1.5 7L12 17.4 5.7 21l1.5-7L2 9.3l7-.8z"/></svg>
+</div>
+<svg class="ava" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="55" r="36" fill="#3b82f6"/><circle cx="38" cy="50" r="6" fill="#fff"/><circle cx="62" cy="50" r="6" fill="#fff"/><circle cx="39" cy="51" r="3" fill="#0f172a"/><circle cx="63" cy="51" r="3" fill="#0f172a"/><path d="M36 66q14 12 28 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+<div class="chips">
+<div class="chip"><b>5/5</b><span>aciertos</span></div>
+<div class="chip"><b>1:48</b><span>tiempo (meta 3:20)</span></div>
+<div class="chip"><b>+70</b><span>monedas</span></div>
+<div class="chip"><b>4 días</b><span>de racha</span></div>
+</div>
+<button class="btn">Siguiente lección</button>
+<button class="btn g">Volver al camino</button>
+</div></div>
+</section>
+
+<section class="op">
+<h2>B · Tarjeta de resultados</h2>
+<p class="d">Más de estudio: anillo de aciertos, una fila con cada pregunta (verde o roja), la barra del cronómetro contra las metas de 3 y 2 estrellas, y qué repasar después.</p>
+<div class="tel"><div class="pant b">
+<div class="tit">
+<svg class="ring" viewBox="0 0 100 100" aria-label="80 por ciento de aciertos"><circle cx="50" cy="50" r="40" fill="none" stroke="#e3e6ee" stroke-width="12"/><circle cx="50" cy="50" r="40" fill="none" stroke="#16a34a" stroke-width="12" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="50" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-size="22" font-weight="800" fill="currentColor">80%</text></svg>
+<div><h3>¡Superada!</h3><p class="mu">Lectura Crítica · Lección 12</p><p style="font-size:22px;color:#f59e0b">★★<span style="color:#cbd5e1">★</span></p></div>
+</div>
+<div class="card"><b>Tus respuestas</b>
+<div class="puntos"><span class="s">1</span><span class="s">2</span><span class="n">3</span><span class="s">4</span><span class="s">5</span></div>
+<p class="mu" style="margin-top:8px">La 3 era de inferencias: queda en tu Repaso.</p></div>
+<div class="card"><b>Cronómetro · 2:05</b>
+<div class="tbar"><i></i><u style="left:57%"></u><em style="left:57%">3★ 3:20</em><u style="left:100%"></u><em style="left:96%">2★ 5:50</em></div>
+<div class="leg"><span>Estrellas por aciertos: 2</span><span>por tiempo: 3</span></div></div>
+<div class="card sig"><span class="ic">!</span><div><b>Para la tercera estrella</b><p class="mu">Acierta las 5. Te faltó una.</p></div></div>
+<button class="btn">Continuar</button>
+</div></div>
+</section>
+
+<section class="op">
+<h2>C · Medalla y progreso</h2>
+<p class="d">Una medalla que gira al aparecer (bronce, plata u oro según las estrellas), la comparación con tu mejor intento y la barra de nivel que se llena con las monedas ganadas.</p>
+<div class="tel"><div class="pant c">
+<svg class="med" viewBox="0 0 120 140" aria-label="Medalla de oro"><path d="M38 0h18l10 40H48zM82 0H64L54 40h18z" fill="#2563eb"/><circle cx="60" cy="88" r="44" fill="#fbbf24" stroke="#b45309" stroke-width="5"/><circle cx="60" cy="88" r="32" fill="none" stroke="#fde68a" stroke-width="3"/><path fill="#fff" d="M60 66l6 13 14 1.5-10.5 9.5 3 14L60 97l-12.5 7 3-14L40 80.5 54 79z"/></svg>
+<h3>Medalla de oro</h3>
+<p class="mu">Inglés · Lección 3 · 3 estrellas</p>
+<span class="mejor">¡Nuevo récord! 38 s más rápido</span>
+<div class="cmp">
+<div><b>5/5</b><span>aciertos</span></div>
+<div><b>1:12</b><span>tiempo</span></div>
+<div><b>+80</b><span>monedas</span></div>
+</div>
+<div class="card" style="text-align:left"><b>Nivel 4</b><span class="mu"> · 140 XP para el nivel 5</span><div class="xp"><i></i></div></div>
+<button class="btn">Siguiente lección</button>
+<button class="btn g">Compartir mi medalla</button>
+</div></div>
+</section>
+
+</div>
+<script>
+(function(){var c=document.getElementById('conf');if(!c)return;var col=['#fbbf24','#34d399','#f472b6','#60a5fa','#f87171','#a78bfa'];
+for(var i=0;i<40;i++){var e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=col[i%col.length];e.style.animationDelay=(Math.random()*3)+'s';e.style.animationDuration=(2.4+Math.random()*2)+'s';c.appendChild(e)}})();
+</script>
+</body>
+</html>

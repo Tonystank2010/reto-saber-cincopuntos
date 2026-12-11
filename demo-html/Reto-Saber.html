@@ -459,7 +459,7 @@ function canPlay(u){vidas(u);if(u.v>0)return 1;S.tab='camino';S.L=null;render();
 function vEnd(L){const u=U();return`<div class="card"><h2>${L.end.st?'¡Recuperaste una vida!':'No alcanzaste los 3 aciertos'}</h2><p>Aciertos: ${L.ok} de 5. ${L.end.st?`Ahora tienes ${u.v} vida(s).`:(u.vr<3?'Puedes intentarlo de nuevo con otra evaluación.':'')}</p><button data-a="home">Continuar</button></div>`}
 function revUp(u,id,ok){const x=u.rev.find(y=>y.q.id===id);if(!x)return;
  if(ok){x.box++;if(x.box>3)u.rev=u.rev.filter(y=>y!==x);else x.due=Date.now()+[0,1,3,7][x.box]*864e5}else{x.box=0;x.due=Date.now()}}
-const mk=(kind,qs,m)=>Object.assign({kind,qs:qs.map(sh),q0:Date.now(),cf:null,i:0,sel:null,chk:0,ok:0,bad:[],hist:[],end:null,t0:(kind==='les'||kind==='diag'||kind==='vid')?Date.now():0,to:0,dead:0},m);
+const mk=(kind,qs,m)=>Object.assign({kind,qs:qs.map(sh),q0:Date.now(),cf:null,i:0,sel:null,chk:0,ok:0,bad:[],hist:[],end:null,t0:(kind==='diag'||kind==='vid')?Date.now():0,cr:kind==='les'?Date.now():0,to:0,dead:0},m);
 function fin(){const u=U(),L=S.L;if(L.kind==='les')touch(u);let xp=0,st=0;
  if(L.kind==='diag'){const d={};L.hist.forEach(h=>{d[h.a]=d[h.a]||{ok:0,tot:0};d[h.a].tot++;d[h.a].ok+=h.ok});ST(u).diag=d}
  else{if(L.kind==='les'){st=L.dead?0:L.ok===5?3:L.ok===4?2:L.ok>=3?1:0;xp=L.ok*10+(L.ok===5?10:0);if(st)u.done[L.k]=Math.max(u.done[L.k]||0,st);
@@ -468,6 +468,7 @@ function fin(){const u=U(),L=S.L;if(L.kind==='les')touch(u);let xp=0,st=0;
 function answer(sel,to){const L=S.L,q=L.qs[L.i],u=U(),ok=sel===q.respuesta;L.chk=1;L.sel=sel;L.to=to;u.tot++;est(q,ok);say(ok?'Respuesta correcta.':sel==='?'?'Marcaste no lo sé.':sel===null?'Se acabó el tiempo.':'Respuesta incorrecta.');
  if(ok){L.ok++;u.ok++;fcn(q,1)}else{L.bad.push({q,pick:sel,cf:L.cf});fcn(q,0);if(L.kind==='les'){u.v=Math.max(0,u.v-1);if(!u.v){u.vt=Date.now();L.dead=1}}}
  if(L.kind==='diag')L.hist.push({a:q.area,ok:ok?1:0});if(L.kind==='rev')revUp(u,q.id,ok);save()}
+setInterval(()=>{const L=S.L;if(L&&L.kind==='les'&&L.cr&&!L.end){const c=document.getElementById('crono');if(c)c.textContent=mmss((Date.now()-L.cr)/1000)}},500);
 setInterval(()=>{const L=S.L;if(!L||L.end||L.chk||!L.t0||L.intro||L.kind==='rev')return;const s=TL()-(Date.now()-L.t0)/1000,b=document.getElementById('tm');
  if(b){b.style.width=Math.max(0,s/TL()*100)+'%';document.getElementById('ts').textContent=Math.ceil(Math.max(0,s))+' s'}if(s<=0){answer(null,1);render()}},250);
 const A={
@@ -476,13 +477,19 @@ const A={
  diag:()=>{if(canPlay(U())){S.L=mk('diag',AR.flatMap(a=>draw(a,null,10)));render()}},
  rev:()=>{const u=U(),d=u.rev.filter(x=>x.due<=Date.now());S.L=mk('rev',(d.length?d:u.rev).slice(0,5).map(x=>x.q),{t0:0});render()},
  pick:v=>{if(!S.L.chk){S.L.sel=v;render()}},
- go:()=>{const L=S.L;if(!L.chk)answer(L.sel,0);else if(L.dead||L.i>=L.qs.length-1)fin();else{L.i++;L.sel=null;L.chk=0;L.to=0;L.t0=L.kind==='rev'?0:Date.now()}render()},
- new:async()=>{const g=i=>document.getElementById(i).value,nm=g('nm').replace(/\s+/g,' ').trim(),em=g('em').trim().toLowerCase(),pw=g('pw');S.f={nm,em};
-  if(nm.length<2||nm.length>24)S.err='El nombre de usuario debe tener entre 2 y 24 caracteres.';
+ go:()=>{const L=S.L;if(!L.chk)answer(L.sel,0);else if(L.dead||L.i>=L.qs.length-1)fin();else{L.i++;L.sel=null;L.chk=0;L.to=0;L.t0=(L.kind==='rev'||L.kind==='les')?0:Date.now()}render()},
+ new:async()=>{const g=i=>{const e=document.getElementById(i);return e?e.value:''},nm=g('nm').replace(/\s+/g,' ').trim(),em=g('em').trim().toLowerCase(),pw=g('pw'),exEl=document.querySelector('input[name="rsex"]:checked'),ex=exEl?exEl.value:'',edEl=document.querySelector('input[name="rsedad"]:checked'),ed=edEl?edEl.value:'',acu=g('acu').trim().toLowerCase(),gr=g('gr'),ll=g('llave').trim().toUpperCase(),hayLl=!!document.getElementById('llave');S.f={nm,em,ex,ed,acu,gr,ll};
+  if(!['Saber 11','Saber Pro','Saber TyT'].includes(ex))S.err='Elige qué prueba vas a estudiar: Saber 11, Saber Pro o Saber TyT.';
+  else if(hayLl&&!/^RS-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(ll))S.err='Escribe la llave de acceso tal como te la entregaron (RS-XXXX-XXXX-XXXX).';
+  else if(!gr)S.err='Elige tu curso o nivel.';
+  else if(ed!=='may'&&ed!=='men')S.err='Indica si tienes 18 años o más o menos de 18.';
+  else if(ed==='men'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(acu))S.err='Escribe el correo de tu acudiente: es obligatorio si tienes menos de 18 años.';
+  else if(ed==='men'&&acu===em)S.err='El correo del acudiente debe ser distinto al tuyo.';
+  else if(nm.length<2||nm.length>24)S.err='El nombre de usuario debe tener entre 2 y 24 caracteres.';
   else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))S.err='Escribe un correo válido.';
   else if(pw.length<6)S.err='La contraseña debe tener al menos 6 caracteres.';
   else if(DB.users[em])S.err='Ese correo ya tiene una cuenta. Entra con él.';
-  else{const u=mkU(nm,em,g('gr'));u.salt=Math.random().toString(36).slice(2);u.ph=await phNueva(pw,u.salt);u.phv=u.ph.slice(0,3)==='p2.'?2:0;DB.users[em]=u;DB.cur=em;S.view='app';S.tab='camino';S.err='';save()}render()},
+  else{const u=mkU(nm,em,g('gr'));u.examen=ex;u.menor=ed==='men'?1:0;if(ed==='men')u.acu=acu;window.RS_REG={nombre:nm,grado:gr,llave:hayLl?ll:'',menor:ed==='men',acudiente:ed==='men'?acu:'',examen:ex};u.salt=Math.random().toString(36).slice(2);u.ph=await phNueva(pw,u.salt);u.phv=u.ph.slice(0,3)==='p2.'?2:0;DB.users[em]=u;DB.cur=em;S.view='app';S.tab='camino';S.err='';save()}render()},
  in:async()=>{const em=document.getElementById('em').value.trim().toLowerCase(),u=DB.users[em];S.f={em};const pw=document.getElementById('pw').value;
   if(u&&u.ph===await(u.phv===2?H2(pw,u.salt):H(pw,u.salt))){
    if(u.phv!==2&&window.crypto&&crypto.subtle){try{u.salt=Math.random().toString(36).slice(2);u.ph=await H2(pw,u.salt);u.phv=2;save()}catch(e){}}
@@ -508,14 +515,15 @@ document.addEventListener('keydown',e=>{
     }else if(S.L.chk&&(e.key==='Enter'||e.key===' ')){A.go();e.preventDefault()}
   }catch(e){}
 });
-const note='<p class="mu">Práctica para las pruebas Saber · Preguntas de práctica, no oficiales · Sin afiliación al ICFES.</p>';
+const note='<p class="mu">Práctica para pruebas oficiales · Preguntas de práctica creadas por Reto 5aber · Sin afiliación al ICFES.<br>Uso licenciado. Prohibida su copia o redistribución.</p>';
 const LEGAL=(location.origin&&location.origin.indexOf('http')===0)?location.origin:'https://reto-5aber.vercel.app';
 function auth(){const t=`<div class="row"><button class="chip ${S.at==='in'?'on':''}" data-a="at" data-v="in">Entrar</button><button class="chip ${S.at==='new'?'on':''}" data-a="at" data-v="new">Crear cuenta</button></div>`;
  const F=S.f||{},em=`<label>Correo electrónico<input id="em" type="email" autocomplete="email" value="${esc(F.em||'')}"></label><br><br>`,pw=`<label>Contraseña<input id="pw" type="password" autocomplete="${S.at==='in'?'current':'new'}-password"></label><br><br>`;
  const b=S.at==='in'?em+pw+'<button data-a="in">Entrar</button><p class="mu">No hay recuperación de contraseña en la app.</p>'
- :`<label>Nombre de usuario (el que quieras)<input id="nm" maxlength="24" autocomplete="nickname" value="${esc(F.nm||'')}"></label><br><br>${em}${pw}<label>Grado o nivel (opcional)<select id="gr"><option value="">Prefiero no decirlo</option><option>9.º</option><option>10.º</option><option>11.º</option><option>Universitario</option><option>Técnico o tecnólogo</option></select></label><br><br><label style="display:flex;gap:8px;align-items:flex-start;font-weight:500"><input id="cn" type="checkbox" style="width:auto;min-height:0;margin-top:4px"> Tengo 18 años o más, o cuento con la autorización de mi acudiente. Acepto los <a href="${LEGAL}/legal/terminos.html" target="_blank" rel="noopener">Términos y condiciones</a> y la <a href="${LEGAL}/legal/privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>. Entiendo que mis datos (usuario, correo, grado y progreso) se guardan en este dispositivo y, si uso la nube, en Supabase, y que puedo borrarlos desde Perfil.</label><br><button data-a="new">Crear cuenta y jugar</button>`;
- return`<main><h1>Reto 5aber</h1>${t}<div class="card">${b}${S.err?`<p class="err">${esc(S.err)}</p>`:''}</div><div class="card mu">⟦alerta⟧ La contraseña se guarda cifrada con un hash y, si eliges recordarlas, cifrada además con una clave de este dispositivo. Si activas la nube (Supabase), tu correo y tu progreso se guardan también en tu propia base de datos de Supabase y puedes borrarlos desde Perfil › Ajustes. No hay verificación de correo ni recuperación de contraseña.</div>${note}</main>`}
+ :`<fieldset id="rsex" class="rsex"><legend>¿Qué prueba vas a estudiar? <span class="mu">(obligatorio)</span></legend>${['Saber 11','Saber Pro','Saber TyT'].map(x=>`<label><input type="radio" name="rsex" value="${x}" ${F.ex===x?'checked':''}> ${x}</label>`).join('')}<p class="mu">Solo verás esta prueba en tu camino y en la ficha para imprimir.</p></fieldset><br>${window.RS_NUBE&&RS_NUBE.url&&RS_NUBE.clave?`<label>Llave de acceso <span class="mu">(obligatoria)</span><input id="llave" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="RS-XXXX-XXXX-XXXX" value="${esc(F.ll||'')}"></label><p class="mu">Por ahora solo se entra con una llave que entrega la administradora de Reto 5aber. Cada llave sirve para una cuenta.</p><br>`:''}<label>Nombre de usuario (el que quieras)<input id="nm" maxlength="24" autocomplete="nickname" value="${esc(F.nm||'')}"></label><br><br>${em}${pw}<label>Curso o nivel <span class="mu">(obligatorio)</span><select id="gr"><option value="">Elige tu curso</option>${['9.º','10.º','11.º','Técnico o tecnólogo','Universitario','Egresado'].map(x=>`<option ${F.gr===x?'selected':''}>${x}</option>`).join('')}</select></label><br><br><fieldset id="rsedad" class="rsex"><legend>¿Qué edad tienes? <span class="mu">(obligatorio)</span></legend><label><input type="radio" name="rsedad" value="may" ${F.ed==='may'?'checked':''}> 18 años o más</label><label><input type="radio" name="rsedad" value="men" ${F.ed==='men'?'checked':''}> Menos de 18 años</label><label class="rsacu">Correo de tu acudiente (madre, padre o tutor)<input id="acu" type="email" autocomplete="off" value="${esc(F.acu||'')}"></label><p class="mu rsacu">Le escribiremos para que autorice tu cuenta y, cada semana, le contaremos cuántos días practicaste y cómo van tus aciertos.</p></fieldset><br><label style="display:flex;gap:8px;align-items:flex-start;font-weight:500"><input id="cn" type="checkbox" style="width:auto;min-height:0;margin-top:4px"> Tengo 18 años o más, o cuento con la autorización de mi acudiente. Acepto los <a href="${LEGAL}/legal/terminos.html" target="_blank" rel="noopener">Términos y condiciones</a> y la <a href="${LEGAL}/legal/privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>. Entiendo que mis datos (usuario, correo, grado y progreso) se guardan en este dispositivo y, si uso la nube, en la nube del juego, y que puedo borrarlos desde Perfil.</label><br><button data-a="new">Crear cuenta y jugar</button>`;
+ return`<main><h1>Reto 5aber</h1>${t}<div class="card">${b}${S.err?`<p class="err">${esc(S.err)}</p>`:''}</div><div class="card mu">⟦alerta⟧ La contraseña se guarda cifrada con un hash y, si eliges recordarlas, cifrada además con una clave de este dispositivo. Si activas la nube, tu correo y tu progreso se guardan también en la nube del juego y puedes borrarlos desde Perfil › Ajustes. No hay verificación de correo ni recuperación de contraseña.</div>${note}</main>`}
 const POR_ETAPA=26,ETAPAS=['Despegue','Fundamentos','Práctica','Constancia','Avance','Reto','Nivel fuerte','Maestría','Élite','Cima','Dominio'],NETAPAS=ETAPAS.length;
+const CU_POS=[3,5,8,10,13,15,18,20,23,25];
 const leccDe=a=>Math.ceil(((window.RS10K&&RS10K.cuota&&RS10K.cuota[a])||1429)/5);
 const preExam=()=>S.exam==='Saber 11'?'':S.exam+'|';
 const leccHechas=(u,a)=>{const p=preExam();let n=0;for(let gi=0,m=leccDe(a);gi<m;gi++)if(u.done[p+a+'|L|'+gi])n++;return n};
@@ -540,7 +548,7 @@ function cer90(){if(CER90)return CER90;
   `<path d="${t}" stroke-width=".4" opacity=".55"/><path d="M50 13 C47 34 53 50 50 68 S47 104 50 126" stroke-width=".7" opacity=".65"/></g>`+
   `<g fill="#a5f3fc" opacity=".85">${pads}</g></svg>`;
  return CER90}
-function camino0(u){const ex=CAT.examenes.map(e=>`<button class="chip ${e.id===S.exam?'on':''}" ${e.disponible?`data-a="exam" data-v="${esc(e.id)}"`:'disabled'}>${e.id}${e.disponible?'':' · pronto'}</button>`).join('');
+function camino0(u){const ex=CAT.examenes.filter(e=>{const f=window.rsExamFijo&&rsExamFijo();return!f||e.id===f}).map(e=>`<button class="chip ${e.id===S.exam?'on':''}" ${e.disponible?`data-a="exam" data-v="${esc(e.id)}"`:'disabled'}>${e.id}${e.disponible?'':' · pronto'}</button>`).join('');
  const areas=CAT.areas.filter(a=>a.examen===S.exam);
  const dg=ST(u).diag?'':`<div class="card">⟦plan⟧ <b>Examen de conocimientos básicos</b><p>5 bloques, uno por área (45 s por pregunta); puedes pausar entre bloques. Estima tu nivel por área y sugiere por dónde empezar. Si no sabes una respuesta, marca «No lo sé». No gasta vidas.</p><button data-a="diag">Empezar el examen</button></div>`;
  let b,lg77='';
@@ -578,8 +586,11 @@ function camino0(u){const ex=CAT.examenes.map(e=>`<button class="chip ${e.id===S
    const sub=hoy?'Tu siguiente lección':lk?'Supera la anterior para abrirla':st?(st===3?'Superada · puntaje perfecto':'Superada · puedes mejorarla'):'Disponible';
    items.push({lk:lk,ok:!!st,h:`<div class="node rs91n${hoy?' rs67h':''}${st?' ok':''}${lk?' lk':''}"><button class="dot ${lk?'lk':''}${hoy?' hoy':''}" ${lk?'disabled':''} data-a="les" data-v="${esc(S.area+'|'+e+'|'+gi)}" aria-label="Lección ${gi+1}${lk?' (bloqueada: supera la anterior)':hoy?' (tu siguiente lección)':''}"><span class="rs91m">${lk?'⟦candado⟧':st?'✓':gi+1}</span><span class="rs91t"><b>Lección ${gi+1}</b><small>${sub}</small></span>${hoy?'<span class="rs77emp">EMPEZAR</span>':`<span class="rs91s" aria-label="${st} de 3 estrellas">${'★'.repeat(st)}<i class="rs90e">${'☆'.repeat(3-st)}</i></span>`}</button></div>`});
    const lc92=S.area==='Lectura Crítica',in92=S.area==='Inglés';
-   if((lc92||in92)&&(gi+1)%5===0){const lg=lc92?'es':'en',mp=lc92?u.cufes:u.cuf,ci=(Math.floor((gi+1)/5)-1)%NC,cf=(mp&&(mp[ci]|0))||0,ce=Math.min(cf,3),tc=(window.RS54&&RS54.DATOS&&RS54.DATOS[ci])||{};
-    items.push({lk:false,ok:cf>=4,h:`<div class="node rs91n cu${cf>=4?' ok':''}"><button class="dot cun ${cf>=4?'ok':''}" data-a="ro" data-v="${ce}|${ci}|${lg}" aria-label="Cuento ${ci+1} de ${NC} en ${lc92?'español':'inglés'}, etapa ${ce+1} de 4${cf>=4?' (completo)':''}"><span class="rs91m">${cf>=4?'⟦check⟧':'⟦cuentos⟧'}</span><span class="rs91t"><b>${esc(lc92?(tc.tes||'Cuento '+(ci+1)):(tc.t||'Story '+(ci+1)))}</b><small>Cuento ${ci+1} en ${lc92?'español':'inglés'} · etapa ${ce+1} de 4${cf>=4?' · completo':''}</small></span></button></div>`})}};
+   /* v102: un cuento cada 2 o 3 lecciones (tras las lecciones 3, 5, 8, 10, 13, 15, 18, 20, 23 y 25 de cada etapa de 26),
+      nunca dos seguidos; se abre al superar la lección anterior y sigue el orden de la colección */
+   const pl=gi%POR_ETAPA+1,pk=CU_POS.indexOf(pl);
+   if((lc92||in92)&&pk>=0){const lg=lc92?'es':'en',mp=lc92?u.cufes:u.cuf,ci=(Math.floor(gi/POR_ETAPA)*CU_POS.length+pk)%NC,cf=(mp&&(mp[ci]|0))||0,ce=Math.min(cf,3),tc=(window.RS54&&RS54.DATOS&&RS54.DATOS[ci])||{},clk=!u.done[k]&&cf<1;
+    items.push({lk:clk,cu:1,ok:cf>=4,h:`<div class="node rs91n cu${cf>=4?' ok':''}${clk?' lk':''}"><button class="dot cun ${cf>=4?'ok':''}${clk?' lk':''}" ${clk?'disabled':''} data-a="ro" data-v="${ce}|${ci}|${lg}" aria-label="Cuento ${ci+1} de ${NC} en ${lc92?'español':'inglés'}, etapa ${ce+1} de 4${clk?' (bloqueado: supera la lección anterior)':cf>=4?' (completo)':''}"><span class="rs91m">${clk?'⟦candado⟧':cf>=4?'⟦check⟧':'⟦cuentos⟧'}</span><span class="rs91t"><b>${esc(lc92?(tc.tes||'Cuento '+(ci+1)):(tc.t||'Story '+(ci+1)))}</b><small>${clk?'Supera la lección anterior para abrirlo':`Cuento ${ci+1} en ${lc92?'español':'inglés'} · etapa ${ce+1} de 4${cf>=4?' · completo':''}`}</small></span></button></div>`})}};
   const secs=[];
   for(let j=0;j<NETAPAS;j++){
    const des=Math.min(j*POR_ETAPA,tt-1),has=Math.min(des+POR_ETAPA,tt);
@@ -598,8 +609,8 @@ function camino0(u){const ex=CAT.examenes.map(e=>`<button class="chip ${e.id===S
   }
   items.length=0;{const des=Math.min(e*POR_ETAPA,tt-1),has=Math.min(des+POR_ETAPA,tt);for(let gi=des;gi<has;gi++)nodo(gi)}
   /* v98: solo se muestra la primera lección bloqueada; las demás se resumen en una línea */
-  {let vista=[],ocultas=0,yaLk=false;items.forEach(it=>{if(it.lk){if(yaLk){ocultas++;return}yaLk=true}vista.push(it)});
-   if(ocultas)vista.push({lk:true,ok:false,h:`<div class="node rs91n lk rs98res" data-rs98res="${ocultas}"><div class="dot lk" role="note"><span class="rs91m">⟦candado⟧</span><span class="rs91t"><b>${ocultas} ${ocultas===1?'lección bloqueada más':'lecciones bloqueadas más'}</b><small>Se abren una a una al superar la anterior</small></span></div></div>`});
+  {let vista=[],ocultas=0,ocu=0,yaLk=false;items.forEach(it=>{if(it.lk){if(yaLk){if(it.cu)ocu++;else ocultas++;return}yaLk=true}vista.push(it)});
+   if(ocultas||ocu)vista.push({lk:true,ok:false,h:`<div class="node rs91n lk rs98res" data-rs98res="${ocultas}"><div class="dot lk" role="note"><span class="rs91m">⟦candado⟧</span><span class="rs91t"><b>${ocultas} ${ocultas===1?'lección bloqueada más':'lecciones bloqueadas más'}${ocu?` y ${ocu} ${ocu===1?'cuento':'cuentos'}`:''}</b><small>Se abren una a una al superar la anterior</small></span></div></div>`});
    items.splice(0,items.length,...vista)}
   const pathHtml=`<div class="path rs91p">${items.map((it,q)=>(q?cnx(items[q-1],it):'')+it.h).join('')}</div>`;
   const pct=Math.round(h/tt*100),AR_=2*Math.PI*26,of_=(AR_*(1-h/tt)).toFixed(1);
@@ -618,25 +629,36 @@ function camino0(u){const ex=CAT.examenes.map(e=>`<button class="chip ${e.id===S
 function repaso0(u){const d=u.rev.filter(x=>x.due<=Date.now()).length;
  return`<div class="card"><b>Repaso</b><p>${u.rev.length?`Tienes <b>${u.rev.length}</b> pregunta(s) para repasar, <b>${d}</b> lista(s) hoy. Aquí no hay tiempo límite ni se gastan vidas, y te explico cada error.`:'No tienes errores por repasar. Las preguntas que falles aparecerán aquí.'}</p><button data-a="rev" ${u.rev.length?'':'disabled'}>${d||!u.rev.length?'Repasar ahora':'Adelantar repaso'}</button></div>`}
 function liga(u){const rows=Object.values(DB.users).filter(x=>x!==u&&x.liga===u.liga&&x.wk===wk()).map(x=>({n:x.name,xp:x.wxp})).concat([{n:u.name,xp:u.wxp,me:1}]),b=board(wk(),u.liga,(dow()+1)/7,rows);
- return`<div class="card"><b>⟦liga⟧ Liga ${LG[u.liga]}</b><p class="mu">Los 3 primeros suben y los 3 últimos bajan al cerrar la semana. Con la nube activa compites contra cuentas reales sincronizadas (marca nube); las demás son cuentas de este dispositivo o rivales de ejemplo.</p>${b.map((x,i)=>`<div class="lg ${x.me?'me':''} ${i<3?'up':i>=b.length-3?'dn':''}"><b>${i+1}</b><span>${esc(x.n)}${x.me?' (tú)':x.rs?' · nube':''}</span>${x.xp} XP${x.me?'':` <button class="g rs41d" data-a="rs41d" data-v="${encodeURIComponent(x.n)}" aria-label="Duelo contra ${esc(x.n)}">Duelo</button>`}</div>`).join('')}</div>`}
+ return`<div class="card"><b>⟦liga⟧ Liga ${LG[u.liga]}</b><p class="mu">Los 3 primeros suben y los 3 últimos bajan al cerrar la semana. Con la nube activa compites contra estudiantes reales; si no, contra cuentas de este dispositivo o rivales de ejemplo.</p>${b.map((x,i)=>`<div class="lg ${x.me?'me':''} ${i<3?'up':i>=b.length-3?'dn':''}"><b>${i+1}</b><span>${esc(x.n)}${x.me?' (tú)':''}</span>${x.xp} XP${x.me?'':` <button class="g rs41d" data-a="rs41d" data-v="${encodeURIComponent(x.n)}" aria-label="Duelo contra ${esc(x.n)}">Duelo</button>`}</div>`).join('')}</div>`}
 function perfil0(u){return`<div class="card"><b>${esc(u.name)}</b> <span class="mu">${esc(u.email)} ${esc(u.grado)}</span><p>⟦estrella⟧ ${Math.max(0,(u.xp|0)-(u.gasto||0))} monedas · ⟦fuego⟧ racha ${u.streak} (${u.pr||0} protector(es)) · ⟦corazon⟧ ${u.v}/5 · ⟦medalla⟧ ${LG[u.liga]}<br>Aciertos: ${u.ok} de ${u.tot}${u.tot?` (${Math.round(u.ok/u.tot*100)}%)`:''}</p></div>
 ${ST(u).diag?`<div class="card"><b>Examen de conocimientos básicos</b>${diagRes(ST(u).diag,ST(u).hist)}<button class="g" data-a="diag">Repetir el examen</button></div>`:''}
 <div class="card"><div class="row"><button class="g" data-a="out">Cerrar sesión</button><button class="g" data-a="del">Eliminar cuenta</button></div><p class="mu">${(window.RS27&&RS27.sesion&&RS27.sesion())?'Tu progreso se guarda en la nube: entra con el mismo correo en otro dispositivo y lo verás igual.':'Esta cuenta todavía no está conectada a la nube. Para verla en el celular o en otro computador, cierra sesión y entra con tu correo y contraseña.'}${mem?' ⟦alerta⟧ Tu navegador bloqueó el guardado: el progreso se perderá al cerrar.':''}</p></div>${window.RS68?window.RS68.tarjeta(u):''}`}
 function fb(q,sel,to){if(sel===q.respuesta)return`<div class="fb ok"><b>¡Correcto!</b><br>${esc(q.explicacion)}</div>`;
  const p=q.opciones.find(o=>o.id===sel),c=q.opciones.find(o=>o.id===q.respuesta);
  return`<div class="fb no"><b>${to?'⟦reloj⟧ Se acabó el tiempo.':'Tu error:'}</b> ${p?`elegiste «${esc(p.texto)}». ${esc(p.why||'Esa opción no responde a lo que se pregunta.')}`:''}<br><b>Correcta: ${c.id}. ${esc(c.texto)}</b><br>${esc(q.explicacion)}</div>`}
+/* v106 (11-dic, la duena eligio el boceto B): final de leccion como tarjeta de resultados. */
+function finB(L,u){const n=L.qs.length,hechas=Math.min(n,L.i+1),malas=new Set((L.bad||[]).map(b=>b.q)),pct=Math.round(L.ok/n*100),st=L.end.st|0,
+ tit=L.dead?'Te quedaste sin vidas':L.ok>=3?'¡Superada!':'Sigue practicando',col=L.ok>=4?'#16a34a':L.ok>=3?'#f59e0b':'#e11d48',R=34,C=2*Math.PI*R;
+ const chips=L.qs.map((q,i)=>{const c=i>=hechas?'na':malas.has(q)?'no':'ok';return`<span class="fb-q ${c}" aria-label="Pregunta ${i+1}: ${c==='ok'?'correcta':c==='no'?'incorrecta':'sin responder'}">${i+1}</span>`}).join('');
+ const p1=L.qs.findIndex((q,i)=>i<hechas&&malas.has(q)),nota=p1<0?(hechas<n?'Te quedaste sin vidas antes de terminar.':'Respondiste todas bien.'):`La ${p1+1} era de ${esc(String(L.qs[p1].competencia||L.qs[p1].area||'').toLowerCase())}: queda en tu Repaso${malas.size>1?' con las otras que fallaste':''}.`;
+ let cr='';if(L.seg!=null){const m=CR_META(n),mx=m[1]*1.15,w=x=>Math.min(100,x/mx*100).toFixed(1),bc=L.stt>=3?'#16a34a':L.stt===2?'#f59e0b':'#e11d48';
+  cr=`<div class="fb-box"><b>⟦reloj⟧ Cronómetro · ${mmss(L.seg)}</b><div class="fb-crono"><i style="width:${w(L.seg)}%;background:${bc}"></i><s style="left:${w(m[0])}%"></s><s style="left:${w(m[1])}%"></s><em style="left:${w(m[0])}%">3★ ${mmss(m[0])}</em><em style="left:${w(m[1])}%">2★ ${mmss(m[1])}</em></div><p class="mu fb-sub"><span>Estrellas por aciertos: ${L.sa}</span><span>por tiempo: ${L.stt}</span></p></div>`}
+ let tip='';if(!L.dead&&st<3){const m=CR_META(n);tip=L.sa<3?`Acierta las ${n}. ${n-L.ok===1?'Te faltó una.':'Te faltaron '+(n-L.ok)+'.'}`:`Termina en menos de ${mmss(m[0])}. Te sobraron ${Math.max(1,Math.round(L.seg-m[0]))} s.`}
+ const tipH=L.dead?`<div class="fb-box fb-tip"><i>!</i><div><b>Recupera vidas</b><br><span class="mu">Haz una evaluación o espera 24 horas.</span></div></div>`:st===3?`<div class="fb-box fb-tip ok"><i>★</i><div><b>¡Lección perfecta!</b><br><span class="mu">Tres estrellas: todo bien y a buen ritmo.</span></div></div>`:tip?`<div class="fb-box fb-tip"><i>!</i><div><b>Para ${st===2?'la tercera estrella':st===1?'más estrellas':'ganar estrellas'}</b><br><span class="mu">${tip}</span></div></div>`:'';
+ return`<div class="card fb-res" data-finb="1"><div class="fb-top"><svg class="fb-ring" viewBox="0 0 80 80" role="img" aria-label="${pct} por ciento de aciertos"><circle cx="40" cy="40" r="${R}" fill="none" stroke="var(--br)" stroke-width="9"/><circle cx="40" cy="40" r="${R}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(C*pct/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">${pct}%</text></svg><div><h2>${tit}</h2><p class="mu">${esc(L.qs[0]&&L.qs[0].area||'')} · Aciertos: ${L.ok} de ${n}</p><p class="fb-st" aria-label="${st} de 3 estrellas">${'<b>★</b>'.repeat(st)}${'<i>★</i>'.repeat(3-st)}</p></div></div>
+ <div class="fb-box"><b>Tus respuestas</b><div class="fb-qs">${chips}</div><p class="mu fb-sub">${nota}</p></div>${cr}${tipH}<p class="fb-mon">+${L.end.xp} monedas</p><button data-a="home">Continuar</button></div>`}
 function lesson(){const L=S.L,q=L.qs[L.i],u=U();
- if(L.intro)return introView(L);if(L.kind==='sim')return simView(L);if(L.blk)return blk();if(L.end&&L.kind==='cu')return cuEnd(L);if(L.end&&L.kind==='vid')return vEnd(L);if(L.end&&L.kind==='ds')return dsEnd(L);if(L.end){const t=L.kind==='diag'?`<h2>Examen listo</h2>${diagRes(ST(u).diag,ST(u).hist)}`:`<h2>${L.kind==='rev'?'Repaso terminado':L.dead?'Te quedaste sin vidas':L.ok>=3?'¡Lección superada!':'Sigue practicando'}</h2><p>Aciertos: ${L.ok} de ${L.qs.length}${L.kind==='les'?' · '+'★'.repeat(L.end.st)+'☆'.repeat(3-L.end.st):''}<br>+${L.end.xp} monedas${L.dead?'<br>Puedes recuperar vidas con una evaluación o esperar 24 horas.':''}</p>`;
+ if(L.intro)return introView(L);if(L.kind==='sim')return simView(L);if(L.blk)return blk();if(L.end&&L.kind==='cu')return cuEnd(L);if(L.end&&L.kind==='vid')return vEnd(L);if(L.end&&L.kind==='ds')return dsEnd(L);if(L.end&&L.kind==='les'&&L.end.st!=null)return finB(L,u)+plan(u);if(L.end){const t=L.kind==='diag'?`<h2>Examen listo</h2>${diagRes(ST(u).diag,ST(u).hist)}`:`<h2>${L.kind==='rev'?'Repaso terminado':L.dead?'Te quedaste sin vidas':L.ok>=3?'¡Lección superada!':'Sigue practicando'}</h2><p>Aciertos: ${L.ok} de ${L.qs.length}${L.kind==='les'?' · '+'★'.repeat(L.end.st)+'☆'.repeat(3-L.end.st):''}${L.kind==='les'&&L.seg!=null?`<br>⟦reloj⟧ Tiempo: ${mmss(L.seg)} · estrellas por aciertos: ${L.sa} · por tiempo: ${L.stt}<br><span class="mu">Metas de tiempo: 3 estrellas hasta ${mmss(CR_META(L.qs.length)[0])}, 2 hasta ${mmss(CR_META(L.qs.length)[1])}.</span>`:''}<br>+${L.end.xp} monedas${L.dead?'<br>Puedes recuperar vidas con una evaluación o esperar 24 horas.':''}</p>`;
   return`<div class="card">${t}<button data-a="home">Continuar</button></div>${L.kind==='les'?plan(u):''}`}
  const o=q.opciones.map(p=>{let c=L.sel===p.id?'sel':'';if(L.chk)c=p.id===q.respuesta?'ok':L.sel===p.id?'no':'';return`<button class="opt ${c}" data-a="pick" data-v="${p.id}"><b>${p.id}.</b> ${esc(p.texto)}</button>`}).join('');
- const tm=L.t0&&!L.chk?`<div class="bar tm"><i id="tm" style="width:100%"></i></div><span id="ts" class="mu">${TL()} s</span>`:'';
+ const tm=L.kind==='les'&&L.cr?`<p class="rscr" aria-label="Cronómetro de la lección">⟦reloj⟧ <b id="crono">${mmss((Date.now()-L.cr)/1000)}</b> <span class="mu">· 3 estrellas: todo bien en menos de ${mmss(CR_META(L.qs.length)[0])}</span></p>`:L.t0&&!L.chk?`<div class="bar tm"><i id="tm" style="width:100%"></i></div><span id="ts" class="mu">${TL()} s</span>`:'';
  return`<div class="top"><button class="g" data-a="home" aria-label="Salir">✕</button><div class="bar" style="flex:1"><i style="width:${(L.i+(L.chk?1:0))/L.qs.length*100}%"></i></div>${L.kind==='les'?`<b>⟦corazon⟧ ${u.v}</b>`:''}</div><div class="card"><p class="mu">${L.kind==='diag'?'Examen de conocimientos básicos · ':''}${esc(q.area)} · ${esc(q.competencia)} · ${L.i+1}/${L.qs.length}</p>${tm}<p>${esc(q.enunciado)}</p>${q.graf?barras(q.graf):''}${q.audio?audioUi(q):''}${q.audio?'':leer()}${o}${L.chk?fb(q,L.sel,L.to)+extra(q,L)+rep(q):cfUi(L)+idk(L,q)}<button data-a="go" ${L.sel||L.chk?'':'disabled'}>${L.chk?(L.dead||L.i>=L.qs.length-1?'Terminar':'Continuar'):'Comprobar'}</button><p class="mu">${esc(q.marcaContenido)}</p><p class="mu">Atajos: teclas 1 a 4 para responder, Enter para continuar.</p></div>`}
 function tiendaTab(u){const mon=Math.max(0,(u.xp|0)-(u.gasto|0)),it=(DB.pref&&DB.pref.avit)||{},I=n=>{try{return(window.RS35&&RS35.ico(n))||''}catch(e){return''}};
- const fila=(k,n,d,p,extra)=>{const ll=k.indexOf('c:')===0?'c'+k.slice(2):(k.indexOf('a:')===0?({7:'m',8:'d',9:'s',10:'f',11:'b',12:'t',13:'g',14:'l'})[+k.slice(2)]:null);
+ const fila=(k,n,d,p,extra)=>{const ll=k.indexOf('c:')===0?'c'+k.slice(2):(k.indexOf('a:')===0?({7:'m',8:'d',9:'s',10:'f',11:'b',12:'t',13:'g',14:'l',15:'bi',16:'or',17:'me',18:'la',19:'ag',20:'li'})[+k.slice(2)]:null);
   const pl79=(()=>{try{return (window.RS79&&window.RS79.plan)||'basico'}catch(e){return'basico'}})();
   const incl=(k.indexOf('c:')===0)?(pl79==='pro'||pl79==='premium'||pl79==='educativo'||pl79==='desarrollador'):(k.indexOf('a:')===0)?(pl79==='premium'||pl79==='desarrollador'):false;
   const own=ll?!!it[ll]:false,due=own?'<span class="rs42ok">Comprado</span>':incl?'<span class="rs42ok">Incluido en tu plan</span>':`<button class="rs42pr" data-a="rs42buy" data-v="${k}" ${mon<p?'disabled':''} aria-label="Comprar ${esc(n)}: ${p} monedas">${p} monedas</button>`;
-  const ic=extra?`<span class="rs42sw" style="--sw:${extra}"></span>`:`<span class="rs42ic">${I({pr:'fuego',vi:'corazon',x2:'estrella','a:7':'ojo','a:8':'estrella','a:9':'vueltiao','a:10':'bufanda','a:11':'mochila','a:12':'corbata','a:13':'gema','a:14':'llave'}[k]||'estrella')}</span>`;
+  const ic=extra?`<span class="rs42sw" style="--sw:${extra}"></span>`:`<span class="rs42ic">${I({pr:'fuego',vi:'corazon',x2:'estrella','a:7':'ojo','a:8':'estrella','a:9':'vueltiao','a:10':'bufanda','a:11':'mochila','a:12':'corbata','a:13':'gema','a:14':'llave','a:15':'birrete','a:16':'flor','a:17':'medalla','a:18':'lapiz','a:19':'aguadeno','a:20':'cuaderno'}[k]||'estrella')}</span>`;
   return`<div class="rs42it">${ic}<span class="rs42tx"><b>${esc(n)}</b><span>${esc(d)}</span></span>${due}</div>`};
  const secs=[
   ['Ayudas para jugar',[
@@ -653,7 +675,11 @@ function tiendaTab(u){const mon=Math.max(0,(u.xp|0)-(u.gasto|0)),it=(DB.pref&&DB
    ['c:#a78bfa','Violeta pastel','Color premium para tu avatar.',150,'#a78bfa'],
    ['c:#f97316','Naranja atardecer','Color premium para tu avatar.',170,'#f97316'],
    ['c:#14b8a6','Turquesa caribe','Color premium para tu avatar.',170,'#14b8a6'],
-   ['c:#e11d48','Carmesi real','Color premium para tu avatar.',180,'#e11d48']]],
+   ['c:#e11d48','Carmesi real','Color premium para tu avatar.',180,'#e11d48'],
+   ['c:#7c3aed','Morado uva','Color premium para tu avatar.',170,'#7c3aed'],
+   ['c:#15803d','Verde selva','Color premium para tu avatar.',170,'#15803d'],
+   ['c:#0369a1','Azul Pacífico','Color premium para tu avatar.',170,'#0369a1'],
+   ['c:#92400e','Café de montaña','Color premium para tu avatar.',180,'#92400e']]],
   ['Artículos de avatar',[
    ['a:7','Bigote','Artículo premium para tu avatar.',300],
    ['a:8','Diadema de estrella','Artículo premium para tu avatar.',280],
@@ -662,7 +688,13 @@ function tiendaTab(u){const mon=Math.max(0,(u.xp|0)-(u.gasto|0)),it=(DB.pref&&DB
    ['a:11','Mochila escolar','Tu maleta de estudio.',450],
    ['a:12','Corbata de honor','Para los días grandes.',500],
    ['a:13','Gema del saber','Gema que flota junto a tu avatar.',800],
-   ['a:14','Llave maestra','Llave dorada que flota junto a tu avatar.',900]]]];
+   ['a:14','Llave maestra','Llave dorada que flota junto a tu avatar.',900],
+   ['a:15','Birrete de grado','Para celebrar desde ya tu grado.',650],
+   ['a:16','Orquídea','La flor nacional de Colombia en tu cabeza.',420],
+   ['a:17','Medalla de oro','Medalla con cinta tricolor para tu pecho.',750],
+   ['a:18','Lápiz en la oreja','Listo para resolver cualquier pregunta.',350],
+   ['a:19','Sombrero aguadeño','Sombrero blanco de cinta negra, de tierra cafetera.',680],
+   ['a:20','Libro flotante','Un libro abierto que flota junto a tu avatar.',550]]]];
  return`<div class="card rs55shop"><b>⟦tienda⟧ Tienda de monedas</b><p class="mu">Cambia tus monedas por ayudas, colores y artículos para el avatar. Tienes <b>${mon}</b> monedas: cada punto de XP que ganas te da una moneda.</p></div>`+
   secs.map(s=>`<div class="card"><b>${s[0]}</b>${s[1].map(x=>fila(x[0],x[1],x[2],x[3],x[4])).join('')}</div>`).join('')}
 function render0(){const app=document.getElementById('app'),u=U();
@@ -696,10 +728,16 @@ function canPlay(u){if(!u.reto)return 1;if(u.v<=0&&Date.now()>=u.vt+864e5){u.v=5
 function answer(sel,to){const L=S.L,q=L.qs[L.i],u=U(),ok=sel===q.respuesta;L.chk=1;L.sel=sel;L.to=to;u.tot++;est(q,ok);say(ok?'Respuesta correcta.':sel==='?'?'Marcaste no lo sé.':sel===null?'Se acabó el tiempo.':'Respuesta incorrecta.');
  if(ok){L.ok++;u.ok++;fcn(q,1)}else{L.bad.push({q,pick:sel,cf:L.cf});fcn(q,0);if(L.kind==='les'&&sel!=='?'){u.v=Math.max(0,u.v-1);if(!u.v){if(!u.vt)u.vt=Date.now();L.dead=1}}}
  if(L.kind==='diag')L.hist.push({a:q.area,ok:ok?1:0});if(L.kind==='rev')revUp(u,q.id,ok);save()}
+/* v102: cronometro en las lecciones (ya no hay cuenta regresiva por pregunta).
+   Estrellas = la menor entre las de aciertos (5 = 3, 4 = 2, 3 = 1) y las de tiempo:
+   3 estrellas hasta 40 s por pregunta en promedio, 2 hasta 70 s, 1 si tarda mas. Con "duplicar tiempos" las metas se doblan. */
+const CR_META=n=>{const f=TL()===90?2:1;return[n*40*f,n*70*f]};
+const mmss=x=>{x=Math.max(0,Math.round(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+function crono(L){const seg=L.cr?(Date.now()-L.cr)/1000:0,m=CR_META(L.qs.length);return{seg,st:seg<=m[0]?3:seg<=m[1]?2:1,m}}
 function fin(){const u=U(),L=S.L;if(L.kind==='les')touch(u);let xp=0,st=0;
  if(L.kind==='diag'){const d={};L.hist.forEach(h=>{d[h.a]=d[h.a]||{ok:0,tot:0};d[h.a].tot++;d[h.a].ok+=h.ok});ST(u).diag=d;ST(u).dg=null;ST(u).hist.push({t:Date.now(),s:sc(d)})}
  else if(L.kind==='vid'){st=L.ok>=3?1:0;if(st){u.v=Math.min(5,u.v+1);u.vr++}}else if(L.kind==='cu'){st=L.ok>=2?1:0;if(st){const ck=L.l==='es'?'cufes':'cuf';u[ck]=u[ck]||{};const kk=L.c|0;if((u[ck][kk]|0)<L.e+1)u[ck][kk]=L.e+1}xp=L.ok*10;xpAdd(u,xp)}
- else{if(L.kind==='les'){st=L.dead?0:L.ok===5?3:L.ok===4?2:L.ok>=3?1:0;xp=L.ok*10+(L.ok===5?10:0);if(st)u.done[L.k]=Math.max(u.done[L.k]||0,st)}else xp=L.ok*5;xpAdd(u,xp)}
+ else{if(L.kind==='les'){const sa=L.dead?0:L.ok===5?3:L.ok===4?2:L.ok>=3?1:0,cr=crono(L);L.seg=cr.seg;L.sa=sa;L.stt=cr.st;st=Math.min(sa,cr.st);xp=L.ok*10+(L.ok===5?10:0)+(st===3?10:0);if(st)u.done[L.k]=Math.max(u.done[L.k]||0,st)}else xp=L.ok*5;xpAdd(u,xp)}
  L.bad.forEach(b=>{if(!u.rev.some(x=>x.q.id===b.q.id))u.rev.push({q:b.q,pk:b.pick,cf:b.cf,box:0,due:Date.now()})});L.end={xp,st};cuenta(L);save()}
 function pe(q){return S.L&&S.L.kind==='cu'&&ET[S.L.e].pis===2&&q.pista?`<br>⟦idea⟧ ${esc(q.pista)}`:''}
 function fb(q,sel,to){if(sel===q.respuesta)return`<div class="fb ok"><b>¡Correcto!</b><br>${esc(q.explicacion)}${pe(q)}</div>`;
@@ -710,10 +748,10 @@ function blk(){const L=S.L;return`<div class="card"><h2>Bloque ${(L.i+1)/10} de 
 function cuEnd(L){const ok=L.ok>=2;return`<div class="card"><h2>${ok?'¡Etapa superada!':'Sigue practicando'}</h2><p>Aciertos: ${L.ok} de ${L.qs.length}${ok?'':'. Necesitas 2 de '+L.qs.length+' para avanzar.'}</p>${L.e>=2?'<label>Tu diario de lectura (privado: nadie lo evalúa ni lo ve)<textarea id="dr" rows="3"></textarea></label>':''}${L.e===3?'<p><b>Resumen con rúbrica</b></p><textarea id="rs" rows="3" placeholder="Resume el cuento en 2 o 3 frases"></textarea>'+['Dice la idea central','Incluye ideas de apoyo','Usa evidencia del texto','Se entiende con claridad'].map(x=>`<label><input type="checkbox" class="rb"> ${x}</label>`).join(''):''}<br><button data-a="svd">Continuar</button></div>`}
 const camino=u=>camino0(u);
 const pctabs=()=>{const t=(S.ptab||'prog');return `<div class="row rs41pc" style="margin-bottom:6px">${[['perso','Personalización'],['prog','Progreso'],['ajus','Ajustes']].map(x=>`<button class="chip${t===x[0]?' on':''}" data-a="ptab" data-v="${x[0]}" aria-pressed="${t===x[0]}">${x[1]}</button>`).join('')}</div>`};
-const perfil=u=>{if(!S.ptab)S.ptab='prog';const seg={perso:acc(),prog:perfil0(u)+dominioCard(u)+metaCard(u)+evo(u)+ins(u)+histCard(u)+marcCard(u)+(window.calCard?window.calCard(u):''),ajus:fichaCard()+vozCard()+pilotoCard(u)+panelCard(u)+copiaCard()+`<div class="card"><b>Privacidad y términos</b><p class="mu">Resumen de tus derechos y los documentos completos de la plataforma (versión 1, v72): términos, tratamiento de datos y cookies.</p><div class="row"><button class="g" data-a="pol">Ver privacidad y términos</button><button class="g" data-a="rs61nube">Borrar mis datos de la nube</button></div></div>`+bancoCard()+`<div class="card"><b>Tiempo por pregunta</b><p class="mu">Cada pregunta de las lecciones y evaluaciones tiene 45 s; si se agota, cuenta como fallada y pierdes una vida. En el Repaso y en Cuentos no hay límite. Si necesitas más tiempo por accesibilidad, puedes duplicarlo.</p><button class="${u.reto?'':'g'}" data-a="reto">${u.reto?'Volver a 45 s':'Ampliar a 90 s'}</button><p class="mu">⟦cuaderno⟧ Diario de lectura: ${u.diario.length} entrada(s), solo visibles para ti.</p></div>`}[S.ptab]||'';return pctabs()+seg};
+const perfil=u=>{if(!S.ptab)S.ptab='prog';const seg={perso:acc(),prog:perfil0(u)+dominioCard(u)+metaCard(u)+evo(u)+ins(u)+histCard(u)+marcCard(u)+(window.calCard?window.calCard(u):''),ajus:fichaCard()+vozCard()+pilotoCard(u)+panelCard(u)+copiaCard()+`<div class="card"><b>Privacidad y términos</b><p class="mu">Resumen de tus derechos y los documentos completos de la plataforma (versión 1, v72): términos, tratamiento de datos y cookies.</p><div class="row"><button class="g" data-a="pol">Ver privacidad y términos</button><button class="g" data-a="rs61nube">Borrar mis datos de la nube</button></div></div>`+bancoCard()+`<div class="card"><b>Tiempo</b><p class="mu">Las lecciones tienen cronómetro: no se acaba el tiempo, pero las estrellas dependen de tus aciertos y de cuánto tardas (3 estrellas con todo bien en menos de ${mmss(CR_META(5)[0])}). Las evaluaciones tienen ${TL()} s por pregunta. En el Repaso y en Cuentos no hay límite. Si necesitas más tiempo por accesibilidad, puedes duplicarlo.</p><button class="g" data-a="tutreset">Ver de nuevo los tutoriales</button> <button class="${u.reto?'':'g'}" data-a="reto">${u.reto?'Volver a los tiempos normales':'Duplicar los tiempos'}</button><p class="mu">⟦cuaderno⟧ Diario de lectura: ${u.diario.length} entrada(s), solo visibles para ti.</p></div>`}[S.ptab]||'';return pctabs()+seg};
 A.ptab=v=>{S.ptab=v;S.L=null;S.R=null;stopTTS();render()};
 A.calm=v=>{S.calOff=Math.min(0,(S.calOff|0)+(+v||0));render()};
-function cuentos(u){const es=S.cul!=='en',cf=(es?u.cufes:u.cuf)||{};const L=(window.RS54&&RS54.DATOS&&RS54.DATOS.length)?RS54.DATOS:[];const sup=L.map((_,i)=>Math.min((cf[i]|0),4));const tot=sup.reduce((a,b)=>a+b,0);const mx=Math.max(1,L.length*4);const tab=`<div class="row rs67f" style="margin:6px 0 10px"><button class="chip ${es?'on':''}" data-a="cul" data-v="es" aria-pressed="${es}">En español · Lectura Crítica</button><button class="chip ${es?'':'on'}" data-a="cul" data-v="en" aria-pressed="${!es}">En inglés · Inglés</button></div>`;return`<div class="card"><b>⟦cuentos⟧ Cuentos</b>${tab}<p class="mu">${es?`${L.length} cuentos en español con 4 etapas alineadas con Lectura Crítica del Icfes: cada etapa entrena una competencia (información explícita, palabras en contexto, inferencias y reflexión) y reduce las ayudas hasta leer sin asistencia. En el camino aparecen en el área de Lectura Crítica, después de cada 5 lecciones.`:`Los mismos ${L.length} cuentos en inglés, con preguntas en inglés y narración en inglés, para practicar la comprensión de lectura de la prueba de Inglés. En el camino aparecen en el área de Inglés, después de cada 5 lecciones.`}</p><div class="mu">Madurez lectora: ${Math.round(tot/mx*100)} % (sube al superar etapas con buena comprensión)</div><div class="bar"><i style="width:${Math.min(100,Math.round(tot/mx*100))}%"></i></div>${L.map((o,i)=>{const e=sup[i],nv=Math.min(e,3);return`<div class="rs54st"><div class="rs54inf"><b>${esc(es?(o.tes||o.t):o.t)}</b><span class="mu">Cuento ${i+1} de ${L.length} · etapa ${Math.min(e+1,4)} de 4 · ${ET[nv].n}${(es?o.qes:o.q)&&(es?o.qes:o.q).length?'':' (en preparación)'}</span></div><div class="bar"><i style="width:${Math.round(e/4*100)}%"></i></div><div class="row">${ET.map((x,j)=>`<button class="opt" data-a="ro" data-v="${j}|${i}|${es?'es':'en'}" ${j>e?'disabled':''}>${j>e?'⟦candado⟧':j<e?'✓':'⟦reproducir⟧'} Etapa ${j+1} · ${x.n}</button>`).join('')}</div></div>`}).join('')}${L.length?'':'<p class="mu">Cargando los cuentos…</p>'}</div>`}
+function cuentos(u){const es=S.cul!=='en',cf=(es?u.cufes:u.cuf)||{};const L=(window.RS54&&RS54.DATOS&&RS54.DATOS.length)?RS54.DATOS:[];const sup=L.map((_,i)=>Math.min((cf[i]|0),4));const tot=sup.reduce((a,b)=>a+b,0);const mx=Math.max(1,L.length*4);const tab=`<div class="row rs67f" style="margin:6px 0 10px"><button class="chip ${es?'on':''}" data-a="cul" data-v="es" aria-pressed="${es}">En español · Lectura Crítica</button><button class="chip ${es?'':'on'}" data-a="cul" data-v="en" aria-pressed="${!es}">En inglés · Inglés</button></div>`;return`<div class="card"><b>⟦cuentos⟧ Cuentos</b>${tab}<p class="mu">${es?`${L.length} cuentos en español con 4 etapas alineadas con Lectura Crítica del Icfes: cada etapa entrena una competencia (información explícita, palabras en contexto, inferencias y reflexión) y reduce las ayudas hasta leer sin asistencia. En el camino aparecen en el área de Lectura Crítica: uno cada 2 o 3 lecciones.`:`Los mismos ${L.length} cuentos en inglés, con preguntas en inglés y narración en inglés, para practicar la comprensión de lectura de la prueba de Inglés. En el camino aparecen en el área de Inglés: uno cada 2 o 3 lecciones.`}</p><div class="mu">Madurez lectora: ${Math.round(tot/mx*100)} % (sube al superar etapas con buena comprensión)</div><div class="bar"><i style="width:${Math.min(100,Math.round(tot/mx*100))}%"></i></div>${L.map((o,i)=>{const e=sup[i],nv=Math.min(e,3);return`<div class="rs54st"><div class="rs54inf"><b>${esc(es?(o.tes||o.t):o.t)}</b><span class="mu">Cuento ${i+1} de ${L.length} · etapa ${Math.min(e+1,4)} de 4 · ${ET[nv].n}${(es?o.qes:o.q)&&(es?o.qes:o.q).length?'':' (en preparación)'}</span></div><div class="bar"><i style="width:${Math.round(e/4*100)}%"></i></div><div class="row">${ET.map((x,j)=>`<button class="opt" data-a="ro" data-v="${j}|${i}|${es?'es':'en'}" ${j>e?'disabled':''}>${j>e?'⟦candado⟧':j<e?'✓':'⟦reproducir⟧'} Etapa ${j+1} · ${x.n}</button>`).join('')}</div></div>`}).join('')}${L.length?'':'<p class="mu">Cargando los cuentos…</p>'}</div>`}
 A.cul=v=>{S.cul=v==='en'?'en':'es';render()};
 function reader(u){const R=S.R,a=ET[R.e],c=(window.RS54&&RS54.DATOS&&RS54.DATOS[R.c|0])||CU,es=R.l==='es',en=es?(c.s||[]):((c.en&&c.en.length)?c.en:c.s);return`<div class="top"><button class="g" data-a="home" aria-label="Salir">✕</button><b>Etapa ${R.e+1} · ${a.n}</b></div><div class="card" lang="${es?'es':'en'}"><h3>${esc(es?(c.tes||c.t):c.t)}</h3><p class="mu" lang="es">${es?'Cuento en español: práctica de Lectura Crítica.':'Cuento en inglés: práctica de comprensión de lectura en inglés.'}</p><p id="st">${en.map((x,i)=>`<span class="${R.t.res&&R.i===i?'hl':''}">${esc(x)}</span>`).join(' ')}</p><div class="row"><label><input type="checkbox" data-a="tg" data-v="nar" ${R.t.nar?'checked':''}> Narración</label><label><input type="checkbox" data-a="tg" data-v="res" ${R.t.res?'checked':''}> Resaltado</label></div>${R.t.nar?'<div class="row"><button class="g" data-a="sp">⟦reproducir⟧ Escuchar</button><select id="vel"><option value="1">Velocidad normal</option><option value=".8">Pausada</option><option value="1.2">Rápida</option></select></div>':''}<p class="mu" lang="es">Esta etapa entrena: <b>${esc(a.tema)}</b> · ${es?'competencia oficial de Lectura Crítica':'comprensión de lectura en inglés'}. ${a.pis===1?'Tendrás pistas durante las preguntas.':a.pis===2?'Las pistas aparecen al terminar cada pregunta.':'Sin pistas en esta etapa.'}</p><button data-a="rq">Ir a las preguntas</button></div>`}
 const stopTTS=()=>{if(window.speechSynthesis)speechSynthesis.cancel()},nx=L=>{L.i++;L.sel=null;L.chk=0;L.to=0;L.hint=0;L.tr=0;L.q0=Date.now();L.cf=null;L.t0=L.t0?Date.now():0};
@@ -808,7 +846,7 @@ function ins(u){const dg=u.diag||Object.values(u.x||{}).some(e=>e&&e.diag),L=[['
  u.bd=u.bd||{};let n=0;L.forEach(x=>{if(x[2]&&!u.bd[x[1]]){u.bd[x[1]]=1;n=1}});if(n)save();
  return`<div class="card"><b>Insignias</b><div class="row" style="margin-top:8px">${L.map(x=>`<span class="chip ${u.bd[x[1]]?'on':'rsbq'}"${u.bd[x[1]]?'':' title="Por desbloquear"'}>${x[0]} ${x[1]}</span>`).join('')}</div><p class="mu">Se ganan por constancia y por demostrar lo aprendido. Una vez ganadas, no se pierden.</p></div>`}
 function carreras(u){const i=S.car||0,c=CAR[i],d=((u.x||{})['Saber Pro']||(u.x||{})['Saber TyT']||{}).diag,m=d?Math.round(Object.values(d).reduce((a,x)=>a+x.ok/x.tot*100,0)/Object.keys(d).length):null,TH=[0,50,65,80],cur=m==null?0:TH.reduce((a,t,j)=>m>=t?j:a,0);
- return`<div class="row sc">${CAR.map((x,j)=>`<button class="chip ${j===i?'on':''}" data-a="car" data-v="${j}">${esc(x[1])}</button>`).join('')}</div><div class="card"><b>${esc(c[0])}</b><p class="mu">Ruta de referencia por etapas, paralela a los niveles de formación. ${m==null?'Haz el examen de conocimientos básicos de Saber Pro para ubicar tu etapa.':'Etapa sugerida según tu evaluación de Saber Pro: <b>'+ETP[cur][0]+'</b> (promedio '+m+'/100).'}</p>${c[2].map((t,j)=>`<div class="card" style="${j===cur&&m!=null?'border-color:var(--ac)':''};opacity:${m==null||j<=cur?1:.65}"><b>${j+1}. ${ETP[j][0]}</b> <span class="mu">· ${ETP[j][1]}${j?' · se abre con '+TH[j]+'/100 de promedio':''}</span><p>${esc(t)}</p></div>`).join('')}<p class="mu"><b>Núcleo transversal en todas las etapas:</b> lectura crítica, razonamiento cuantitativo, comunicación escrita, inglés, ética y ciudadanía y herramientas digitales.</p><button data-a="cn">Practicar el núcleo (Saber Pro)</button><p class="mu">Propuesta de referencia, no currículo oficial: debe validarse con docentes. Los umbrales de apertura son una propuesta. Aún no hay preguntas por carrera.</p></div>`}
+ return`<div class="row sc">${CAR.map((x,j)=>`<button class="chip ${j===i?'on':''}" data-a="car" data-v="${j}">${esc(x[1])}</button>`).join('')}</div><div class="card"><b>${esc(c[0])}</b><p class="mu">Ruta de referencia por etapas, paralela a los niveles de formación. ${m==null?'Haz el examen de conocimientos básicos de Saber Pro para ubicar tu etapa.':'Etapa sugerida según tu evaluación de Saber Pro: <b>'+ETP[cur][0]+'</b> (promedio '+m+'/100).'}</p>${c[2].map((t,j)=>`<div class="card" data-est="${j<cur?'ok':j===cur?'act':'lk'}" style="${j===cur&&m!=null?'border-color:var(--ac)':''};opacity:${j<=cur?1:.65}"><b>${j+1}. ${ETP[j][0]}</b> <span class="mu">· ${ETP[j][1]}${j?' · se abre con '+TH[j]+'/100 de promedio':''}</span><p>${esc(t)}</p></div>`).join('')}<p class="mu"><b>Núcleo transversal en todas las etapas:</b> lectura crítica, razonamiento cuantitativo, comunicación escrita, inglés, ética y ciudadanía y herramientas digitales.</p>${(window.rsExamFijo&&rsExamFijo()&&rsExamFijo()!=='Saber Pro')?'':'<button data-a="cn">Practicar el núcleo (Saber Pro)</button>'}<p class="mu">Propuesta de referencia, no currículo oficial: debe validarse con docentes. Los umbrales de apertura son una propuesta. Aún no hay preguntas por carrera.</p></div>`}
 const an=A.new;
 Object.assign(A,{
  go:()=>{const L=S.L;if(!L.chk)answer(L.sel,0);else if(L.dead||L.i>=L.qs.length-1)(L.kind==='ds'?finDs:fin)();else if(L.kind==='diag'&&L.qs[L.i+1].area!==L.qs[L.i].area)L.blk=1;else nx(L);render()},
@@ -893,7 +931,8 @@ function fcn(q,ok){const u=U();u.fc=u.fc||{};u.fc[q.competencia]=ok?0:(u.fc[q.co
 function extra(q,L){let h='';const u=U();if(L.sel!==q.respuesta){
  if(L.cf==='s')h+='<div class="fb no"><b>Estabas seguro y fallaste.</b> Estos errores son los más valiosos: suelen ser ideas equivocadas, no descuidos. Revisa la explicación con calma.</div>';
  const n=(u.fc||{})[q.competencia]||0;if(n>=3){const g=glosFor(q);h+=`<div class="fb"><b>Probemos otra forma de verlo</b> <span class="mu">(${n} fallos seguidos en «${esc(q.competencia)}»)</span><br>${g?esc(g[0]+': '+g[1]):'Resuelve primero una versión más sencilla y verifica cada paso.'}<br><span class="mu">Te sugerimos practicar el nivel Básico de ${esc(q.area)} antes de seguir.</span></div>`}}return h}
-function cfUi(L){return`<div class="row" style="margin:6px 0;align-items:center"><span class="mu">¿Qué tan seguro estás?</span>${[['s','Seguro'],['d','Dudo'],['a','Adivino']].map(c=>`<button class="chip ${L.cf===c[0]?'on':''}" data-a="cf" data-v="${c[0]}">${c[1]}</button>`).join('')}</div>`}
+/* v102: sin «¿Qué tan seguro estás?»; solo queda «No lo sé» */
+function cfUi(L){return""}
 function introView(L){const a=L.intro[0],n=Math.max(0,Math.min(NETAPAS-1,+L.intro[1]||0)),etq=Math.max(0,Math.min(2,Math.floor(n*3/NETAPAS))),l=GLD[a]||[],t=l.filter(g=>g[2]===etq).slice(0,3),s=t.length?t:l.slice(0,2);
  return`<div class="top"><button class="g" data-a="home" aria-label="Salir">✕</button><b>${esc(a)} · Etapa ${n+1}: ${ETAPAS[n]}</b></div><div class="card"><b>Antes de empezar</b><p class="mu">Repasa estos conceptos. Cuando empieces, comienza el tiempo.</p>${s.map(g=>`<div class="fb"><b>${esc(g[0])}</b><br>${esc(g[1])}</div>`).join('')}<div class="row"><button data-a="ini">Empezar</button><button class="g" data-a="ini">Saltar</button></div></div>`}
 function leer(){return'<button class="g" data-a="lee" style="min-height:36px;margin:4px 0">⟦altavoz⟧ Leer en voz alta</button>'}
@@ -920,13 +959,13 @@ function render(){const u=U();if(S.pol){polView();return}if(S.view==='app'&&u){i
 function insignia(){try{if(!('setAppBadge' in navigator))return;const u=S.view==='app'&&U();const n=u&&Array.isArray(u.rev)?u.rev.filter(x=>x&&x.due<=Date.now()).length:0;const r=n>0?navigator.setAppBadge(n):navigator.clearAppBadge();if(r&&r.catch)r.catch(()=>{})}catch(e){}}
 function ap(){const p=DB.pref||{};document.documentElement.setAttribute('data-th',p.th||'');if(p.fondo)document.documentElement.setAttribute('data-fondo',String(p.fondo).slice(0,16));document.body.style.fontSize=[16,18,21][p.fs||0]+'px';document.body.classList.toggle('lf',!!p.lf)}
 function acc(){const p=DB.pref||{};return`<div class="card"><b>Personalización</b><div class="row" style="margin:8px 0"><button class="g" data-a="fs" data-v="-1" aria-label="Disminuir tamaño de letra">A−</button><button class="g" data-a="fs" data-v="1" aria-label="Aumentar tamaño de letra">A+</button></div><div class="row">${[['','Automático'],['light','Claro'],['dark','Oscuro']].map(t=>`<button class="chip ${(p.th||'')===t[0]?'on':''}" data-a="th" data-v="${t[0]}">${t[1]}</button>`).join('')}</div><div class="row" style="margin-top:8px"><button class="chip ${p.lf?'on':''}" data-a="lf">${p.lf?'✓ ':''}Lectura fácil (más espacio)</button></div><p class="mu">Se guarda en este dispositivo. Puedes navegar con la tecla Tab. Los aciertos y los errores se marcan también con ⟦check⟧ y ⟦cerrar⟧, no solo con color.</p></div>`}
-function est(q,ok){const u=U(),hoy=new Date().toISOString().slice(0,10);u.dd=u.dd||[];if(!u.dd.includes(hoy))u.dd.push(hoy);if(String(q.id)[0]==='g')return;
+function est(q,ok){const u=U(),hoy=new Date().toISOString().slice(0,10);u.dd=u.dd||[];if(!u.dd.includes(hoy))u.dd.push(hoy);try{u.rd=u.rd&&typeof u.rd==='object'?u.rd:{};const r=u.rd[hoy]||(u.rd[hoy]=[0,0]);r[1]++;if(ok)r[0]++;const ks=Object.keys(u.rd);if(ks.length>400)ks.sort().slice(0,ks.length-400).forEach(k=>delete u.rd[k])}catch(e){}if(String(q.id)[0]==='g')return;
  const L=S.L,ms=L&&L.q0?Math.min(Date.now()-L.q0,12e4):0,e=(DB.est=DB.est||{})[q.id]||(DB.est[q.id]=[0,0,0,0,{}]);e[0]++;if(ok)e[1]++;e[2]=(e[2]||0)+ms;e[3]=(e[3]||0)+1;e[4]=e[4]||{};
  const o=q.opciones.find(x=>x.id===(L&&L.sel)),k=o?o.texto.slice(0,60):null;if(k)e[4][k]=(e[4][k]||0)+1}
 const les0=A.les;
 Object.assign(A,{
  les:v=>{les0(v);if(S.L&&S.L.kind==='les')S.L.intro=v.split('|').slice(0,2);render()},
- ini:()=>{const L=S.L;L.intro=null;L.q0=Date.now();if(L.t0)L.t0=Date.now();render()},
+ ini:()=>{const L=S.L;L.intro=null;L.q0=Date.now();if(L.t0)L.t0=Date.now();if(L.cr)L.cr=Date.now();render()},
  cf:v=>{S.L.cf=v;render()},lee:()=>{const L=S.L,q=L.qs[L.i],ss=window.speechSynthesis;if(!ss){alert('Tu navegador no ofrece voz.');return}ss.cancel();const t=new SpeechSynthesisUtterance((q.graf?'Gráfica '+q.graf.t+': '+q.graf.e.map((x,i)=>x+' '+q.graf.v[i]).join(', ')+'. ':'')+q.enunciado+'. '+q.opciones.map(o=>'Opción '+o.id+': '+o.texto).join('. '));t.lang='es-ES';t.rate=.95;ss.speak(t)},
  rsec:v=>{S.rsec=+v;S.fi=0;S.fv=0;render()},fv:()=>{S.fv=1;render()},fn:v=>{S.fi=Math.max(0,(S.fi||0)+ +v);S.fv=0;render()},gla:v=>{S.gla=+v;render()},
  lf:()=>{DB.pref=DB.pref||{};DB.pref.lf=DB.pref.lf?0:1;save();ap();render()},
@@ -1019,7 +1058,7 @@ window.calCard=function(u){
 window.histCard=function(u){const s=Array.isArray(u.ses)?u.ses:[];return`<div class="card"><b>⟦reloj⟧ Historial de sesiones</b>${s.length?s.slice(0,15).map(x=>`<div class="lg"><span>${new Date(x.t).toLocaleDateString('es-CO',{day:'numeric',month:'short'})} · ${esc(x.m)}</span>${x.ok}/${x.tot} · +${x.xp} monedas</div>`).join('')+`<p class="mu">Se guardan las últimas 40 sesiones.</p>`:'<p class="mu">Aún no hay sesiones registradas.</p>'}</div>`};
 window.marcCard=function(u){const k=Object.keys(isO(u.mrk)?u.mrk:{});if(!k.length)return'<div class="card"><b>★ Preguntas marcadas</b><p class="mu">Marca preguntas con «☆ Marcar» mientras practicas y aparecerán aquí con tus notas.</p></div>';
  return`<div class="card"><b>★ Preguntas marcadas (${k.length})</b><div class="row" style="margin:8px 0"><button data-a="pmk">Practicar marcadas</button></div>${k.map((id,i)=>{const m=u.mrk[id],en=String(m.q.enunciado);return`<div class="fb" style="margin-top:10px"><span class="mu">${esc(m.q.area)} · ${esc(m.q.competencia||'')}</span><br>${esc(en.slice(0,110))}${en.length>110?'…':''}<label>Mi nota<textarea id="nt${i}" rows="2" maxlength="400">${esc(m.n||'')}</textarea></label><div class="row"><button class="g" data-a="nota" data-v="${i}">Guardar nota</button><button class="g" data-a="qmk" data-v="${i}">Quitar</button></div></div>`}).join('')}</div>`};
-window.fichaCard=function(){const ex=['Saber 11','Saber TyT','Saber Pro'];return`<div class="card" data-ficha="1"><b>⟦impresora⟧ Ficha de práctica imprimible</b><p class="mu">¿De qué examen quieres la ficha? Cada descarga trae 20 preguntas distintas, elegidas al azar (4 por área), y una hoja de respuestas. Ábrela y usa «Imprimir → Guardar como PDF».</p><div class="row" style="flex-wrap:wrap;gap:8px">${ex.map(e=>`<button class="g" data-a="ficha" data-v="${e}" aria-label="Descargar ficha de ${e}">${e}</button>`).join('')}</div></div>`};
+window.fichaCard=function(){const f=window.rsExamFijo&&rsExamFijo(),ex=f?[f]:['Saber 11','Saber TyT','Saber Pro'];return`<div class="card" data-ficha="1"><b>⟦impresora⟧ Ficha de práctica imprimible</b><p class="mu">${f?'Ficha de '+f+'.':'¿De qué examen quieres la ficha?'} Cada descarga trae 20 preguntas distintas, elegidas al azar (4 por área), y una hoja de respuestas. Ábrela y usa «Imprimir → Guardar como PDF».</p><div class="row" style="flex-wrap:wrap;gap:8px">${ex.map(e=>`<button class="g" data-a="ficha" data-v="${e}" aria-label="Descargar ficha de ${e}">${e}</button>`).join('')}</div></div>`};
 window.vozCard=function(){const p=DB.pref||{},rt=p.rate||1;return`<div class="card"><b>⟦altavoz⟧ Voz</b><p class="mu">Velocidad de lectura y lectura automática de las explicaciones. Usa la voz de tu navegador.</p><div class="row">${[[.8,'Lenta ×0.8'],[1,'Normal ×1'],[1.3,'Rápida ×1.3']].map(x=>`<button class="chip ${rt===x[0]?'on':''}" data-a="rate" data-v="${x[0]}">${x[1]}</button>`).join('')}</div><div class="row" style="margin-top:8px"><button class="chip ${p.tts?'on':''}" data-a="tts">${p.tts?'✓ ':''}Leer la explicación al responder</button></div></div>`};
 function insX(u){u.bd2=isO(u.bd2)?u.bd2:{};const L=[['⟦duelo⟧','Duelo ganado',u.duel&&u.duel.w>=1],['⟦duelo⟧','3 duelos ganados',u.duel&&u.duel.w>=3],['⟦reloj⟧','Contrarreloj: 8 aciertos',u.con&&u.con.best>=8],['⟦pin⟧','50 tarjetas',u.flk&&u.flk.n>=50],['⟦fuego⟧','Racha de 14 días',u.streak>=14],['⟦diana⟧','10 misiones',u.mis&&u.mis.tot>=10],['⟦gema⟧','1000 monedas',u.xp>=1000]];let n=0;L.forEach(x=>{if(x[2]&&!u.bd2[x[1]]){u.bd2[x[1]]=1;n=1}});if(n)save();
  return`<div class="card"><b>Insignias extra</b><div class="row" style="margin-top:8px">${L.map(x=>`<span class="chip ${u.bd2[x[1]]?'on':'rsbq'}"${u.bd2[x[1]]?'':' title="Por desbloquear"'}>${x[0]} ${x[1]}</span>`).join('')}</div></div>`}
@@ -1045,7 +1084,7 @@ Object.assign(A,{
  rate:v=>{DB.pref=DB.pref||{};DB.pref.rate=+v;save();render()},tts:()=>{DB.pref=DB.pref||{};DB.pref.tts=DB.pref.tts?0:1;save();render()},
  lee:()=>{const L=S.L,q=L.qs[L.i],ss=window.speechSynthesis;if(!ss){alert('Tu navegador no ofrece voz.');return}ss.cancel();const t=new SpeechSynthesisUtterance((q.graf?'Gráfica '+q.graf.t+': '+q.graf.e.map((x,i)=>x+' '+q.graf.v[i]).join(', ')+'. ':'')+q.enunciado+'. '+q.opciones.map(o=>'Opción '+o.id+': '+o.texto).join('. '));t.lang='es-ES';t.rate=(DB.pref&&DB.pref.rate)||1;ss.speak(t)},
  aud:()=>{const q=S.L.qs[S.L.i],ss=window.speechSynthesis;if(!ss){alert('Tu navegador no ofrece voz. Usa «Ver texto».');return}ss.cancel();const t=new SpeechSynthesisUtterance(q.audio);t.lang='en-US';t.rate=.9*((DB.pref&&DB.pref.rate)||1);ss.speak(t)},
- ficha:v=>{const ex=['Saber 11','Saber TyT','Saber Pro'].includes(v)?v:S.exam,hoy=new Date().toLocaleDateString('es-CO');
+ ficha:v=>{const ex=(window.rsExamFijo&&rsExamFijo())||(['Saber 11','Saber TyT','Saber Pro'].includes(v)?v:S.exam),hoy=new Date().toLocaleDateString('es-CO');
   const desdeJuego=()=>{const e0=S.exam,a0=AR.slice();S.exam=ex;AR.splice(0,AR.length,...CAT.areas.filter(a=>a.examen===ex).map(a=>a.id));try{return AR.flatMap(a=>shuf(sinAudio(a,8)).slice(0,4))}finally{S.exam=e0;AR.splice(0,AR.length,...a0)}};
   const armar=qs=>{qs=qs.map(sh);
   const body=qs.map((q,i)=>`<section class="q"><p><b>${i+1}.</b> <span class="a">${esc(q.area)} · ${esc(q.competencia)}</span></p><p>${esc(q.enunciado)}</p>${q.graf?barras(q.graf):''}${q.opciones.map(o=>`<p class="o">${o.id}. ${esc(o.texto)}</p>`).join('')}</section>`).join(''),hoja=qs.map(q=>`<li><b>${q.respuesta}</b> — ${esc(q.explicacion)}</li>`).join('');
@@ -1633,7 +1672,7 @@ try{Object.assign(A,{rs61nube:async()=>{try{const c=(window.RS27&&RS27.cliente)?
  try{await c.from('push_suscripciones').delete().eq('usuario',se.user.id)}catch(e){}
  try{await c.from('duelos').delete().or('anfitrion.eq.'+se.user.id+',rival.eq.'+se.user.id)}catch(e){}
  try{window.RS27.salir&&RS27.salir()}catch(e){}
- alert('Datos borrados de la nube. La cuenta de acceso (correo) se elimina desde Supabase Authentication por un administrador.')}catch(e){alert('No se pudo borrar ahora. Intenta de nuevo.')}}})}catch(e){}
+ alert('Datos borrados de la nube. La cuenta de acceso (correo) la elimina un administrador cuando lo pidas.')}catch(e){alert('No se pudo borrar ahora. Intenta de nuevo.')}}})}catch(e){}
 window.RS61={cifrar:cifrar,desbloquear:desbloquear};
 })();
 </script>
@@ -1730,7 +1769,10 @@ document.addEventListener('keydown',function(e){
    El archivo descargado se abre con doble clic y funciona sin internet. */
 (function(){
 'use strict';
+/* v109 (11-dic, pedido de la duena): solo el desarrollador ve y usa la descarga del juego. */
+function esDev(){try{return !!(window.rsEsDev&&window.rsEsDev())}catch(e){return false}}
 function descargarJuego(){
+ if(!esDev())return;
  const nombre='Reto-Saber.html';
  const guardar=t=>{
   const a=document.createElement('a');
@@ -1774,6 +1816,7 @@ try{Object.assign(A,{'t25d':descargarJuego})}catch(e){}
 function tarjeta(){return `<div class="card" data-v25="1"><b>⟦disquete⟧ Descargar el juego</b><p class="mu">Guarda Reto 5aber como un solo archivo HTML para jugar sin internet en cualquier computador o tablet: doble clic y listo, ni siquiera necesita navegador en línea. Para computador con app propia (Windows/Mac/Linux), mira la carpeta «desktop» del repositorio.</p>${S.t25m?`<p class="${S.t25e?'err':'mu'}">${esc(S.t25m)}</p>`:''}<div class="row"><button class="g" data-a="t25d">Descargar el juego (un solo archivo)</button></div></div>`}
 function instalar(){try{
  if(!S||S.view!=='app'||S.tab!=='perfil')return;
+ if(!esDev()){document.querySelectorAll('[data-v25c]').forEach(x=>x.remove());return}
  if(document.querySelector('[data-v25]'))return;
  let ref=document.querySelector('.card[data-v22]');
  if(!ref){const cards=document.querySelectorAll('.card');cards.forEach(c=>{if(/Copia de seguridad de mi cuenta/.test(c.textContent||''))ref=c})}
@@ -1940,7 +1983,25 @@ function autoSesion(){
 
 /* v59: chequeo de baneo. Al iniciar sesion o recargar se consulta
    public.perfiles; si baneado=true, alerta y signOut() inmediato. */
+/* v107 (11-dic, pedido de la duena): baneo con fecha de fin. El juego pregunta con
+   rs_mi_baneo (el baneado no puede leer su perfil por la RLS) y guarda el baneo en la
+   cuenta local (u.ban): mientras dure, el juego queda bloqueado aunque no haya internet.
+   No cierra la sesion de la nube, asi se entera cuando el baneo se levanta. */
 function verificarBaneo(){
+  if(!sb||!uid)return;
+  var em0=null;try{em0=DB.cur}catch(e){}
+  sb.rpc('rs_mi_baneo').then(function(r){
+    if(!r||r.error){verificarBaneoViejo();return}
+    var d=Array.isArray(r.data)?r.data[0]:r.data,u=null;
+    try{if(DB.cur!==em0)return;u=U()}catch(e){}
+    if(!u)return;
+    var activo=!!(d&&d.baneado&&(!d.hasta||Date.parse(d.hasta)>Date.now()));
+    var antes=JSON.stringify(u.ban||null);
+    if(activo)u.ban={h:d.hasta||null,m:d.motivo||''};else delete u.ban;
+    if(JSON.stringify(u.ban||null)!==antes){try{save();render()}catch(e){}}
+  }).catch(function(){});
+}
+function verificarBaneoViejo(){
   if(!sb||!uid)return;
   sb.from('perfiles').select('baneado').eq('id',uid).maybeSingle().then(function(r){
     if(r&&r.data&&r.data.baneado){
@@ -1980,6 +2041,8 @@ function entrarEnLaNube(modo,em,pw){
     var gEl=function(i){var e=document.getElementById(i);return e?e.value:''};
     var nm=gEl('nm').replace(/\s+/g,' ').trim(),gr=gEl('gr').trim();
     meta={};if(nm)meta.nombre=nm;if(gr)meta.grado=gr;
+    /* v102: llave de acceso, examen y acudiente (el servidor exige la llave y, si es menor, el correo del acudiente) */
+    var rg=window.RS_REG||{};if(!meta.nombre&&rg.nombre)meta.nombre=rg.nombre;if(!meta.grado&&rg.grado)meta.grado=rg.grado;if(rg.llave)meta.llave=rg.llave;if(rg.examen)meta.examen=rg.examen;if(rg.menor){meta.menor='true';meta.acudiente=rg.acudiente}
   }
   cloudAuth(modo,em,pw,meta).then(function(r){
     if(r&&r.data&&r.data.session){uid=r.data.session.user.id;pendiente=true;iniciarSincronizacion();}
@@ -2049,7 +2112,7 @@ function cambiarClave(pw){
 }
 
 /* API minima para pruebas y depuracion */
-window.RS27={fusionar:fusionar,estado:function(){return{uid:uid,arrancado:arrancado,configurado:!!(cfg.url&&cfg.clave)}},forzar:arrancar,subir:subir,bajar:bajar,salir:salir,cambiarClave:cambiarClave,cliente:function(){return sb},sesion:function(){return uid}};
+window.RS27={verificarBaneo:verificarBaneo,fusionar:fusionar,estado:function(){return{uid:uid,arrancado:arrancado,configurado:!!(cfg.url&&cfg.clave)}},forzar:arrancar,subir:subir,bajar:bajar,salir:salir,cambiarClave:cambiarClave,cliente:function(){return sb},sesion:function(){return uid}};
 
 /* API minima para pruebas y depuracion */
 var ya=false;
@@ -2087,17 +2150,17 @@ function estado(){
 function html(){
   var st=estado();
   var t,m;
-  if(!st){ t='⟦nube⟧ Nube (Supabase)'; m='Panel no disponible: el módulo de nube no está activo en esta copia.'; }
+  if(!st){ t='⟦nube⟧ Nube'; m='Panel no disponible: el módulo de nube no está activo en esta copia.'; }
   else if(!st.configurado){ t='⟦nube⟧ Modo local'; m='El juego funciona sin nube. Todo tu progreso se guarda en este dispositivo.'; }
-  else if(st.uid){ t='⟦check⟧ Conectado a la nube'; m='Cuenta sincronizada ('+String(st.uid).slice(0,8)+'…). Tu progreso se sube solo cada 30 s y al cambiar de pestaña.'; }
+  else if(st.uid){ t='⟦check⟧ Conectado a la nube'; m='Cuenta sincronizada'+(window.rsEsDev&&rsEsDev()?' ('+String(st.uid).slice(0,8)+'…)':'')+'. Tu progreso se sube solo cada 30 s y al cambiar de pestaña.'; }
   else { t='⟦relojarena⟧ Sin sesión en la nube'; m='Buscando tu cuenta… si persiste, ve a Perfil → Salir → Entrar escribiendo tu correo y contraseña.'; }
   var botones=st&&st.configurado
     ?'<div class="row" style="margin-top:8px"><button data-a="rs28up">Subir ahora</button><button class="g" data-a="rs28dn">Bajar de la nube</button></div>'
     :'';
-  var fila=st&&st.uid
+  var fila=st&&st.uid&&window.rsEsDev&&rsEsDev()
     ?'<p class="mu" style="margin-top:6px">Última fila visible en Supabase → Table Editor → <b>progreso</b> (user_id: '+String(st.uid).slice(0,8)+'…)</p>'
     :'';
-  return '<div class="card" data-v28="1"><b>⟦nube⟧ Nube (Supabase)</b><p class="mu" style="margin-top:6px">'+t+'</p><p class="mu">'+m+'</p>'+botones+fila+'</div>';
+  return '<div class="card" data-v28="1"><b>⟦nube⟧ Nube</b><p class="mu" style="margin-top:6px">'+t+'</p><p class="mu">'+m+'</p>'+botones+fila+'</div>';
 }
 
 function inyectar(){
@@ -2256,7 +2319,7 @@ function inyectaAuth(){
 function perfilLegal(u){
   var rec=!!DB.rec;
   return'<div class="card" data-v31="1"><b>⟦escudo⟧ Privacidad, fuentes y legal</b>'
-  +'<p class="mu">Tus datos viven en <b>este dispositivo</b> (localStorage del navegador); si activaste la nube, tu correo y tu progreso viven además en <b>tu propia base de datos de Supabase</b>. La app no usa rastreadores ni analítica de terceros.</p>'
+  +'<p class="mu">Tus datos viven en <b>este dispositivo</b> (en el navegador); si activaste la nube, tu correo y tu progreso viven además en <b>la nube del juego</b>. Los detalles están en la Política de privacidad. La app no usa rastreadores ni analítica de terceros.</p>'
   +'<p class="mu">Contenido de práctica original y no oficial. La estructura de las pruebas sigue los marcos de referencia públicos del ICFES; cuando se use material de esa institución se atribuirá siempre: «Fuente: Instituto Colombiano para la Evaluación de la Educación — ICFES». Esta aplicación <b>no está</b> afiliada, respaldada ni administrada por el ICFES ni por el Ministerio de Educación.</p>'
   +'<div class="row" style="margin-top:8px"><button class="g" data-a="rs31f">Olvidar este dispositivo</button></div>'
   +'<p class="mu">«Olvidar este dispositivo» borra la contraseña recordada y cierra la sesión de nube aquí (sin borrar tu progreso local). Estado: '+(rec?'hay una clave recordada en este dispositivo.':'no hay clave recordada en este dispositivo.')+'</p></div>';
@@ -2632,6 +2695,10 @@ const P={
  vueltiao:'<path d="M3.5 16.5h17"/><path d="M7 16.5q0-7 5-7t5 7"/><path d="M7.8 13.2q4.2-2.6 8.4 0"/><path d="M7 16.5q5-3.4 10 0"/>',
  mochila:'<rect x="5" y="7.5" width="14" height="12.5" rx="3.5"/><path d="M9.5 7.5v-1a2.5 2.5 0 0 1 5 0v1"/><path d="M9 13.5h6M9 17h3.5"/>',
  corbata:'<path d="M9 3.5h6l-1.4 3.5h-3.2z"/><path d="M9.6 7l-2.1 9 4.5 4 4.5-4-2.1-9z"/><path d="M12 12v5"/>',
+ birrete:'<path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.5v4.5c3 2 9 2 12 0v-4.5M20 10v5"/>',
+ flor:'<circle cx="12" cy="9" r="2"/><path d="M12 7a2.6 2.6 0 1 1 2.4-1.7M14 9a2.6 2.6 0 1 1 .3 2.9M12 11a2.6 2.6 0 1 1-2.4 1.7M10 9a2.6 2.6 0 1 1-.3-2.9"/><path d="M12 11.5V21M12 17.5c-1.8-1.8-4-1.6-4-1.6"/>',
+ lapiz:'<path d="M4 20l1.2-4.6L16 4.6a2 2 0 0 1 2.8 2.8L8 18.2z"/><path d="M14.5 6.1l3.4 3.4"/>',
+ aguadeno:'<path d="M2.5 16c3 2.2 16 2.2 19 0"/><path d="M6.5 15.6V11c0-3.2 11-3.2 11 0v4.6"/><path d="M6.5 12.6h11"/>',
  bufanda:'<path d="M6 8.5h12M6 8.5v4.5h12V8.5"/><path d="M9 13v7M11.5 13v7M14 13v7"/><path d="M6 8.5q6-4 12 0"/>'
 };
 const LLENOS=',corazon,fuego,estrella,gema,medalla,corazonroto,estrella0,reproducir,duelo,';
@@ -2817,7 +2884,7 @@ window.RS35={ico:ico,colorDe:colorDe,pase:paseFull,iconificar:iconificar,pintar:
 'use strict';
 
 const FORMAS=['punto','chiguiro','zorro','robot','tucan','perezoso','gato','buho'];
-const OJOS=4,BOCAS=4,ACCS=13;/* 7=bigote, 8=diadema de estrella, 9=sombrero vueltiao, 10=bufanda sabia, 11=mochila escolar, 12=corbata de honor (articulos de la tienda) */
+const OJOS=4,BOCAS=4,ACCS=21;/* 13=gema, 14=llave, 15=birrete, 16=orquidea, 17=medalla, 18=lapiz, 19=aguadeno, 20=libro *//* 7=bigote, 8=diadema de estrella, 9=sombrero vueltiao, 10=bufanda sabia, 11=mochila escolar, 12=corbata de honor (articulos de la tienda) */
 const COLORES=['','#f59e0b','#ef4444','#8b5cf6','#3b82f6','#10b981','#ec4899','#14b8a6','#f97316','#64748b','#0ea5e9','#84cc16','#a855f7'];
 
 /* anclas por forma: altura de ojos (ey), tope de la cabeza (ty),
@@ -2836,7 +2903,7 @@ const NOMF={punto:'Punto',chiguiro:'Chigüiro',zorro:'Zorro',robot:'Robot',tucan
 const NOMC=['Automático','Miel','Coral rojo','Violeta','Azul cielo','Esmeralda','Rosa fucsia','Turquesa','Naranja','Gris pizarra','Celeste','Lima','Orquídea'];
 const NOMO=['Normales','Brillo de estrellas','Guiño','Felices (∧)'];
 const NOMB=['Sonrisa','Asombro (o)','Lengua fuera','Seria'];
-const NOMA=['Ninguno','Gorra','Gafas','Moño lateral','Corona','Lentes de sol','Auriculares' ,'Bigote','Diadema de estrella','Sombrero vueltiao','Bufanda sabia','Mochila escolar','Corbata de honor','Gema del saber','Llave maestra'];const PREMC=['#f5c542','#22d3ee','#e879f9','#fbbf24','#34d399','#f472b6','#a78bfa','#f97316','#14b8a6','#e11d48'];const PREMN=['Oro real','Cian hielo','Lila neon','Ambar sol','Menta fresca','Rosa chicle','Violeta pastel','Naranja atardecer','Turquesa caribe','Carmesi real'];
+const NOMA=['Ninguno','Gorra','Gafas','Moño lateral','Corona','Lentes de sol','Auriculares' ,'Bigote','Diadema de estrella','Sombrero vueltiao','Bufanda sabia','Mochila escolar','Corbata de honor','Gema del saber','Llave maestra','Birrete de grado','Orquídea','Medalla de oro','Lápiz en la oreja','Sombrero aguadeño','Libro flotante'];const PREMC=['#f5c542','#22d3ee','#e879f9','#fbbf24','#34d399','#f472b6','#a78bfa','#f97316','#14b8a6','#e11d48','#7c3aed','#15803d','#0369a1','#92400e'];const PREMN=['Oro real','Cian hielo','Lila neon','Ambar sol','Menta fresca','Rosa chicle','Violeta pastel','Naranja atardecer','Turquesa caribe','Carmesi real','Morado uva','Verde selva','Azul Pacífico','Café de montaña'];
 
 
 function cfg(){
@@ -2897,6 +2964,7 @@ function ojos(f,tipo,col){
   return ojo(50-d,g.ey,tipo,col)+ojo(50+d,g.ey,tipo,col);
 }
 function boca(f,tipo){
+  if(f==='tucan')return'';/* el pico es la boca del tucan */
   const g=FINFO[f]||FINFO.punto,y=g.ey+9.5,s='fill:none;stroke:rgba(0,0,0,.6);stroke-width:2;stroke-linecap:round';
   if(tipo===1)return`<circle cx="50" cy="${y+1}" r="2.8" style="fill:rgba(0,0,0,.6)"/>`;
   if(tipo===2)return`<path d="M46 ${y}q4 5.5 8 0" style="${s}"/><path d="M49.2 ${y+3.4}q2.4 3.4 4.8 .2l-1.1 3.8z" style="fill:#e75480"/>`;
@@ -2991,6 +3059,47 @@ function accesorio(tipo,f,colBase){
       +`<path d="M${kx+11.6} ${ky+8.8}l3.4-3.4"/></g>`
       +`<circle cx="${kx}" cy="${ky-3}" r="1.6" style="fill:rgba(255,255,255,.55)"/>`;
   }
+  if(tipo===15){ /* birrete de grado: copa negra, tablero y borla dorada */
+    const w=cw*0.6;
+    return`<path d="M${50-cw*0.3} ${ty-2}v6q${cw*0.3} 5 ${cw*0.6} 0v-6z" style="fill:#111827"/>`
+      +`<path d="M${50-w} ${ty-5}L50 ${ty-12}L${50+w} ${ty-5}L50 ${ty+2}z" style="fill:#1f2937;stroke:rgba(255,255,255,.18);stroke-width:1"/>`
+      +`<circle cx="50" cy="${ty-5}" r="1.6" style="fill:#fbbf24"/>`
+      +`<path class="rsav-borla" d="M50 ${ty-5}L${50+w-3} ${ty-2}v9" style="fill:none;stroke:#fbbf24;stroke-width:1.8;stroke-linecap:round"/>`
+      +`<path d="M${50+w-5} ${ty+7}h4l-0.6 4h-2.8z" style="fill:#f59e0b"/>`;
+  }
+  if(tipo===16){ /* orquidea: flor lila de cinco petalos al lado de la cabeza */
+    const fx=x0+3,fy=ty+5;
+    let p='';[0,72,144,216,288].forEach(function(r){p+=`<ellipse cx="${fx}" cy="${fy-5}" rx="3.4" ry="5.4" transform="rotate(${r} ${fx} ${fy})" style="fill:${r===144||r===216?'#a855f7':'#d8b4fe'};stroke:rgba(0,0,0,.16);stroke-width:.8"/>`});
+    return`<g class="rsav-flor">${p}<circle cx="${fx}" cy="${fy}" r="2.6" style="fill:#fde047"/><circle cx="${fx}" cy="${fy}" r="1.1" style="fill:#c2410c"/></g>`;
+  }
+  if(tipo===17){ /* medalla de oro con cinta tricolor */
+    const y=Math.max(62,g.ey+15);
+    return`<path d="M44 ${y-3}l4 10h4l4-10" style="fill:none;stroke:#facc15;stroke-width:3"/>`
+      +`<path d="M46 ${y-3}l3 9M54 ${y-3}l-3 9" style="fill:none;stroke:#1d4ed8;stroke-width:1.6"/>`
+      +`<path d="M48 ${y-3}l1.6 8M52 ${y-3}l-1.6 8" style="fill:none;stroke:#dc2626;stroke-width:1.2"/>`
+      +`<circle cx="50" cy="${y+12}" r="6.5" style="fill:#fbbf24;stroke:#b45309;stroke-width:1.4"/>`
+      +`<path d="M50 ${y+8.2}l1.2 2.5 2.7.4-2 1.9.5 2.7-2.4-1.3-2.4 1.3.5-2.7-2-1.9 2.7-.4z" style="fill:#fef3c7"/>`;
+  }
+  if(tipo===18){ /* lapiz en la oreja: lapiz amarillo inclinado a la derecha */
+    const px=x0+cw+1,py=ty+10;
+    return`<g transform="rotate(-38 ${px} ${py})"><rect x="${px-2.6}" y="${py-14}" width="5.2" height="19" rx="1" style="fill:#facc15;stroke:rgba(0,0,0,.22);stroke-width:.9"/>`
+      +`<rect x="${px-2.6}" y="${py-18}" width="5.2" height="4.4" rx="1.4" style="fill:#f472b6"/>`
+      +`<rect x="${px-2.6}" y="${py-14.4}" width="5.2" height="1.6" style="fill:#94a3b8"/>`
+      +`<path d="M${px-2.6} ${py+5}L${px} ${py+11}L${px+2.6} ${py+5}z" style="fill:#fde68a"/>`
+      +`<path d="M${px-0.9} ${py+9}L${px} ${py+11}L${px+0.9} ${py+9}z" style="fill:#334155"/></g>`;
+  }
+  if(tipo===19){ /* sombrero aguadeno: copa y ala blancas con cinta negra */
+    return`<path d="M${50-cw*0.32} ${ty+2}q0-16 ${cw*0.32} -16t${cw*0.32} 16z" style="fill:#f5f5f4;stroke:rgba(0,0,0,.2);stroke-width:1"/>`
+      +`<path d="M${50-cw*0.33} ${ty-2}h${cw*0.66}v3.6h-${cw*0.66}z" style="fill:#1c1917"/>`
+      +`<ellipse cx="50" cy="${ty+3}" rx="${cw*0.62}" ry="4.6" style="fill:#fafaf9;stroke:rgba(0,0,0,.22);stroke-width:1"/>`
+      +`<path d="M${50-cw*0.2} ${ty-12}q${cw*0.2} -3 ${cw*0.4} 0" style="fill:none;stroke:rgba(0,0,0,.12);stroke-width:1.4"/>`;
+  }
+  if(tipo===20){ /* libro flotante: libro abierto a la izquierda */
+    const bx=x0-12,by=ty+4;
+    return`<g class="rsav-libro"><path d="M${bx} ${by}q-6-3-11 0v11q5-3 11 0z" style="fill:#fef3c7;stroke:#b45309;stroke-width:1.1"/>`
+      +`<path d="M${bx} ${by}q6-3 11 0v11q-5-3-11 0z" style="fill:#fffbeb;stroke:#b45309;stroke-width:1.1"/>`
+      +`<path d="M${bx-8} ${by+3}h5M${bx-8} ${by+6}h5M${bx+3} ${by+3}h5M${bx+3} ${by+6}h5" style="stroke:#d97706;stroke-width:.9;stroke-linecap:round"/></g>`;
+  }
   if(tipo===12){ /* corbata de honor: nudo azul + pica con brillo */
     const y=Math.max(62,g.ey+15);
     return`<rect x="47" y="${y-2}" width="6" height="5" rx="1.5" style="fill:#1d4ed8"/>`
@@ -3030,14 +3139,20 @@ function baseForma(f,c){
     s=`<path d="M26 68h48a13 13 0 0 1-13 8H39a13 13 0 0 1-13-8z" style="fill:${sombra}"/>`;
     l=`<rect x="30" y="33" width="12" height="6" rx="3" style="fill:${luz}"/>`;
   }else if(f==='tucan'){
-    p=`<path d="M50 16q22 0 22 26 0 22-12 32-10 8-20 1-12-10-12-33 0-26 22-26z" style="fill:#1f2430"/>`
-     +`<path d="M36 48q-14-2-24 4t-2 14q10 6 22 2t4-20z" style="fill:#f59e0b"/>`
-     +`<path d="M36 48q-11 0-18 5" style="fill:none;stroke:#d97706;stroke-width:3;stroke-linecap:round"/>`
-     +`<path d="M12 66q4 6 12 3" style="fill:none;stroke:#1f2430;stroke-width:2.6;stroke-linecap:round"/>`
-     +`<path d="M44 62q8 2 12-2l4 14q-9 6-16-2z" style="fill:${col};opacity:.92"/>`
-     +`<path d="M48 60q4 3 8 0" style="fill:none;stroke:rgba(0,0,0,.4);stroke-width:2;stroke-linecap:round"/>`;
-    s=`<path d="M30 66q20 8 40 0-2 8-20 9t-20-9z" style="fill:rgba(255,255,255,.08)"/>`;
-    l=`<circle cx="42" cy="26" r="5" style="fill:rgba(255,255,255,.22)"/>`;
+    /* 11-dic: tucan reconocible: cuerpo negro, babero claro, anillo de color en los ojos y pico
+       grande curvo (amarillo y naranja, punta roja, borde negro). El color elegido pinta los
+       anillos de los ojos y el pecho. */
+    p=`<path d="M50 14q27 0 27 31 0 31-27 37-27-6-27-37 0-31 27-31z" style="fill:#1f2430"/>`
+     +`<ellipse cx="50" cy="66" rx="15" ry="12" style="fill:#fef3c7"/>`
+     +`<path d="M38 74q12 7 24 0-3 7-12 8-9-1-12-8z" style="fill:${col}"/>`
+     +`<circle cx="39.5" cy="42" r="8" style="fill:${col}"/><circle cx="60.5" cy="42" r="8" style="fill:${col}"/>`
+     +`<path d="M45 50q2-6 12-6 22 0 34 13 4 5-1 7-17-7-40-1-6-5-5-13z" style="fill:#fbbf24"/>`
+     +`<path d="M57 44q22 0 34 13l-2 3q-14-11-33-10z" style="fill:#f97316"/>`
+     +`<path d="M84 52q6 3 7 5 4 5-1 7-4-2-8-3z" style="fill:#ef4444"/>`
+     +`<path d="M50 63q20-5 39 1-6 7-17 7-13 0-22-8z" style="fill:#f59e0b"/>`
+     +`<path d="M45 50q2-6 12-6 22 0 34 13 4 5-1 7-17-7-40-1-6-5-5-13zM50 63q20-5 39 1" style="fill:none;stroke:#111827;stroke-width:1.6;stroke-linejoin:round"/>`;
+    s=`<path d="M30 70q20 10 40 0-2 9-20 11t-20-11z" style="fill:rgba(255,255,255,.06)"/>`;
+    l=`<circle cx="40" cy="24" r="5" style="fill:rgba(255,255,255,.22)"/>`;
   }else if(f==='perezoso'){
     p=`<ellipse cx="50" cy="54" rx="27" ry="30" style="fill:${col}"/>`
      +`<circle cx="38" cy="${FINFO.perezoso.ey}" r="8.5" style="fill:rgba(109,72,42,.45)"/><circle cx="62" cy="${FINFO.perezoso.ey}" r="8.5" style="fill:rgba(109,72,42,.45)"/>`
@@ -3075,7 +3190,7 @@ function escena(happy){
    al final, la capa de evolucion (v45): destellos, cometa, insignia y
    constelacion segun el XP total; si v45 no esta, el avatar queda igual */
 function avatarSVG(c,mood){
-  const f='punto';
+  const f=FORMAS.includes(c.f)?c.f:'punto';
   const ojoT=(mood==='happy')?3:c.o;
   const bocT=(mood==='animo')?1:(mood==='happy'?0:c.b);
   const col2='rgba(0,0,0,.72)';
@@ -3115,8 +3230,8 @@ function css(){
 }
 
 /* ---------- editor v40: consola de creacion (preview grande a la izquierda, categorias en columna y rejilla de opciones a la derecha) ---------- */
-var RSCAT='c';
-var CATS=[['c','paleta','color'],['o','ojo','ojos'],['b','boca','boca'],['a','gorra','accesorio']];
+var RSCAT='f';
+var CATS=[['f','forma','forma'],['c','paleta','color'],['o','ojo','ojos'],['b','boca','boca'],['a','gorra','accesorio']];
 function ic40(n){try{return(window.RS35&&RS35.ico)?RS35.ico(n):''}catch(e){return''}}
 function nombreCat(k){for(var i=0;i<CATS.length;i++)if(CATS[i][0]===k)return CATS[i][2];return'forma'}
 function tilesDe(k,actual){
@@ -3125,7 +3240,7 @@ function tilesDe(k,actual){
   else if(k==='c'){return tilesColor(actual)}
   else if(k==='o'){vals=[0,1,2,3];nombres=NOMO}
   else if(k==='b'){vals=[0,1,2,3];nombres=NOMB}
-  else{vals=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14];nombres=NOMA}
+  else{vals=NOMA.map(function(_,i){return i});nombres=NOMA}
   return vals.map(function(v,i){
     var valor=String(v);
     var on=valor===String(actual)?' on':'';
@@ -3150,6 +3265,12 @@ function esPremium(k,v){
   if(k==='a'&&+v===12)return't';
   if(k==='a'&&+v===13)return'g';
   if(k==='a'&&+v===14)return'l';
+  if(k==='a'&&+v===15)return'bi';
+  if(k==='a'&&+v===16)return'or';
+  if(k==='a'&&+v===17)return'me';
+  if(k==='a'&&+v===18)return'la';
+  if(k==='a'&&+v===19)return'ag';
+  if(k==='a'&&+v===20)return'li';
   if(k==='c'&&PREMC.indexOf(String(v))>=0)return'c'+v;
   return null;
 }
@@ -3215,7 +3336,7 @@ function css40(){
 }
 function cardAvatar(){
   const c=cfg();
-  const cat=(RSCAT&&CATS.some(x=>x[0]===RSCAT))?RSCAT:'c';
+  const cat=(RSCAT&&CATS.some(x=>x[0]===RSCAT))?RSCAT:'f';
   const rail=CATS.map(x=>`<button class="rs40c${x[0]===cat?' on':''}" data-a="rs37cat" data-v="${x[0]}" title="${x[2]}" aria-label="Editar ${x[2]}" aria-pressed="${x[0]===cat?'true':'false'}">${ic40(x[1])}</button>`).join('');
   return`<div class="card" data-v37="1" data-v40="1">`
    +`<div class="rs40">`
@@ -3260,6 +3381,7 @@ function inyectarFB(){
 function inyectarLiga(){
   try{
     if(!(S&&S.view==='app'&&S.tab==='liga'))return;
+    if(document.querySelector('.lg .rs37lav'))return;
     const me=document.querySelector('.lg.me');if(!me||me.querySelector('[data-v37m3]'))return;
     me.insertAdjacentHTML('beforeend',`<span data-v37m3="1" style="display:inline-block;width:24px;height:23px;flex:none">${miniAvatar()}</span>`);
   }catch(e){}
@@ -3292,10 +3414,67 @@ window.addEventListener('message',function(e){
 });
 
 
-try{Object.assign(A,{rs37v:function(v){const p=String(v).split(':');delta(p[0],p.slice(1).join(':'))},rs37r:function(){random()},rs37cat:function(v){RSCAT=(v&&CATS.some(x=>x[0]===v))?v:'c';render()}})}catch(e){}
+try{Object.assign(A,{rs37v:function(v){const p=String(v).split(':');delta(p[0],p.slice(1).join(':'))},rs37r:function(){random()},rs37cat:function(v){RSCAT=(v&&CATS.some(x=>x[0]===v))?v:'f';render()}})}catch(e){}
+
+/* ---------- v103: avatares vivos (rivales con avatar propio, reacciones al tocar) ---------- */
+function hashN(t){let h=7;for(const ch of String(t||''))h=(h*31+ch.charCodeAt(0))%1000003;return h}
+function rivalCfg(nombre){const h=hashN(nombre);return{f:FORMAS[h%FORMAS.length],c:COLORES[1+(h>>3)%(COLORES.length-1)],o:(h>>7)%OJOS,b:[0,1,3][(h>>9)%3],a:(h>>11)%7}}
+function rival(nombre,yo){return avatarSVG(yo?cfg():rivalCfg(nombre),'neutro')}
+const FR_YO=['¡Vamos por el 5!','¿Una lección más?','¡Me gusta este look!','Hoy sí me la sé','¡Racha encendida!','Paso a paso se llega'];
+const FR_RIV=['¡Te alcanzo!','¿Duelo?','¡Buena esa!','Hoy estudié bastante','¡Nos vemos arriba!','¡Qué semana!'];
+function reaccionar(el){
+  try{
+    if(!el||el.dataset.rs37oc)return;el.dataset.rs37oc='1';
+    const yo=el.classList.contains('me')||el.hasAttribute('data-v37v')||el.hasAttribute('data-v37m');
+    const fr=(yo?FR_YO:FR_RIV)[Math.floor(Math.random()*6)];
+    el.classList.remove('rs37hop');void el.offsetWidth;el.classList.add('rs37hop');
+    const r=el.getBoundingClientRect(),b=document.createElement('div');
+    b.className='rs37bur';b.setAttribute('role','status');b.textContent=fr;
+    b.style.left=Math.max(8,Math.min(window.innerWidth-190,r.left+r.width/2-90))+'px';
+    b.style.top=Math.max(8,r.top-38)+'px';
+    document.body.appendChild(b);
+    setTimeout(function(){try{b.remove();el.classList.remove('rs37hop');delete el.dataset.rs37oc}catch(e){}},1700);
+  }catch(e){}
+}
+document.addEventListener('click',function(e){try{const el=e.target.closest('.rs37lav,[data-v37v],[data-v37m]');if(el&&!e.target.closest('[data-a]'))reaccionar(el)}catch(x){}});
+document.addEventListener('keydown',function(e){try{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('rs37lav')){e.preventDefault();reaccionar(e.target)}}catch(x){}});
+(function(){
+  if(document.getElementById('rs103css'))return;
+  const st=document.createElement('style');st.id='rs103css';
+  st.textContent=[
+   '.rs37bur{position:fixed;z-index:60;width:180px;text-align:center;padding:6px 10px;border-radius:14px;font-size:13px;font-weight:700;background:var(--cd,#fff);color:var(--tx,#111);border:2px solid var(--ac,#6366f1);box-shadow:0 6px 18px rgba(0,0,0,.18);pointer-events:none}',
+   '.ns-av.rs37lav{background:none;width:36px;height:35px;border-radius:0;cursor:pointer;overflow:visible}',
+   '.ns-av.rs37lav svg{width:36px;height:35px;display:block}',
+   '.lg>span:has(>.rs37lav){display:inline-flex;align-items:center;gap:2px;min-width:0}',
+   '.ns-av.rs37lav:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:10px}',
+   '.ns-podav{display:block;width:58px;height:56px;cursor:pointer}',
+   '.ns-podav svg{width:58px!important;height:56px!important}',
+   '[data-v37v],[data-v37m]{cursor:pointer}',
+   '@media(prefers-reduced-motion:no-preference){',
+   ' @keyframes rs37hop{0%{transform:translateY(0) scale(1)}25%{transform:translateY(2px) scale(1.08,.9)}55%{transform:translateY(-12px) scale(.95,1.06)}80%{transform:translateY(0) scale(1.04,.96)}100%{transform:none}}',
+   ' @keyframes rs37reto{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}',
+   ' @keyframes rs37sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}',
+   ' @keyframes rs37giro{to{transform:rotate(360deg)}}',
+   ' @keyframes rs37ola{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-2px) rotate(-6deg)}60%{transform:translateY(-1px) rotate(5deg)}}',
+   ' @keyframes rs37in{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}',
+   ' @keyframes rs37bur{0%{transform:translateY(6px) scale(.8);opacity:0}15%{transform:none;opacity:1}85%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}',
+   ' .rs37bur{animation:rs37bur 1.7s ease forwards}',
+   ' .rs37hop svg,.rs37hop{animation:rs37hop .7s ease!important}',
+   ' .rsav-borla{animation:rs37sway 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:0 0}',
+   ' .rsav-flor{animation:rs37giro 14s linear infinite;transform-box:fill-box;transform-origin:center}',
+   ' .rsav-libro{animation:rs37flot 2.8s ease-in-out infinite;transform-box:fill-box}',
+   ' .ns-av.rs37lav svg{animation:rs37in .45s ease both;transform-origin:center bottom}',
+   ' .lg.me .ns-av.rs37lav svg{animation:rs37in .45s ease both,rs37ola 2.4s ease-in-out .5s infinite}',
+   ' .lg.up .ns-av.rs37lav svg{animation:rs37in .45s ease both,rs37flot 3s ease-in-out .6s infinite}',
+   ' .lg:has(.rs41d:hover) .ns-av.rs37lav svg,.lg:has(.rs41d:focus-visible) .ns-av.rs37lav svg{animation:rs37reto .45s ease 2}',
+   ' .ns-podav svg{animation:rs37flot 2.6s ease-in-out infinite}',
+   ' .ns-pod.p1 .ns-podav svg{animation:rs37hop 1.1s ease .3s 2,rs37flot 2.6s ease-in-out 2.6s infinite}',
+   '}'].join('');
+  document.head.appendChild(st);
+})();
 
 /* API para pruebas (RS36 se mantiene como alias) */
-window.RS37={cfg:cfg,random:random,svg:avatarSVG,mini:miniAvatar,inyectar:inyectarTodo,inyectarFB:inyectarFBp,FORMAS:FORMAS,COLORES:COLORES};
+window.RS37={cfg:cfg,random:random,svg:avatarSVG,mini:miniAvatar,inyectar:inyectarTodo,inyectarFB:inyectarFBp,FORMAS:FORMAS,COLORES:COLORES,rival:rival,rivalCfg:rivalCfg,reaccionar:reaccionar};
 window.RS36=window.RS37;
 })();
 
@@ -3725,9 +3904,9 @@ function I(n){try{return(window.RS35&&RS35.ico(n))||''}catch(e){return''}}
 function pool(){if(!DB.pref)DB.pref={};if(!DB.pref.avit)DB.pref.avit={};return DB.pref.avit}
 function tengo(llave){return !!(DB.pref&&DB.pref.avit&&DB.pref.avit[llave])}
 
-var PRECIO={'pr':120,'vi':100,'x2':250,'a:7':300,'a:8':280,'a:9':700,'a:10':600,'a:11':450,'a:12':500,'a:13':800,'a:14':900,'c:#f5c542':150,'c:#22d3ee':150,'c:#e879f9':150,'c:#fbbf24':160,'c:#34d399':160,'c:#f472b6':160,'c:#a78bfa':150,'c:#f97316':170,'c:#14b8a6':170,'c:#e11d48':180};
+var PRECIO={'pr':120,'vi':100,'x2':250,'a:7':300,'a:8':280,'a:9':700,'a:10':600,'a:11':450,'a:12':500,'a:13':800,'a:14':900,'a:15':650,'a:16':420,'a:17':750,'a:18':350,'a:19':680,'a:20':550,'c:#7c3aed':170,'c:#15803d':170,'c:#0369a1':170,'c:#92400e':180,'c:#f5c542':150,'c:#22d3ee':150,'c:#e879f9':150,'c:#fbbf24':160,'c:#34d399':160,'c:#f472b6':160,'c:#a78bfa':150,'c:#f97316':170,'c:#14b8a6':170,'c:#e11d48':180};
 var DOW=['L','Ma','Mi','J','V','S','D'];/* dow() 0 = lunes */
-var NCOLOR={'#f5c542':'Oro real','#22d3ee':'Cian hielo','#e879f9':'Lila neon','#fbbf24':'Ambar sol','#34d399':'Menta fresca','#f472b6':'Rosa chicle','#a78bfa':'Violeta pastel','#f97316':'Naranja atardecer','#14b8a6':'Turquesa caribe','#e11d48':'Carmesi real'};
+var NCOLOR={'#f5c542':'Oro real','#22d3ee':'Cian hielo','#e879f9':'Lila neon','#fbbf24':'Ambar sol','#34d399':'Menta fresca','#f472b6':'Rosa chicle','#a78bfa':'Violeta pastel','#f97316':'Naranja atardecer','#14b8a6':'Turquesa caribe','#e11d48':'Carmesi real','#7c3aed':'Morado uva','#15803d':'Verde selva','#0369a1':'Azul Pacífico','#92400e':'Café de montaña'};
 
 /* catalogo de la tienda, segun el usuario actual */
 function items(u){
@@ -3747,6 +3926,12 @@ function items(u){
   lista.push({k:'a:12',ico:'corbata',n:'Corbata de honor',d:'Articulo de avatar premium: para dias grandes.',p:PRECIO['a:12'],on:!tengo('t')});
   lista.push({k:'a:13',ico:'gema',n:'Gema del saber',d:'Articulo de avatar premium: gema que flota junto a tu avatar.',p:PRECIO['a:13'],on:!tengo('g')});
   lista.push({k:'a:14',ico:'llave',n:'Llave maestra',d:'Articulo de avatar premium: llave dorada que flota junto a tu avatar.',p:PRECIO['a:14'],on:!tengo('l')});
+  lista.push({k:'a:15',ico:'birrete',n:'Birrete de grado',d:'Articulo de avatar premium: para celebrar desde ya tu grado.',p:PRECIO['a:15'],on:!tengo('bi')});
+  lista.push({k:'a:16',ico:'flor',n:'Orquídea',d:'Articulo de avatar premium: la flor nacional de Colombia en tu cabeza.',p:PRECIO['a:16'],on:!tengo('or')});
+  lista.push({k:'a:17',ico:'medalla',n:'Medalla de oro',d:'Articulo de avatar premium: medalla con cinta tricolor para tu pecho.',p:PRECIO['a:17'],on:!tengo('me')});
+  lista.push({k:'a:18',ico:'lapiz',n:'Lápiz en la oreja',d:'Articulo de avatar premium: listo para resolver cualquier pregunta.',p:PRECIO['a:18'],on:!tengo('la')});
+  lista.push({k:'a:19',ico:'aguadeno',n:'Sombrero aguadeño',d:'Articulo de avatar premium: sombrero blanco de cinta negra, de tierra cafetera.',p:PRECIO['a:19'],on:!tengo('ag')});
+  lista.push({k:'a:20',ico:'cuaderno',n:'Libro flotante',d:'Articulo de avatar premium: un libro abierto que flota junto a tu avatar.',p:PRECIO['a:20'],on:!tengo('li')});
   return lista;
 }
 
@@ -3829,6 +4014,12 @@ function comprar(k){
   else if(k==='a:12'){pool().t=1;say('Corbata de honor comprada. Ponla en Perfil, Personalizar.')}
   else if(k==='a:13'){pool().g=1;say('Gema del saber comprada. Ponla en Perfil, Personalizar.')}
   else if(k==='a:14'){pool().l=1;say('Llave maestra comprada. Ponla en Perfil, Personalizar.')}
+  else if(k==='a:15'){pool().bi=1;say('Birrete de grado comprado. Ponlo en Perfil, Personalizar.')}
+  else if(k==='a:16'){pool().or=1;say('Orquídea comprada. Ponla en Perfil, Personalizar.')}
+  else if(k==='a:17'){pool().me=1;say('Medalla de oro comprada. Ponla en Perfil, Personalizar.')}
+  else if(k==='a:18'){pool().la=1;say('Lápiz en la oreja comprado. Ponlo en Perfil, Personalizar.')}
+  else if(k==='a:19'){pool().ag=1;say('Sombrero aguadeño comprado. Ponlo en Perfil, Personalizar.')}
+  else if(k==='a:20'){pool().li=1;say('Libro flotante comprado. Ponlo en Perfil, Personalizar.')}
   else if(k.indexOf('c:')===0){pool()['c'+k.slice(2)]=1;say('Color premium comprado. Usalo en Perfil, Personalizar.')}
   save();S.rs42=null;S.tab='tienda';render();
 }
@@ -4167,7 +4358,7 @@ function tarjeta(){
     var mm=miniMarc(u,c.n);
     return '<div class="rs46r"><span class="ic">'+I(c.rs?'duelo':'movil')+'</span>'
       +'<span class="tx"><b>'+esc(c.n)+'</b><span>'
-      +(c.rs?'Rival real (nube)':'De este dispositivo')
+      +(c.rs?'Rival real':'De este dispositivo')
       +' \u00b7 '+ (c.wxp) +' XP de la semana'+suf+(mm?' | marcador '+mm:'')+'</span></span>'
       +'<button class="bt" data-a="rs41d" data-v="'+encodeURIComponent(c.n)+'" title="Duelo contra '+esc(c.n)+'">'+I('duelo')+' Duelo</button></div>';
   }).join('');
@@ -5132,6 +5323,20 @@ function repintarSup(){
     else main.insertBefore(n2,main.children[1]||null);
   }catch(e){}
 }
+/* v107: baneo con fecha de fin (perfiles.baneado_hasta). Sin fecha = indefinido. */
+var DUR=[[1,'1 día'],[3,'3 días'],[7,'7 días'],[15,'15 días'],[30,'30 días'],[0,'Sin fecha']];
+function banActivo(f){return !!(f&&f.baneado&&(!f.baneado_hasta||Date.parse(f.baneado_hasta)>Date.now()))}
+function fechaBan(iso){try{return new Date(iso).toLocaleString('es-CO',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}catch(e){return String(iso).slice(0,10)}}
+function estadoBan(f){
+  if(!banActivo(f))return '⟦check⟧ Activo';
+  if(f.baneo_motivo==='Llave revocada')return '⟦prohibido⟧ Sin acceso (llave revocada)';
+  return '⟦prohibido⟧ '+(f.baneado_hasta?'Baneado hasta '+esc(fechaBan(f.baneado_hasta)):'Baneado sin fecha');
+}
+function actualizarBan(c,id,datos,simple){
+  return c.from('perfiles').update(datos).eq('id',id).then(function(r){
+    if(r&&r.error&&/baneado_hasta|baneo_motivo|column/i.test(String(r.error.message||'')))return c.from('perfiles').update(simple).eq('id',id);
+    return r});
+}
 function panelHtml(){
   var filas=sup59.filas;
   var h='<section class="card" data-rs59sup="1"><b>⟦escudo⟧ Panel de Supervisi\u00f3n</b>';
@@ -5145,8 +5350,10 @@ function panelHtml(){
       h+='<tr><td style="padding:6px 8px;border-bottom:1px solid var(--br)">'+esc(f.nombre||f.email||'')+'</td>'+
         '<td style="padding:6px 8px;border-bottom:1px solid var(--br)">'+esc(f.grado||'')+'</td>'+
         '<td style="padding:6px 8px;border-bottom:1px solid var(--br)">'+(f.puntos|0)+'</td>'+
-        '<td style="padding:6px 8px;border-bottom:1px solid var(--br)">'+(f.baneado?'⟦prohibido⟧ Baneado':'⟦check⟧ Activo')+'</td>'+
-        '<td style="padding:6px 8px;border-bottom:1px solid var(--br)"><button class="g" data-a="rs59ban" data-v="'+f.id+'|'+(f.baneado?'0':'1')+'">'+(f.baneado?'Desbanear':'Banear')+'</button></td></tr>';
+        '<td style="padding:6px 8px;border-bottom:1px solid var(--br)">'+estadoBan(f)+'</td>'+
+        '<td style="padding:6px 8px;border-bottom:1px solid var(--br)">'+(banActivo(f)
+          ?'<button class="g" data-a="rs59ban" data-v="'+f.id+'|0">Quitar baneo</button>'
+          :'<div class="row" style="gap:6px;flex-wrap:nowrap"><select id="rsbd-'+f.id+'" aria-label="Duración del baneo de '+esc(f.nombre||f.email||'')+'" style="padding:6px;border:2px solid var(--br);border-radius:var(--r1);background:var(--cd);color:var(--tx)">'+DUR.map(function(d){return '<option value="'+d[0]+'"'+(d[0]===7?' selected':'')+'>'+d[1]+'</option>'}).join('')+'</select><button class="g" data-a="rs59bant" data-v="'+f.id+'">Banear</button></div>')+'</td></tr>';
     });
     h+='</tbody></table></div>';
   }
@@ -5165,9 +5372,11 @@ function traerSup(forzar){
     if(sup59.filas&&!forzar&&Date.now()-sup59.cuando<60000){repintarSup();return}
     var c=cliente();if(!c)return;
     sup59.ocupado=true;
-    var q=c.from('perfiles').select('id,nombre,email,grado,rol,baneado,puntos').order('nombre').limit(200);
-    if(sup59.rol==='profesor'&&sup59.grado)q=q.eq('grado',sup59.grado);
-    q.then(function(r){
+    var consulta=function(cols){var q=c.from('perfiles').select(cols).order('nombre').limit(200);if(sup59.rol==='profesor'&&sup59.grado)q=q.eq('grado',sup59.grado);return q};
+    consulta('id,nombre,email,grado,rol,baneado,baneado_hasta,baneo_motivo,puntos').then(function(r){
+      if(r&&r.error&&/baneado_hasta|baneo_motivo|column/i.test(String(r.error.message||'')))return consulta('id,nombre,email,grado,rol,baneado,puntos');
+      return r;
+    }).then(function(r){
       sup59.ocupado=false;sup59.cuando=Date.now();
       sup59.filas=(r&&r.data)||null;
       if(r&&r.error){sup59.filas=null;console.warn('[v59] panel:',r.error.message||r.error)}
@@ -5211,7 +5420,14 @@ try{
     rs59ban:function(v){try{
       var p=String(v||'').split('|'),id=p[0],val=p[1]==='1';
       var c=cliente();if(!c||!id)return;
-      c.from('perfiles').update({baneado:val}).eq('id',id).then(function(){sup59.filas=null;traerSup(true)});
+      var datos=val?{baneado:true}:{baneado:false,baneado_hasta:null,baneo_motivo:null};
+      actualizarBan(c,id,datos,{baneado:val}).then(function(){sup59.filas=null;traerSup(true)});
+    }catch(e){}},
+    rs59bant:function(id){try{
+      var c=cliente();if(!c||!id)return;
+      var sel=document.getElementById('rsbd-'+id),dias=sel?parseInt(sel.value,10)||0:7;
+      var datos={baneado:true,baneado_hasta:dias?new Date(Date.now()+dias*864e5).toISOString():null,baneo_motivo:dias?('Suspensión de '+dias+(dias===1?' día':' días')):'Suspensión sin fecha'};
+      actualizarBan(c,id,datos,{baneado:true}).then(function(){sup59.filas=null;traerSup(true)});
     }catch(e){}},
     rs59supref:function(){sup59.filas=null;traerSup(true)},
     rs81grupo:function(v){try{
@@ -5567,7 +5783,7 @@ function dueloRecuperarInyectar(){
 function dueloCard(){
   var c=cliente(),uid=miSesion();
   var h='<div class="card" data-rs63duel="1"><b>\ud83e\udd8a Duelo en vivo</b>';
-  if(!c||!uid)return h+'<p class="mu">Necesita la nube activa (sesi\u00f3n iniciada en Supabase). Mientras tanto, el duelo cl\u00e1sico reta a rivales de la app.</p></div>';
+  if(!c||!uid)return h+'<p class="mu">Necesita la nube activa (sesi\u00f3n iniciada en la nube). Mientras tanto, el duelo cl\u00e1sico reta a rivales de la app.</p></div>';
   if(dv.activo)return h+'<p class="mu">Sala <b>'+esc0(dv.codigo)+'</b> \u00b7 rival: '+esc0(dv.rival||'esperando...')+'</p>'+(dv.msg?'<p class="mu">'+esc0(dv.msg)+'</p>':'')+'<div class="row"><button class="g" data-a="rs63dsalir">Salir de la sala</button></div></div>';
   h+='<p class="mu">Crea una sala y comparte el c\u00f3digo con un compa\u00f1ero, o \u00fanete a la suya. 10 preguntas en tiempo real; gana quien m\u00e1s acierte.</p>';
   h+='<div class="row"><input id="rs63sala" style="max-width:130px" placeholder="C\u00f3digo" maxlength="6" aria-label="C\u00f3digo de sala" value="'+esc0(dv.codigo)+'"><button data-a="rs63dc">Crear sala</button><button class="g" data-a="rs63du">Unirse</button></div>';
@@ -5954,6 +6170,11 @@ try{
     window.__rs63ban=1;
     var b63=A.rs59ban;
     A.rs59ban=function(v){try{var p=String(v||'').split('|');auditar(p[1]==='1'?'baneo':'desbaneo','perfil '+p[0])}catch(e){}return b63.apply(this,arguments)};
+  }
+  if(typeof A!=='undefined'&&A.rs59bant&&!window.__rs63bant){
+    window.__rs63bant=1;
+    var bt63=A.rs59bant;
+    A.rs59bant=function(id){try{var sel=document.getElementById('rsbd-'+id);auditar('baneo','perfil '+id+' · '+(sel&&sel.value!=='0'?sel.value+' días':'sin fecha'))}catch(e){}return bt63.apply(this,arguments)};
   }
   if(typeof A!=='undefined'&&A.rs61nube&&!window.__rs63nube){
     window.__rs63nube=1;
@@ -6534,9 +6755,22 @@ html.ns .rs39ban[data-k=tienda]::before{content:"";position:absolute;left:0;righ
 .ns-barras span.cero{background:var(--br);height:4px!important}
 .ns-ejes{display:flex;gap:8px;font-size:11px;color:var(--mu);margin-top:4px}
 .ns-ejes span{flex:1;text-align:center;min-width:10px}
+.ns-ejes span.hoy{color:var(--tx);font-weight:800}
+.ns-rv{display:inline-flex;gap:4px;padding:3px;border-radius:12px;background:var(--br)}
+.ns-rv button{padding:5px 14px;min-height:32px;border-radius:9px!important;border:0!important;box-shadow:none!important;background:transparent!important;color:var(--tx)!important;font-weight:700}
+.ns-rv button.on{background:var(--cd)!important;box-shadow:0 1px 3px rgba(0,0,0,.18)!important}
+.ns-num{height:110px;margin-top:18px}
+.ns-num span{cursor:pointer}
+.ns-num{gap:5px!important}
+.ns-num span em{position:absolute;top:-17px;left:-4px;right:-4px;text-align:center;font-style:normal;font-size:11px;font-weight:700;color:var(--tx)}
+.ns-num span.hoy{background:linear-gradient(180deg,#34d399,#059669)}
+.ns-num span.viejo{background:repeating-linear-gradient(135deg,#93c5fd,#93c5fd 4px,#bfdbfe 4px,#bfdbfe 8px)}
+.ns-num span:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.ns-det{margin:6px 0 0;font-size:13px;font-weight:700}
 /* Carreras: pestanas y etapas */
 .ns-pills{gap:8px!important}
-.ns-pills .chip{border-radius:10px;padding:8px 16px}
+.ns-pills{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));overflow:visible!important;flex-wrap:wrap}
+.ns-pills .chip{border-radius:10px;padding:8px 10px;white-space:normal!important;text-align:center;justify-content:center;display:flex;align-items:center;line-height:1.2;min-height:44px;width:100%;margin:0;flex:none}
 #app .ns-pills .chip.on:not(.rs35a){background:linear-gradient(180deg,#3b82f6,#1d4ed8)!important;color:#fff!important;border-color:transparent!important;box-shadow:none!important}
 .ns-pills .chip.on{background:linear-gradient(180deg,#3b82f6,#1d4ed8)!important;color:#fff!important;border-color:transparent!important}
 .ns-carh{display:flex;gap:14px;align-items:center;margin-bottom:6px}
@@ -6545,7 +6779,8 @@ html.ns .rs39ban[data-k=tienda]::before{content:"";position:absolute;left:0;righ
 .ns-carh b{font-size:19px}
 .ns-etapas{margin:14px 0 6px;padding:14px;border-radius:14px;border:1px solid var(--br);background:var(--cd2)}
 .ns-etapas>b{display:block;margin-bottom:12px}
-@media(max-width:600px){.ns-etapas{overflow-x:auto;-webkit-overflow-scrolling:touch}.ns-etapas .ns-pasos{min-width:540px}}
+@media(max-width:600px){.ns-etapas{padding:12px 8px}.ns-pasos{gap:2px}.ns-paso{font-size:11px}.ns-paso i{width:38px;height:38px}.ns-pasos:before{top:18px}.ns-paso small{font-size:10px}}
+.ns-paso{min-width:0;overflow-wrap:anywhere;hyphens:auto}
 .ns-pasos{display:flex;align-items:flex-start;justify-content:space-between;position:relative;gap:6px}
 .ns-pasos:before{content:"";position:absolute;left:24px;right:24px;top:21px;height:3px;background:var(--br)}
 .ns-paso{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;font-size:13px;font-weight:800}
@@ -6594,6 +6829,30 @@ function anillo(p,color){p=Math.max(0,Math.min(100,Math.round(p)));var r=40,c=2*
 /* Dias de estudio por semana (u.dd: fechas con al menos una respuesta), ultimas 8 semanas */
 function semanas(u){var dd=Array.isArray(u&&u.dd)?u.dd:[],hoy=new Date();hoy.setHours(12,0,0,0);var out=[];
   for(var w=7;w>=0;w--){var n=0;for(var d=0;d<7;d++){var f=new Date(hoy.getTime()-(w*7+d)*864e5).toISOString().slice(0,10);if(dd.indexOf(f)>=0)n++}out.push(n)}return out}
+/* v104: respuestas por dia (u.rd: {fecha:[aciertos,respuestas]}); dias viejos sin conteo cuentan como estudiados (u.dd) */
+var DIAS=['D','L','M','Mi','J','V','S'];
+function fecha(d){return new Date(Date.now()-d*864e5).toISOString().slice(0,10)}
+function diaRd(u,f){var r=u&&u.rd&&u.rd[f];return r?{ok:r[0]|0,n:r[1]|0,viejo:false}:{ok:0,n:0,viejo:Array.isArray(u&&u.dd)&&u.dd.indexOf(f)>=0}}
+function serie(u,modo){var out=[];
+  if(modo==='mes'){var MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],ah=new Date(),rd=(u&&u.rd)||{},dd=Array.isArray(u&&u.dd)?u.dd:[];
+    for(var mm=11;mm>=0;mm--){var dt=new Date(ah.getFullYear(),ah.getMonth()-mm,1),pre=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0'),ok2=0,n2=0,dias2={};
+      Object.keys(rd).forEach(function(k){if(k.slice(0,7)===pre){ok2+=rd[k][0]|0;n2+=rd[k][1]|0;dias2[k]=1}});dd.forEach(function(k){if(String(k).slice(0,7)===pre)dias2[k]=1});
+      var nd=Object.keys(dias2).length;out.push({v:n2,ok:ok2,viejo:!n2&&nd>0,e:MES[dt.getMonth()],hoy:mm===0,t:MES[dt.getMonth()]+' '+dt.getFullYear()+': '+(n2?n2+' respuestas, '+ok2+' correctas, ':'')+nd+(nd===1?' día':' días')+' de estudio'})}}
+  else if(modo==='semana'){for(var w=3;w>=0;w--){var ok=0,n=0,dias=0;for(var d=0;d<7;d++){var x=diaRd(u,fecha(w*7+d));ok+=x.ok;n+=x.n;if(x.n||x.viejo)dias++}
+      out.push({v:n,ok:ok,e:w===0?'Esta semana':w===1?'Hace 1 sem.':'Hace '+w+' sem.',hoy:w===0,t:n+' respuestas, '+ok+' correctas, '+dias+(dias===1?' día':' días')+' de estudio'})}}
+  else{for(var k=6;k>=0;k--){var f=fecha(k),y=diaRd(u,f),dw=new Date(f+'T12:00:00').getDay();
+      out.push({v:y.n,ok:y.ok,viejo:y.viejo&&!y.n,e:k===0?'Hoy':DIAS[dw],hoy:k===0,t:(k===0?'Hoy':f)+': '+(y.n?y.n+' respuestas, '+y.ok+' correctas ('+Math.round(y.ok/y.n*100)+' %)':y.viejo?'estudiaste (sin conteo de ese día)':'sin práctica')})}}
+  return out}
+function grafica(u,modo){if(modo!=='semana'&&modo!=='mes')modo='dias';var g=serie(u,modo),m=Math.max(1,Math.max.apply(null,g.map(function(x){return x.v})));
+  var tot=g.reduce(function(a,x){return a+x.v},0),ok=g.reduce(function(a,x){return a+x.ok},0);
+  return '<div class="ns-rv" role="group" aria-label="Periodo de la gráfica">'+[['dias','Días'],['semana','Semana'],['mes','Mes']].map(function(o){var on=o[0]===modo;return '<button type="button" data-a="nsrv" data-v="'+o[0]+'" aria-pressed="'+on+'"'+(on?' class="on"':'')+'>'+o[1]+'</button>'}).join('')+'</div>'+
+   '<p class="mu" style="margin:6px 0 0">'+(modo==='mes'?'Respuestas por mes · últimos 12 meses':modo==='semana'?'Respuestas por semana · últimas 4 semanas':'Respuestas por día · últimos 7 días')+'</p>'+
+   '<div class="ns-barras ns-num" role="img" aria-label="'+esc2(g.map(function(x){return x.t}).join('; '))+'">'+g.map(function(x){
+     return '<span class="'+(x.v?'':x.viejo?'viejo':'cero')+(x.hoy?' hoy':'')+'" style="height:'+(x.v?Math.max(8,Math.round(x.v/m*100)):x.viejo?18:0)+'%" title="'+esc2(x.t)+'" tabindex="0"><em>'+(x.v||'')+'</em></span>'}).join('')+'</div>'+
+   '<div class="ns-ejes" aria-hidden="true">'+g.map(function(x){return '<span'+(x.hoy?' class="hoy"':'')+'>'+esc2(x.e)+'</span>'}).join('')+'</div>'+
+   '<p class="mu" style="margin:6px 0 0">'+(tot?'Total: <b>'+tot+'</b> respuestas, '+Math.round(ok/tot*100)+' % correctas. Toca una barra para ver el detalle.':'Aún no hay respuestas en este periodo.')+'</p>'}
+try{A.nsrv=function(v){S.nsrv=(v==='mes'||v==='semana')?v:'dias';render()}}catch(e){}
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('.ns-num span[title]');if(!b)return;var p=b.closest('.card');if(!p)return;var d=p.querySelector('.ns-det');if(!d){d=document.createElement('p');d.className='ns-det';d.setAttribute('aria-live','polite');b.parentNode.parentNode.appendChild(d)}d.textContent=b.getAttribute('title')});
 function barras(v,etq){var m=Math.max(1,Math.max.apply(null,v));
   return '<div class="ns-barras" role="img" aria-label="'+esc2(etq)+': '+v.join(', ')+'">'+v.map(function(n){return '<span class="'+(n?'':'cero')+'" style="height:'+Math.round(n/m*100)+'%"></span>'}).join('')+'</div>'+
    '<div class="ns-ejes" aria-hidden="true">'+v.map(function(_,i){return '<span>'+(i===v.length-1?'Hoy':'-'+(v.length-1-i)+'s')+'</span>'}).join('')+'</div>'}
@@ -6615,7 +6874,10 @@ function ordenar(main){
   if(antes.length||entre.length){main.insertBefore(ban,top.nextSibling);
     var ref=ban.nextSibling;antes.concat(entre).forEach(function(x){main.insertBefore(x,ref)})}
   if(typeof S!=='undefined'&&S.tab==='liga'){var lc=hijos(main).filter(function(el){return el.classList.contains('card')&&el.querySelector(':scope>.lg')})[0];
-    if(lc&&ban.nextElementSibling!==lc){main.insertBefore(lc,ban.nextSibling);var tp=tarjeta(main,'Temporada');if(tp)main.insertBefore(tp,lc.nextSibling)}}
+    var tu0=main.querySelector(':scope>[data-tut]'),ant=tu0||ban;
+    if(lc&&ant.nextElementSibling!==lc){main.insertBefore(lc,ant.nextSibling);var tp=tarjeta(main,'Temporada');if(tp)main.insertBefore(tp,lc.nextSibling)}}
+  /* v104: el tutorial de la pestana va siempre justo despues del encabezado */
+  var tu=main.querySelector(':scope>[data-tut]');if(tu&&ban.nextElementSibling!==tu)main.insertBefore(tu,ban.nextSibling);
   return ban;
 }
 var pend=0;
@@ -6650,7 +6912,7 @@ function repaso(main,ban){
     var ok=u.ok|0,tot=u.tot|0,p=tot?ok/tot*100:0,er=tot?100-Math.round(p):0;
     var c=document.createElement('div');c.className='card';c.setAttribute('data-ns','rend');
     c.innerHTML='<b>Tu rendimiento</b><div class="ns-rend" style="margin-top:10px"><div class="ns-ring">'+anillo(p,'#22c55e')+'<div><b>Aciertos</b><span class="ns-leg">'+er+'% Errores</span><p class="mu" style="margin:4px 0 0">'+ok+' de '+tot+' respuestas</p></div></div>'+
-     '<div><p class="mu" style="margin:0">Días de estudio por semana</p>'+barras(semanas(u),'Días de estudio en las últimas 8 semanas')+'</div></div>';
+     '<div>'+grafica(u,S.nsrv)+'</div></div>';
     main.insertBefore(c,fila?fila.nextSibling:ban.nextSibling);
   }
 }
@@ -6663,12 +6925,13 @@ function carreras(main,ban){
     var desc=tit.nextElementSibling;card.insertBefore(h,tit);tit.remove();if(desc&&desc.tagName==='P')h.querySelector('div').appendChild(desc)}
   var et=Array.prototype.slice.call(card.querySelectorAll(':scope>.card'));if(!et.length)return;
   var pasos=et.map(function(e,i){var b=e.querySelector('b'),s=e.querySelector('span.mu');var nom=(b?b.textContent:'').replace(/^\d+\.\s*/,'');
-    var niv=(s?s.textContent:'').replace(/^\s*·\s*/,'').split('·')[0].trim();var abierta=!(parseFloat(e.style.opacity)<1);
-    return {nom:nom,niv:niv,abierta:abierta}});
-  var act=0;pasos.forEach(function(p,i){if(p.abierta)act=i});
+    var niv=(s?s.textContent:'').replace(/^\s*·\s*/,'').split('·')[0].trim();
+    /* v102: el estado lo da la vista (data-est); sin evaluacion solo Fundamentos esta en curso y nada aparece superado */
+    var est=e.getAttribute('data-est')||(i===0?'act':'lk');
+    return {nom:nom,niv:niv,est:est,abierta:est!=='lk'}});
   var box=document.createElement('div');box.className='ns-etapas';
-  box.innerHTML='<b>Etapas de formación</b><div class="ns-pasos">'+pasos.map(function(p,i){var cl=!p.abierta?'':(i<act?'ok':'act');
-    return '<div class="ns-paso '+cl+'"><i aria-hidden="true">'+(!p.abierta?IC.candado:(i<act?IC.check:(i+1)))+'</i>'+esc2(p.nom)+'<small>'+esc2(p.niv)+(p.abierta?'':' · bloqueada')+'</small></div>'}).join('')+'</div>';
+  box.innerHTML='<b>Etapas de formación</b><div class="ns-pasos">'+pasos.map(function(p,i){var cl=p.est==='lk'?'':p.est;
+    return '<div class="ns-paso '+cl+'"><i aria-hidden="true">'+(p.est==='lk'?IC.candado:(p.est==='ok'?IC.check:(i+1)))+'</i>'+esc2(p.nom)+'<small>'+esc2(p.niv)+(p.abierta?'':' · bloqueada')+'</small></div>'}).join('')+'</div>';
   var det=document.createElement('details');det.className='ns-det';det.innerHTML='<summary>Ver qué se estudia en cada etapa</summary>';
   et[0].parentNode.insertBefore(box,et[0]);box.parentNode.insertBefore(det,box.nextSibling);et.forEach(function(e){det.appendChild(e)});
 }
@@ -6683,12 +6946,16 @@ function liga(main,ban){
   if(tit){var h=document.createElement('div');h.className='ns-ligah';tit.parentNode.insertBefore(h,tit);h.appendChild(tit);
     if(cierra)h.insertAdjacentHTML('beforeend','<span class="ns-temp">Cierra en '+esc2(cierra.textContent)+'</span>')}
   var filas=Array.prototype.slice.call(card.querySelectorAll(':scope>.lg'));
-  var top3=filas.slice(0,3).map(function(f){var n=f.querySelector('span'),x=(f.textContent.match(/(\d[\d.]*)\s*XP/)||[])[1]||'0';return {n:n?n.textContent:'',x:x}});
+  var avR=function(nm,yo){try{return (window.RS37&&RS37.rival)?RS37.rival(nm,yo):''}catch(e){return''}};
+  var top3=filas.slice(0,3).map(function(f){var n=f.querySelector('span'),x=(f.textContent.match(/(\d[\d.]*)\s*XP/)||[])[1]||'0',yo=f.classList.contains('me'),nm=n?n.textContent.replace(/ \(tú\)$/,'').trim():'';return {n:n?n.textContent:'',x:x,av:avR(nm,yo),yo:yo,nm:nm}});
   if(top3.length===3){var pod=document.createElement('div');pod.className='ns-podio';pod.setAttribute('aria-label','Podio de la semana');
     var col=['#e5e7eb','#fbbf24','#f59e0b'];
-    pod.innerHTML=[[1,'p2'],[0,'p1'],[2,'p3']].map(function(q){var t=top3[q[0]];return '<div class="ns-pod '+q[1]+'">'+TROFEO(q[0]===0?'#fbbf24':q[0]===1?'#cbd5e1':'#f59e0b')+'<span class="n">'+esc2(t.n)+'</span><span class="x">'+esc2(t.x)+' XP</span><div class="base">'+(q[0]+1)+'</div></div>'}).join('');
+    pod.innerHTML=[[1,'p2'],[0,'p1'],[2,'p3']].map(function(q){var t=top3[q[0]];return '<div class="ns-pod '+q[1]+'">'+(t.av?'<span class="ns-podav rs37lav'+(t.yo?' me':'')+'" role="button" tabindex="0" aria-label="Saludar a '+esc2(t.nm)+'">'+t.av+'</span>':'')+TROFEO(q[0]===0?'#fbbf24':q[0]===1?'#cbd5e1':'#f59e0b')+'<span class="n">'+esc2(t.n)+'</span><span class="x">'+esc2(t.x)+' XP</span><div class="base">'+(q[0]+1)+'</div></div>'}).join('');
     filas[0].parentNode.insertBefore(pod,filas[0])}
-  filas.forEach(function(f){var n=f.querySelector('span');if(n&&!f.querySelector('.ns-av'))n.insertAdjacentHTML('afterbegin','<i class="ns-av" aria-hidden="true">'+esc2((n.textContent.trim()[0]||'?').toUpperCase())+'</i>')});
+  filas.forEach(function(f){var n=f.querySelector('span');if(!n||f.querySelector('.ns-av'))return;
+    var yo=f.classList.contains('me'),nm=n.textContent.replace(/ \(tú\)$/,'').trim(),sv=avR(nm,yo);
+    if(sv){var vj=f.querySelector('[data-v37m3]');if(vj)vj.remove()}
+    n.insertAdjacentHTML('afterbegin',sv?'<i class="ns-av rs37lav'+(yo?' me':'')+'" role="button" tabindex="0" aria-label="Saludar a '+esc2(nm)+'">'+sv+'</i>':'<i class="ns-av" aria-hidden="true">'+esc2((n.textContent.trim()[0]||'?').toUpperCase())+'</i>')});
 }
 
 function perfil(main){
@@ -6701,7 +6968,7 @@ function perfil(main){
   var g=document.createElement('div');g.className='ns-pgrid';g.setAttribute('data-ns','pstats');
   g.innerHTML='<div class="card"><div class="ns-ring">'+anillo(pn,'#38bdf8')+'<div><b>Nivel '+nivel+'</b><span class="mu">Tu progreso: '+(500-xp%500)+' XP para el nivel '+(nivel+1)+'</span></div></div><div class="ns-nbar"><i style="width:'+Math.round(pn)+'%"></i></div></div>'+
    '<div class="card"><b>Estadísticas</b><ul class="ns-est"><li><span>Lecciones completadas</span><b>'+done+'</b></li><li><span>Racha actual</span><b>'+ra+(ra===1?' día':' días')+'</b></li><li><span>Puntos totales</span><b>'+xp.toLocaleString('es-CO')+' XP</b></li><li><span>Aciertos</span><b>'+p+'%</b></li></ul></div>'+
-   '<div class="card"><div class="ns-cons"><span class="bulb" aria-hidden="true">'+IC.foco+'</span><div><b>Consejos</b><p style="margin:4px 0 0">'+esc2(consejo)+'</p></div></div>'+barras(semanas(u),'Días de estudio en las últimas 8 semanas')+'</div>';
+   '<div class="card"><div class="ns-cons"><span class="bulb" aria-hidden="true">'+IC.foco+'</span><div><b>Consejos</b><p style="margin:4px 0 0">'+esc2(consejo)+'</p></div></div>'+grafica(u,S.nsrv)+'</div>';
   main.insertBefore(g,tabs.nextSibling);
   var pl=main.querySelector(':scope>[data-rs79pl]');if(pl)main.insertBefore(pl,g.nextSibling);
 }
@@ -6716,6 +6983,711 @@ function decorar(){
 try{var R101=render;render=function(){var r=R101.apply(this,arguments);try{decorar()}catch(e){}return r}}catch(e){}
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-ns-tt]');if(!b)return;TT=b.getAttribute('data-ns-tt');try{render()}catch(e){}});
 })();
+</script>
+<style id="rs-examen">
+/* v102 (11 de diciembre de 2026): cada cuenta estudia una sola prueba. */
+#app .rsex{border:2px solid var(--br);border-radius:12px;padding:10px 12px;margin:0}
+#app .rsex legend{font-weight:700;padding:0 4px}
+#app .rsex label{display:flex;align-items:center;gap:8px;font-weight:600;margin:6px 0;cursor:pointer}
+#app .rsex input[type=radio]{width:auto;min-height:0;margin:0}
+#app .rsex label.rsacu{display:none;flex-direction:column;align-items:stretch;margin-top:10px}
+#app .rsex p.rsacu{display:none}
+#app #rsedad:has(input[value=men]:checked) .rsacu{display:flex}
+#app #rsedad:has(input[value=men]:checked) p.rsacu{display:block}
+#app .rsex-el{display:grid;gap:10px;margin-top:12px}
+#app .rsex-el button{font-size:1.05em;padding:14px}
+</style>
+<script>
+/* v102 (11-dic-2026, pedido de la duena): (1) al registrarse se elige, obligatoriamente, la prueba
+   (Saber 11, Saber Pro o Saber TyT). Esa prueba queda fija en la cuenta (u.examen): el camino y
+   la ficha descargable solo muestran esa. Las cuentas que ya existian la eligen una vez al entrar. */
+(function(){
+var PRUEBAS=['Saber 11','Saber Pro','Saber TyT'];
+function usu(){try{return S.view==='app'&&DB&&DB.cur?DB.users[DB.cur]:null}catch(e){return null}}
+window.rsExamFijo=function(){var u=usu();return u&&PRUEBAS.indexOf(u.examen)>=0?u.examen:null};
+function aplicar(ex){
+  if(S.exam===ex)return;
+  S.exam=ex;S.area=null;S.niv=null;S.etapa=null;
+  try{AR.splice(0,AR.length,...CAT.areas.filter(function(a){return a.examen===ex}).map(function(a){return a.id}))}catch(e){}
+}
+var EX0=A.exam;
+A.exam=function(v){var f=rsExamFijo();return EX0.call(this,f||v)};
+A.rsexElegir=function(v){var u=usu();if(!u||PRUEBAS.indexOf(v)<0)return;u.examen=v;aplicar(v);S.tab='camino';S.L=null;S.R=null;try{save()}catch(e){}render()};
+function eleccion(){
+  document.getElementById('app').innerHTML='<main><h1>Reto 5aber</h1><div class="card"><h2>¿Qué prueba vas a estudiar?</h2>'+
+    '<p class="mu">Elige una. Tu camino y la ficha para imprimir mostrarán solo esa prueba.</p><div class="rsex-el">'+
+    PRUEBAS.map(function(x){return'<button data-a="rsexElegir" data-v="'+x+'">'+x+'</button>'}).join('')+'</div></div></main>';
+}
+/* Usuarios comunes no ven nombres de proveedores ni datos tecnicos (11-dic, pedido de la duena):
+   solo la cuenta con plan desarrollador los ve. Los proveedores se nombran en los Terminos y la
+   Politica de privacidad (vista legal S.pol y paginas /legal). */
+window.rsEsDev=function(){try{return !!(window.RS27&&RS27.sesion&&RS27.sesion())&&!!window.RS79&&RS79.plan==='desarrollador'}catch(e){return false}};
+var TEC=/supabase|vercel|table editor|user_id/i;
+function limpiarTexto(t){
+  return t.replace(/\s*\((?:Supabase|Vercel)\)/g,'').replace(/Supabase Realtime/g,'la nube')
+    .replace(/\b(en|de|desde|por|a) Supabase\b/g,'$1 la nube').replace(/Supabase/g,'la nube').replace(/Vercel/g,'el servidor');
+}
+function limpiar(raiz){
+  try{
+    if(!raiz||S.pol||rsEsDev())return;
+    var w=document.createTreeWalker(raiz,NodeFilter.SHOW_TEXT,null),n,ocultar=[];
+    while((n=w.nextNode())){
+      if(!TEC.test(n.nodeValue))continue;
+      var p=n.parentNode;if(!p||p.closest&&p.closest('script,style'))continue;
+      if(/table editor|user_id/i.test(n.nodeValue)){var bl=p.closest('p,li,small,div');if(bl)ocultar.push(bl);continue}
+      n.nodeValue=limpiarTexto(n.nodeValue);
+    }
+    ocultar.forEach(function(e){e.hidden=true});
+  }catch(e){}
+}
+window.rsLimpiarTecnico=limpiar;
+try{new MutationObserver(function(ms){var app=document.getElementById('app');if(!app||S.pol||rsEsDev())return;
+  ms.forEach(function(m){m.addedNodes.forEach(function(x){if(x.nodeType===1)limpiar(x);else if(x.nodeType===3&&x.parentNode)limpiar(x.parentNode)})})})
+  .observe(document.getElementById('app'),{childList:true,subtree:true})}catch(e){}
+var R102=render;
+render=function(){
+  var u=usu();
+  if(u&&!S.pol){
+    if(PRUEBAS.indexOf(u.examen)<0){eleccion();return}
+    aplicar(u.examen);
+  }
+  var r=R102.apply(this,arguments);
+  limpiar(document.getElementById('app'));
+  return r;
+};
+/* v102: llave de acceso. Antes de crear la cuenta se pregunta al servidor si la llave sirve
+   (rpc rs_llave_valida: solo responde si o no). El servidor la vuelve a exigir y la gasta al
+   registrar la cuenta (trigger en auth.users, migracion 20261211100000): saltarse esta
+   comprobacion en el navegador no deja crear la cuenta en la nube. */
+var cliLl=null;
+function aviso(msg,campo){try{
+  document.querySelectorAll('#app [aria-invalid="true"][data-rs102]').forEach(function(x){x.removeAttribute('aria-invalid');x.removeAttribute('data-rs102')});
+  var p=document.getElementById('rs102err'),bt=document.querySelector('#app [data-a="new"]');
+  if(!msg){if(p)p.remove();return}
+  if(!p&&bt){p=document.createElement('p');p.id='rs102err';p.className='err';p.setAttribute('role','alert');bt.parentNode.insertBefore(p,bt.nextSibling)}
+  if(p)p.textContent=msg;
+  if(campo){campo.setAttribute('aria-invalid','true');campo.setAttribute('data-rs102','1');try{campo.focus()}catch(e){}}
+}catch(e){}}
+function cliente(){try{var c=window.RS_NUBE||{};if(!c.url||!c.clave||!window.supabase)return null;
+  if(!cliLl)cliLl=window.supabase.createClient(c.url,c.clave,{auth:{persistSession:false,autoRefreshToken:false,storageKey:'rs-llave'}});return cliLl}catch(e){return null}}
+try{
+  var NEWL=A.new;
+  A.new=async function(){
+    if(typeof S==='undefined'||S.at!=='new')return NEWL.apply(this,arguments);
+    /* Lo nuevo del registro se valida aqui, sin volver a pintar el formulario (no se borra lo escrito) */
+    /* primero los campos de siempre (los marca el registro v100); lo nuevo se revisa despues */
+    var nm0=(document.getElementById('nm')||{}).value||'',em0=(document.getElementById('em')||{}).value||'',pw0=(document.getElementById('pw')||{}).value||'';
+    if(nm0.trim().length<2||nm0.indexOf('@')>=0||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em0.trim())||pw0.length<8||!/[a-z]/i.test(pw0)||!/\d/.test(pw0))return NEWL.apply(this,arguments);
+    var ex=document.querySelector('input[name="rsex"]:checked'),gr=document.getElementById('gr'),ed=document.querySelector('input[name="rsedad"]:checked'),acu=document.getElementById('acu'),em=document.getElementById('em');
+    var el=document.getElementById('llave'),ll=el?el.value.trim().toUpperCase():'';if(el)el.value=ll;
+    var malo=!ex?[document.querySelector('input[name="rsex"]'),'Elige qué prueba vas a estudiar: Saber 11, Saber Pro o Saber TyT.']
+      :el&&!/^RS-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(ll)?[el,'Escribe la llave de acceso tal como te la entregaron (RS-XXXX-XXXX-XXXX).']
+      :gr&&!gr.value?[gr,'Elige tu curso o nivel.']
+      :document.getElementById('rsedad')&&!ed?[document.querySelector('input[name="rsedad"]'),'Indica si tienes 18 años o más o menos de 18.']
+      :ed&&ed.value==='men'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(acu&&acu.value.trim())?[acu,'Escribe el correo de tu acudiente: es obligatorio si tienes menos de 18 años.']
+      :ed&&ed.value==='men'&&acu&&em&&acu.value.trim().toLowerCase()===em.value.trim().toLowerCase()?[acu,'El correo del acudiente debe ser distinto al tuyo.']:null;
+    if(malo){aviso(malo[1],malo[0]);return}
+    aviso('');
+    if(!el)return NEWL.apply(this,arguments);
+    var sb=cliente(),ok=false,fallo=false;
+    if(!sb)fallo=true;
+    else{try{var r=await sb.rpc('rs_llave_valida',{p_codigo:ll});if(r&&r.error)fallo=true;else ok=r&&r.data===true}catch(e){fallo=true}}
+    if(!ok){aviso(fallo?'No pudimos comprobar la llave de acceso. Revisa tu conexión a internet e inténtalo de nuevo.':'Esa llave de acceso no sirve: puede estar mal escrita, vencida o ya usada. Pide una nueva a la administradora.',el);return}
+    var res=await NEWL.apply(this,arguments);
+    /* v108: la cuenta local recuerda su llave para revisar despues si sigue activa */
+    try{var cu=U();if(cu&&S.view==='app'&&!cu.llave){cu.llave=ll;save()}}catch(e){}
+    return res;
+  };
+}catch(e){}
+})();
+</script>
+<style id="rs-herr">
+/* v102: herramientas traidas de la beta (prueba antes y despues, calculo mental), pulidas */
+.rh-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.rh-tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px;border-radius:14px;min-height:96px;white-space:normal;line-height:1.25}
+.rh-tile i{font-style:normal;font-size:22px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.18)}
+.rh-tile small{font-weight:600;opacity:.9}
+.rh-a{background:linear-gradient(160deg,#2563eb,#1d4ed8)!important;color:#fff!important}
+.rh-b{background:linear-gradient(160deg,#7c3aed,#6d28d9)!important;color:#fff!important}
+.rh-c{background:linear-gradient(160deg,#059669,#047857)!important;color:#fff!important}
+.rh-d{background:linear-gradient(160deg,#ea580c,#c2410c)!important;color:#fff!important}
+.rh-alb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+@media(min-width:520px){.rh-alb{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rh-lam{position:relative;border-radius:14px;padding:12px 10px;min-height:118px;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.3;color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.rh-lam b{font-size:14px}
+.rh-lam small{font-weight:800;opacity:.85;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.rh-lam.off{background:repeating-linear-gradient(135deg,var(--br),var(--br) 8px,transparent 8px,transparent 16px)!important;color:var(--mu);border:2px dashed var(--br);box-shadow:none;align-items:center;justify-content:center;text-align:center}
+.rh-lam .nv{position:absolute;top:-8px;right:-6px;background:#facc15;color:#422006;font-weight:900;font-size:11px;padding:2px 8px;border-radius:99px;transform:rotate(6deg)}
+.rh-prog{font-weight:700}
+.rh-turno{display:flex;gap:8px;margin:8px 0 4px}
+.rh-turno span{flex:1;text-align:center;padding:8px;border-radius:12px;border:2px solid var(--br);font-weight:700}
+.rh-turno span.on{border-color:var(--ac);background:var(--acA1,rgba(99,102,241,.12))}
+.rh-nom{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.rh-nom input{min-width:0}
+.rs-ban{max-width:520px;margin:40px auto;padding:0 16px}
+.rs-ban .card{text-align:center;border:2px solid #e11d48}
+.rs-ban-i{font-size:34px;margin:0}
+.rs-ban .row{justify-content:center}
+.rs-llv{display:flex;flex-direction:column;gap:6px;text-align:left;font-weight:700;margin:12px 0 8px}
+.rs-llv input{font:inherit;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:10px 12px;border-radius:10px;border:2px solid #cbd5e1;min-width:0}
+.fb-res h2{margin:0;font-size:24px}
+.fb-top{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.fb-ring{width:96px;height:96px;flex:0 0 96px}
+.fb-top .mu{margin:2px 0}
+.fb-st{margin:2px 0;font-size:22px;letter-spacing:2px}.fb-st b{color:#f59e0b}.fb-st i{font-style:normal;color:var(--br)}
+.fb-box{border:1px solid var(--br);border-radius:14px;padding:12px;margin:10px 0}
+.fb-qs{display:flex;gap:8px;margin:10px 0 6px;flex-wrap:wrap}
+.fb-q{width:42px;height:38px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff}
+.fb-q.ok{background:#16a34a}.fb-q.no{background:#e11d48}.fb-q.na{background:var(--br);color:var(--mu)}
+.fb-sub{margin:4px 0 0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fb-crono{position:relative;height:12px;border-radius:99px;background:var(--br);margin:30px 0 8px}
+.fb-crono i{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+.fb-crono s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--tx);opacity:.6}
+.fb-crono em{position:absolute;top:-24px;transform:translateX(-50%);font-style:normal;font-size:12px;color:var(--mu);white-space:nowrap}
+.fb-crono em:last-of-type{transform:translateX(-90%)}
+.fb-tip{display:flex;gap:12px;align-items:center}
+.fb-tip>i{flex:0 0 38px;height:38px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:900;background:rgba(124,58,237,.14);color:#7c3aed}
+.fb-tip.ok>i{background:rgba(245,158,11,.18);color:#d97706}
+.fb-mon{font-weight:800;margin:6px 0 10px}
+@media (prefers-reduced-motion:no-preference){@keyframes fbq{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}.fb-q{animation:fbq .35s ease both}.fb-q:nth-child(2){animation-delay:.08s}.fb-q:nth-child(3){animation-delay:.16s}.fb-q:nth-child(4){animation-delay:.24s}.fb-q:nth-child(5){animation-delay:.32s}}
+.rh-e{background:linear-gradient(160deg,#0891b2,#0e7490)!important;color:#fff!important}
+.rh-f{background:linear-gradient(160deg,#db2777,#be185d)!important;color:#fff!important}
+.rh-g{background:linear-gradient(160deg,#4f46e5,#4338ca)!important;color:#fff!important}
+.rh-texto{line-height:1.6}
+.rh-frase{cursor:pointer;border-radius:6px;padding:1px 2px;border-bottom:2px dotted var(--br)}
+.rh-frase:hover,.rh-frase:focus-visible{background:rgba(59,130,246,.12)}
+.rh-frase.sel{background:rgba(250,204,21,.35);border-bottom-color:#ca8a04}
+.rh-frase.ev{background:rgba(22,163,74,.2);border-bottom-color:#16a34a}
+.rh-op.sel{border-color:var(--ac)!important;background:rgba(59,130,246,.12)!important;color:var(--tx)!important}
+.rh-tx{width:100%;min-height:180px;font-size:16px;line-height:1.5;box-sizing:border-box}
+.rh-cheq label{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
+.rh-plan{list-style:none;padding:0;margin:8px 0 0}
+.rh-plan li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-top:1px solid var(--br)}
+.rh-plan li small{grid-column:1/-1}
+.rh-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.rh-chips button{font-size:14px;padding:6px 10px}
+.rh-nota{background:rgba(250,204,21,.16);border-left:4px solid #ca8a04;padding:8px 10px;border-radius:8px;margin:8px 0}
+.rs-tut{border:2px solid var(--ac)!important;background:linear-gradient(160deg,rgba(59,130,246,.12),rgba(59,130,246,.02)),var(--cd)!important}
+.rs-tut-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.rs-tut-t{margin:8px 0;line-height:1.4}
+.rs-tut-dots{display:flex;gap:6px;margin:4px 0 10px}
+.rs-tut-dots i{width:8px;height:8px;border-radius:50%;background:var(--br)}
+.rs-tut-dots i.on{background:var(--ac);width:20px;border-radius:99px}
+.rs-tut-l{text-align:center;margin:10px 0}
+.rs-tut-l button{font-size:14px}
+@media (prefers-reduced-motion:no-preference){@keyframes rstut{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}.rs-tut{animation:rstut .3s ease}}
+@media (prefers-reduced-motion:no-preference){@keyframes rhlam{0%{transform:rotateY(90deg) scale(.8)}100%{transform:none}}.rh-lam.nueva{animation:rhlam .6s ease both}}
+.rh-modal{position:fixed;inset:0;z-index:9000;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 12px;background:rgba(2,8,30,.6)}
+.rh-modal>section{width:100%;max-width:620px;background:var(--cd);color:var(--tx);border:1px solid var(--br);border-radius:20px;padding:18px 16px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.rh-modal h2{margin:0 0 6px;font-size:21px}
+.rh-modal .rh-x{float:right}
+.rh-op{display:block;width:100%;margin:6px 0;text-align:left;font-weight:600;white-space:normal}
+.rh-op.ok{border-color:#16a34a!important;background:rgba(22,163,74,.14)!important;color:var(--tx)!important}
+.rh-op.no{border-color:#e11d48!important;background:rgba(225,29,72,.12)!important;color:var(--tx)!important}
+.rh-barra{height:10px;border-radius:99px;background:var(--br);overflow:hidden;margin:6px 0 12px}
+.rh-barra i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#2563eb);transition:width .25s linear}
+.rh-cmp{list-style:none;padding:0;margin:10px 0}
+.rh-cmp li{margin:10px 0}
+.rh-cmp .f{display:grid;grid-template-columns:62px 1fr 44px;gap:8px;align-items:center;font-size:13px}
+.rh-cmp .b{height:12px;border-radius:99px;background:var(--br);overflow:hidden}
+.rh-cmp .b i{display:block;height:100%;border-radius:99px}
+.rh-cmp .an i{background:#94a3b8}.rh-cmp .ah i{background:#16a34a}
+.rh-reloj{font-size:44px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums}
+.rh-calc{font-size:22px;font-weight:800;text-align:center;margin:10px 0}
+.rh-in{display:flex;gap:8px}.rh-in input{flex:1;font-size:22px;text-align:center}
+.rh-fb{text-align:center;min-height:24px;font-weight:700}
+.rh-fb.ok{color:#16a34a}.rh-fb.no{color:#e11d48}
+.rh-hist{display:flex;align-items:flex-end;gap:6px;height:60px;margin:8px 0}
+.rh-hist span{flex:1;background:linear-gradient(180deg,#a78bfa,#7c3aed);border-radius:6px 6px 2px 2px;min-height:4px}
+@media (prefers-reduced-motion:reduce){.rh-barra i{transition:none}}
+</style>
+<script>
+/* v102 (11-dic-2026, pedido de la duena): de la beta al juego, pulidas.
+   (1) Prueba antes y despues: 10 preguntas de la prueba de la cuenta (2 por area: una basica o
+       intermedia y una avanzada). La de "despues" usa EXACTAMENTE las mismas preguntas que la de
+       entrada (comparacion justa) y se abre 7 dias despues. Resultado por area, antes contra ahora.
+   (2) Calculo mental: 60 s sin calculadora (porcentajes, fracciones, regla de tres y variaciones);
+       la dificultad sube con la racha de aciertos, se puede saltar, guarda la mejor marca y el
+       historial. Todo vive en la cuenta (u.pad, u.calc): viaja con el progreso a la nube. */
+(function(){
+function e(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function usu(){try{return U()}catch(_){return null}}
+function azar(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.random()*(i+1)|0;var t=b[i];b[i]=b[j];b[j]=t}return b}
+function examen(){var u=usu();return (u&&u.examen)||(typeof S!=='undefined'&&S.exam)||'Saber 11'}
+function banco(){try{return (typeof BANK!=='undefined'&&BANK)||[]}catch(_){return []}}
+function usable(q){return q&&q.opciones&&q.opciones.length===4&&!q.audio&&!q.graf&&q.enunciado}
+function areasDe(ex){var v={},o=[];banco().forEach(function(q){if(q.examen===ex&&!v[q.area]){v[q.area]=1;o.push(q.area)}});return o}
+function pool(ex,a,niv){return banco().filter(function(q){return usable(q)&&q.examen===ex&&q.area===a&&(!niv||niv.indexOf(q.nivel)>=0)})}
+function hoy(){return new Date().toISOString().slice(0,10)}
+function mmss(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function guardar(){try{save()}catch(_){}}
+
+/* ---------- ventana ---------- */
+var MOD=null;
+function ventana(html){cerrar(true);MOD=document.createElement('div');MOD.className='rh-modal';
+  MOD.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="rh-tit"><button type="button" class="g rh-x" data-rh-x="1">Cerrar</button><div data-rh-c="1"></div></section>';
+  document.body.appendChild(MOD);cuerpo(html);
+  MOD.addEventListener('click',function(ev){if(ev.target===MOD||ev.target.closest('[data-rh-x]'))cerrar()})}
+function cuerpo(html){if(!MOD)return;var c=MOD.querySelector('[data-rh-c]');c.innerHTML=html;var h=c.querySelector('h2');if(h){h.id='rh-tit';h.tabIndex=-1;try{h.focus()}catch(_){}}}
+function cerrar(sin){if(MOD&&MOD.parentNode)MOD.parentNode.removeChild(MOD);MOD=null;if(!sin)try{render()}catch(_){}}
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&MOD)cerrar()});
+
+/* ---------- (1) prueba antes y despues ---------- */
+var ESPERA=7;
+function estadoPad(u,ex){u.pad=u.pad||{};var p=u.pad[ex];return p&&Array.isArray(p.ids)&&p.int&&p.int.length?p:null}
+function armar(ex){var ids=[];areasDe(ex).forEach(function(a){var b=azar(pool(ex,a,['Básico','Intermedio']))[0],c=azar(pool(ex,a,['Avanzado']))[0];if(b)ids.push(b.id);if(c)ids.push(c.id)});return ids}
+function preguntas(ex,ids){var m={};banco().forEach(function(q){m[q.id]=q});var qs=[];ids.forEach(function(id){var q=m[id];if(q&&usable(q))qs.push(q)});
+  /* si el banco cambio y falta alguna, se completa con otra del mismo examen */
+  if(qs.length<ids.length){var r=armar(ex);r.forEach(function(id){if(qs.length<ids.length&&!qs.some(function(q){return q.id===id})&&m[id])qs.push(m[id])})}return qs}
+function diasDesde(f){var a=new Date(f+'T12:00:00'),b=new Date(hoy()+'T12:00:00');return Math.round((b-a)/864e5)}
+function pad(){
+  var u=usu();if(!u)return;var ex=examen(),p=estadoPad(u,ex);
+  if(!p){ventana('<h2>Prueba antes y después</h2><p>Diez preguntas de <b>'+e(ex)+'</b>, dos por área: una básica o intermedia y una avanzada. Sin tiempo límite.</p><p>Hoy mides tu punto de partida. En '+ESPERA+' días podrás repetir <b>las mismas diez preguntas</b> y ver cuánto avanzaste en cada área.</p><p class="mu">Es una práctica, no un puntaje oficial ni una predicción del resultado.</p><div class="row"><button type="button" data-rh-ini="1">Empezar la prueba de entrada</button></div>');
+    MOD.querySelector('[data-rh-ini]').addEventListener('click',function(){var ids=armar(ex);correr(ex,ids,'Prueba de entrada',null)});return}
+  var pri=p.int[0],ult=p.int[p.int.length-1],d=diasDesde(ult.f),falta=Math.max(0,ESPERA-d);
+  ventana('<h2>Prueba antes y después</h2><p>Tu prueba de entrada: <b>'+pri.ok+' de '+pri.n+'</b> el '+e(pri.f)+'.'+(p.int.length>1?' Último intento: <b>'+ult.ok+' de '+ult.n+'</b> el '+e(ult.f)+'.':'')+'</p>'+
+   (falta?'<p>Podrás repetirla en <b>'+falta+(falta===1?' día':' días')+'</b>. Mientras tanto, practica en el camino: así la comparación muestra lo que aprendiste y no lo que recuerdas de la prueba.</p>':'<p>Ya puedes hacer la prueba de salida con las mismas diez preguntas.</p>')+
+   resumenAreas(pri,p.int.length>1?ult:null)+
+   '<div class="row">'+(falta?'':'<button type="button" data-rh-ini="1">Hacer la prueba de salida</button>')+'</div>');
+  var b=MOD.querySelector('[data-rh-ini]');if(b)b.addEventListener('click',function(){correr(ex,p.ids,'Prueba de salida',pri)});
+}
+function resumenAreas(antes,ahora){
+  var a=Object.keys(antes.a||{});if(!a.length)return '';
+  return '<ul class="rh-cmp">'+a.map(function(k){var x=antes.a[k],y=ahora&&ahora.a[k];
+    var pa=x.n?Math.round(x.ok/x.n*100):0,ph=y&&y.n?Math.round(y.ok/y.n*100):null;
+    return '<li><b>'+e(k)+'</b><div class="f an"><span>Antes</span><span class="b"><i style="width:'+pa+'%"></i></span><span>'+x.ok+'/'+x.n+'</span></div>'+
+     (ph==null?'':'<div class="f ah"><span>Ahora</span><span class="b"><i style="width:'+ph+'%"></i></span><span>'+y.ok+'/'+y.n+'</span></div>')+'</li>'}).join('')+'</ul>'}
+function correr(ex,ids,tit,antes){
+  var qs=preguntas(ex,ids);if(!qs.length){cuerpo('<h2>'+e(tit)+'</h2><p>No hay preguntas disponibles para '+e(ex)+' en este momento.</p>');return}
+  qs=azar(qs);var i=0,ok=0,res=[],t0=Date.now();
+  function pinta(){var q=qs[i];
+    cuerpo('<h2>'+e(tit)+'</h2><div class="rh-barra" aria-hidden="true"><i style="width:'+Math.round(i/qs.length*100)+'%"></i></div><p class="mu">'+(i+1)+' de '+qs.length+' · '+e(q.area)+'</p><p data-rh-q="1">'+e(q.enunciado)+'</p>'+
+     q.opciones.map(function(o){return '<button type="button" class="opt rh-op" data-o="'+e(o.id)+'"><b>'+e(o.id)+'.</b> '+e(o.texto)+'</button>'}).join('')+'<button type="button" class="g rh-op" data-o="?">No lo sé</button>');
+    Array.prototype.forEach.call(MOD.querySelectorAll('.rh-op'),function(b){b.addEventListener('click',function(){responde(b.dataset.o)})})}
+  function responde(sel){var q=qs[i],bien=sel===q.respuesta;if(bien)ok++;res.push({a:q.area,ok:bien});
+    Array.prototype.forEach.call(MOD.querySelectorAll('.rh-op'),function(b){b.disabled=true;if(b.dataset.o===q.respuesta)b.classList.add('ok');else if(b.dataset.o===sel)b.classList.add('no')});
+    var o=q.opciones.filter(function(x){return x.id===sel})[0],d=document.createElement('div');
+    d.innerHTML='<p><b>'+(bien?'¡Correcto!':sel==='?'?'Sin problema: así sabemos qué repasar.':'No era esa.')+'</b> '+e(bien?(q.explicacion||''):((o&&o.why)||''))+'</p>'+(bien?'':'<p class="mu">'+e(q.explicacion||'')+'</p>')+'<div class="row"><button type="button" data-rh-sig="1">'+(i<qs.length-1?'Siguiente':'Ver resultado')+'</button></div>';
+    MOD.querySelector('[data-rh-c]').appendChild(d);var s=d.querySelector('[data-rh-sig]');try{s.focus()}catch(_){}
+    s.addEventListener('click',function(){i++;if(i<qs.length)pinta();else fin()})}
+  function fin(){var u=usu();if(!u)return;var a={};res.forEach(function(r){a[r.a]=a[r.a]||{ok:0,n:0};a[r.a].n++;if(r.ok)a[r.a].ok++});
+    var reg={f:hoy(),ok:ok,n:res.length,a:a,seg:Math.round((Date.now()-t0)/1000)};
+    u.pad=u.pad||{};if(!antes)u.pad[ex]={ids:ids.slice(),int:[reg]};else{u.pad[ex].int.push(reg);if(u.pad[ex].int.length>12)u.pad[ex].int.splice(1,1)}guardar();
+    var debil=Object.keys(a).sort(function(x,y){return a[x].ok/a[x].n-a[y].ok/a[y].n}).slice(0,2);
+    var dif=antes?ok-antes.ok:0;
+    cuerpo('<h2>'+(antes?(dif>0?'¡Subiste '+dif+(dif===1?' pregunta':' preguntas')+'!':dif===0?'Te mantuviste':'Esta vez bajó un poco'):'Tu punto de partida')+'</h2><p><b>'+ok+' de '+res.length+'</b> en '+mmss(reg.seg)+(antes?' · antes: '+antes.ok+' de '+antes.n:'')+'.</p>'+
+     resumenAreas(antes||reg,antes?reg:null)+
+     '<p>Para practicar primero: <b>'+debil.map(e).join('</b> y <b>')+'</b>.</p>'+
+     (antes?(dif<0?'<p class="mu">Es normal que varíe de un día a otro. Repite en una semana.</p>':''):'<p class="mu">Vuelve en '+ESPERA+' días para la prueba de salida con estas mismas preguntas.</p>')+
+     '<div class="row"><button type="button" data-rh-x="1">Listo</button></div>')}
+  pinta();
+}
+
+/* ---------- (2) calculo mental ---------- */
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function r(a,b){return a+(Math.random()*(b-a+1)|0)}
+var TIPOS=['porcentaje','fraccion','regla','variacion'];
+function problema(nivel){
+  var t=nivel<2?r(0,1):nivel<4?r(0,2):r(0,3);
+  if(t===0){var P=nivel<2?[10,20,25,50]:[5,10,15,20,25,30,40,50,75],p=P[r(0,P.length-1)],n=r(2,nivel<2?20:60)*20;while(p*n%100)n+=20;return {k:0,t:'¿Cuánto es el '+p+' % de '+fmt(n)+'?',a:p*n/100}}
+  if(t===1){var B=nivel<2?[2,4,5,10]:[2,3,4,5,8,10],b=B[r(0,B.length-1)],a=r(1,b-1),n2=b*r(2,nivel<2?15:40);return {k:1,t:'¿Cuánto es '+a+'/'+b+' de '+fmt(n2)+'?',a:a*n2/b}}
+  if(t===2){var c=r(2,6),u=r(2,20)*500,m=r(2,9);while(m===c)m=r(2,9);return {k:2,t:'Si '+c+' cuadernos cuestan $'+fmt(c*u)+', ¿cuánto cuestan '+m+'?',a:m*u}}
+  var pr=r(2,40)*1000,pc=[10,20,25,50][r(0,3)],sube=Math.random()<0.5;
+  return {k:3,t:'Un precio de $'+fmt(pr)+(sube?' sube el ':' baja el ')+pc+' %. ¿Cuál es el nuevo precio?',a:sube?pr*(100+pc)/100:pr*(100-pc)/100};
+}
+var TRUCO=['10 % es correr la coma un lugar; 5 % es la mitad de eso; 25 % es la cuarta parte.','Para 3/4 de algo: divide entre 4 y multiplica por 3.','Regla de tres: primero halla cuánto vale UNO (divide) y luego multiplica.','Si sube 20 %, multiplica por 1,2; si baja 20 %, por 0,8.'];
+function calc(){
+  var u=usu();if(!u)return;u.calc=u.calc||{mejor:0,hist:[]};var C=u.calc;
+  var h=(C.hist||[]).slice(-7),mx=Math.max(1,Math.max.apply(null,h.map(function(x){return x.ok}).concat([1])));
+  ventana('<h2>Cálculo mental</h2><p>En las pruebas Saber no hay calculadora. Responde todas las que puedas en <b>60 segundos</b>: porcentajes, fracciones, regla de tres y variaciones. Si aciertas seguido, suben de nivel.</p><p class="mu">Tu mejor marca: <b>'+(C.mejor|0)+'</b> correctas.</p>'+
+   (h.length?'<div class="rh-hist" role="img" aria-label="Últimos intentos: '+h.map(function(x){return x.ok}).join(', ')+'">'+h.map(function(x){return '<span style="height:'+Math.round(x.ok/mx*100)+'%" title="'+e(x.f)+': '+x.ok+'"></span>'}).join('')+'</div><p class="mu">Tus últimos '+h.length+' intentos.</p>':'')+
+   '<div class="row"><button type="button" data-rh-ini="1">Empezar</button></div>');
+  MOD.querySelector('[data-rh-ini]').addEventListener('click',function(){
+    var dur=60000,fin=Date.now()+dur,ok=0,mal=0,rach=0,niv=0,p=problema(0),malK=[0,0,0,0],tick,acabo=false;
+    function pinta(msg,cl){
+      cuerpo('<h2>Cálculo mental</h2><div class="rh-reloj" data-rh-seg="1" aria-label="segundos restantes">60</div><div class="rh-barra"><i data-rh-bar="1" style="width:100%"></i></div><p class="rh-calc">'+e(p.t)+'</p>'+
+       '<form class="rh-in" data-rh-f="1"><input inputmode="numeric" autocomplete="off" aria-label="Tu respuesta" data-rh-in="1"><button type="submit">OK</button></form>'+
+       '<p class="rh-fb '+(cl||'')+'" aria-live="polite">'+(msg||'')+'</p><p class="mu" style="text-align:center">Correctas: <b>'+ok+'</b> · Incorrectas: '+mal+' · Nivel '+(niv+1)+'</p><div class="row" style="justify-content:center"><button type="button" class="g" data-rh-salta="1">Saltar</button></div>');
+      actualizar();var f=MOD.querySelector('[data-rh-f]'),inp=MOD.querySelector('[data-rh-in]');try{inp.focus()}catch(_){}
+      f.addEventListener('submit',function(ev){ev.preventDefault();if(acabo)return;var raw=String(inp.value).trim();if(!raw)return;var v=+raw.replace(/[^\d]/g,'');
+        if(v===p.a){ok++;rach++;if(rach%3===0&&niv<5)niv++;p=problema(niv);pinta('¡Bien!','ok')}else{mal++;rach=0;malK[p.k]++;var era=p.a;p=problema(niv);pinta('Era '+fmt(era)+'.','no')}});
+      MOD.querySelector('[data-rh-salta]').addEventListener('click',function(){if(acabo)return;rach=0;var era=p.a;p=problema(niv);pinta('Saltada: era '+fmt(era)+'.','')});
+    }
+    function actualizar(){if(!MOD)return;var left=Math.max(0,fin-Date.now()),el=MOD.querySelector('[data-rh-seg]'),bar=MOD.querySelector('[data-rh-bar]');if(el)el.textContent=Math.ceil(left/1000);if(bar)bar.style.width=(left/dur*100)+'%'}
+    pinta('');
+    tick=setInterval(function(){if(!MOD){clearInterval(tick);return}actualizar();if(Date.now()>=fin){clearInterval(tick);acabo=true;terminar()}},200);
+    function terminar(){var uu=usu();if(!uu)return;var CC=uu.calc=uu.calc||{mejor:0,hist:[]};var rec=ok>(CC.mejor|0);if(rec)CC.mejor=ok;CC.hist=(CC.hist||[]).concat([{f:hoy(),ok:ok,mal:mal}]).slice(-30);guardar();
+      var peor=malK.indexOf(Math.max.apply(null,malK)),tip=mal?TRUCO[peor]:TRUCO[r(0,3)];
+      cuerpo('<h2>'+(rec?'¡Nueva mejor marca!':'¡Tiempo!')+'</h2><p class="rh-reloj">'+ok+'</p><p style="text-align:center">correctas · '+mal+' incorrectas · nivel '+(niv+1)+'</p><p>'+(rec?'Superaste tu marca anterior.':'Tu mejor marca sigue en <b>'+CC.mejor+'</b>.')+'</p><p class="mu"><b>Truco:</b> '+e(tip)+'</p><div class="row"><button type="button" data-rh-otra="1">Otra vez</button><button type="button" class="g" data-rh-x="1">Listo</button></div>');
+      MOD.querySelector('[data-rh-otra]').addEventListener('click',calc)}
+  });
+}
+
+/* ---------- (3) album de Colombia: una lamina cada 20 aciertos ---------- */
+var CADA=20,PAL=['#0ea5e9','#16a34a','#d97706','#7c3aed','#db2777','#0d9488'];
+var LAM=[['Valle de Cocora','Quindío','Allí crece la palma de cera, el árbol nacional de Colombia.'],
+ ['Caño Cristales','Meta','En temporada, una planta acuática tiñe el río de rojo, amarillo y verde.'],
+ ['Desierto de la Tatacoa','Huila','Zona seca famosa por sus cielos despejados para mirar estrellas.'],
+ ['Sierra Nevada de Santa Marta','Caribe','Es la montaña junto al mar más alta del mundo.'],
+ ['Chigüiro','Llanos Orientales','Es el roedor más grande del mundo.'],
+ ['Cóndor de los Andes','Andes','Aparece en el escudo de Colombia.'],
+ ['Oso de anteojos','Andes','Es el único oso nativo de Suramérica.'],
+ ['Rana dorada','Pacífico','Vive en la selva del Pacífico y es una de las ranas más venenosas del planeta.'],
+ ['Río Amazonas','Amazonas','Pasa por Leticia, en el extremo sur del país.'],
+ ['San Andrés','Caribe insular','Su mar es conocido como el «mar de los siete colores».'],
+ ['Ciudad Perdida','Magdalena','La construyeron los tayronas en la Sierra Nevada, siglos antes de la llegada de los españoles.'],
+ ['Ballenas jorobadas','Pacífico','Cada año llegan al Pacífico colombiano a tener sus crías.'],
+ ['Orquídea Cattleya','Flor nacional','La Cattleya trianae es la flor nacional de Colombia.'],
+ ['Catedral de Sal','Cundinamarca','En Zipaquirá, construida dentro de una mina de sal.'],
+ ['Cartagena amurallada','Bolívar','Su centro histórico y sus murallas son Patrimonio de la Humanidad.'],
+ ['San Agustín','Huila','Parque arqueológico con cientos de estatuas talladas en piedra.'],
+ ['Piedra del Peñol','Antioquia','Una roca gigante a la que se sube por más de 700 escalones.'],
+ ['Salto del Tequendama','Cundinamarca','El río Bogotá cae desde más de 150 metros de altura.'],
+ ['Isla Gorgona','Cauca','Parque nacional en el Pacífico; antes fue una cárcel.'],
+ ['Paisaje Cultural Cafetero','Eje Cafetero','Las fincas de café y sus pueblos son Patrimonio de la Humanidad.'],
+ ['Aves de Colombia','Todo el país','Colombia es el país con más especies de aves del mundo.'],
+ ['Carnaval de Barranquilla','Atlántico','La UNESCO lo declaró Patrimonio Oral e Inmaterial de la Humanidad.'],
+ ['Delfín rosado','Amazonas','Vive en los ríos de la Amazonía y cambia de color con la edad.'],
+ ['Laguna de Guatavita','Cundinamarca','Allí nació la leyenda de El Dorado, de la ceremonia muisca.']];
+function abiertas(u){return Math.min(LAM.length,Math.floor((u.ok|0)/CADA))}
+function album(){
+  var u=usu();if(!u)return;var n=abiertas(u),vistas=Math.min(u.alb|0,n),falta=n<LAM.length?CADA-((u.ok|0)%CADA):0;
+  ventana('<h2>Álbum de Colombia</h2><p>Cada <b>'+CADA+' aciertos</b> en el juego destapas una lámina. Tienes <b>'+n+' de '+LAM.length+'</b>.</p>'+
+   '<div class="rh-barra" aria-hidden="true"><i style="width:'+Math.round(n/LAM.length*100)+'%"></i></div>'+
+   (falta?'<p class="rh-prog">Te faltan '+falta+(falta===1?' acierto':' aciertos')+' para la próxima lámina.</p>':'<p class="rh-prog">¡Completaste el álbum!</p>')+
+   '<div class="rh-alb">'+LAM.map(function(l,i){
+     if(i>=n)return '<div class="rh-lam off">Lámina '+(i+1)+'<br>por descubrir</div>';
+     var nueva=i>=vistas;
+     return '<div class="rh-lam'+(nueva?' nueva':'')+'" style="background:linear-gradient(160deg,'+PAL[i%PAL.length]+','+PAL[(i+2)%PAL.length]+')">'+(nueva?'<span class="nv">¡Nueva!</span>':'')+'<small>'+(i+1)+' · '+e(l[1])+'</small><b>'+e(l[0])+'</b><span>'+e(l[2])+'</span></div>'}).join('')+'</div>'+
+   '<p class="mu">Es una colección: no se compra ni da ventajas.</p>');
+  if((u.alb|0)!==n){u.alb=n;guardar()}
+}
+
+/* ---------- (4) por turnos: dos personas, un mismo equipo ---------- */
+function turnos(){
+  var u=usu();if(!u)return;var ex=examen();
+  ventana('<h2>Por turnos</h2><p>Para dos personas en un mismo celular o computador: se turnan 8 preguntas de <b>'+e(ex)+'</b> y suman como equipo.</p><div class="rh-nom"><input aria-label="Nombre de la persona 1" data-rh-n1="1" placeholder="Persona 1" maxlength="20"><input aria-label="Nombre de la persona 2" data-rh-n2="1" placeholder="Persona 2" maxlength="20"></div><p class="mu">Los nombres no se guardan y esta partida no cambia tu progreso.</p><div class="row"><button type="button" data-rh-ini="1">Empezar</button></div>');
+  MOD.querySelector('[data-rh-ini]').addEventListener('click',function(){
+    var nm=[(MOD.querySelector('[data-rh-n1]').value.trim()||'Persona 1'),(MOD.querySelector('[data-rh-n2]').value.trim()||'Persona 2')];
+    var qs=[];areasDe(ex).forEach(function(a){qs=qs.concat(azar(pool(ex,a,['Básico','Intermedio'])).slice(0,2))});qs=azar(qs).slice(0,8);
+    if(!qs.length){cuerpo('<h2>Por turnos</h2><p>No hay preguntas disponibles en este momento.</p>');return}
+    var i=0,pt=[0,0];
+    function pinta(){var q=qs[i],t=i%2;
+      cuerpo('<h2>Turno de '+e(nm[t])+'</h2><div class="rh-turno"><span class="'+(t===0?'on':'')+'">'+e(nm[0])+': '+pt[0]+'</span><span class="'+(t===1?'on':'')+'">'+e(nm[1])+': '+pt[1]+'</span></div><div class="rh-barra" aria-hidden="true"><i style="width:'+Math.round(i/qs.length*100)+'%"></i></div><p class="mu">'+(i+1)+' de '+qs.length+' · '+e(q.area)+'</p><p data-rh-q="1">'+e(q.enunciado)+'</p>'+
+       q.opciones.map(function(o){return '<button type="button" class="opt rh-op" data-o="'+e(o.id)+'"><b>'+e(o.id)+'.</b> '+e(o.texto)+'</button>'}).join('')+'<button type="button" class="g rh-op" data-o="?">No lo sé</button>');
+      Array.prototype.forEach.call(MOD.querySelectorAll('.rh-op'),function(b){b.addEventListener('click',function(){responde(b.dataset.o)})})}
+    function responde(sel){var q=qs[i],bien=sel===q.respuesta;if(bien)pt[i%2]++;
+      Array.prototype.forEach.call(MOD.querySelectorAll('.rh-op'),function(b){b.disabled=true;if(b.dataset.o===q.respuesta)b.classList.add('ok');else if(b.dataset.o===sel)b.classList.add('no')});
+      var d=document.createElement('div');d.innerHTML='<p><b>'+(bien?'¡Punto para el equipo!':'Esta no.')+'</b> '+e(q.explicacion||'')+'</p><p class="mu">Antes de seguir, expliquen en voz alta por qué es la '+e(q.respuesta)+'.</p><div class="row"><button type="button" data-rh-sig="1">'+(i<qs.length-1?'Pasar el turno a '+e(nm[(i+1)%2]):'Ver resultado')+'</button></div>';
+      MOD.querySelector('[data-rh-c]').appendChild(d);var s=d.querySelector('[data-rh-sig]');try{s.focus()}catch(_){}
+      s.addEventListener('click',function(){i++;if(i<qs.length)pinta();else fin()})}
+    function fin(){var tot=pt[0]+pt[1],m=qs.length;
+      cuerpo('<h2>Equipo: '+tot+' de '+m+'</h2><div class="rh-turno"><span>'+e(nm[0])+': '+pt[0]+'</span><span>'+e(nm[1])+': '+pt[1]+'</span></div><p>'+(tot>=m-1?'¡Excelente trabajo en equipo!':tot>=m/2?'Buen trabajo: repasen juntos las que fallaron.':'Vale la pena repasar estos temas juntos.')+'</p><p class="mu">Explicar en voz alta ayuda a fijar lo aprendido.</p><div class="row"><button type="button" data-rh-otra="1">Otra ronda</button><button type="button" class="g" data-rh-x="1">Listo</button></div>');
+      MOD.querySelector('[data-rh-otra]').addEventListener('click',turnos)}
+    pinta();
+  });
+}
+
+/* ---------- (5) toca la evidencia: textos de practica originales ---------- */
+var TEXTOS=[
+ {t:'La huerta escolar',f:['Hace dos años, un colegio convirtió un patio sin uso en una huerta.','Al principio, solo cinco estudiantes se encargaban de regar las plantas.','Con el tiempo, cada curso adoptó un cultivo y llevó un registro semanal de su crecimiento.','Este año, la cosecha de tomate y cilantro alcanzó para tres semanas de ensaladas en el restaurante escolar.','La rectora afirma que lo más valioso no es la cosecha, sino que los estudiantes aprendieron a medir, registrar y comparar datos.'],
+  p:'Según la rectora, ¿cuál es el principal aporte de la huerta?',o:['Que la cosecha alcanzó para tres semanas de ensaladas.','Que los estudiantes aprendieron a medir, registrar y comparar datos.','Que el patio dejó de estar sin uso.','Que cada curso adoptó un cultivo.'],r:1,ev:4,
+  x:'La última frase dice qué es «lo más valioso» para la rectora. Las demás opciones son hechos ciertos del texto, pero no responden a lo que ella considera más importante.'},
+ {t:'Ciclistas y cruces',f:['En muchas ciudades, el número de personas que va en bicicleta al trabajo ha crecido en la última década.','Sin embargo, crecer en número no significa que las vías sean seguras.','Un estudio local encontró que la mayoría de los accidentes ocurren en cruces sin señalización.','Por eso, los autores recomiendan señalizar los cruces antes que construir nuevas ciclorrutas.','La idea es sencilla: arreglar primero donde ocurre el problema.'],
+  p:'¿Qué recomiendan los autores del estudio?',o:['Construir nuevas ciclorrutas de inmediato.','Reducir el número de ciclistas en la ciudad.','Señalizar los cruces antes de construir más ciclorrutas.','Prohibir la bicicleta en los cruces.'],r:2,ev:3,
+  x:'La cuarta frase empieza con «Por eso, los autores recomiendan…»: es la evidencia directa. Las otras opciones no aparecen en el texto.'},
+ {t:'Antes de salir',f:['Una estudiante revisó tres veces el pronóstico antes de salir de su casa.','Guardó en la maleta un impermeable y unas medias de repuesto.','Al llegar a la parada, vio a varias personas mirando el cielo con preocupación.','Ella sonrió: esa mañana no tendría que correr a buscar refugio.'],
+  p:'¿Qué se puede inferir del texto?',o:['Ella olvidó revisar el pronóstico.','Ella esperaba lluvia y se preparó para ella.','Las demás personas llevaban impermeable.','Ese día hizo un sol intenso.'],r:1,ev:1,
+  x:'Es una inferencia: el texto no dice «iba a llover», pero el impermeable y las medias de repuesto muestran que se preparó para la lluvia.'},
+ {t:'La biblioteca del barrio',f:['La biblioteca del barrio abría solo tres tardes por semana.','Los vecinos propusieron que algunos jóvenes la atendieran como voluntarios los sábados.','En el primer mes, los préstamos de libros se duplicaron.','Sin embargo, la mayoría de los nuevos lectores eran niños que antes no tenían con quién ir entre semana.','Para la junta del barrio, eso demuestra que el problema nunca fue la falta de interés, sino el horario.'],
+  p:'¿Qué conclusión saca la junta del barrio?',o:['Que los niños no estaban interesados en leer.','Que el horario era lo que impedía a muchos usar la biblioteca.','Que los voluntarios saben más que los bibliotecarios.','Que hay que comprar más libros.'],r:1,ev:4,
+  x:'La última frase dice qué demuestra la experiencia para la junta: el problema era el horario. Que los préstamos se duplicaran es un dato, no la conclusión.'},
+ {t:'Agua en el colegio',f:['Un grupo de estudiantes midió cuánta agua se perdía por las llaves dañadas del colegio.','Durante una semana pusieron un recipiente bajo cada llave que goteaba.','Al final, sumaron más de doscientos litros perdidos.','Con esos datos, el consejo estudiantil pidió a la rectoría cambiar los empaques.','El arreglo costó menos que el agua que se perdía en un solo mes.'],
+  p:'¿Por qué fue convincente la petición del consejo estudiantil?',o:['Porque la rectoría ya sabía del problema.','Porque se basó en datos medidos por los mismos estudiantes.','Porque las llaves eran nuevas.','Porque el colegio no tenía agua.'],r:1,ev:3,
+  x:'La cuarta frase dice «Con esos datos…»: la petición se apoyó en la medición. Las opciones A, C y D no aparecen en el texto o lo contradicen.'}];
+function evidencia(n){
+  var u=usu();if(!u)return;n=(n|0)%TEXTOS.length;var T=TEXTOS[n],sel=null,eleg=null;
+  u.evid=u.evid&&typeof u.evid==='object'?u.evid:{ok:0,hechos:0};
+  function pinta(fin){
+    cuerpo('<h2>Toca la evidencia</h2><p class="mu">Texto '+(n+1)+' de '+TEXTOS.length+' · '+e(T.t)+'. Elige la respuesta y luego toca la frase del texto que la sostiene.</p><p class="rh-texto">'+
+     T.f.map(function(f,i){var c='rh-frase'+(fin&&i===T.ev?' ev':'')+(sel===i?' sel':'');return '<span class="'+c+'" role="button" tabindex="0" aria-pressed="'+(sel===i)+'" data-rh-fr="'+i+'">'+e(f)+'</span>'}).join(' ')+'</p><p><b>'+e(T.p)+'</b></p>'+
+     T.o.map(function(o,i){var c='opt rh-op'+(fin?(i===T.r?' ok':(i===eleg?' no':'')):(i===eleg?' sel':''));return '<button type="button" class="'+c+'" data-rh-op="'+i+'" aria-pressed="'+(i===eleg)+'"'+(fin?' disabled':'')+'><b>'+'ABCD'[i]+'.</b> '+e(o)+'</button>'}).join('')+
+     (fin?'<p><b>'+(eleg===T.r?'Respuesta correcta':'La respuesta era la '+'ABCD'[T.r])+'</b> · '+(sel===T.ev?'¡y encontraste la evidencia!':'la evidencia es la frase en verde.')+'</p><p>'+e(T.x)+'</p><p class="mu">Llevas '+u.evid.ok+' de '+u.evid.hechos+' con respuesta y evidencia correctas.</p><div class="row"><button type="button" data-rh-sig="1">Siguiente texto</button></div>':
+      '<p class="mu">'+(eleg===null?'1. Elige una opción. ':'')+(sel===null?'2. Toca la frase que la sostiene.':'')+'</p><div class="row"><button type="button" data-rh-ok="1"'+(eleg===null||sel===null?' disabled':'')+'>Comprobar</button></div>'));
+    Array.prototype.forEach.call(MOD.querySelectorAll('[data-rh-fr]'),function(s){function t(){if(fin)return;sel=+s.dataset.rhFr;pinta(false)}s.addEventListener('click',t);s.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();t()}})});
+    Array.prototype.forEach.call(MOD.querySelectorAll('[data-rh-op]'),function(b){b.addEventListener('click',function(){eleg=+b.dataset.rhOp;pinta(false)})});
+    var ok=MOD.querySelector('[data-rh-ok]');if(ok)ok.addEventListener('click',function(){u.evid.hechos++;if(eleg===T.r&&sel===T.ev)u.evid.ok++;guardar();pinta(true)});
+    var sg=MOD.querySelector('[data-rh-sig]');if(sg){try{sg.focus()}catch(_){}sg.addEventListener('click',function(){evidencia(n+1)})}
+  }
+  if(!MOD)ventana('');pinta(false);
+}
+
+/* ---------- (6) pregunta al reves: de la respuesta a la pregunta ---------- */
+function reves(){
+  var u=usu();if(!u)return;var ex=examen();
+  var todas=banco().filter(function(q){return usable(q)&&q.examen===ex});
+  var base=azar(todas.filter(function(q){var c=q.opciones.filter(function(o){return o.id===q.respuesta})[0];return c&&String(c.texto).length>=4})).slice(0,5);
+  var cort=function(s){s=String(s);return s.length>220?s.slice(0,217)+'…':s};
+  var qs=base.map(function(q){
+    var otras=azar(todas.filter(function(x){return x.area===q.area&&x.id!==q.id&&x.enunciado!==q.enunciado})).slice(0,3);if(otras.length<3)return null;
+    var mez=azar([q].concat(otras)),c=q.opciones.filter(function(o){return o.id===q.respuesta})[0];
+    return {area:q.area,txt:c.texto,op:mez.map(function(x){return cort(x.enunciado)}),r:mez.indexOf(q)};
+  }).filter(Boolean);
+  if(!qs.length){ventana('<h2>Pregunta al revés</h2><p>No hay preguntas suficientes para '+e(ex)+' en este momento.</p>');return}
+  var i=0,ok=0;
+  function pinta(){var q=qs[i];
+    cuerpo('<h2>Pregunta al revés</h2><div class="rh-barra" aria-hidden="true"><i style="width:'+Math.round(i/qs.length*100)+'%"></i></div><p class="mu">'+(i+1)+' de '+qs.length+' · '+e(q.area)+'</p><p>La respuesta correcta es: <b>«'+e(q.txt)+'»</b>. ¿A cuál de estas preguntas corresponde?</p>'+
+     q.op.map(function(o,j){return '<button type="button" class="opt rh-op" data-o="'+j+'"><b>'+'ABCD'[j]+'.</b> '+e(o)+'</button>'}).join(''));
+    Array.prototype.forEach.call(MOD.querySelectorAll('.rh-op'),function(b){b.addEventListener('click',function(){responde(+b.dataset.o)})})}
+  function responde(s){var q=qs[i],bien=s===q.r;if(bien)ok++;
+    Array.prototype.forEach.call(MOD.querySelectorAll('.rh-op'),function(b){b.disabled=true;if(+b.dataset.o===q.r)b.classList.add('ok');else if(+b.dataset.o===s)b.classList.add('no')});
+    var d=document.createElement('div');d.innerHTML='<p><b>'+(bien?'¡Correcto!':'Era la '+'ABCD'[q.r]+'.')+'</b> Fíjate en qué pide cada enunciado: eso es la mitad del trabajo.</p><div class="row"><button type="button" data-rh-sig="1">'+(i<qs.length-1?'Siguiente':'Ver resultado')+'</button></div>';
+    MOD.querySelector('[data-rh-c]').appendChild(d);var sg=d.querySelector('[data-rh-sig]');try{sg.focus()}catch(_){}
+    sg.addEventListener('click',function(){i++;if(i<qs.length)pinta();else fin()})}
+  function fin(){u.rev2=u.rev2&&typeof u.rev2==='object'?u.rev2:{mejor:0,rondas:0};u.rev2.rondas++;if(ok>(u.rev2.mejor|0))u.rev2.mejor=ok;guardar();
+    cuerpo('<h2>'+ok+' de '+qs.length+'</h2><p>Entrenar al revés ayuda a leer con cuidado qué pide cada enunciado antes de buscar la respuesta.</p><p class="mu">Mejor ronda: '+u.rev2.mejor+' de 5.</p><div class="row"><button type="button" data-rh-otra="1">Otra ronda</button><button type="button" class="g" data-rh-x="1">Listo</button></div>');
+    MOD.querySelector('[data-rh-otra]').addEventListener('click',reves)}
+  ventana('');pinta();
+}
+
+/* ---------- (7) escritura guiada (Comunicacion escrita de Saber Pro y TyT) ---------- */
+var TEMAS=['¿Debería ser obligatorio el servicio social para graduarse de la universidad? Toma una posición y defiéndela.','¿El celular en el aula ayuda o perjudica el aprendizaje? Argumenta tu respuesta.','¿Las ciudades deberían dar prioridad al transporte público sobre el carro particular? Defiende tu posición.','¿Deberían los colegios enseñar finanzas personales como materia obligatoria? Argumenta tu posición.'];
+var CHEQ=['Escribí una tesis clara en el primer párrafo.','Di al menos dos argumentos con ejemplos o datos.','Respondí a una posible objeción.','Usé conectores (además, sin embargo, por lo tanto).','Cerré con una conclusión que retoma la tesis.','Revisé ortografía y puntuación.'];
+function palabras(s){return (String(s).trim().match(/\S+/g)||[]).length}
+function escritura(n){
+  var u=usu();if(!u)return;n=(n|0)%TEMAS.length;u.esc=u.esc&&typeof u.esc==='object'?u.esc:{};var g=u.esc[n]||{t:'',c:[]};
+  ventana('<h2>Escritura guiada</h2><p class="mu">Para la prueba de Comunicación escrita de Saber Pro y Saber TyT. Escribe entre 150 y 300 palabras y revisa tu texto con la lista. No hay corrección automática: la lista te ayuda a autoevaluarte.</p><p><b>Tema '+(n+1)+' de '+TEMAS.length+':</b> '+e(TEMAS[n])+'</p><textarea class="rh-tx" data-rh-tx="1" maxlength="4000" aria-label="Tu texto">'+e(g.t)+'</textarea><p class="mu" data-rh-pal="1" aria-live="polite"></p><div class="rh-cheq">'+
+   CHEQ.map(function(c,i){return '<label><input type="checkbox" data-rh-ch="'+i+'"'+(g.c.indexOf(i)>=0?' checked':'')+'> '+e(c)+'</label>'}).join('')+'</div><p data-rh-res="1" class="rh-prog"></p><div class="row"><button type="button" class="g" data-rh-otro="1">Otro tema</button></div><p class="mu">Tu texto se guarda con tu progreso.</p>');
+  var tx=MOD.querySelector('[data-rh-tx]'),pal=MOD.querySelector('[data-rh-pal]'),res=MOD.querySelector('[data-rh-res]'),tmo=0;
+  function upd(){var w=palabras(tx.value),c=[].map.call(MOD.querySelectorAll('[data-rh-ch]:checked'),function(x){return +x.dataset.rhCh});
+    pal.textContent=w+' palabras'+(w<150?' · te faltan '+(150-w)+' para el mínimo':w>300?' · te pasaste por '+(w-300):' · buena extensión');
+    res.textContent='Lista: '+c.length+' de '+CHEQ.length+(c.length===CHEQ.length&&w>=150&&w<=300?' · ¡Texto completo!':'');
+    u.esc[n]={t:String(tx.value).slice(0,4000),c:c};clearTimeout(tmo);tmo=setTimeout(guardar,600)}
+  tx.addEventListener('input',upd);[].forEach.call(MOD.querySelectorAll('[data-rh-ch]'),function(x){x.addEventListener('change',upd)});upd();
+  MOD.querySelector('[data-rh-otro]').addEventListener('click',function(){clearTimeout(tmo);guardar();escritura(n+1)});
+}
+
+/* ---------- (8) aciertos por area de cada cuenta (para el plan semanal) ---------- */
+try{var AN0=answer;answer=function(sel){var L=S.L,q=L&&L.qs&&L.qs[L.i],r=AN0.apply(this,arguments);
+  try{if(q&&L.kind!=='sim'&&q.area){var u=usu();if(u){u.ra=u.ra&&typeof u.ra==='object'?u.ra:{};var k=(q.examen||examen())+'|'+q.area,a=u.ra[k]||(u.ra[k]=[0,0]);a[0]++;if(sel===q.respuesta)a[1]++}}}catch(_){}
+  return r};window.answer=answer}catch(_){}
+
+/* ---------- (9) mi plan semanal hacia la fecha del examen ---------- */
+function planHTML(u){
+  var ex=examen(),areas=areasDe(ex);if(!areas.length)return '';
+  var tit='<b>⟦calendario⟧ Mi plan semanal · '+e(ex)+'</b>';
+  if(!u.fex)return '<div class="card" data-rhplan="1">'+tit+'<p class="mu">Guarda la fecha de tu examen en «Mi examen» y aquí verás cuántas semanas faltan y cuántas lecciones hacer de cada área esta semana.</p></div>';
+  var t=new Date(u.fex+'T00:00:00'),h=new Date();h.setHours(0,0,0,0);var dias=Math.round((t-h)/864e5);if(isNaN(dias))return '';
+  if(dias<0)return '<div class="card" data-rhplan="1">'+tit+'<p class="mu">La fecha guardada ya pasó. Actualízala en «Mi examen».</p></div>';
+  var sem=Math.max(1,Math.ceil(dias/7)),meta=Math.max(5,Math.min(15,Math.ceil(30/sem)+3)),ra=u.ra||{};
+  var ps=areas.map(function(a){var r=ra[ex+'|'+a],p=r&&r[0]>=3?r[1]/r[0]:0.5;return {a:a,p:p,d:!!(r&&r[0]>=3),w:1.5-p}});
+  var tw=ps.reduce(function(s,x){return s+x.w},0),tot=0;ps.forEach(function(x){x.l=Math.max(1,Math.round(meta*x.w/tw));tot+=x.l});
+  ps.sort(function(a,b){return a.p-b.p});
+  return '<div class="card" data-rhplan="1">'+tit+'<p>Faltan <b>'+dias+(dias===1?' día':' días')+'</b> ('+sem+(sem===1?' semana':' semanas')+'). Meta de esta semana: <b>'+tot+' lecciones</b>, más en lo que más te cuesta.</p><ul class="rh-plan">'+
+   ps.map(function(x){return '<li><b>'+e(x.a)+'</b><span>'+x.l+(x.l===1?' lección':' lecciones')+'</span><small class="mu">'+(x.d?'aciertos '+Math.round(x.p*100)+' %':'sin datos todavía')+'</small></li>'}).join('')+'</ul></div>';
+}
+
+/* ---------- (10) ¿por que falle? dentro de la leccion, y tu error mas comun en Repaso ---------- */
+var CAUSAS=[['rapido','Leí muy rápido','Subraya qué te preguntan antes de mirar las opciones y vuelve a leer la última línea del enunciado.'],
+ ['tema','No sabía el tema','Lee la explicación y practica esa competencia en el Camino; anota la idea clave en una frase.'],
+ ['calculo','Me confundí en el cálculo','Escribe cada paso y compara el resultado con una estimación rápida antes de elegir.'],
+ ['trampa','La otra opción me convenció','Antes de elegir, busca la frase del texto que respalda la opción; si no está, descártala.']];
+var YA={};
+function causaUI(){try{
+  var L=S.L;if(!L||!L.chk||L.end||!L.qs)return;var q=L.qs[L.i];if(!q||!q.opciones||L.sel===q.respuesta||L.sel==='?'||L.sel==null)return;
+  var main=document.querySelector('#app main'),card=main&&main.querySelector('.card'),go=card&&card.querySelector('button[data-a="go"]');if(!go||card.querySelector('[data-rhcausa]'))return;
+  var k=q.id+'#'+L.i,ya=YA[k],d=document.createElement('div');d.setAttribute('data-rhcausa','1');
+  d.innerHTML=ya?'<p class="rh-nota">Anotado: '+e(ya[1])+'. '+e(ya[2])+'</p>':'<p class="mu" style="margin:8px 0 4px">¿Por qué fallaste? (opcional)</p><div class="rh-chips">'+CAUSAS.map(function(c){return '<button type="button" class="g" data-rhc="'+c[0]+'">'+e(c[1])+'</button>'}).join('')+'</div>';
+  card.insertBefore(d,go);
+  Array.prototype.forEach.call(d.querySelectorAll('[data-rhc]'),function(b){b.addEventListener('click',function(){
+    var c=CAUSAS.filter(function(x){return x[0]===b.dataset.rhc})[0],u=usu();if(!c||!u)return;
+    u.causas=u.causas&&typeof u.causas==='object'?u.causas:{};u.causas[c[0]]=(u.causas[c[0]]|0)+1;guardar();YA[k]=c;
+    d.innerHTML='<p class="rh-nota">Anotado: '+e(c[1])+'. '+e(c[2])+'</p>'})});
+}catch(_){}}
+function errorHTML(u){
+  var cs=u.causas||{},tot=0,max=null;CAUSAS.forEach(function(c){var n=cs[c[0]]|0;tot+=n;if(n&&(!max||n>(cs[max[0]]|0)))max=c});
+  if(!tot)return '<div class="card" data-rherr="1"><b>⟦idea⟧ ¿Por qué fallo?</b><p class="mu">Cuando falles una pregunta en una lección, toca la causa. Aquí verás tu error más común y un consejo para evitarlo.</p></div>';
+  return '<div class="card" data-rherr="1"><b>⟦idea⟧ Tu error más común: '+e(max[1].toLowerCase())+'</b><p>'+e(max[2])+'</p><p class="mu">'+CAUSAS.map(function(c){return e(c[1])+': '+(cs[c[0]]|0)}).join(' · ')+'</p></div>';
+}
+/* Aviso suave si una pregunta se lleva mas de 75 segundos */
+var RJ={L:null,i:-1,t0:0,av:0};
+setInterval(function(){try{
+  var L=S.L;if(!L||L.end||!L.qs||L.intro){RJ.L=null;return}
+  if(RJ.L!==L||RJ.i!==L.i){RJ={L:L,i:L.i,t0:Date.now(),av:0};return}
+  if(L.chk||RJ.av||Date.now()-RJ.t0<75000)return;
+  var main=document.querySelector('#app main'),card=main&&main.querySelector('.card'),go=card&&card.querySelector('button[data-a="go"]');if(!go||card.querySelector('[data-rhreloj]'))return;
+  var p=document.createElement('p');p.className='rh-nota';p.setAttribute('data-rhreloj','1');
+  p.textContent='Llevas más de un minuto en esta pregunta. En el examen conviene elegir la opción más probable y seguir: luego vuelves si te sobra tiempo.';
+  card.insertBefore(p,go);RJ.av=1;
+}catch(_){}},3000);
+
+/* ---------- acceso: tarjeta en el Camino ---------- */
+window.RSHERR={pad:pad,calc:calc,album:album,turnos:turnos,evidencia:evidencia,reves:reves,escritura:escritura,planHTML:planHTML,errorHTML:errorHTML,LAM:LAM,TEXTOS:TEXTOS,CAUSAS:CAUSAS};
+function tarjeta(){var u=usu();if(!u)return '';var ex=examen(),p=estadoPad(u,ex),C=u.calc||{};
+  var sub=p?(function(){var d=Math.max(0,ESPERA-diasDesde(p.int[p.int.length-1].f));return d?'Salida en '+d+(d===1?' día':' días'):'Ya puedes medir tu avance'})():'Mide tu punto de partida';
+  return '<div class="card" data-rh="1"><b>Herramientas de práctica</b><div class="rh-tiles"><button type="button" class="rh-tile rh-a" data-a="rhpad"><i aria-hidden="true">⟦diana⟧</i><b>Prueba antes y después</b><small>'+e(sub)+'</small></button><button type="button" class="rh-tile rh-b" data-a="rhcalc"><i aria-hidden="true">⟦relojarena⟧</i><b>Cálculo mental</b><small>60 s · mejor marca: '+(C.mejor|0)+'</small></button><button type="button" class="rh-tile rh-c" data-a="rhalb"><i aria-hidden="true">⟦bandera⟧</i><b>Álbum de Colombia</b><small>'+abiertas(u)+' de '+LAM.length+' láminas'+(abiertas(u)>(u.alb|0)?' · ¡hay nuevas!':'')+'</small></button><button type="button" class="rh-tile rh-d" data-a="rhtur"><i aria-hidden="true">⟦perfil⟧</i><b>Por turnos</b><small>Dos personas, un equipo</small></button><button type="button" class="rh-tile rh-e" data-a="rhev"><i aria-hidden="true">⟦dedo⟧</i><b>Toca la evidencia</b><small>Lectura crítica con pruebas</small></button><button type="button" class="rh-tile rh-f" data-a="rhrev"><i aria-hidden="true">⟦brujula⟧</i><b>Pregunta al revés</b><small>De la respuesta a la pregunta</small></button><button type="button" class="rh-tile rh-g" data-a="rhesc"><i aria-hidden="true">⟦cuaderno⟧</i><b>Escritura guiada</b><small>Texto con lista de chequeo</small></button></div></div>'}
+try{A.rhpad=function(){pad()};A.rhcalc=function(){calc()};A.rhalb=function(){album()};A.rhtur=function(){turnos()};A.rhev=function(){evidencia(0)};A.rhrev=function(){reves()};A.rhesc=function(){escritura(0)}}catch(_){}
+function ins(main,sel,html){var old=main.querySelector(sel);if(old){if(old._h===html)return;old.remove()}if(!html)return;
+  var d=document.createElement('div');d.innerHTML=html;var n=d.firstChild;n._h=html;
+  var pie=main.lastElementChild;if(pie&&pie.tagName==='P')main.insertBefore(n,pie);else main.appendChild(n);
+  try{if(window.RS35&&RS35.iconos)RS35.iconos(n)}catch(_){}}
+function extras(){try{
+  if(typeof S==='undefined'||S.view!=='app')return;if(S.L){causaUI();return}if(S.R)return;
+  var main=document.querySelector('#app main'),u=usu();if(!main||!u)return;
+  if(S.tab==='camino')ins(main,'[data-rhplan]',planHTML(u));
+  if(S.tab==='repaso')ins(main,'[data-rherr]',errorHTML(u));
+}catch(_){}}
+function poner(){extras();try{
+  if(typeof S==='undefined'||S.view!=='app'||S.L||S.R||S.tab!=='camino')return;
+  var main=document.querySelector('#app main');if(!main)return;var html=tarjeta();if(!html)return;
+  var old=main.querySelector('[data-rh]');if(old){if(old._h===html)return;old.remove()}
+  var d=document.createElement('div');d.innerHTML=html;var n=d.firstChild;n._h=html;
+  var pie=main.lastElementChild;if(pie&&pie.tagName==='P')main.insertBefore(n,pie);else main.appendChild(n);
+  try{if(window.RS35&&RS35.iconos)RS35.iconos(n)}catch(_){}
+}catch(_){}}
+var R0=render;render=function(){var x=R0.apply(this,arguments);poner();return x};window.render=render;
+var pend=0;try{new MutationObserver(function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;poner()})}).observe(document.getElementById('app'),{childList:true})}catch(_){}
+})();
+
+/* v104 (11-dic, pedido de la duena): tutorial corto por pestana. Tarjeta en linea (no tapa la
+   pantalla): sale la primera vez que se abre cada pestana, se cierra con "Entendido" y queda un
+   enlace para verla de nuevo. Lo visto se guarda en DB.pref.tut. */
+(function(){
+var T={
+ camino:['Camino',[
+  ['Tu ruta de lecciones','Cada etapa tiene 26 lecciones. Toca la lección que brilla para seguir donde vas.'],
+  ['Cuentos de lectura','Cada 2 o 3 lecciones aparece un cuento de lectura crítica. En los cuentos no hay tiempo: lee con calma.'],
+  ['Estrellas por aciertos y tiempo','Las lecciones tienen cronómetro. Ganas más estrellas si aciertas todo y terminas a buen ritmo.'],
+  ['Herramientas de práctica','Al final del Camino están la prueba de antes y después, el cálculo mental, el álbum de Colombia, el modo por turnos, Toca la evidencia, Pregunta al revés y Escritura guiada.'],
+  ['Mi plan semanal','Si guardas la fecha de tu examen, el plan te dice cuántas lecciones hacer de cada área esta semana.']]],
+ tienda:['Tienda',[
+  ['Tus monedas','Cada punto de XP que ganas te da una moneda. Las ves arriba, en la tarjeta de la tienda.'],
+  ['Objetos','El protector de racha, recuperar vidas y doble de monedas te ayudan a jugar.'],
+  ['Colores y avatares','Compra colores y artículos para tu avatar. Después póntelos en Perfil, Personalización.']]],
+ repaso:['Repaso',[
+  ['Tus errores vuelven','Las preguntas que fallas regresan días después para que las fijes.'],
+  ['Cuatro accesos','Ver errores, Practicar, Consultar y Ver consejos están en los cuadros de arriba.'],
+  ['Tu rendimiento','La gráfica cambia entre Días, Semana y Mes. Toca una barra para ver el detalle.'],
+  ['¿Por qué fallo?','Cuando fallas en una lección puedes tocar la causa. Aquí verás tu error más común y un consejo.']]],
+ carreras:['Carreras',[
+  ['Elige un área','Arriba están las áreas o carreras: toca la que quieres practicar.'],
+  ['Etapas en orden','Todo empieza en Fundamentos. La siguiente etapa se abre cuando superas la anterior.']]],
+ liga:['Liga',[
+  ['Compite por XP','Cada semana compites con tu liga por puntos de XP.'],
+  ['Subir o bajar','Los 3 primeros suben de liga y los 3 últimos bajan al cerrar la semana.'],
+  ['Saluda y reta','Toca un avatar para saludar. Con el botón Duelo retas a esa persona.']]],
+ perfil:['Perfil',[
+  ['Progreso','Tu nivel, tus estadísticas y la gráfica de estudio.'],
+  ['Personalización','Cambia la forma, el color, los ojos, la boca y los artículos de tu avatar.'],
+  ['Ajustes','Tiempo doble por accesibilidad, ficha de tu prueba, privacidad y cierre de sesión.']]]};
+function e(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function visto(){try{DB.pref=DB.pref||{};DB.pref.tut=DB.pref.tut&&typeof DB.pref.tut==='object'?DB.pref.tut:{};return DB.pref.tut}catch(_){return {}}}
+var paso={},abierto={};
+function tarjeta(tab){var t=T[tab];if(!t)return '';var i=Math.min(paso[tab]|0,t[1].length-1),p=t[1][i],n=t[1].length;
+  return '<div class="card rs-tut" data-tut="'+tab+'" role="region" aria-label="Cómo funciona '+e(t[0])+'"><div class="rs-tut-h"><b>¿Cómo funciona '+e(t[0])+'?</b><span class="mu">'+(i+1)+' de '+n+'</span></div>'+
+   '<p class="rs-tut-t"><b>'+e(p[0])+'</b><br>'+e(p[1])+'</p><div class="rs-tut-dots" aria-hidden="true">'+t[1].map(function(_,k){return '<i'+(k===i?' class="on"':'')+'></i>'}).join('')+'</div>'+
+   '<div class="row">'+(i>0?'<button type="button" class="g" data-a="tutm" data-v="'+tab+':-1">Atrás</button>':'')+(i<n-1?'<button type="button" data-a="tutm" data-v="'+tab+':1">Siguiente</button><button type="button" class="g" data-a="tutok" data-v="'+tab+'">Saltar</button>':'<button type="button" data-a="tutok" data-v="'+tab+'">Entendido</button>')+'</div></div>'}
+function poner(){try{
+  if(typeof S==='undefined'||S.view!=='app'||S.L||S.R)return;var tab=S.tab||'camino';if(!T[tab])return;
+  var main=document.querySelector('#app main');if(!main)return;var v=visto(),mostrar=!v[tab]||abierto[tab];
+  var old=main.querySelector(':scope>[data-tut]'),oldl=main.querySelector(':scope>[data-tutl]');
+  if(mostrar){var html=tarjeta(tab);if(oldl)oldl.remove();
+    if(old&&old._h===html)return;
+    if(old)old.remove();
+    var d=document.createElement('div');d.innerHTML=html;var n=d.firstChild;n._h=html;
+    /* va justo antes del encabezado de la pestana: otros modulos reacomodan lo que queda despues de el */
+    var ban=main.querySelector(':scope>.rs39ban'),top=main.querySelector(':scope>.top');main.insertBefore(n,ban||(top?top.nextSibling:main.firstChild));
+  }else{if(old)old.remove();if(!oldl){var l=document.createElement('p');l.className='rs-tut-l';l.setAttribute('data-tutl','1');
+      l.innerHTML='<button type="button" class="g" data-a="tutver" data-v="'+tab+'">¿Cómo funciona esta pestaña?</button>';
+      var pie=main.lastElementChild;if(pie&&pie.tagName==='P'&&!pie.hasAttribute('data-tutl'))main.insertBefore(l,pie);else main.appendChild(l)}}
+}catch(_){}}
+try{
+  A.tutm=function(v){var p=String(v).split(':');paso[p[0]]=Math.max(0,(paso[p[0]]|0)+(+p[1]||0));poner();var c=document.querySelector('[data-tut] [data-a="tutm"][data-v$=":1"],[data-tut] [data-a="tutok"]');try{c&&c.focus()}catch(_){}};
+  A.tutok=function(v){var t=visto();t[v]=1;abierto[v]=0;paso[v]=0;try{save()}catch(_){}poner()};
+  A.tutver=function(v){abierto[v]=1;paso[v]=0;poner();var c=document.querySelector('[data-tut]');try{c&&c.scrollIntoView({block:'center'})}catch(_){}};
+  A.tutreset=function(){try{DB.pref=DB.pref||{};DB.pref.tut={};save()}catch(_){}abierto={};paso={};render()};
+}catch(_){}
+window.RSTUT={T:T,poner:poner};
+var R1=render;render=function(){var x=R1.apply(this,arguments);poner();return x};window.render=render;
+var pend2=0;try{new MutationObserver(function(){if(pend2)return;pend2=1;requestAnimationFrame(function(){pend2=0;poner()})}).observe(document.getElementById('app'),{childList:true,subtree:true})}catch(_){}
+})();
+/* v107 (11-dic, pedido de la duena): pantalla de cuenta suspendida. Mientras u.ban este
+   vigente (lo pone RS27.verificarBaneo con rs_mi_baneo) el juego no se puede usar, aunque
+   no haya internet. Al llegar la fecha de fin se desbloquea solo. */
+(function(){
+function activo(u){if(u&&u.llvOff)return{h:null,m:'Llave revocada',loc:1};if(u&&u.sinLlave)return{h:null,m:'Sin llave',sin:1};var b=u&&u.ban;if(!b)return null;if(b.h&&!(Date.parse(b.h)>Date.now()))return null;return b}
+function e(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fecha(iso){try{return new Date(iso).toLocaleString('es-CO',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})}catch(_){return String(iso)}}
+function pantalla(b){
+  var llave=b.m==='Llave revocada'||!!b.sin;
+  return '<main class="rs-ban"><section class="card" data-ban="1" role="alert"><p class="rs-ban-i" aria-hidden="true">⟦candado⟧</p><h2>'+(b.sin?'Necesitas una llave de acceso':llave?'Tu acceso fue retirado':'Tu cuenta está suspendida')+'</h2>'+
+   (b.sin?'<p>Esta cuenta no tiene llave de acceso. Para seguir usando Reto 5aber escribe la llave que te entregaron.</p>'+campoLlave()
+   :llave?'<p>La llave con la que creaste esta cuenta ya no está activa, así que no puedes usar Reto 5aber.</p><p>Si te entregaron una llave nueva, escríbela aquí.</p>'+campoLlave()
+         :(b.h?'<p>Podrás volver a jugar el <b>'+e(fecha(b.h))+'</b>.</p>':'<p>La suspensión no tiene fecha de fin.</p>')+(b.m?'<p class="mu">Motivo: '+e(b.m)+'</p>':''))+
+   '<p class="mu">Tu progreso no se borra. Si crees que es un error, habla con tu docente o con quien te dio la llave de acceso.</p><div class="row"><button data-a="banrev">Revisar de nuevo</button><button class="g" data-a="out">Cerrar sesión</button></div><p class="mu" data-banmsg="1" aria-live="polite"></p></section></main>';
+}
+/* v108 (11-dic, pedido de la duena): la llave tambien manda en el juego local. La cuenta
+   guarda su llave (u.llave) y el juego pregunta al servidor si sigue activa (rpc
+   rs_llave_estado, migracion 20261211140000) al abrir y cada 5 minutos con internet. Si esta
+   apagada o borrada, el juego queda bloqueado en ese dispositivo aunque no haya internet
+   (u.llvOff); una cuenta sin llave (u.sinLlave) tambien. Con una llave nueva
+   (rpc rs_reclamar_llave, exige sesion en la nube) se desbloquea. Sin servidor o con error de
+   red no se cambia nada. No aplica al demo, al desarrollador ni a los profesores. */
+var cliLlv=null,revLlv=0,curLlv=null;
+function campoLlave(){return '<label class="rs-llv" for="rsllv">Llave de acceso<input id="rsllv" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="17" placeholder="RS-XXXX-XXXX-XXXX"></label><button data-a="llvok">Activar llave</button>'}
+function nubeLlv(){try{var c=window.RS_NUBE||{};if(!c.url||!c.clave||!window.supabase)return null;
+  if(!cliLlv)cliLlv=window.supabase.createClient(c.url,c.clave,{auth:{persistSession:false,autoRefreshToken:false,storageKey:'rs-llave-local'}});return cliLlv}catch(_){return null}}
+function sesionLlv(){try{return window.RS27&&RS27.sesion&&RS27.sesion()&&RS27.cliente&&RS27.cliente()||null}catch(_){return null}}
+function exentoLlv(){try{if(window.RS_DEMO)return true;if(window.rsEsDev&&rsEsDev())return true;return !!(window.RS79&&RS79.rol==='profesor')}catch(_){return false}}
+function marcar(u,k,v){var a=!!u[k];if(v)u[k]=1;else delete u[k];if(a!==!!v){try{save()}catch(_){}try{render()}catch(_){}}}
+async function revisarLlave(){
+  if(revLlv)return;revLlv=1;
+  try{
+    if(typeof S==='undefined'||S.view!=='app')return;var cur=DB.cur,u=U();if(!u)return;
+    if(exentoLlv()){marcar(u,'llvOff',0);marcar(u,'sinLlave',0);return}
+    var sb=nubeLlv();if(!sb)return;
+    if(!u.llave){
+      var cs=sesionLlv();
+      if(cs){var m=await cs.rpc('rs_mi_llave');if(DB.cur!==cur||!m||m.error)return;
+        if(m.data){u.llave=String(m.data);try{save()}catch(_){}}else{marcar(u,'sinLlave',1);return}}
+      else{var p=await sb.rpc('rs_llave_estado',{p_codigo:''});if(DB.cur!==cur)return;
+        if(p&&!p.error&&typeof p.data==='string')marcar(u,'sinLlave',1);return}
+    }
+    marcar(u,'sinLlave',0);
+    var r=await sb.rpc('rs_llave_estado',{p_codigo:u.llave});
+    if(DB.cur!==cur||!r||r.error||typeof r.data!=='string')return;
+    marcar(u,'llvOff',r.data==='activa'?0:1);
+  }catch(_){}finally{revLlv=0}
+}
+try{A.llvok=async function(){
+  var el=document.getElementById('rsllv'),m=document.querySelector('[data-banmsg]'),ll=el?el.value.trim().toUpperCase():'';
+  function di(t){if(m)m.textContent=t}
+  if(!/^RS-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(ll)){di('Escribe la llave tal como te la entregaron (RS-XXXX-XXXX-XXXX).');try{el&&el.focus()}catch(_){}return}
+  var cs=sesionLlv();if(!cs){di('Para activar la llave necesitas internet y tu cuenta en la nube: cierra sesión y vuelve a entrar con internet.');return}
+  di('Activando…');
+  try{var r=await cs.rpc('rs_reclamar_llave',{p_codigo:ll});
+    if(r&&!r.error&&r.data===true){var u=U();u.llave=ll;delete u.llvOff;delete u.sinLlave;if(u.ban&&u.ban.m==='Llave revocada')delete u.ban;try{save()}catch(_){}
+      try{window.RS27&&RS27.verificarBaneo&&RS27.verificarBaneo()}catch(_){}render();return}
+    di(r&&r.error?'No pudimos activar la llave. Revisa tu conexión e inténtalo de nuevo.':'Esa llave no sirve: puede estar mal escrita, apagada, vencida o ya usada. Pide una nueva.')
+  }catch(_){di('No pudimos activar la llave. Revisa tu conexión e inténtalo de nuevo.')}
+}}catch(_){}
+setTimeout(revisarLlave,6000);setInterval(revisarLlave,300000);
+try{window.addEventListener('online',function(){setTimeout(revisarLlave,1500)})}catch(_){}
+function poner(){try{
+  if(typeof S==='undefined'||S.view!=='app')return false;var u=null;try{u=U()}catch(_){}var b=activo(u);if(!b)return false;
+  var app=document.getElementById('app');if(!app)return true;var h=pantalla(b);
+  if(app._ban!==h){app.innerHTML=h;app._ban=h;try{if(window.RS35&&RS35.iconos)RS35.iconos(app)}catch(_){}}
+  return true;
+}catch(_){return false}}
+var R0=render;render=function(){var app=document.getElementById('app');if(app)app._ban=null;var u=null;try{u=U()}catch(_){}
+  if(typeof S!=='undefined'&&S.view==='app'&&activo(u)){S.L=null;S.R=null;poner();return}
+  return R0.apply(this,arguments)};window.render=render;
+try{A.banrev=function(){var m=document.querySelector('[data-banmsg]');if(m)m.textContent='Revisando…';try{window.RS27&&RS27.verificarBaneo&&RS27.verificarBaneo()}catch(_){}revisarLlave();
+  setTimeout(function(){var m2=document.querySelector('[data-banmsg]');if(m2&&m2.textContent==='Revisando…')m2.textContent='Sigues sin acceso. Si ya te lo devolvieron, revisa que tengas internet.'},4000)}}catch(_){}
+var vio=0;setInterval(function(){try{if(typeof S!=='undefined'&&S.view==='app'&&DB.cur!==curLlv){curLlv=DB.cur;revisarLlave()}var u=U(),b=activo(u);if(b){vio=1;return}if(vio){vio=0;render()}}catch(_){}},30000);
+window.RSBAN={activo:activo,pantalla:pantalla,revisarLlave:revisarLlave};
+})();
+
 </script>
 <style id="rs94btn">
 /* v94: todos los botones del juego en cuadros redondeados, con el mismo lenguaje

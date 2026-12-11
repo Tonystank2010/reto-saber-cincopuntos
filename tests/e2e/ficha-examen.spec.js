@@ -16,24 +16,24 @@ async function descargar(page, examen) {
   return { nombre: descarga.suggestedFilename(), ficha }
 }
 
-test('la ficha imprimible pregunta el examen y trae 4 preguntas al azar por área', async ({ page }) => {
+// v102: el examen se elige al registrarse y la ficha solo ofrece ese examen.
+test('la ficha imprimible es del examen elegido al registrarse y trae 4 preguntas al azar por área', async ({ page }) => {
   await createLocalAccount(page, 'E2E ficha examen')
   await page.evaluate(() => { S.tab = 'perfil'; S.ptab = 'ajus'; render() })
   const tarjeta = page.locator('[data-ficha="1"]')
-  await expect(tarjeta).toContainText('¿De qué examen quieres la ficha?')
+  await expect(tarjeta).toContainText('Ficha de Saber 11.')
+  await expect(tarjeta.locator('button[data-a="ficha"]')).toHaveCount(1)
 
-  for (const examen of Object.keys(AREAS)) {
-    const { nombre, ficha } = await descargar(page, examen)
-    expect(nombre).toContain('ficha-' + examen.toLowerCase().replace(/\s+/g, '-'))
-    expect(ficha.examen).toBe(examen)
-    expect(ficha.ids).toHaveLength(20)
-    expect(new Set(ficha.ids).size).toBe(20)
-    for (const area of AREAS[examen]) expect(ficha.areas.filter(a => a === area)).toHaveLength(4)
-  }
+  const examen = 'Saber 11'
+  const { nombre, ficha } = await descargar(page, examen)
+  expect(nombre).toContain('ficha-saber-11')
+  expect(ficha.examen).toBe(examen)
+  expect(ficha.ids).toHaveLength(20)
+  expect(new Set(ficha.ids).size).toBe(20)
+  for (const area of AREAS[examen]) expect(ficha.areas.filter(a => a === area)).toHaveLength(4)
 
-  const uno = (await descargar(page, 'Saber Pro')).ficha.ids
-  const dos = (await descargar(page, 'Saber Pro')).ficha.ids
+  const uno = (await descargar(page, examen)).ficha.ids
+  const dos = (await descargar(page, examen)).ficha.ids
   expect(uno.join()).not.toBe(dos.join())
-  // la ficha no cambia el examen que el estudiante tiene elegido en el juego
   expect(await page.evaluate(() => S.exam)).toBe('Saber 11')
 })

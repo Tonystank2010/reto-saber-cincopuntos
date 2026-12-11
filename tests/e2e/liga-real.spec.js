@@ -1,5 +1,5 @@
 // 3-dic: Liga con personas reales (plan de tres semanas, semana 2). Simula la nube interceptando
-// rpc('rs_liga') y comprueba: marca "· nube", XP semanal real sin escalar por el dia, que una
+// rpc('rs_liga') y comprueba (v102: sin la marca "· nube" junto al nombre): XP semanal real sin escalar por el dia, que una
 // cuenta local con el mismo nombre de una de la nube no se repite y que nunca se muestra un id.
 import { test, expect } from '@playwright/test'
 import { createLocalAccount } from './local-account.js'
@@ -39,12 +39,13 @@ test('la liga muestra personas reales de la nube con su XP semanal y sin repetir
     window.RS41.traerNube(true)
   }, filas)
 
-  const ana = page.locator('.lg').filter({ hasText: 'Ana Nube · nube' })
+  const ana = page.locator('.lg').filter({ hasText: 'Ana Nube' })
   await expect(ana).toBeVisible()
   await expect(ana).toContainText('37 XP')
   const bruno = page.locator('.lg').filter({ hasText: /Bruno/ })
   await expect(bruno).toHaveCount(1)
-  await expect(bruno).toContainText('Bruno · nube')
+  await expect(bruno).not.toContainText('nube')
+  await expect(ana).not.toContainText('· nube')
   await expect(bruno).toContainText('64 XP')
   await expect(page.locator('.lg').filter({ hasText: 'Otra liga' })).toHaveCount(0)
   await expect(page.locator('.lg').filter({ hasText: 'Semana pasada' })).toHaveCount(0)

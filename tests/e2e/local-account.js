@@ -23,6 +23,16 @@ export async function createLocalAccount(page, name) {
   await page.locator('nav').waitFor()
 }
 
+// v102: prueba, llave de acceso (el servidor se simula: responde que la llave sirve),
+// curso y edad son obligatorios.
+export async function llenarRegistroV102(page, { llave = true } = {}) {
+  if (llave) await page.route('**/rest/v1/rpc/rs_llave_valida', r => r.fulfill({ status: 200, contentType: 'application/json', body: 'true' }))
+  const ex = page.locator('input[name="rsex"][value="Saber 11"]'); if (await ex.count()) await ex.check()
+  const ll = page.locator('#llave'); if (await ll.count()) await ll.fill('RS-PRUE-BA00-0000')
+  const gr = page.locator('#gr'); if (await gr.count()) await gr.selectOption('11.º')
+  const ed = page.locator('input[name="rsedad"][value="may"]'); if (await ed.count()) await ed.check()
+}
+
 // Llena y envia el formulario de registro ya abierto ("Crear cuenta" pulsado), con reintentos.
 export async function registrar(page, nombre, correo) {
   await page.waitForLoadState('networkidle')
@@ -32,6 +42,7 @@ export async function registrar(page, nombre, correo) {
     await page.locator('#nm').fill(nombre)
     await page.locator('#em').fill(correo)
     await page.locator('#pw').fill('Clave123')
+    await llenarRegistroV102(page)
     await page.locator('#cn').check()
     const lleno = await page.evaluate(([n, e]) => {
       const v = id => (document.getElementById(id) || {}).value
