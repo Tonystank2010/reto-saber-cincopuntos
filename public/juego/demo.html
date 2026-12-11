@@ -7690,7 +7690,7 @@ try{A.llvok=async function(){
   var el=document.getElementById('rsllv'),m=document.querySelector('[data-banmsg]'),ll=el?el.value.trim().toUpperCase():'';
   function di(t){if(m)m.textContent=t}
   if(!/^RS-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(ll)){di('Escribe la llave tal como te la entregaron (RS-XXXX-XXXX-XXXX).');try{el&&el.focus()}catch(_){}return}
-  var cs=sesionLlv();
+  var cs=sesionLlv(),nuevaLlv=0;
   if(!cs){/* v123: sin sesion en la nube: se intenta recuperar la sesion guardada y, si no hay, se pide la contrasena aqui mismo (sin cerrar sesion) */
     var cl=null;try{cl=window.RS27&&RS27.cliente&&RS27.cliente()}catch(_){}
     if(!cl||!cl.auth){di('No hay conexión con tu cuenta en la nube. Revisa tu internet e inténtalo de nuevo.');return}
@@ -7701,8 +7701,20 @@ try{A.llvok=async function(){
         di('Escribe tu contraseña para conectar tu cuenta y vuelve a pulsar Activar.');try{pw.focus()}catch(_){}return}
       var uu=U(),em=uu&&uu.email;if(!pw.value||!em){di('Escribe tu contraseña para conectar tu cuenta.');try{pw.focus()}catch(_){}return}
       di('Conectando tu cuenta…');
-      try{var si=await cl.auth.signInWithPassword({email:em,password:pw.value});pw.value='';
-        if(si&&si.error){di('No pudimos conectar tu cuenta: revisa tu contraseña e internet.');return}
+      var pv0=pw.value;try{var si=await cl.auth.signInWithPassword({email:String(em).trim().toLowerCase(),password:pv0});pw.value='';
+        if(si&&si.error){var me=String(si.error.message||'').toLowerCase();
+          if(me.indexOf('invalid')>=0){/* v126: la cuenta no existe en la nube (se creo solo en este dispositivo): se crea ahora con la llave, si la contrasena cumple la regla del servidor */
+            var pv=pv0,okp=pv.length>=8&&/[a-z]/.test(pv)&&/[A-Z]/.test(pv)&&/[0-9]/.test(pv);
+            if(!okp){pw.value='';di('Tu cuenta todavía no existe en la nube. Escribe una contraseña nueva de mínimo 8 caracteres con una mayúscula, una minúscula y un número, y pulsa Activar para crearla.');try{pw.focus()}catch(_){}return}
+            var nm=(uu&&uu.name)||'',gr=(uu&&uu.grado)||'',mt={llave:ll};if(nm)mt.nombre=nm;if(gr)mt.grado=gr;
+            di('Creando tu cuenta en la nube…');
+            var su=await cl.auth.signUp({email:String(em).trim().toLowerCase(),password:pv,options:{data:mt}});nuevaLlv=1;
+            if(su&&su.error){di('No pudimos crear tu cuenta en la nube: '+(/password/i.test(String(su.error.message))?'la contraseña no cumple la regla (8+, mayúscula, minúscula y número).':'revisa tu internet e inténtalo de nuevo.'));return}
+            if(!(su&&su.data&&su.data.session)){di('Te enviamos un correo para confirmar tu cuenta. Ábrelo y luego vuelve a pulsar Activar.');return}
+            cs=cl;si=null}
+          else{di(me.indexOf('confirm')>=0?'Falta confirmar tu correo: abre el mensaje que te enviamos y vuelve a intentarlo.'
+            :me.indexOf('rate')>=0||me.indexOf('many')>=0?'Demasiados intentos. Espera unos minutos y vuelve a probar.'
+            :'No pudimos conectar tu cuenta. Revisa tu internet e inténtalo de nuevo.');return}}
         cs=cl}catch(_){di('No pudimos conectar tu cuenta. Revisa tu internet e inténtalo de nuevo.');return}
     }
   }
@@ -7710,6 +7722,7 @@ try{A.llvok=async function(){
   try{var r=await cs.rpc('rs_reclamar_llave',{p_codigo:ll});
     if(r&&!r.error&&r.data===true){genLlv++;var u=U();u.llave=ll;delete u.llvOff;delete u.sinLlave;if(u.ban&&u.ban.m==='Llave revocada')delete u.ban;try{save()}catch(_){}
       try{window.RS27&&RS27.verificarBaneo&&RS27.verificarBaneo()}catch(_){}render();return}
+    if(nuevaLlv&&r&&!r.error){/* la cuenta nueva ya pudo consumir la llave al registrarse: se pregunta al servidor */ ocupLlv=0;try{await RSBAN.revisarLlave()}catch(_){}if(!document.querySelector('[data-ban]')){render();return}}
     di(r&&r.error?'No pudimos activar la llave. Revisa tu conexión e inténtalo de nuevo.':'Esa llave no sirve: puede estar mal escrita, apagada, vencida o ya usada. Pide una nueva.')
   }catch(_){di('No pudimos activar la llave. Revisa tu conexión e inténtalo de nuevo.')}finally{ocupLlv=0}
 }}catch(_){}
