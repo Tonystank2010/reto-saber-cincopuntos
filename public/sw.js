@@ -1,7 +1,7 @@
 // Service worker de Reto 5aber · Cinco Puntos: guarda la app para abrirla sin conexión.
 // Requiere HTTPS y se actualiza al cambiar el cache name.
 // Las navegaciones son network-first: el usuario siempre recibe la versión nueva si hay internet.
-const V = 'rscp-v128'
+const V = 'rscp-v129'
 const BASE = new URL('./', self.location.href).pathname
 const ARCH = ['', 'index.html', 'landing.html', 'juego/Reto-Saber.html', 'juego/banco-rs68.js', 'manifest.json', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'badge-96.png', 'vendor/supabase.js', 'legal/terminos.html', 'legal/privacidad.html', 'legal/cookies.html', 'legal/quienes-somos.html']
 self.addEventListener('install', e => e.waitUntil(
@@ -14,11 +14,16 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return
   const req = e.request
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(res => {
+    /* v129: con red lenta la pagina se quedaba en blanco esperando. Si la red no responde en 4 s
+       y hay copia guardada, se abre la copia (la red sigue y actualiza el cache para la proxima). */
+    const red = fetch(req).then(res => {
       const copia = res.clone()
       caches.open(V).then(c => c.put(req, copia)).catch(() => {})
       return res
-    }).catch(() => caches.match(req).then(x => x || caches.match(BASE))))
+    })
+    const guardada = () => caches.match(req).then(x => x || caches.match(BASE))
+    const limite = new Promise(ok => setTimeout(() => guardada().then(x => ok(x || null)), 4000))
+    e.respondWith(Promise.race([red, limite]).then(r => r || red).catch(() => guardada()))
     return
   }
   e.respondWith(caches.match(req).then(x => x || fetch(req).then(res => {
