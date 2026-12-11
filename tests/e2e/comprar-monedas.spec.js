@@ -33,3 +33,19 @@ test('tienda: con pasarela configurada el paquete se habilita y llama a iniciar'
   await page.locator('.rs118p').nth(1).click()
   expect(await page.evaluate(() => window.__pago)).toBe(500)
 })
+
+// v125 (11-dic): en «Mi plan» los botones de pago se ven pero apagados hasta que haya pasarela.
+test('mi plan: "Actualizar mi plan" y "Registrar tarjeta" visibles y apagados sin pasarela', async ({ page }) => {
+  await createLocalAccount(page, 'E2E plan pago')
+  await page.evaluate(() => { S.tab = 'perfil'; S.ptab = 'prog'; render() })
+  for (const t of ['Omitir', 'Saltar']) { const b = page.getByRole('button', { name: t }); if (await b.count()) await b.first().click() }
+  await page.evaluate(() => { S.tab = 'perfil'; S.ptab = 'prog'; render() })
+  const c = page.locator('[data-rs125pg]')
+  await expect(c).toBeVisible()
+  await expect(c.locator('[data-a="rs125plan"]')).toBeDisabled()
+  await expect(c.locator('[data-a="rs125tarj"]')).toBeDisabled()
+  await page.evaluate(() => { window.RS_PAGOS = { activo: true, iniciarPlan: () => { window.__pp = 1 }, registrarTarjeta: () => { window.__pt = 1 } }; document.querySelector('[data-rs79pl]').remove(); RS63UI.inyectar() })
+  await page.locator('[data-rs125pg] [data-a="rs125plan"]').click()
+  await page.locator('[data-rs125pg] [data-a="rs125tarj"]').click()
+  expect(await page.evaluate(() => [window.__pp, window.__pt])).toEqual([1, 1])
+})
