@@ -1980,7 +1980,25 @@ function autoSesion(){
 
 /* v59: chequeo de baneo. Al iniciar sesion o recargar se consulta
    public.perfiles; si baneado=true, alerta y signOut() inmediato. */
+/* v107 (11-dic, pedido de la duena): baneo con fecha de fin. El juego pregunta con
+   rs_mi_baneo (el baneado no puede leer su perfil por la RLS) y guarda el baneo en la
+   cuenta local (u.ban): mientras dure, el juego queda bloqueado aunque no haya internet.
+   No cierra la sesion de la nube, asi se entera cuando el baneo se levanta. */
 function verificarBaneo(){
+  if(!sb||!uid)return;
+  var em0=null;try{em0=DB.cur}catch(e){}
+  sb.rpc('rs_mi_baneo').then(function(r){
+    if(!r||r.error){verificarBaneoViejo();return}
+    var d=Array.isArray(r.data)?r.data[0]:r.data,u=null;
+    try{if(DB.cur!==em0)return;u=U()}catch(e){}
+    if(!u)return;
+    var activo=!!(d&&d.baneado&&(!d.hasta||Date.parse(d.hasta)>Date.now()));
+    var antes=JSON.stringify(u.ban||null);
+    if(activo)u.ban={h:d.hasta||null,m:d.motivo||''};else delete u.ban;
+    if(JSON.stringify(u.ban||null)!==antes){try{save();render()}catch(e){}}
+  }).catch(function(){});
+}
+function verificarBaneoViejo(){
   if(!sb||!uid)return;
   sb.from('perfiles').select('baneado').eq('id',uid).maybeSingle().then(function(r){
     if(r&&r.data&&r.data.baneado){
@@ -2091,7 +2109,7 @@ function cambiarClave(pw){
 }
 
 /* API minima para pruebas y depuracion */
-window.RS27={fusionar:fusionar,estado:function(){return{uid:uid,arrancado:arrancado,configurado:!!(cfg.url&&cfg.clave)}},forzar:arrancar,subir:subir,bajar:bajar,salir:salir,cambiarClave:cambiarClave,cliente:function(){return sb},sesion:function(){return uid}};
+window.RS27={verificarBaneo:verificarBaneo,fusionar:fusionar,estado:function(){return{uid:uid,arrancado:arrancado,configurado:!!(cfg.url&&cfg.clave)}},forzar:arrancar,subir:subir,bajar:bajar,salir:salir,cambiarClave:cambiarClave,cliente:function(){return sb},sesion:function(){return uid}};
 
 /* API minima para pruebas y depuracion */
 var ya=false;
@@ -5302,6 +5320,20 @@ function repintarSup(){
     else main.insertBefore(n2,main.children[1]||null);
   }catch(e){}
 }
+/* v107: baneo con fecha de fin (perfiles.baneado_hasta). Sin fecha = indefinido. */
+var DUR=[[1,'1 día'],[3,'3 días'],[7,'7 días'],[15,'15 días'],[30,'30 días'],[0,'Sin fecha']];
+function banActivo(f){return !!(f&&f.baneado&&(!f.baneado_hasta||Date.parse(f.baneado_hasta)>Date.now()))}
+function fechaBan(iso){try{return new Date(iso).toLocaleString('es-CO',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}catch(e){return String(iso).slice(0,10)}}
+function estadoBan(f){
+  if(!banActivo(f))return '⟦check⟧ Activo';
+  if(f.baneo_motivo==='Llave revocada')return '⟦prohibido⟧ Sin acceso (llave revocada)';
+  return '⟦prohibido⟧ '+(f.baneado_hasta?'Baneado hasta '+esc(fechaBan(f.baneado_hasta)):'Baneado sin fecha');
+}
+function actualizarBan(c,id,datos,simple){
+  return c.from('perfiles').update(datos).eq('id',id).then(function(r){
+    if(r&&r.error&&/baneado_hasta|baneo_motivo|column/i.test(String(r.error.message||'')))return c.from('perfiles').update(simple).eq('id',id);
+    return r});
+}
 function panelHtml(){
   var filas=sup59.filas;
   var h='<section class="card" data-rs59sup="1"><b>⟦escudo⟧ Panel de Supervisi\u00f3n</b>';
@@ -5315,8 +5347,10 @@ function panelHtml(){
       h+='<tr><td style="padding:6px 8px;border-bottom:1px solid var(--br)">'+esc(f.nombre||f.email||'')+'</td>'+
         '<td style="padding:6px 8px;border-bottom:1px solid var(--br)">'+esc(f.grado||'')+'</td>'+
         '<td style="padding:6px 8px;border-bottom:1px solid var(--br)">'+(f.puntos|0)+'</td>'+
-        '<td style="padding:6px 8px;border-bottom:1px solid var(--br)">'+(f.baneado?'⟦prohibido⟧ Baneado':'⟦check⟧ Activo')+'</td>'+
-        '<td style="padding:6px 8px;border-bottom:1px solid var(--br)"><button class="g" data-a="rs59ban" data-v="'+f.id+'|'+(f.baneado?'0':'1')+'">'+(f.baneado?'Desbanear':'Banear')+'</button></td></tr>';
+        '<td style="padding:6px 8px;border-bottom:1px solid var(--br)">'+estadoBan(f)+'</td>'+
+        '<td style="padding:6px 8px;border-bottom:1px solid var(--br)">'+(banActivo(f)
+          ?'<button class="g" data-a="rs59ban" data-v="'+f.id+'|0">Quitar baneo</button>'
+          :'<div class="row" style="gap:6px;flex-wrap:nowrap"><select id="rsbd-'+f.id+'" aria-label="Duración del baneo de '+esc(f.nombre||f.email||'')+'" style="padding:6px;border:2px solid var(--br);border-radius:var(--r1);background:var(--cd);color:var(--tx)">'+DUR.map(function(d){return '<option value="'+d[0]+'"'+(d[0]===7?' selected':'')+'>'+d[1]+'</option>'}).join('')+'</select><button class="g" data-a="rs59bant" data-v="'+f.id+'">Banear</button></div>')+'</td></tr>';
     });
     h+='</tbody></table></div>';
   }
@@ -5335,9 +5369,11 @@ function traerSup(forzar){
     if(sup59.filas&&!forzar&&Date.now()-sup59.cuando<60000){repintarSup();return}
     var c=cliente();if(!c)return;
     sup59.ocupado=true;
-    var q=c.from('perfiles').select('id,nombre,email,grado,rol,baneado,puntos').order('nombre').limit(200);
-    if(sup59.rol==='profesor'&&sup59.grado)q=q.eq('grado',sup59.grado);
-    q.then(function(r){
+    var consulta=function(cols){var q=c.from('perfiles').select(cols).order('nombre').limit(200);if(sup59.rol==='profesor'&&sup59.grado)q=q.eq('grado',sup59.grado);return q};
+    consulta('id,nombre,email,grado,rol,baneado,baneado_hasta,baneo_motivo,puntos').then(function(r){
+      if(r&&r.error&&/baneado_hasta|baneo_motivo|column/i.test(String(r.error.message||'')))return consulta('id,nombre,email,grado,rol,baneado,puntos');
+      return r;
+    }).then(function(r){
       sup59.ocupado=false;sup59.cuando=Date.now();
       sup59.filas=(r&&r.data)||null;
       if(r&&r.error){sup59.filas=null;console.warn('[v59] panel:',r.error.message||r.error)}
@@ -5381,7 +5417,14 @@ try{
     rs59ban:function(v){try{
       var p=String(v||'').split('|'),id=p[0],val=p[1]==='1';
       var c=cliente();if(!c||!id)return;
-      c.from('perfiles').update({baneado:val}).eq('id',id).then(function(){sup59.filas=null;traerSup(true)});
+      var datos=val?{baneado:true}:{baneado:false,baneado_hasta:null,baneo_motivo:null};
+      actualizarBan(c,id,datos,{baneado:val}).then(function(){sup59.filas=null;traerSup(true)});
+    }catch(e){}},
+    rs59bant:function(id){try{
+      var c=cliente();if(!c||!id)return;
+      var sel=document.getElementById('rsbd-'+id),dias=sel?parseInt(sel.value,10)||0:7;
+      var datos={baneado:true,baneado_hasta:dias?new Date(Date.now()+dias*864e5).toISOString():null,baneo_motivo:dias?('Suspensión de '+dias+(dias===1?' día':' días')):'Suspensión sin fecha'};
+      actualizarBan(c,id,datos,{baneado:true}).then(function(){sup59.filas=null;traerSup(true)});
     }catch(e){}},
     rs59supref:function(){sup59.filas=null;traerSup(true)},
     rs81grupo:function(v){try{
@@ -6124,6 +6167,11 @@ try{
     window.__rs63ban=1;
     var b63=A.rs59ban;
     A.rs59ban=function(v){try{var p=String(v||'').split('|');auditar(p[1]==='1'?'baneo':'desbaneo','perfil '+p[0])}catch(e){}return b63.apply(this,arguments)};
+  }
+  if(typeof A!=='undefined'&&A.rs59bant&&!window.__rs63bant){
+    window.__rs63bant=1;
+    var bt63=A.rs59bant;
+    A.rs59bant=function(id){try{var sel=document.getElementById('rsbd-'+id);auditar('baneo','perfil '+id+' · '+(sel&&sel.value!=='0'?sel.value+' días':'sin fecha'))}catch(e){}return bt63.apply(this,arguments)};
   }
   if(typeof A!=='undefined'&&A.rs61nube&&!window.__rs63nube){
     window.__rs63nube=1;
@@ -7070,6 +7118,10 @@ try{
 .rh-turno span.on{border-color:var(--ac);background:var(--acA1,rgba(99,102,241,.12))}
 .rh-nom{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
 .rh-nom input{min-width:0}
+.rs-ban{max-width:520px;margin:40px auto;padding:0 16px}
+.rs-ban .card{text-align:center;border:2px solid #e11d48}
+.rs-ban-i{font-size:34px;margin:0}
+.rs-ban .row{justify-content:center}
 .fb-res h2{margin:0;font-size:24px}
 .fb-top{display:flex;gap:14px;align-items:center;margin-bottom:12px}
 .fb-ring{width:96px;height:96px;flex:0 0 96px}
@@ -7551,6 +7603,35 @@ window.RSTUT={T:T,poner:poner};
 var R1=render;render=function(){var x=R1.apply(this,arguments);poner();return x};window.render=render;
 var pend2=0;try{new MutationObserver(function(){if(pend2)return;pend2=1;requestAnimationFrame(function(){pend2=0;poner()})}).observe(document.getElementById('app'),{childList:true,subtree:true})}catch(_){}
 })();
+/* v107 (11-dic, pedido de la duena): pantalla de cuenta suspendida. Mientras u.ban este
+   vigente (lo pone RS27.verificarBaneo con rs_mi_baneo) el juego no se puede usar, aunque
+   no haya internet. Al llegar la fecha de fin se desbloquea solo. */
+(function(){
+function activo(u){var b=u&&u.ban;if(!b)return null;if(b.h&&!(Date.parse(b.h)>Date.now()))return null;return b}
+function e(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fecha(iso){try{return new Date(iso).toLocaleString('es-CO',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})}catch(_){return String(iso)}}
+function pantalla(b){
+  var llave=b.m==='Llave revocada';
+  return '<main class="rs-ban"><section class="card" data-ban="1" role="alert"><p class="rs-ban-i" aria-hidden="true">⟦candado⟧</p><h2>'+(llave?'Tu acceso fue retirado':'Tu cuenta está suspendida')+'</h2>'+
+   (llave?'<p>La llave con la que creaste esta cuenta ya no está activa, así que no puedes usar Reto 5aber.</p>'
+         :(b.h?'<p>Podrás volver a jugar el <b>'+e(fecha(b.h))+'</b>.</p>':'<p>La suspensión no tiene fecha de fin.</p>')+(b.m?'<p class="mu">Motivo: '+e(b.m)+'</p>':''))+
+   '<p class="mu">Tu progreso no se borra. Si crees que es un error, habla con tu docente o con quien te dio la llave de acceso.</p><div class="row"><button data-a="banrev">Revisar de nuevo</button><button class="g" data-a="out">Cerrar sesión</button></div><p class="mu" data-banmsg="1" aria-live="polite"></p></section></main>';
+}
+function poner(){try{
+  if(typeof S==='undefined'||S.view!=='app')return false;var u=null;try{u=U()}catch(_){}var b=activo(u);if(!b)return false;
+  var app=document.getElementById('app');if(!app)return true;var h=pantalla(b);
+  if(app._ban!==h){app.innerHTML=h;app._ban=h;try{if(window.RS35&&RS35.iconos)RS35.iconos(app)}catch(_){}}
+  return true;
+}catch(_){return false}}
+var R0=render;render=function(){var app=document.getElementById('app');if(app)app._ban=null;var u=null;try{u=U()}catch(_){}
+  if(typeof S!=='undefined'&&S.view==='app'&&activo(u)){S.L=null;S.R=null;poner();return}
+  return R0.apply(this,arguments)};window.render=render;
+try{A.banrev=function(){var m=document.querySelector('[data-banmsg]');if(m)m.textContent='Revisando…';try{window.RS27&&RS27.verificarBaneo&&RS27.verificarBaneo()}catch(_){}
+  setTimeout(function(){var m2=document.querySelector('[data-banmsg]');if(m2)m2.textContent='Tu cuenta sigue suspendida. Si te levantaron la suspensión, revisa que tengas internet.'},4000)}}catch(_){}
+var vio=0;setInterval(function(){try{var u=U(),b=activo(u);if(b){vio=1;return}if(vio){vio=0;render()}}catch(_){}},30000);
+window.RSBAN={activo:activo,pantalla:pantalla};
+})();
+
 </script>
 <style id="rs94btn">
 /* v94: todos los botones del juego en cuadros redondeados, con el mismo lenguaje
