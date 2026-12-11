@@ -6699,7 +6699,8 @@ html.ns .rs39ban[data-k=tienda]::before{content:"";position:absolute;left:0;righ
 .ns-rv button.on{background:var(--cd)!important;box-shadow:0 1px 3px rgba(0,0,0,.18)!important}
 .ns-num{height:110px;margin-top:18px}
 .ns-num span{cursor:pointer}
-.ns-num span em{position:absolute;top:-17px;left:0;right:0;text-align:center;font-style:normal;font-size:11px;font-weight:700;color:var(--tx)}
+.ns-num{gap:5px!important}
+.ns-num span em{position:absolute;top:-17px;left:-4px;right:-4px;text-align:center;font-style:normal;font-size:11px;font-weight:700;color:var(--tx)}
 .ns-num span.hoy{background:linear-gradient(180deg,#34d399,#059669)}
 .ns-num span.viejo{background:repeating-linear-gradient(135deg,#93c5fd,#93c5fd 4px,#bfdbfe 4px,#bfdbfe 8px)}
 .ns-num span:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
@@ -6771,20 +6772,24 @@ var DIAS=['D','L','M','Mi','J','V','S'];
 function fecha(d){return new Date(Date.now()-d*864e5).toISOString().slice(0,10)}
 function diaRd(u,f){var r=u&&u.rd&&u.rd[f];return r?{ok:r[0]|0,n:r[1]|0,viejo:false}:{ok:0,n:0,viejo:Array.isArray(u&&u.dd)&&u.dd.indexOf(f)>=0}}
 function serie(u,modo){var out=[];
-  if(modo==='mes'){for(var w=3;w>=0;w--){var ok=0,n=0,dias=0;for(var d=0;d<7;d++){var x=diaRd(u,fecha(w*7+d));ok+=x.ok;n+=x.n;if(x.n||x.viejo)dias++}
+  if(modo==='mes'){var MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],ah=new Date(),rd=(u&&u.rd)||{},dd=Array.isArray(u&&u.dd)?u.dd:[];
+    for(var mm=11;mm>=0;mm--){var dt=new Date(ah.getFullYear(),ah.getMonth()-mm,1),pre=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0'),ok2=0,n2=0,dias2={};
+      Object.keys(rd).forEach(function(k){if(k.slice(0,7)===pre){ok2+=rd[k][0]|0;n2+=rd[k][1]|0;dias2[k]=1}});dd.forEach(function(k){if(String(k).slice(0,7)===pre)dias2[k]=1});
+      var nd=Object.keys(dias2).length;out.push({v:n2,ok:ok2,viejo:!n2&&nd>0,e:MES[dt.getMonth()],hoy:mm===0,t:MES[dt.getMonth()]+' '+dt.getFullYear()+': '+(n2?n2+' respuestas, '+ok2+' correctas, ':'')+nd+(nd===1?' día':' días')+' de estudio'})}}
+  else if(modo==='semana'){for(var w=3;w>=0;w--){var ok=0,n=0,dias=0;for(var d=0;d<7;d++){var x=diaRd(u,fecha(w*7+d));ok+=x.ok;n+=x.n;if(x.n||x.viejo)dias++}
       out.push({v:n,ok:ok,e:w===0?'Esta semana':w===1?'Hace 1 sem.':'Hace '+w+' sem.',hoy:w===0,t:n+' respuestas, '+ok+' correctas, '+dias+(dias===1?' día':' días')+' de estudio'})}}
   else{for(var k=6;k>=0;k--){var f=fecha(k),y=diaRd(u,f),dw=new Date(f+'T12:00:00').getDay();
       out.push({v:y.n,ok:y.ok,viejo:y.viejo&&!y.n,e:k===0?'Hoy':DIAS[dw],hoy:k===0,t:(k===0?'Hoy':f)+': '+(y.n?y.n+' respuestas, '+y.ok+' correctas ('+Math.round(y.ok/y.n*100)+' %)':y.viejo?'estudiaste (sin conteo de ese día)':'sin práctica')})}}
   return out}
-function grafica(u,modo){var g=serie(u,modo),m=Math.max(1,Math.max.apply(null,g.map(function(x){return x.v})));
+function grafica(u,modo){if(modo!=='semana'&&modo!=='mes')modo='dias';var g=serie(u,modo),m=Math.max(1,Math.max.apply(null,g.map(function(x){return x.v})));
   var tot=g.reduce(function(a,x){return a+x.v},0),ok=g.reduce(function(a,x){return a+x.ok},0);
-  return '<div class="ns-rv" role="group" aria-label="Periodo de la gráfica"><button type="button" data-a="nsrv" data-v="semana" aria-pressed="'+(modo!=='mes')+'"'+(modo!=='mes'?' class="on"':'')+'>Semana</button><button type="button" data-a="nsrv" data-v="mes" aria-pressed="'+(modo==='mes')+'"'+(modo==='mes'?' class="on"':'')+'>Mes</button></div>'+
-   '<p class="mu" style="margin:6px 0 0">'+(modo==='mes'?'Respuestas por semana · últimas 4 semanas':'Respuestas por día · últimos 7 días')+'</p>'+
+  return '<div class="ns-rv" role="group" aria-label="Periodo de la gráfica">'+[['dias','Días'],['semana','Semana'],['mes','Mes']].map(function(o){var on=o[0]===modo;return '<button type="button" data-a="nsrv" data-v="'+o[0]+'" aria-pressed="'+on+'"'+(on?' class="on"':'')+'>'+o[1]+'</button>'}).join('')+'</div>'+
+   '<p class="mu" style="margin:6px 0 0">'+(modo==='mes'?'Respuestas por mes · últimos 12 meses':modo==='semana'?'Respuestas por semana · últimas 4 semanas':'Respuestas por día · últimos 7 días')+'</p>'+
    '<div class="ns-barras ns-num" role="img" aria-label="'+esc2(g.map(function(x){return x.t}).join('; '))+'">'+g.map(function(x){
      return '<span class="'+(x.v?'':x.viejo?'viejo':'cero')+(x.hoy?' hoy':'')+'" style="height:'+(x.v?Math.max(8,Math.round(x.v/m*100)):x.viejo?18:0)+'%" title="'+esc2(x.t)+'" tabindex="0"><em>'+(x.v||'')+'</em></span>'}).join('')+'</div>'+
    '<div class="ns-ejes" aria-hidden="true">'+g.map(function(x){return '<span'+(x.hoy?' class="hoy"':'')+'>'+esc2(x.e)+'</span>'}).join('')+'</div>'+
    '<p class="mu" style="margin:6px 0 0">'+(tot?'Total: <b>'+tot+'</b> respuestas, '+Math.round(ok/tot*100)+' % correctas. Toca una barra para ver el detalle.':'Aún no hay respuestas en este periodo.')+'</p>'}
-try{A.nsrv=function(v){S.nsrv=v==='mes'?'mes':'semana';render()}}catch(e){}
+try{A.nsrv=function(v){S.nsrv=(v==='mes'||v==='semana')?v:'dias';render()}}catch(e){}
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('.ns-num span[title]');if(!b)return;var p=b.closest('.card');if(!p)return;var d=p.querySelector('.ns-det');if(!d){d=document.createElement('p');d.className='ns-det';d.setAttribute('aria-live','polite');b.parentNode.parentNode.appendChild(d)}d.textContent=b.getAttribute('title')});
 function barras(v,etq){var m=Math.max(1,Math.max.apply(null,v));
   return '<div class="ns-barras" role="img" aria-label="'+esc2(etq)+': '+v.join(', ')+'">'+v.map(function(n){return '<span class="'+(n?'':'cero')+'" style="height:'+Math.round(n/m*100)+'%"></span>'}).join('')+'</div>'+
