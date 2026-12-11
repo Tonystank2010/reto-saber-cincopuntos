@@ -12,15 +12,15 @@
 //
 // Modos de uso:
 //   A) Recordatorios del dia (v98, solo desde el cron, con SERVICE_ROLE):
-//        {"tipo":"recordatorio","franja":"manana"|"tarde"|"racha"}
+//        {"tipo":"recordatorio","franja":"manana"|"media"|"almuerzo"|"tarde"|"racha"}
 //      ({"tipo":"racha"} sigue funcionando y equivale a la franja "racha").
 //      Reglas para no hostigar (ver reglasFranja):
-//        - maximo un aviso por franja y tres al dia (manana, tarde y racha);
+//        - maximo un aviso por franja y cinco al dia (ver FRANJAS en reglas.js);
 //        - nadie recibe avisos si ya estudio hoy;
 //        - preferencia del usuario "Solo racha" (u.pf = 'pocas'): solo la franja racha;
 //        - quien lleva dias sin entrar recibe cada vez menos (cada 2 dias, semanal,
 //          cada dos semanas) y a los 30 dias se deja de avisar;
-//        - las franjas caen entre las 9 a. m. y las 5:30 p. m. de Colombia.
+//        - las franjas caen entre las 9:15 a. m. y las 5:30 p. m. de Colombia.
 //      Los datos del usuario se leen de progreso.datos.users[datos.cur]
 //      (streak, last, pr, pf), que es como los guarda el juego.
 //   B) Nueva tarea (desde la app, con el JWT del profesor):

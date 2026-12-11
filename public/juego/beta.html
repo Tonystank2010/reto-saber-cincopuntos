@@ -461,8 +461,8 @@ function board(w,l,fr,me){return BOTS.map(n=>({n,xp:Math.round((120+hash(n+w+l)%
 function roll(u){for(const[k,v]of Object.entries(mkU('','')))if(!(k in u))u[k]=v;if(u.wk===wk())return;const k=board(u.wk,u.liga,1,[{n:u.name,xp:u.wxp,me:1}]).findIndex(x=>x.me);
  if(k<3&&u.liga<2)u.liga++;else if(k>=7&&u.liga>0)u.liga--;u.wk=wk();u.wxp=0;save()}
 function touch(u){if(u.last!==day()){const g=day()-u.last;if(u.streak&&g===2&&(u.pr||0)>0){u.pr--;u.streak++}else{u.streak=u.last===day()-1?u.streak+1:1}u.last=day()}}
-const tleft=u=>{const m=Math.max(0,Math.ceil((u.vt+864e5-Date.now())/6e4));return Math.floor(m/60)+' h '+m%60+' min'};
-function vidas(u){if(u.vt&&Date.now()>=u.vt+864e5){u.v=5;u.vt=0;u.vr=0;save()}}
+const tleft=u=>{vidas(u);const m=Math.max(0,Math.ceil((u.vt+864e5-Date.now())/6e4));return Math.floor(m/60)+' h '+m%60+' min'};
+function vidas(u){if(u.v>=5&&u.vt){u.vt=0;save()}if(u.v<5&&!u.vt){u.vt=Date.now();save()}if(u.vt&&Date.now()>=u.vt+864e5){u.v=5;u.vt=0;u.vr=0;save()}}
 function canPlay(u){vidas(u);if(u.v>0)return 1;S.tab='camino';S.L=null;render();alert('Te quedaste sin vidas. '+(u.vr<3?'Haz una evaluación para recuperar una vida o espera ':'Espera ')+tleft(u)+' para recuperarlas todas.')}
 function vEnd(L){const u=U();return`<div class="card"><h2>${L.end.st?'¡Recuperaste una vida!':'No alcanzaste los 3 aciertos'}</h2><p>Aciertos: ${L.ok} de 5. ${L.end.st?`Ahora tienes ${u.v} vida(s).`:(u.vr<3?'Puedes intentarlo de nuevo con otra evaluación.':'')}</p><button data-a="home">Continuar</button></div>`}
 function revUp(u,id,ok){const x=u.rev.find(y=>y.q.id===id);if(!x)return;
@@ -474,7 +474,7 @@ function fin(){const u=U(),L=S.L;if(L.kind==='les')touch(u);let xp=0,st=0;
   L.bad.forEach(b=>{if(!u.rev.some(x=>x.q.id===b.q.id))u.rev.push({q:b.q,pk:b.pick,cf:b.cf,box:0,due:Date.now()})})}else xp=L.ok*5;xpAdd(u,xp)}
  if(L.kind==='les'&&(u.x2|0)>0){xp*=2;u.x2=(u.x2|0)-1}L.end={xp,st};cuenta(L);save()}
 function answer(sel,to){const L=S.L,q=L.qs[L.i],u=U(),ok=sel===q.respuesta;L.chk=1;L.sel=sel;L.to=to;u.tot++;est(q,ok);say(ok?'Respuesta correcta.':sel==='?'?'Marcaste no lo sé.':sel===null?'Se acabó el tiempo.':'Respuesta incorrecta.');
- if(ok){L.ok++;u.ok++;fcn(q,1)}else{L.bad.push({q,pick:sel,cf:L.cf});fcn(q,0);if(L.kind==='les'){u.v=Math.max(0,u.v-1);if(!u.v){u.vt=Date.now();L.dead=1}}}
+ if(ok){L.ok++;u.ok++;fcn(q,1)}else{L.bad.push({q,pick:sel,cf:L.cf});fcn(q,0);if(L.kind==='les'){u.v=Math.max(0,u.v-1);if(!u.vt)u.vt=Date.now();if(!u.v)L.dead=1}}
  if(L.kind==='diag')L.hist.push({a:q.area,ok:ok?1:0});if(L.kind==='rev')revUp(u,q.id,ok);save()}
 setInterval(()=>{const L=S.L;if(L&&L.kind==='les'&&L.cr&&!L.end){const c=document.getElementById('crono');if(c)c.textContent=mmss((Date.now()-L.cr)/1000)}},500);
 setInterval(()=>{const L=S.L;if(!L||L.end||L.chk||!L.t0||L.intro||L.kind==='rev')return;const s=TL()-(Date.now()-L.t0)/1000,b=document.getElementById('tm');
@@ -669,8 +669,9 @@ function lesson(){const L=S.L,q=L.qs[L.i],u=U();
 function tiendaTab(u){const mon=Math.max(0,(u.xp|0)+(u.bono|0)-(u.gasto|0)),it=(DB.pref&&DB.pref.avit)||{},I=n=>{try{return(window.RS35&&RS35.ico(n))||''}catch(e){return''}};
  const fila=(k,n,d,p,extra)=>{const ll=k.indexOf('c:')===0?'c'+k.slice(2):(k.indexOf('a:')===0?({7:'m',8:'d',9:'s',10:'f',11:'b',12:'t',13:'g',14:'l',15:'bi',16:'or',17:'me',18:'la',19:'ag',20:'li'})[+k.slice(2)]:null);
   const pl79=(()=>{try{return (window.RS79&&window.RS79.plan)||'basico'}catch(e){return'basico'}})();
-  const incl=(k.indexOf('c:')===0)?(pl79==='pro'||pl79==='premium'||pl79==='educativo'||pl79==='desarrollador'):(k.indexOf('a:')===0)?(pl79==='premium'||pl79==='desarrollador'):false;
-  const own=ll?!!it[ll]:false,due=own?'<span class="rs42ok">Comprado</span>':incl?'<span class="rs42ok">Incluido en tu plan</span>':`<button class="rs42pr" data-a="rs42buy" data-v="${k}" ${mon<p?'disabled':''} aria-label="Comprar ${esc(n)}: ${p} monedas">${p} monedas</button>`;
+  const incl=(k.indexOf('c:')===0)?(pl79==='pro'||pl79==='premium'||pl79==='educativo'||pl79==='desarrollador'):(k.indexOf('a:')===0)?(pl79==='desarrollador'):false;
+  const dc=(k.indexOf('a:')===0&&pl79==='premium')?Math.round(p*(1-(window.RS_DESC_PREMIUM||.5))):p;
+  const own=ll?!!it[ll]:false,due=own?'<span class="rs42ok">Comprado</span>':incl?'<span class="rs42ok">Incluido en tu plan</span>':`<button class="rs42pr" data-a="rs42buy" data-v="${k}" ${mon<dc?'disabled':''} aria-label="Comprar ${esc(n)}: ${dc} monedas${dc<p?' (con descuento Premium, antes '+p+')':''}">${dc<p?'<s>'+p+'</s> ':''}${dc} monedas</button>`;
   const ic=extra?`<span class="rs42sw" style="--sw:${extra}"></span>`:`<span class="rs42ic">${I({pr:'fuego',vi:'corazon',x2:'estrella','a:7':'ojo','a:8':'estrella','a:9':'vueltiao','a:10':'bufanda','a:11':'mochila','a:12':'corbata','a:13':'gema','a:14':'llave','a:15':'birrete','a:16':'flor','a:17':'medalla','a:18':'lapiz','a:19':'aguadeno','a:20':'cuaderno'}[k]||'estrella')}</span>`;
   return`<div class="rs42it">${ic}<span class="rs42tx"><b>${esc(n)}</b><span>${esc(d)}</span></span>${due}</div>`};
  const secs=[
@@ -708,7 +709,11 @@ function tiendaTab(u){const mon=Math.max(0,(u.xp|0)+(u.bono|0)-(u.gasto|0)),it=(
    ['a:18','Lápiz en la oreja','Listo para resolver cualquier pregunta.',350],
    ['a:19','Sombrero aguadeño','Sombrero blanco de cinta negra, de tierra cafetera.',680],
    ['a:20','Libro flotante','Un libro abierto que flota junto a tu avatar.',550]]]];
- return`<div class="card rs55shop"><b>⟦tienda⟧ Tienda de monedas</b><p class="mu">Cambia tus monedas por ayudas, colores y artículos para el avatar. Tienes <b>${mon}</b> monedas: cada punto de XP que ganas te da una moneda.</p></div>`+
+ /* v118: paquetes de monedas con dinero real. Solo se puede pagar cuando RS_PAGOS.activo y hay precio configurado;
+    las monedas las acredita el servidor al confirmar el pago, nunca el navegador. */
+ const PG=window.RS_PAGOS||{},PQ=[100,500,1000,2000,5000,10000],pgOn=!!(PG.activo&&PG.precios);
+ const pgH=`<div class="card rs118pg" data-rs118pg><b>⟦estrella⟧ Comprar monedas</b><p class="mu">${pgOn?'Elige un paquete y paga de forma segura. Las monedas llegan cuando se confirma el pago.':'Los pagos se activan próximamente. Estos son los paquetes que tendrás disponibles.'}</p><div class="rs118g">${PQ.map(n=>{const pr=pgOn&&PG.precios[n];return`<button class="rs118p" data-a="rs118pagar" data-v="${n}" ${pr?'':'disabled'} aria-label="Paquete de ${n.toLocaleString('es-CO')} monedas${pr?': $'+Number(pr).toLocaleString('es-CO')+' pesos':': próximamente'}"><b>${n.toLocaleString('es-CO')}</b><span>monedas</span><small>${pr?'$'+Number(pr).toLocaleString('es-CO'):'Próximamente'}</small></button>`}).join('')}</div><p class="mu">Las monedas son para la tienda del juego (avatar y ayudas). No cambian tus puntos, tu liga ni tu puntaje.</p></div>`;
+ return`<style id="rs118css">.rs118g{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}.rs118p{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0;padding:12px 8px;min-width:0;white-space:normal}.rs118p b{font-size:20px}.rs118p span,.rs118p small{font-size:13px}.rs118p:disabled{opacity:.8}</style><div class="card rs55shop"><b>⟦tienda⟧ Tienda de monedas</b><p class="mu">Cambia tus monedas por ayudas, colores y artículos para el avatar. Tienes <b>${mon}</b> monedas: cada punto de XP que ganas te da una moneda.</p></div>`+pgH+
   secs.map(s=>`<div class="card"><b>${s[0]}</b>${s[1].map(x=>fila(x[0],x[1],x[2],x[3],x[4])).join('')}</div>`).join('')}
 function render0(){const app=document.getElementById('app'),u=U();
  if(S.view==='auth'||!u){S.view='auth';app.innerHTML=auth();return}
@@ -741,7 +746,7 @@ function diagRes(d,h){const c=sc(d),pv=h&&h.length>1?h[h.length-2].s:null,tot=AR
  return`<div class="row" style="justify-content:center">${radar(c,pv)}</div>`+AR.map(a=>{const x=d[a]||{ok:0,tot:1};return`<div class="lg"><span>${esc(a)}</span>${c[a]}/100 · ${NIV[rec(x.ok/x.tot)]}</div>`}).join('')+`<p><b>Puntaje de la plataforma: ${tot} / 500</b> (suma de las cinco áreas).<br><span class="mu">Resultado provisional: se actualiza con cada evaluación.${pv?' La línea punteada es tu evaluación anterior.':''} ${S.exam==='Saber 11'?`Estimado tipo ICFES (ponderado, no oficial ni predictivo): ${ic} / 500.`:''}</span></p>`}
 function canPlay(u){if(!u.reto)return 1;if(u.v<=0&&Date.now()>=u.vt+864e5){u.v=5;save()}if(u.v>0)return 1;const m=Math.ceil((u.vt+864e5-Date.now())/6e4);alert(`Te quedaste sin vidas. Vuelven en ${Math.floor(m/60)} h ${m%60} min.`)}
 function answer(sel,to){const L=S.L,q=L.qs[L.i],u=U(),ok=sel===q.respuesta;L.chk=1;L.sel=sel;L.to=to;u.tot++;est(q,ok);say(ok?'Respuesta correcta.':sel==='?'?'Marcaste no lo sé.':sel===null?'Se acabó el tiempo.':'Respuesta incorrecta.');
- if(ok){L.ok++;u.ok++;fcn(q,1)}else{L.bad.push({q,pick:sel,cf:L.cf});fcn(q,0);if(L.kind==='les'&&sel!=='?'){u.v=Math.max(0,u.v-1);if(!u.v){if(!u.vt)u.vt=Date.now();L.dead=1}}}
+ if(ok){L.ok++;u.ok++;fcn(q,1)}else{L.bad.push({q,pick:sel,cf:L.cf});fcn(q,0);if(L.kind==='les'&&sel!=='?'){u.v=Math.max(0,u.v-1);if(!u.vt)u.vt=Date.now();if(!u.v)L.dead=1}}
  if(L.kind==='diag')L.hist.push({a:q.area,ok:ok?1:0});if(L.kind==='rev')revUp(u,q.id,ok);save()}
 /* v102: cronometro en las lecciones (ya no hay cuenta regresiva por pregunta).
    Estrellas = la menor entre las de aciertos (5 = 3, 4 = 2, 3 = 1) y las de tiempo:
@@ -776,7 +781,8 @@ Object.assign(A,{
  pz:()=>{const L=S.L,u=U();ST(u).dg={qs:L.qs,i:L.i+1,hist:L.hist,ok:L.ok};S.L=null;save();render()},
  dgr:()=>{const d=ST(U()).dg;S.L=mk('diag',d.qs,{i:d.i,hist:d.hist,ok:d.ok});render()},
  diag:()=>{const u=U();if(canPlay(u)){ST(u).dg=null;S.L=mk('diag',AR.flatMap(a=>draw(a,null,10)));render()}},
- vid:()=>{const u=U();vidas(u);if(u.v>0||u.vr>=3)return;S.L=mk('vid',AR.map(a=>draw(a,null,1)[0]),{});render()},
+ vid:()=>{const u=U();vidas(u);if(u.v>=5||u.vr>=3)return;S.L=mk('vid',AR.map(a=>draw(a,null,1)[0]),{});render()},
+ rs118pagar:v=>{const PG=window.RS_PAGOS||{};if(!(PG.activo&&PG.precios&&PG.precios[v]&&typeof PG.iniciar==='function'))return;try{PG.iniciar(+v)}catch(e){}},
  sug:v=>{const p=v.split('|');S.area=p[0];S.niv=null;S.etapa=Math.max(0,Math.min(NETAPAS-1,+p[1]||0));S.tab='camino';render()},
  dgini:v=>{const u=U(),s=ST(u),d=s.diag||{};if(v==='1'){s.ini='intel';s.sk={};AR.forEach(a=>{const x=d[a];if(x&&x.tot){const g=etRec(x.ok/x.tot)*POR_ETAPA;if(g>0)s.sk[a]=g}})}else{s.ini='inicio';s.sk={}}
   save();S.L=null;S.R=null;S.area=null;S.etapa=null;S.tab='camino';render()},
@@ -971,7 +977,8 @@ function impCuenta(d){if(!d||d.reto_saber!=='cuenta'||!d.cuenta)return'El archiv
 function polView(){const BASE=new URL('../',location.href).href.replace(/\/$/,'');
 document.getElementById('app').innerHTML=`<main><button class="g" data-a="polx">← Volver</button><h1>Privacidad y términos</h1><div class="card"><p class="mu">Resumen en lenguaje claro, versión 1 (v72). Los documentos completos están publicados en el sitio web y aplican a toda la plataforma.</p><h3>Qué datos se tratan</h3><p>Nombre de usuario, correo, grado (opcional) y progreso académico (puntos, racha, lecciones, errores). No se piden documento, dirección, teléfono, fotos ni datos sensibles. Si activas notificaciones, se guarda la suscripción de avisos; no incluye contenido de mensajes.</p><h3>Dónde viven y quién los ve</h3><p>En este dispositivo y, si usas la nube, en Supabase con control de acceso por filas: tú ves lo tuyo, tu profesor ve el progreso de los estudiantes de su grado (nunca su correo) y el administrador gestiona la plataforma. No se venden datos ni se usan para publicidad.</p><h3>Menores de edad</h3><p>Para crear cuenta debes ser mayor de 18 años o contar con la autorización de tu acudiente. Se recogen solo los datos mínimos, con protección reforzada (Ley 1581 de 2012, arts. 7 y 26).</p><h3>Tus derechos</h3><p>Puedes conocer, descargar, rectificar y borrar tus datos: copia de seguridad y «Borrar mis datos de la nube» en Ajustes. Las notificaciones se desactivan cuando quieras. Marco legal: Ley 1581 de 2012, Decreto 1377 de 2013 y Ley 1988 de 2019 (Colombia). Ante un reclamo sin respuesta puedes acudir a la Superintendencia de Industria y Comercio.</p><div class="row"><a class="g" href="${BASE}/legal/terminos.html" target="_blank" rel="noopener">Términos y condiciones</a><a class="g" href="${BASE}/legal/privacidad.html" target="_blank" rel="noopener">Política de privacidad</a><a class="g" href="${BASE}/legal/cookies.html" target="_blank" rel="noopener">Cookies y almacenamiento</a></div></div></main>`}
 
-function render(){const u=U();if(S.pol){polView();return}if(S.view==='app'&&u){if(!u.onb&&u.tot>0){u.onb=1;save()}if(!u.onb&&esEscritorio()){onbView();return}}render0();insignia()}
+function venceRacha(u){/* v123: una racha de dias anteriores que ya se rompio no se muestra como encendida */if(u&&(u.streak|0)>0){const g=day()-(u.last|0);if(g>=2&&!(g===2&&(u.pr|0)>0)){u.streak=0;try{save()}catch(e){}}}}
+function render(){const u=U();venceRacha(u);if(S.pol){polView();return}if(S.view==='app'&&u){if(!u.onb&&u.tot>0){u.onb=1;save()}if(!u.onb&&esEscritorio()){onbView();return}}render0();insignia()}
 /* 3-dic: numero sobre el icono de la app instalada = preguntas de repaso pendientes para hoy (0 lo borra) */
 function insignia(){try{if(!('setAppBadge' in navigator))return;const u=S.view==='app'&&U();const n=u&&Array.isArray(u.rev)?u.rev.filter(x=>x&&x.due<=Date.now()).length:0;const r=n>0?navigator.setAppBadge(n):navigator.clearAppBadge();if(r&&r.catch)r.catch(()=>{})}catch(e){}}
 function ap(){const p=DB.pref||{};document.documentElement.setAttribute('data-th',p.th||'');if(p.fondo)document.documentElement.setAttribute('data-fondo',String(p.fondo).slice(0,16));document.body.style.fontSize=[16,18,21][p.fs||0]+'px';document.body.classList.toggle('lf',!!p.lf)}
@@ -1764,7 +1771,7 @@ document.addEventListener('keydown',function(e){
    return}
   if(e.shiftKey||e.altKey||e.ctrlKey||e.metaKey)return;
   /* Enter dentro de los campos del formulario de autenticación → enviar */
-  if(typeof S!=='undefined'&&S&&S.view==='auth'&&tag==='input'&&(el.id==='em'||el.id==='pw'||el.id==='nm')){
+  if(typeof S!=='undefined'&&S&&S.view==='auth'&&tag==='input'&&(el.id==='em'||el.id==='pw'||el.id==='nm'||el.id==='llave'||el.id==='acu'||el.id==='cn')){
    if(e.isComposing)return;
    if(Date.now()-ult<800){e.preventDefault();return}   /* anti doble envío */
    ult=Date.now();
@@ -4059,11 +4066,12 @@ function ventana(u){
     c='<h3>'+I('corazon')+' Vidas</h3>'+cor(u)+'<div class="rs42cen">'+
       (u.v>=5&&!u.vt?'<p>Tus corazones estan llenos. A por ello.</p>':'<p>Siguiente vida en '+tleft(u)+'</p>')+
       '<button class="rs42pr" data-a="rs42buy" data-v="vi" '+(monedas(u)<PRECIO.vi||u.v>=5?'disabled':'')+'>Recuperar todas por '+PRECIO.vi+' monedas</button>'+
-      (u.v>0?'':'<button data-a="vid">Modo practica (no gasta vidas)</button>')+'</div>';
+      (u.v>=5?'':'<button class="rs118vp" data-a="vid" '+((u.vr|0)>=3?'disabled':'')+'>Practica para ganar vidas</button>'+
+       '<p class="mu rs118vm">'+((u.vr|0)>=3?'Ya recuperaste las 3 vidas posibles con práctica. El resto vuelve en '+tleft(u)+'.':'Haz una lección de 5 preguntas (3 aciertos para aprobar) y recuperas 1 vida. Puedes recuperar hasta 3 vidas así: llevas '+(u.vr|0)+' de 3. No gasta vidas.')+'</p>')+'</div>';
   }else if(S.rs42==='racha'){
     c='<h3>'+I('fuego')+' Racha</h3><div class="rs42cen"><div class="rs42big">'+(u.streak|0)+'</div><p>'+((u.streak|0)===1?'dia de racha':'dias de racha')+'</p>'+
       semana(u)+
-      '<p class="mu">Protecciones disponibles: '+(u.pr|0)+'</p>'+
+      ((u.streak|0)>0&&(u.last|0)!==day()?'<p class="mu">Hoy aun no la has sumado: haz una leccion para mantenerla.</p>':'')+'<p class="mu">Protecciones disponibles: '+(u.pr|0)+'</p>'+
       '<button class="rs42pr" data-a="rs42buy" data-v="pr" '+(monedas(u)<PRECIO.pr||(u.pr|0)>=3?'disabled':'')+'>Comprar protector, '+PRECIO.pr+' monedas</button>'+
       '<p class="mu">Con un protector, fallar un dia no rompe tu racha.</p></div>';
   }else if(S.rs42==='mis'){
@@ -4089,7 +4097,8 @@ function comprar(k){
   var p=PRECIO[k];
   if(p==null)return;
   var pl79='basico';try{pl79=(window.RS79&&window.RS79.plan)||'basico'}catch(e){}
-  var gratuito=(k.indexOf('c:')===0&&(pl79==='pro'||pl79==='premium'||pl79==='educativo'||pl79==='desarrollador'))||(k.indexOf('a:')===0&&(pl79==='premium'||pl79==='desarrollador'));
+  var gratuito=(k.indexOf('c:')===0&&(pl79==='pro'||pl79==='premium'||pl79==='educativo'||pl79==='desarrollador'))||(k.indexOf('a:')===0&&pl79==='desarrollador');
+  if(!gratuito&&k.indexOf('a:')===0&&pl79==='premium')p=Math.round(p*(1-(window.RS_DESC_PREMIUM||.5)));
   if(!gratuito&&monedas(u)<p){S.rs42=null;S.tab='tienda';say('Te faltan monedas para ese articulo.');render();return}
   if(!gratuito)u.gasto=(u.gasto|0)+p;
   if(k==='pr'){u.pr=Math.min(3,(u.pr|0)+1);say('Protector de racha listo. Se usa solo cuando lo necesitas.')}
@@ -5663,7 +5672,8 @@ var notif=()=>{try{
 }catch(e){}};
 try{Object.assign(A,{rs63notif:notif})}catch(e){}
 
-function chequeoRacha(){
+function chequeoRacha(){return /* v122: un solo aviso de racha (el del servidor, 17:30); este del juego se retiro para no duplicarlo */
+
   try{
     var u=U();if(!u||!DB.pref||DB.pref.notif!==1)return;
     if(typeof window.Notification==='undefined'||Notification.permission!=='granted')return;
@@ -5673,7 +5683,10 @@ function chequeoRacha(){
     if((u.streak|0)<1)return;
     var k='retosaberbeta.notif';if(localStorage.getItem(k)===hoy())return;
     localStorage.setItem(k,hoy());
-    var t=new Notification('Reto 5aber \u00b7 \u00a1Tu racha est\u00e1 en peligro!',{body:'Te faltan las misiones de hoy. Completa una lecci\u00f3n para salvar tu racha de '+u.streak+' d\u00eda(s).'});
+    var tt='Reto 5aber \u00b7 \u00a1Tu racha est\u00e1 en peligro!',cc='Te faltan las misiones de hoy. Completa una lecci\u00f3n para salvar tu racha de '+u.streak+' d\u00eda(s).';
+    /* v121: el aviso pasa por el service worker para que lleve el mismo diseno (emoji, icono y badge) que los push */
+    if(navigator.serviceWorker&&navigator.serviceWorker.controller){navigator.serviceWorker.controller.postMessage({tipo:'aviso',titulo:tt,cuerpo:cc,etiqueta:'racha'});return}
+    var t=new Notification(tt,{body:cc});
     try{t.onclick=function(){window.focus();t.close()}}catch(e){}
   }catch(e){}
 }
@@ -6449,7 +6462,7 @@ var PL79={
     i:'<path d="M3 9.5L12 4l9 5.5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/>'},
   pro:{n:'Pro',c:'#7c3aed',d:'Todos los colores premium de la tienda.',
     i:'<path d="M4 17l-1-9 5 4 4-6 4 6 5-4-1 9z"/><path d="M5 20h14"/>'},
-  premium:{n:'Premium',c:'#d97706',d:'Todo lo de Pro, más los artículos de avatar premium y 1500 monedas de bonificación.',
+  premium:{n:'Premium',c:'#d97706',d:'Todo lo de Pro, más 50 % de descuento en artículos de avatar premium y 1500 monedas de bonificación.',
     i:'<path d="M7 4h10l4 5-9 11L3 9z"/><path d="M3 9h18M9.5 4L8 9l4 11 4-11-1.5-5"/>'},
   desarrollador:{n:'Desarrollador',c:'#0891b2',d:'Todos los beneficios, supervisión y baneo. Solo se otorga desde la base de datos.',
     i:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>'}};
@@ -6458,8 +6471,8 @@ var BEN79={
   basico:['Camino por etapas en las 5 áreas, con lecciones y repaso','Examen de conocimientos básicos con etapa recomendada por área','Simulacros y resultados por área','Cuentos en español y en inglés dentro del camino','Herramientas de práctica: prueba antes y después, cálculo mental, álbum de Colombia y por turnos','Ligas semanales, racha y vidas','Tienda y avatar con monedas que ganas jugando'],
   educativo:['Todo lo del plan Básico','Todo lo del plan Pro para cada estudiante del grupo','Panel del profesor para ver el avance de sus estudiantes','Exportar el avance del grupo en CSV','Pensado para colegios e instituciones'],
   pro:['Todo lo del plan Básico','Todos los colores premium de la tienda, sin gastar monedas'],
-  premium:['Todo lo del plan Pro','Todos los artículos de avatar premium, sin gastar monedas','Bonificación de 1500 monedas, una sola vez, al activar el plan'],
-  desarrollador:['Todos los beneficios de los demás planes','Todas las pruebas, pestañas y cursos del juego','Panel de supervisión con baneo','Herramientas de desarrollo','Solo se otorga desde la base de datos']};
+  premium:['Todo lo del plan Pro','50 % de descuento en todos los artículos de avatar premium de la tienda','Bonificación de 1500 monedas, una sola vez, al activar el plan'],
+  desarrollador:['Todos los beneficios de los demás planes, con todos los artículos de la tienda incluidos sin gastar monedas','Todas las pruebas, pestañas y cursos del juego','Panel de supervisión con baneo','Herramientas de desarrollo','Solo se otorga desde la base de datos']};
 function ico79(k,t){var x=PL79[k];return '<svg viewBox="0 0 24 24" width="'+t+'" height="'+t+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+x.i+'</svg>'}
 function planCss79(){
   if(document.getElementById('rs79plcss'))return;
@@ -6645,7 +6658,7 @@ function tarjeta(u){
  const activo=(ON68===null?(S.pushOn|0):ON68)===1;
  if(!soportado())return `<div class="card" data-rs68="push"><b>Permitir notificaciones</b><p class="mu">Tu navegador no soporta notificaciones.</p></div>`;
  const pf=(u&&u.pf)==='pocas'?'pocas':'normal';
- const frec=activo?`<p class="mu" style="margin:8px 0 4px">¿Cuántos avisos quieres?</p><div class="row" style="flex-wrap:wrap;gap:6px"><button class="chip${pf==='normal'?' on':''}" data-a="pushf" data-v="normal" aria-pressed="${pf==='normal'}">Hasta 3 al día</button><button class="chip${pf==='pocas'?' on':''}" data-a="pushf" data-v="pocas" aria-pressed="${pf==='pocas'}">Solo si mi racha está en peligro</button></div><p class="mu" style="margin-top:6px">Los avisos llegan entre las 9 a. m. y las 5:30 p. m. Si ya estudiaste hoy no recibes ninguno, y si dejas de entrar llegan cada vez menos.</p>`:'';
+ const frec=activo?`<p class="mu" style="margin:8px 0 4px">¿Cuántos avisos quieres?</p><div class="row" style="flex-wrap:wrap;gap:6px"><button class="chip${pf==='normal'?' on':''}" data-a="pushf" data-v="normal" aria-pressed="${pf==='normal'}">Hasta 5 al día</button><button class="chip${pf==='pocas'?' on':''}" data-a="pushf" data-v="pocas" aria-pressed="${pf==='pocas'}">Solo si mi racha está en peligro</button></div><p class="mu" style="margin-top:6px">Los avisos llegan entre las 9 a. m. y las 5:30 p. m. Si ya estudiaste hoy no recibes ninguno, y si dejas de entrar llegan cada vez menos.</p>`:'';
  return `<div class="card" data-rs68="push"><b>Permitir notificaciones</b>${activo?'<p class="mu">Activadas en este dispositivo.</p>':''}${S.t68m?`<p class="mu">${esc(S.t68m)}</p>`:''}<div class="row">${activo?'<button class="g" data-a="pushoff">Desactivar</button>':'<button data-a="pushon">Permitir</button>'}</div>${frec}</div>`;
 }
 try{Object.assign(A,{
@@ -7549,11 +7562,11 @@ function tarjeta(){var u=usu();if(!u)return '';var ex=examen(),p=estadoPad(u,ex)
   return '<div class="card" data-rh="1"><b>Herramientas de práctica</b><div class="rh-tiles"><button type="button" class="rh-tile rh-a" data-a="rhpad"><i aria-hidden="true">⟦diana⟧</i><b>Prueba antes y después</b><small>'+e(sub)+'</small></button><button type="button" class="rh-tile rh-b" data-a="rhcalc"><i aria-hidden="true">⟦relojarena⟧</i><b>Cálculo mental</b><small>60 s · mejor marca: '+(C.mejor|0)+'</small></button><button type="button" class="rh-tile rh-c" data-a="rhalb"><i aria-hidden="true">⟦bandera⟧</i><b>Álbum de Colombia</b><small>'+abiertas(u)+' de '+LAM.length+' láminas'+(abiertas(u)>(u.alb|0)?' · ¡hay nuevas!':'')+'</small></button><button type="button" class="rh-tile rh-d" data-a="rhtur"><i aria-hidden="true">⟦perfil⟧</i><b>Por turnos</b><small>Dos personas, un equipo</small></button></div></div>'}
 try{A.rhpad=function(){pad()};A.rhcalc=function(){calc()};A.rhalb=function(){album()};A.rhtur=function(){turnos()}}catch(_){}
 function poner(){try{
-  if(typeof S==='undefined'||S.view!=='app'||S.L||S.R||S.tab!=='camino')return;
+  if(typeof S==='undefined'||S.view!=='app'||S.L||S.R||S.tab!=='repaso')return;
   var main=document.querySelector('#app main');if(!main)return;var html=tarjeta();if(!html)return;
   var old=main.querySelector('[data-rh]');if(old){if(old._h===html)return;old.remove()}
   var d=document.createElement('div');d.innerHTML=html;var n=d.firstChild;n._h=html;
-  var pie=main.lastElementChild;if(pie&&pie.tagName==='P')main.insertBefore(n,pie);else main.appendChild(n);
+  var top=main.querySelector('.top');if(top&&top.nextSibling)main.insertBefore(n,top.nextSibling);else main.appendChild(n);
   try{if(window.RS35&&RS35.iconos)RS35.iconos(n)}catch(_){}
 }catch(_){}}
 var R0=render;render=function(){var x=R0.apply(this,arguments);poner();return x};window.render=render;
@@ -7569,7 +7582,7 @@ var T={
   ['Tu ruta de lecciones','Cada etapa tiene 26 lecciones. Toca la lección que brilla para seguir donde vas.'],
   ['Cuentos de lectura','Cada 2 o 3 lecciones aparece un cuento de lectura crítica. En los cuentos no hay tiempo: lee con calma.'],
   ['Estrellas por aciertos y tiempo','Las lecciones tienen cronómetro. Ganas más estrellas si aciertas todo y terminas a buen ritmo.'],
-  ['Herramientas de práctica','Al final del Camino están la prueba de antes y después, el cálculo mental, el álbum de Colombia y el modo por turnos.']]],
+  ['Herramientas de práctica','En la pestaña Repaso están la prueba de antes y después, el cálculo mental, el álbum de Colombia y el modo por turnos.']]],
  tienda:['Tienda',[
   ['Tus monedas','Cada punto de XP que ganas te da una moneda. Las ves arriba, en la tarjeta de la tienda.'],
   ['Objetos','El protector de racha, recuperar vidas y doble de monedas te ayudan a jugar.'],
@@ -7642,7 +7655,7 @@ function pantalla(b){
    (u.llvOff); una cuenta sin llave (u.sinLlave) tambien. Con una llave nueva
    (rpc rs_reclamar_llave, exige sesion en la nube) se desbloquea. Sin servidor o con error de
    red no se cambia nada. No aplica al demo, al desarrollador ni a los profesores. */
-var cliLlv=null,revLlv=0,curLlv=null;
+var cliLlv=null,revLlv=0,curLlv=null,genLlv=0,ocupLlv=0;
 function campoLlave(){return '<label class="rs-llv" for="rsllv">Llave de acceso<input id="rsllv" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="17" placeholder="RS-XXXX-XXXX-XXXX"></label><button data-a="llvok">Activar llave</button>'}
 function nubeLlv(){try{var c=window.RS_NUBE||{};if(!c.url||!c.clave||!window.supabase)return null;
   if(!cliLlv)cliLlv=window.supabase.createClient(c.url,c.clave,{auth:{persistSession:false,autoRefreshToken:false,storageKey:'rs-llave-local'}});return cliLlv}catch(_){return null}}
@@ -7652,19 +7665,19 @@ function marcar(u,k,v){var a=!!u[k];if(v)u[k]=1;else delete u[k];if(a!==!!v){try
 async function revisarLlave(){
   if(revLlv)return;revLlv=1;
   try{
-    if(typeof S==='undefined'||S.view!=='app')return;var cur=DB.cur,u=U();if(!u)return;
+    if(typeof S==='undefined'||S.view!=='app')return;var cur=DB.cur,u=U(),g0=genLlv;if(!u)return;
     if(exentoLlv()){marcar(u,'llvOff',0);marcar(u,'sinLlave',0);return}
     var sb=nubeLlv();if(!sb)return;
     if(!u.llave){
       var cs=sesionLlv();
-      if(cs){var m=await cs.rpc('rs_mi_llave');if(DB.cur!==cur||!m||m.error)return;
+      if(cs){var m=await cs.rpc('rs_mi_llave');if(DB.cur!==cur||g0!==genLlv||!m||m.error)return;
         if(m.data){u.llave=String(m.data);try{save()}catch(_){}}else{marcar(u,'sinLlave',1);return}}
-      else{var p=await sb.rpc('rs_llave_estado',{p_codigo:''});if(DB.cur!==cur)return;
+      else{var p=await sb.rpc('rs_llave_estado',{p_codigo:''});if(DB.cur!==cur||g0!==genLlv)return;
         if(p&&!p.error&&typeof p.data==='string')marcar(u,'sinLlave',1);return}
     }
     marcar(u,'sinLlave',0);
     var r=await sb.rpc('rs_llave_estado',{p_codigo:u.llave});
-    if(DB.cur!==cur||!r||r.error||typeof r.data!=='string')return;
+    if(DB.cur!==cur||g0!==genLlv||!r||r.error||typeof r.data!=='string')return;
     marcar(u,'llvOff',r.data==='activa'?0:1);
   }catch(_){}finally{revLlv=0}
 }
@@ -7672,14 +7685,36 @@ try{A.llvok=async function(){
   var el=document.getElementById('rsllv'),m=document.querySelector('[data-banmsg]'),ll=el?el.value.trim().toUpperCase():'';
   function di(t){if(m)m.textContent=t}
   if(!/^RS-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(ll)){di('Escribe la llave tal como te la entregaron (RS-XXXX-XXXX-XXXX).');try{el&&el.focus()}catch(_){}return}
-  var cs=sesionLlv();if(!cs){di('Para activar la llave necesitas internet y tu cuenta en la nube: cierra sesión y vuelve a entrar con internet.');return}
-  di('Activando…');
+  var cs=sesionLlv();
+  if(!cs){/* v123: sin sesion en la nube: se intenta recuperar la sesion guardada y, si no hay, se pide la contrasena aqui mismo (sin cerrar sesion) */
+    var cl=null;try{cl=window.RS27&&RS27.cliente&&RS27.cliente()}catch(_){}
+    if(!cl||!cl.auth){di('No hay conexión con tu cuenta en la nube. Revisa tu internet e inténtalo de nuevo.');return}
+    try{var gs=await cl.auth.getSession();if(gs&&gs.data&&gs.data.session)cs=cl}catch(_){}
+    if(!cs){
+      var pw=document.getElementById('rsllvpw');
+      if(!pw){pw=document.createElement('input');pw.type='password';pw.id='rsllvpw';pw.autocomplete='current-password';pw.placeholder='Tu contraseña';pw.setAttribute('aria-label','Tu contraseña');if(el&&el.parentNode)el.parentNode.insertBefore(pw,el.nextSibling);
+        di('Escribe tu contraseña para conectar tu cuenta y vuelve a pulsar Activar.');try{pw.focus()}catch(_){}return}
+      var uu=U(),em=uu&&uu.email;if(!pw.value||!em){di('Escribe tu contraseña para conectar tu cuenta.');try{pw.focus()}catch(_){}return}
+      di('Conectando tu cuenta…');
+      try{var si=await cl.auth.signInWithPassword({email:em,password:pw.value});pw.value='';
+        if(si&&si.error){di('No pudimos conectar tu cuenta: revisa tu contraseña e internet.');return}
+        cs=cl}catch(_){di('No pudimos conectar tu cuenta. Revisa tu internet e inténtalo de nuevo.');return}
+    }
+  }
+  if(ocupLlv)return;ocupLlv=1;di('Activando…');
   try{var r=await cs.rpc('rs_reclamar_llave',{p_codigo:ll});
-    if(r&&!r.error&&r.data===true){var u=U();u.llave=ll;delete u.llvOff;delete u.sinLlave;if(u.ban&&u.ban.m==='Llave revocada')delete u.ban;try{save()}catch(_){}
+    if(r&&!r.error&&r.data===true){genLlv++;var u=U();u.llave=ll;delete u.llvOff;delete u.sinLlave;if(u.ban&&u.ban.m==='Llave revocada')delete u.ban;try{save()}catch(_){}
       try{window.RS27&&RS27.verificarBaneo&&RS27.verificarBaneo()}catch(_){}render();return}
     di(r&&r.error?'No pudimos activar la llave. Revisa tu conexión e inténtalo de nuevo.':'Esa llave no sirve: puede estar mal escrita, apagada, vencida o ya usada. Pide una nueva.')
-  }catch(_){di('No pudimos activar la llave. Revisa tu conexión e inténtalo de nuevo.')}
+  }catch(_){di('No pudimos activar la llave. Revisa tu conexión e inténtalo de nuevo.')}finally{ocupLlv=0}
 }}catch(_){}
+/* v119: Enter en la llave (y en los campos de una tarjeta con un solo boton principal) pulsa ese boton */
+try{document.addEventListener('keydown',function(ev){try{if(ev.key!=='Enter'||ev.shiftKey||ev.altKey||ev.ctrlKey||ev.metaKey||ev.isComposing)return;
+  var el=ev.target;if(!el||el.tagName!=='INPUT'||el.type==='checkbox'||el.type==='radio'||el.type==='file')return;
+  if(el.id==='rsllv'||el.id==='rsllvpw'){ev.preventDefault();var b=document.querySelector('[data-a="llvok"]');if(b&&!b.disabled)b.click();return}
+  if(S.view!=='app'||el.closest('[data-ban]'))return;
+  var c=el.closest('.card,section,form');if(!c)return;var bs=[].filter.call(c.querySelectorAll('button[data-a]'),function(x){return!x.disabled&&!x.classList.contains('g')});
+  if(bs.length===1){ev.preventDefault();bs[0].click()}}catch(_){}},false)}catch(_){}
 setTimeout(revisarLlave,6000);setInterval(revisarLlave,300000);
 try{window.addEventListener('online',function(){setTimeout(revisarLlave,1500)})}catch(_){}
 function poner(){try{
@@ -7787,7 +7822,7 @@ if(window.self!==window.parent)return;
 var KEY='retosaberbeta.ideas';
 var D=(function(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}})();
 D.causas=D.causas||{};D.area=D.area||{};D.conf=D.conf||[];D.dudas=D.dudas||[];D.diag=D.diag||[];
-D.esc=D.esc||{};D.calc=D.calc||{mejor:0};D.aciertos=D.aciertos|0;
+D.esc=D.esc||{};D.calc=D.calc||{mejor:0};D.aciertos=D.aciertos|0;D.rel=D.rel||{mejor:0};D.fc=D.fc||{rep:{}};D.mis=D.mis||{};
 function guardar(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
 function e(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function azar(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.random()*(i+1)|0;var t=b[i];b[i]=b[j];b[j]=t}return b}
@@ -7796,7 +7831,14 @@ function banco(){try{return (typeof BANK!=='undefined'&&BANK)||[]}catch(_){retur
 function usable(q){return q&&q.opciones&&q.opciones.length===4&&!q.audio&&!q.graf&&q.enunciado}
 function areasDe(ex){var v={};banco().forEach(function(q){if(q.examen===ex)v[q.area]=1});return Object.keys(v)}
 function pool(ex,area,niv){return banco().filter(function(q){return usable(q)&&q.examen===ex&&(!area||q.area===area)&&(!niv||q.nivel===niv)})}
-function sumaAcierto(){D.aciertos=(D.aciertos|0)+1}
+function hoy(){return new Date().toISOString().slice(0,10)}
+function sumaAcierto(area){D.aciertos=(D.aciertos|0)+1;misProg('ac',area)}
+/* Misiones del dia: tres metas que cambian cada dia; al cumplir una se suman 5 aciertos al Album */
+function misDia(){var f=hoy();if(D.mis.f!==f){var as=areasDe(examen()),n=0;for(var i=0;i<f.length;i++)n+=f.charCodeAt(i);
+  var ar=as.length?as[n%as.length]:'Matemáticas';
+  D.mis={f:f,m:[{k:'ac',meta:6,v:0,t:'Acierta 6 preguntas en cualquier herramienta'},{k:'area',a:ar,meta:3,v:0,t:'Acierta 3 preguntas de '+ar},{k:'rel',meta:1,v:0,t:'Termina un Reto relámpago'}]};guardar()}return D.mis.m}
+function misProg(k,area){try{misDia().forEach(function(m){if(m.hecha)return;
+  if(m.k===k||(m.k==='area'&&k==='ac'&&area===m.a)){m.v++;if(m.v>=m.meta){m.hecha=1;D.aciertos=(D.aciertos|0)+5}}});guardar()}catch(_){}}
 
 document.documentElement.classList.add('bt');
 
@@ -7829,6 +7871,9 @@ var HERR=[
  ['reves','bt-c6','⇄','Pregunta al revés','De la respuesta a la pregunta'],
  ['dudas','bt-c1','?','Mis dudas','Lo que acertaste dudando o adivinando'],
  ['escr','bt-c5','✎','Escritura guiada','Texto con lista de chequeo'],
+ ['rel','bt-c2','⚡','Reto relámpago','8 preguntas, 20 segundos cada una'],
+ ['fc','bt-c3','▤','Tarjetas de estudio','Voltea, recuerda y marca lo que repasar'],
+ ['mis','bt-c5','★','Misiones del día','Tres metas nuevas cada día'],
  ['nube','bt-c4','☁','Ideas con servidor','Lo que viene después']];
 function labHTML(){
   return '<div class="card" data-bt="lab"><b>Laboratorio de la beta</b><p class="mu">Ideas nuevas para probar. Lo que hagas aquí se guarda solo en este dispositivo.</p><div class="bt-lab">'+
@@ -7939,7 +7984,7 @@ function ventana(html){
 function cuerpo(html){if(!MOD)return;var c=MOD.querySelector('[data-bt-cuerpo]');c.innerHTML=html;var h=c.querySelector('h2');if(h){h.id='bt-tit';h.tabIndex=-1;h.focus()}}
 function cerrar(){if(MOD&&MOD.parentNode)MOD.parentNode.removeChild(MOD);MOD=null;try{render()}catch(_){}}
 document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&MOD)cerrar()});
-function abrir(id){({diag:diag,calc:calc,ev:evidencia,reves:reves,dudas:dudas,escr:escritura,album:album,turnos:turnos,nube:nube}[id]||function(){})()}
+function abrir(id){({diag:diag,calc:calc,ev:evidencia,reves:reves,dudas:dudas,escr:escritura,album:album,turnos:turnos,nube:nube,rel:relampago,fc:tarjetas,mis:misiones}[id]||function(){})()}
 
 /* Motor de preguntas para las herramientas */
 function cuestionario(tit,sub,qs,fin,opts){
@@ -7951,7 +7996,7 @@ function cuestionario(tit,sub,qs,fin,opts){
     Array.prototype.forEach.call(MOD.querySelectorAll('.bt-op'),function(b){b.addEventListener('click',function(){responde(b.dataset.o)})});
   }
   function responde(sel){
-    var q=qs[i],bien=sel===q.respuesta;if(bien){ok++;sumaAcierto()}res.push({q:q,ok:bien,i:i});guardar();
+    var q=qs[i],bien=sel===q.respuesta;if(bien){ok++;sumaAcierto(q.area)}res.push({q:q,ok:bien,i:i});guardar();
     Array.prototype.forEach.call(MOD.querySelectorAll('.bt-op'),function(b){b.disabled=true;if(b.dataset.o===q.respuesta)b.classList.add('ok');else if(b.dataset.o===sel)b.classList.add('no')});
     var o=q.opciones.filter(function(x){return x.id===sel})[0];
     var p=document.createElement('div');
@@ -8094,6 +8139,59 @@ function turnos(){
     cuestionario('Por turnos',ex,qs,function(ok){cuerpo('<h2>Equipo: '+ok+' de '+qs.length+'</h2><p>'+e(n[0])+': '+pt[0]+' · '+e(n[1])+': '+pt[1]+'</p><p class="mu">Comenten juntos las que fallaron: explicar en voz alta ayuda a fijar lo aprendido.</p>')},
      {quien:function(i){return n[i%2]},alResponder:function(q,bien){if(bien){var i=qs.indexOf(q);pt[i%2]++}}});
   });
+}
+
+/* Reto relampago: 8 preguntas con 20 s cada una; mas puntos por rapidez y por racha */
+function relampago(){
+  var ex=examen();
+  ventana('<h2>Reto relámpago</h2><p>8 preguntas de '+e(ex)+', 20 segundos cada una. Más puntos si respondes rápido y si encadenas aciertos. Si se acaba el tiempo, cuenta como fallada.</p><p class="mu">Tu mejor marca: '+(D.rel.mejor|0)+' puntos.</p><div class="row"><button type="button" data-bt-ini="1">Empezar</button></div>');
+  MOD.querySelector('[data-bt-ini]').addEventListener('click',function(){
+    var qs=azar(pool(ex,null,'Básico').concat(pool(ex,null,'Intermedio'))).slice(0,8),i=0,pts=0,racha=0,ok=0,t0,tick;
+    function pinta(){
+      var q=qs[i];t0=Date.now();
+      cuerpo('<h2>Reto relámpago</h2><p class="mu">Pregunta '+(i+1)+' de '+qs.length+' · Puntos: <b>'+pts+'</b> · Racha: '+racha+'</p><div class="bt-reloj" data-bt-seg="1">20</div><p class="mu">'+e(q.area)+'</p><p>'+e(q.enunciado)+'</p>'+q.opciones.map(function(o){return '<button type="button" class="bt-op" data-o="'+e(o.id)+'"><b>'+e(o.id)+'.</b> '+e(o.texto)+'</button>'}).join(''));
+      Array.prototype.forEach.call(MOD.querySelectorAll('.bt-op'),function(b){b.addEventListener('click',function(){resp(b.dataset.o)})});
+    }
+    function resp(sel){
+      clearInterval(tick);var q=qs[i],seg=(Date.now()-t0)/1000,bien=sel===q.respuesta;
+      if(bien){ok++;racha++;var g=10+Math.max(0,Math.round(20-seg))+Math.min(racha-1,5)*2;pts+=g;sumaAcierto(q.area)}else racha=0;
+      Array.prototype.forEach.call(MOD.querySelectorAll('.bt-op'),function(b){b.disabled=true;if(b.dataset.o===q.respuesta)b.classList.add('ok');else if(b.dataset.o===sel)b.classList.add('no')});
+      var p=document.createElement('div');p.innerHTML='<p><b>'+(bien?'¡Bien!':sel==null?'Se acabó el tiempo.':'No era esa.')+'</b> '+e(q.explicacion||'')+'</p><div class="row"><button type="button" data-bt-sig="1">'+(i<qs.length-1?'Siguiente':'Ver resultado')+'</button></div>';
+      MOD.querySelector('[data-bt-cuerpo]').appendChild(p);var s2=p.querySelector('[data-bt-sig]');s2.focus();
+      s2.addEventListener('click',function(){i++;if(i<qs.length)pinta();else fin()});
+    }
+    function fin(){var rec=pts>(D.rel.mejor|0);if(rec)D.rel.mejor=pts;misProg('rel');guardar();
+      cuerpo('<h2>'+pts+' puntos</h2><p>Acertaste '+ok+' de '+qs.length+'. '+(rec?'¡Nueva mejor marca!':'Tu mejor marca es '+D.rel.mejor+'.')+'</p><div class="row"><button type="button" data-bt-otra="1">Otro reto</button></div>');
+      MOD.querySelector('[data-bt-otra]').addEventListener('click',relampago)}
+    tick=setInterval(function(){if(!MOD){clearInterval(tick);return}var sg=Math.max(0,Math.ceil(20-(Date.now()-t0)/1000)),el=MOD.querySelector('[data-bt-seg]');if(el)el.textContent=sg;if(sg<=0&&!MOD.querySelector('[data-bt-sig]'))resp(null)},250);
+    pinta();
+  });
+}
+
+/* Tarjetas de estudio: se voltea, se recuerda y se marca lo que hay que repasar (primero salen esas) */
+function tarjetas(){
+  var ex=examen(),todas=pool(ex,null,null),rep=D.fc.rep,pri=azar(todas.filter(function(q){return rep[q.id]})),res=azar(todas.filter(function(q){return !rep[q.id]})),mazo=pri.concat(res).slice(0,10),i=0,sab=0;
+  if(!mazo.length){ventana('<h2>Tarjetas de estudio</h2><p>Aún no hay preguntas disponibles para este examen.</p>');return}
+  ventana('<h2>Tarjetas de estudio</h2><p>Diez tarjetas de '+e(ex)+'. Lee la pregunta, piensa tu respuesta, voltea la tarjeta y marca si la sabías. Las que marques para repasar salen primero la próxima vez.</p><p class="mu">Pendientes de repasar: '+Object.keys(rep).length+'.</p><div class="row"><button type="button" data-bt-ini="1">Empezar</button></div>');
+  MOD.querySelector('[data-bt-ini]').addEventListener('click',pinta);
+  function pinta(){
+    var q=mazo[i];
+    cuerpo('<h2>Tarjeta '+(i+1)+' de '+mazo.length+'</h2><p class="mu">'+e(q.area)+'</p><p>'+e(q.enunciado)+'</p><div class="row"><button type="button" data-bt-volt="1">Voltear la tarjeta</button></div>');
+    MOD.querySelector('[data-bt-volt]').addEventListener('click',function(){
+      var c=q.opciones.filter(function(o){return o.id===q.respuesta})[0];
+      var d=document.createElement('div');d.innerHTML='<p><b>Respuesta: '+e(q.respuesta)+'. '+e(c?c.texto:'')+'</b></p><p>'+e(q.explicacion||'')+'</p><div class="row"><button type="button" data-bt-sabia="1">La sabía</button><button type="button" class="g" data-bt-rep="1">Repasar</button></div>';
+      MOD.querySelector('[data-bt-cuerpo]').appendChild(d);d.querySelector('[data-bt-sabia]').focus();
+      d.querySelector('[data-bt-sabia]').addEventListener('click',function(){delete rep[q.id];sab++;sig()});
+      d.querySelector('[data-bt-rep]').addEventListener('click',function(){rep[q.id]=1;sig()});
+    });
+  }
+  function sig(){guardar();i++;if(i<mazo.length)pinta();else cuerpo('<h2>Tarjetas terminadas</h2><p>La sabías '+sab+' de '+mazo.length+'. Pendientes de repasar: '+Object.keys(rep).length+'.</p><div class="row"><button type="button" data-bt-otra="1">Otras diez</button></div>');if(i>=mazo.length)MOD.querySelector('[data-bt-otra]').addEventListener('click',tarjetas)}
+}
+
+/* Misiones del dia */
+function misiones(){
+  var m=misDia(),hechas=m.filter(function(x){return x.hecha}).length;
+  ventana('<h2>Misiones del día</h2><p>Tres metas que cambian cada día. Cada misión cumplida suma 5 aciertos a tu Álbum de Colombia.</p><ul class="bt-lista">'+m.map(function(x){return '<li>'+(x.hecha?'✓ ':'')+e(x.t)+' <b>('+Math.min(x.v,x.meta)+' de '+x.meta+')</b></li>'}).join('')+'</ul><p>'+(hechas===3?'¡Cumpliste las tres de hoy! Vuelve mañana.':'Cumplidas: '+hechas+' de 3.')+'</p>');
 }
 
 /* Ideas que necesitan servidor, dinero o la fase legal */

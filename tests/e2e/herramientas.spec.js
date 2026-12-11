@@ -4,7 +4,7 @@ import { createLocalAccount } from './local-account.js'
 // v102 (11-dic): herramientas traidas de la beta y cronometro de las lecciones.
 test('prueba antes y despues: la salida usa las mismas preguntas y se abre a los 7 dias', async ({ page }) => {
   await createLocalAccount(page, 'E2E herramientas')
-  await page.evaluate(() => { S.tab = 'camino'; render() })
+  await page.evaluate(() => { S.tab = 'repaso'; render() })
   await page.locator('[data-a="rhpad"]').click()
   await page.locator('[data-rh-ini]').click()
   for (let i = 0; i < 10; i++) {
@@ -43,7 +43,7 @@ test('prueba antes y despues: la salida usa las mismas preguntas y se abre a los
 test('calculo mental: cuenta aciertos y guarda la mejor marca', async ({ page }) => {
   await createLocalAccount(page, 'E2E calculo')
   await page.clock.install()
-  await page.evaluate(() => { S.tab = 'camino'; render() })
+  await page.evaluate(() => { S.tab = 'repaso'; render() })
   await page.locator('[data-a="rhcalc"]').click()
   await page.locator('[data-rh-ini]').click()
   // responde bien leyendo la respuesta del problema actual desde la pregunta
@@ -90,7 +90,7 @@ test('la leccion muestra cronometro y las estrellas dependen de aciertos y tiemp
 
 test('album de Colombia: una lamina cada 20 aciertos y marca las nuevas', async ({ page }) => {
   await createLocalAccount(page, 'E2E album')
-  await page.evaluate(() => { U().ok = 47; save(); S.tab = 'camino'; render() })
+  await page.evaluate(() => { U().ok = 47; save(); S.tab = 'repaso'; render() })
   await expect(page.locator('[data-a="rhalb"]')).toContainText('2 de 24')
   await expect(page.locator('[data-a="rhalb"]')).toContainText('hay nuevas')
   await page.locator('[data-a="rhalb"]').click()
@@ -106,7 +106,7 @@ test('album de Colombia: una lamina cada 20 aciertos y marca las nuevas', async 
 test('por turnos: 8 preguntas alternando nombres, sin tocar el progreso', async ({ page }) => {
   await createLocalAccount(page, 'E2E turnos')
   const antes = await page.evaluate(() => JSON.stringify({ ok: U().ok, tot: U().tot, xp: U().xp }))
-  await page.evaluate(() => { S.tab = 'camino'; render() })
+  await page.evaluate(() => { S.tab = 'repaso'; render() })
   await page.locator('[data-a="rhtur"]').click()
   await page.fill('[data-rh-n1]', 'Ana')
   await page.fill('[data-rh-n2]', 'Luis')
