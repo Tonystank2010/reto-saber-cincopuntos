@@ -721,7 +721,7 @@ function render0(){const app=document.getElementById('app'),u=U();
  /* v112: con Saber 11 elegido no hay pestana Carreras (es de Saber Pro y TyT); el desarrollador ve todo */
  const sinCar=(()=>{try{return !!(window.rsExamFijo&&rsExamFijo()==='Saber 11')&&!(window.rsEsDev&&rsEsDev())}catch(e){return false}})();if(sinCar&&S.tab==='carreras')S.tab='camino';
  const m=S.L?lesson():S.R?reader(u):S.tab==='camino'?camino(u):S.tab==='cuentos'?cuentos(u):S.tab==='carreras'?carreras(u):S.tab==='repaso'?repaso(u):S.tab==='liga'?liga(u):S.tab==='tienda'?tiendaTab(u):perfil(u);
- const tb=[['camino','⟦camino⟧','Camino'],['tienda','⟦tienda⟧','Tienda'],['repaso','⟦repaso⟧','Repaso']].concat(sinCar?[]:[['carreras','⟦carreras⟧','Carreras']],[['liga','⟦liga⟧','Liga']],[['perfil','⟦perfil⟧','Perfil']]).map(t=>`<button class="${S.tab===t[0]?'on':''}" data-a="tab" data-v="${t[0]}" aria-label="${t[2]}"><span>${t[1]}</span>${t[2]}</button>`).join('');
+ const tb=[['camino','⟦camino⟧','Camino'],['tienda','⟦tienda⟧','Galería'],['repaso','⟦repaso⟧','Repaso']].concat(sinCar?[]:[['carreras','⟦carreras⟧','Carreras']],[['liga','⟦liga⟧','Liga']],[['perfil','⟦perfil⟧','Perfil']]).map(t=>`<button class="${S.tab===t[0]?'on':''}" data-a="tab" data-v="${t[0]}" aria-label="${t[2]}"><span>${t[1]}</span>${t[2]}</button>`).join('');
  app.innerHTML=`<main><div class="top"><b>⟦perfil⟧ ${esc(u.name)}</b><span class="rs42st"><button class="stb" data-a="rs42v" aria-label="Vidas: toca para ver tus vidas">⟦corazon⟧ ${u.v}</button><button class="stb" data-a="rs42r" aria-label="Racha de dias">⟦fuego⟧ ${u.streak}</button><button class="stb" data-a="rs42m" aria-label="Misiones del dia">⟦diana⟧ ${u.mis&&u.mis.ok&&u.mis.d===day()?u.mis.ok.length:0}</button></span></div>${m}${S.L?'':note}</main>${S.L?'':`<nav>${tb}</nav>`}`;const pa=document.querySelector('.path'),dd=pa&&[...pa.querySelectorAll('.dot')].find(d=>!d.disabled&&d.textContent!=='✓');if(dd)pa.scrollLeft=dd.offsetLeft-pa.clientWidth/2}
 
 /* ---- v4: pentágono, modo estudio/reto, no lo sé, bloques, Cuentos ---- */
@@ -4040,7 +4040,7 @@ function tiendaCard(u){
       :('<span class="rs42ok">Comprado</span>');
     return '<div class="rs42it">'+ic+'<span class="rs42tx"><b>'+x.n+'</b><span>'+x.d+'</span></span>'+der+'</div>';
   }).join('');
-  return '<section class="rs42shop" data-rs42="1"><div class="card"><b>Tienda de monedas</b>'+
+  return '<section class="rs42shop" data-rs42="1"><div class="card"><b>Galería de monedas</b>'+
     '<span class="mu">Cambia tus monedas por ayudas o articulos para el avatar. Tienes '+monedas(u)+' monedas.</span>'+
     filas+'</div></section>';
 }
@@ -4077,7 +4077,7 @@ function ventana(u){
   }else if(S.rs42==='mis'){
     c='<h3>'+I('diana')+' Misiones del dia</h3>'+window.misionesCard(u)+(window.planCard?window.planCard(u):'')+(window.dsCard?window.dsCard(u):'');
   }else{
-    c='<h3>'+I('diana')+' Tienda</h3><p class="mu">Tienes '+monedas(u)+' monedas. Gana XP y cambialas por ayudas o articulos.</p>'+items(u).map(function(x){
+    c='<h3>'+I('diana')+' Galería</h3><p class="mu">Tienes '+monedas(u)+' monedas. Gana XP y cambialas por ayudas o articulos.</p>'+items(u).map(function(x){
       var ic=x.sw?('<span class="rs42sw" style="--sw:'+x.sw+'"></span>'):('<span class="rs42ic">'+I(x.ico)+'</span>');
       var der=x.on
         ?('<button class="rs42pr" data-a="rs42buy" data-v="'+x.k+'" '+(monedas(u)<x.p?'disabled':'')+'>'+x.p+'</button>')
@@ -4575,7 +4575,7 @@ if(typeof window==='undefined')return;
 var CARDS=[
  {ico:'camino',t:'El Camino',d:'Cada dia veras niveles nuevos en el mapa. Toca un punto para practicar preguntas de la materia elegida.'},
  {ico:'corazon',t:'Vidas y corazones',d:'Tienes 5 corazones. Cada error gasta uno, pero se recuperan solos con el tiempo. Sin corazones puedes practicar en Modo practica, que no gasta vidas.'},
- {ico:'diana',t:'Monedas y tienda',d:'Cada punto de XP que ganas te da una moneda. Con monedas compras protectores de racha, recuperas vidas o articulos para tu avatar en la Tienda.'},
+ {ico:'diana',t:'Monedas y galería',d:'Cada punto de XP que ganas te da una moneda. Con monedas compras protectores de racha, recuperas vidas o articulos para tu avatar en la Tienda.'},
  {ico:'fuego',t:'Tu racha',d:'Si estudias al menos un punto al dia, tu racha crece. Un protector de racha la salva si un dia no puedes entrar.'},
  {ico:'medalla',t:'Ligas y duelos',d:'Cada semana compites en una liga por XP. Puedes retar a otras personas a un duelo de 10 preguntas y defenderte de quien te reto.'},
  {ico:'cuentos',t:'Cuentos y clases',d:'Ademas de preguntas, hay cuentos por etapas para tu lectura y un plan nocturno: la app te arma el plan de manana segun tus puntos debiles.'}
@@ -7583,7 +7583,7 @@ var T={
   ['Cuentos de lectura','Cada 2 o 3 lecciones aparece un cuento de lectura crítica. En los cuentos no hay tiempo: lee con calma.'],
   ['Estrellas por aciertos y tiempo','Las lecciones tienen cronómetro. Ganas más estrellas si aciertas todo y terminas a buen ritmo.'],
   ['Herramientas de práctica','En la pestaña Repaso están la prueba de antes y después, el cálculo mental, el álbum de Colombia y el modo por turnos.']]],
- tienda:['Tienda',[
+ tienda:['Galería',[
   ['Tus monedas','Cada punto de XP que ganas te da una moneda. Las ves arriba, en la tarjeta de la tienda.'],
   ['Objetos','El protector de racha, recuperar vidas y doble de monedas te ayudan a jugar.'],
   ['Colores y avatares','Compra colores y artículos para tu avatar. Después póntelos en Perfil, Personalización.']]],
