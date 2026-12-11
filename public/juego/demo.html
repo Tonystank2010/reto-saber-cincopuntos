@@ -5681,7 +5681,10 @@ function chequeoRacha(){
     if((u.streak|0)<1)return;
     var k='retosaberdemo.notif';if(localStorage.getItem(k)===hoy())return;
     localStorage.setItem(k,hoy());
-    var t=new Notification('Reto 5aber \u00b7 \u00a1Tu racha est\u00e1 en peligro!',{body:'Te faltan las misiones de hoy. Completa una lecci\u00f3n para salvar tu racha de '+u.streak+' d\u00eda(s).'});
+    var tt='Reto 5aber \u00b7 \u00a1Tu racha est\u00e1 en peligro!',cc='Te faltan las misiones de hoy. Completa una lecci\u00f3n para salvar tu racha de '+u.streak+' d\u00eda(s).';
+    /* v121: el aviso pasa por el service worker para que lleve el mismo diseno (emoji, icono y badge) que los push */
+    if(navigator.serviceWorker&&navigator.serviceWorker.controller){navigator.serviceWorker.controller.postMessage({tipo:'aviso',titulo:tt,cuerpo:cc,etiqueta:'racha'});return}
+    var t=new Notification(tt,{body:cc});
     try{t.onclick=function(){window.focus();t.close()}}catch(e){}
   }catch(e){}
 }

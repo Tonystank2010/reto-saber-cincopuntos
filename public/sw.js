@@ -1,9 +1,9 @@
 // Service worker de Reto 5aber · Cinco Puntos: guarda la app para abrirla sin conexión.
 // Requiere HTTPS y se actualiza al cambiar el cache name.
 // Las navegaciones son network-first: el usuario siempre recibe la versión nueva si hay internet.
-const V = 'rscp-v111'
+const V = 'rscp-v112'
 const BASE = new URL('./', self.location.href).pathname
-const ARCH = ['', 'index.html', 'landing.html', 'juego/Reto-Saber.html', 'juego/banco-rs68.js', 'manifest.json', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'vendor/supabase.js', 'legal/terminos.html', 'legal/privacidad.html', 'legal/cookies.html', 'legal/quienes-somos.html']
+const ARCH = ['', 'index.html', 'landing.html', 'juego/Reto-Saber.html', 'juego/banco-rs68.js', 'manifest.json', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'badge-96.png', 'vendor/supabase.js', 'legal/terminos.html', 'legal/privacidad.html', 'legal/cookies.html', 'legal/quienes-somos.html']
 self.addEventListener('install', e => e.waitUntil(
   caches.open(V).then(c => c.addAll(ARCH.map(path => BASE + path))).then(() => self.skipWaiting())
 ))
@@ -30,18 +30,57 @@ self.addEventListener('fetch', e => {
   })))
 })
 
+// v121: avisos mas animados. Los textos del servidor no llevan emojis; aqui se les pone un
+// emoji segun el tema (escapes \u para que el codigo fuente siga sin emojis). El badge es un
+// icono blanco sobre fondo transparente: Android solo usa su silueta (con un icono lleno
+// mostraba un cuadro blanco).
+const TEMAS = [
+  [/racha|d[ií]as seguidos|fuego/i, '\uD83D\uDD25', 'Seguir con mi racha'],
+  [/vida|coraz/i, '\u2764\uFE0F', 'Recuperar vidas'],
+  [/misi[oó]n|meta del d[ií]a/i, '\uD83C\uDFAF', 'Ver misiones'],
+  [/liga|puesto|ranking|divisi[oó]n/i, '\uD83C\uDFC6', 'Ver la liga'],
+  [/examen|simulacro|prueba/i, '\uD83D\uDCDD', 'Practicar'],
+  [/repaso|repasar|tarea/i, '\uD83E\uDDE0', 'Repasar'],
+  [/logro|felicit|superaste|nuevo r[eé]cord/i, '\uD83C\uDF89', 'Ver mi logro']
+]
+const CIERRES = ['\u2728', '\uD83D\uDCAA', '\uD83D\uDE80', '\uD83D\uDCDA']
+const TIENE_EMOJI = /[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u2B50\u2764]/u
+function animar(datos) {
+  const t = String(datos.titulo || 'Reto 5aber · Cinco Puntos')
+  const c = String(datos.cuerpo || '¡Tu camino te espera! Una lección de 5 minutos hoy ayuda mucho.')
+  const tema = TEMAS.find(x => x[0].test(t + ' ' + c)) || [null, '\uD83D\uDCDA', 'Jugar ahora']
+  const cierre = CIERRES[(t.length + c.length) % CIERRES.length]
+  return {
+    titulo: TIENE_EMOJI.test(t) ? t : tema[1] + ' ' + t,
+    cuerpo: TIENE_EMOJI.test(c) ? c : c + ' ' + cierre,
+    accion: tema[2]
+  }
+}
 self.addEventListener('push', e => {
   let datos = {}
   try { datos = e.data ? e.data.json() : {} } catch (_) { datos = { cuerpo: e.data && e.data.text() } }
-  const titulo = datos.titulo || 'Reto 5aber · Cinco Puntos'
+  const a = animar(datos)
   const opciones = {
-    body: datos.cuerpo || 'Tienes novedades en tu camino.',
+    body: a.cuerpo,
     icon: BASE + 'icon-192.png',
-    badge: BASE + 'icon-192.png',
+    badge: BASE + 'badge-96.png',
     tag: datos.etiqueta || 'reto-saber',
+    renotify: true,
+    lang: 'es',
+    vibrate: [80, 40, 120],
+    timestamp: Date.now(),
+    actions: [{ action: 'abrir', title: a.accion }],
     data: { url: datos.url || BASE + 'juego/Reto-Saber.html' }
   }
-  e.waitUntil(self.registration.showNotification(titulo, opciones))
+  e.waitUntil(self.registration.showNotification(a.titulo, opciones))
+})
+self.addEventListener('message', e => {
+  // El juego pide mostrar avisos locales por aqui para que lleven el mismo diseno.
+  const d = e.data
+  if (d && d.tipo === 'aviso') self.registration.showNotification(animar(d).titulo, {
+    body: animar(d).cuerpo, icon: BASE + 'icon-192.png', badge: BASE + 'badge-96.png', tag: d.etiqueta || 'reto-saber',
+    lang: 'es', vibrate: [80, 40, 120], actions: [{ action: 'abrir', title: animar(d).accion }], data: { url: BASE + 'juego/Reto-Saber.html' }
+  })
 })
 self.addEventListener('notificationclick', e => {
   e.notification.close()
