@@ -4,6 +4,8 @@ import { createLocalAccount } from './local-account.js'
 // v104 (11-dic): tutorial corto por pestana, en linea, que se ve una vez y se puede repetir.
 test('tutorial por pestana: sale una vez, avanza, se cierra y se puede volver a ver', async ({ page }) => {
   await createLocalAccount(page, 'E2E tutorial')
+  // v112: la pestana Carreras solo existe con Saber Pro o Saber TyT
+  await page.evaluate(() => { U().examen = 'Saber Pro'; save(); render() })
   for (const tab of ['camino', 'tienda', 'repaso', 'carreras', 'liga', 'perfil']) {
     await page.evaluate((t) => { S.tab = t; render() }, tab)
     const t = page.locator(`[data-tut="${tab}"]`)

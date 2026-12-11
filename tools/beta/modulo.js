@@ -30,8 +30,8 @@ function decorar(){
   if(S.view!=='app'||S.L||S.R)return;
   var ban=main.querySelector('.rs39ban');
   if(ban&&!ban.querySelector('.bt-badge')){var bd=document.createElement('span');bd.className='bt-badge';bd.textContent='BETA';ban.appendChild(bd)}
-  if(S.tab==='camino')poner(main,'lab',labHTML());
-  /* 11-dic: «Mi plan semanal» y «¿Por qué fallo?» pasaron al juego (Camino y Repaso). */
+  if(S.tab==='camino'){poner(main,'lab',labHTML());poner(main,'plan',planHTML())}
+  if(S.tab==='repaso'||S.tab==='perfil')poner(main,'error',errorHTML());
 }
 /* Las tarjetas de la beta van al final de la pantalla, antes del aviso legal (p.mu final). */
 function poner(main,id,html){
@@ -43,10 +43,12 @@ function poner(main,id,html){
 }
 
 /* ---------- 2. Laboratorio: acceso a las ideas nuevas ---------- */
-/* 11-dic: «Prueba antes y después», «Cálculo mental», «Álbum de Colombia», «Por turnos», «Toca la evidencia»,
-   «Pregunta al revés» y «Escritura guiada» pasaron al juego (Camino › Herramientas de práctica). */
+/* 11-dic: «Prueba antes y después», «Cálculo mental», «Álbum de Colombia» y «Por turnos» pasaron al juego (Camino › Herramientas de práctica). */
 var HERR=[
+ ['ev','bt-c3','❝','Toca la evidencia','Lectura crítica con pruebas'],
+ ['reves','bt-c6','⇄','Pregunta al revés','De la respuesta a la pregunta'],
  ['dudas','bt-c1','?','Mis dudas','Lo que acertaste dudando o adivinando'],
+ ['escr','bt-c5','✎','Escritura guiada','Texto con lista de chequeo'],
  ['nube','bt-c4','☁','Ideas con servidor','Lo que viene después']];
 function labHTML(){
   return '<div class="card" data-bt="lab"><b>Laboratorio de la beta</b><p class="mu">Ideas nuevas para probar. Lo que hagas aquí se guarda solo en este dispositivo.</p><div class="bt-lab">'+
@@ -96,7 +98,7 @@ function lecciónExtra(){
   if(!enLeccion())return;
   var card=main.querySelector('.card'),go=main.querySelector('button[data-a="go"]');if(!card||!go)return;
   var q=L.qs[L.i],k=claveQ(L);
-  if(false&&L.chk&&L.sel!==q.respuesta&&!card.querySelector('[data-bt=causa]')){ /* la causa del error ya la pregunta el juego */
+  if(L.chk&&L.sel!==q.respuesta&&!card.querySelector('[data-bt=causa]')){
     var ya=CONF['causa:'+k];
     var c2=document.createElement('div');c2.setAttribute('data-bt','causa');
     c2.innerHTML=ya?'<p class="bt-nota">Anotado: '+e(ya[1])+'. '+e(ya[2])+'</p>':
@@ -107,7 +109,6 @@ function lecciónExtra(){
 /* Reloj de examen: aviso suave si una pregunta se lleva demasiado tiempo */
 setInterval(function(){
   try{
-    return; /* el aviso de tiempo ya lo da el juego */
     var L=S.L;if(!L||L.chk||L.end||TIMER.L!==L||TIMER.i!==L.i||TIMER.av)return;
     if(Date.now()-TIMER.t0<75000)return;
     var main=document.querySelector('#app main'),card=main&&main.querySelector('.card'),go=main&&main.querySelector('button[data-a="go"]');

@@ -449,6 +449,13 @@ function draw0(a,n,k){const real=BANK.filter(q=>q.area===a&&(n==null||q.nivel===
 const rec=p=>p<.4?0:p<.7?1:2;
 function diagRes(d){let s=0,w=0;const rows=AR.map(a=>{const x=d[a]||{ok:0,tot:1},p=x.ok/x.tot;s+=W[a]*p*100;w+=W[a];return`<div class="lg"><span>${esc(a)}</span>${Math.round(p*100)}% · ${NIV[rec(p)]}</div>`}).join('');
  return rows+`<p><b>Puntaje global estimado: ${Math.round(5*s/w)} / 500</b><br><span class="mu">Estimado ilustrativo, no oficial ni predictivo. Recomienda la dificultad por área.</span></p>`}
+function diagFin(u){const d=ST(u).diag||{},sk=ST(u).sk||{};
+ const fil=AR.map(a=>{const x=d[a]||{ok:0,tot:1},p=x.ok/x.tot,e=etRec(p);return`<li class="dgf-f"><b>${esc(a)}</b><span>${x.ok} de ${x.tot} · ${Math.round(p*100)}%</span><span class="dgf-e">Etapa ${e+1} · ${ETAPAS[e]}</span></li>`}).join('');
+ const ya=ST(u).ini?`<p class="mu" data-dgf-ya>Ya elegiste «${ST(u).ini==='intel'?'arrancar de forma inteligente':'empezar desde el inicio'}». Puedes cambiarlo aquí.</p>`:'';
+ return`<style id="dgfcss">.dgf-l{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}.dgf-f{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;justify-content:space-between;border:1px solid var(--bd,#3334);border-radius:10px;padding:8px 10px;overflow-wrap:anywhere}.dgf-f b{flex:1 1 140px}.dgf-e{font-weight:700;color:var(--ac)}.dgf-b{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}.dgf-b button{margin:0;white-space:normal}</style>`+
+ `<div class="card" data-dgf><h2>Examen listo</h2>${diagRes(d)}</div>`+
+ `<div class="card"><b>⟦brujula⟧ Etapa recomendada por área</b><p class="mu">Según tus aciertos en cada bloque. Arrancar de forma inteligente abre las etapas anteriores para que las repases cuando quieras, sin bloquearte.</p><ul class="dgf-l">${fil}</ul>${ya}`+
+ `<div class="dgf-b"><button class="g" data-a="dgini" data-v="0">Empezar desde el inicio</button><button data-a="dgini" data-v="1">Arrancar de forma inteligente</button></div></div>`}
 function hash(s){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%100003;return h}
 function board(w,l,fr,me){return BOTS.map(n=>({n,xp:Math.round((120+hash(n+w+l)%380)*fr)})).concat(me).sort((a,b)=>b.xp-a.xp)}
 function roll(u){for(const[k,v]of Object.entries(mkU('','')))if(!(k in u))u[k]=v;if(u.wk===wk())return;const k=board(u.wk,u.liga,1,[{n:u.name,xp:u.wxp,me:1}]).findIndex(x=>x.me);
@@ -528,7 +535,11 @@ const CU_POS=[3,5,8,10,13,15,18,20,23,25];
 const leccDe=a=>Math.ceil(((window.RS10K&&RS10K.cuota&&RS10K.cuota[a])||1429)/5);
 const preExam=()=>S.exam==='Saber 11'?'':S.exam+'|';
 const leccHechas=(u,a)=>{const p=preExam();let n=0;for(let gi=0,m=leccDe(a);gi<m;gi++)if(u.done[p+a+'|L|'+gi])n++;return n};
-const primeraPend=(u,a)=>{const p=preExam(),m=leccDe(a);for(let gi=0;gi<m;gi++)if(!u.done[p+a+'|L|'+gi])return gi;return m};
+const primeraPend=(u,a)=>{const p=preExam(),m=leccDe(a);for(let gi=skDe(u,a);gi<m;gi++)if(!u.done[p+a+'|L|'+gi])return gi;return m};
+/* v115: inicio inteligente tras el examen de conocimientos basicos: etapa recomendada por area y
+   leccion desde la que arranca cada area (ST(u).sk). Las lecciones anteriores quedan abiertas para repasar. */
+const etRec=p=>p<.3?0:p<.5?1:p<.7?2:p<.85?3:4;
+const skDe=(u,a)=>{const k=ST(u).sk;return k&&k[a]?Math.min(k[a]|0,leccDe(a)-1):0};
 const etapaDe=(u,a)=>Math.min(NETAPAS-1,Math.floor(Math.min(primeraPend(u,a),leccDe(a)-1)/POR_ETAPA));
 /* v90: mapa de retos con forma de cerebro de circuitos (solo dibujo; se calcula una vez) */
 let CER90='';
@@ -583,7 +594,7 @@ function camino0(u){const ex=CAT.examenes.filter(e=>{const f=window.rsExamFijo&&
   /* v91: camino de lecciones como ruta de estaciones (lista vertical de tarjetas con riel a la izquierda) */
   const cnx=(a,b)=>`<div class="cnx rs91c${b.lk?' rs67off':''}${a.ok?' ok':''}" aria-hidden="true"></div>`;
   const items=[];
-  const nodo=(gi)=>{const k=K(gi),lk=gi>0&&!u.done[K(gi-1)],st=u.done[k]||0,hoy=gi===pend;
+  const sk=skDe(u,S.area),nodo=(gi)=>{const k=K(gi),lk=gi>0&&gi>sk&&!u.done[K(gi-1)],st=u.done[k]||0,hoy=gi===pend;
    const sub=hoy?'Tu siguiente lección':lk?'Supera la anterior para abrirla':st?(st===3?'Superada · puntaje perfecto':'Superada · puedes mejorarla'):'Disponible';
    items.push({lk:lk,ok:!!st,h:`<div class="node rs91n${hoy?' rs67h':''}${st?' ok':''}${lk?' lk':''}"><button class="dot ${lk?'lk':''}${hoy?' hoy':''}" ${lk?'disabled':''} data-a="les" data-v="${esc(S.area+'|'+e+'|'+gi)}" aria-label="Lección ${gi+1}${lk?' (bloqueada: supera la anterior)':hoy?' (tu siguiente lección)':''}"><span class="rs91m">${lk?'⟦candado⟧':st?'✓':gi+1}</span><span class="rs91t"><b>Lección ${gi+1}</b><small>${sub}</small></span>${hoy?'<span class="rs77emp">EMPEZAR</span>':`<span class="rs91s" aria-label="${st} de 3 estrellas">${'★'.repeat(st)}<i class="rs90e">${'☆'.repeat(3-st)}</i></span>`}</button></div>`});
    const lc92=S.area==='Lectura Crítica',in92=S.area==='Inglés';
@@ -598,9 +609,10 @@ function camino0(u){const ex=CAT.examenes.filter(e=>{const f=window.rsExamFijo&&
    if(des>=tt)break;
    let hechas=0;for(let gi=des;gi<has;gi++)if((u.done[K(gi)]|0)>0)hechas++;
    const tot=has-des,completa=hechas===tot,enCurso=j===ea;
-   const est=completa?'ok':enCurso?'cur':'lk';
-   const stt=completa?'¡COMPLETADO!':enCurso?'EN CURSO':'BLOQUEADA';
-   const acc=completa?`<span class="rs64btns"><button class="g" data-a="les" data-v="${esc(S.area+'|'+j+'|'+des)}">Repasar</button></span>`
+   const sal=!completa&&!enCurso&&des<skDe(u,S.area);
+   const est=completa||sal?'ok':enCurso?'cur':'lk';
+   const stt=completa?'¡COMPLETADO!':enCurso?'EN CURSO':sal?'SALTADA · ABIERTA':'BLOQUEADA';
+   const acc=completa||sal?`<span class="rs64btns"><button class="g" data-a="les" data-v="${esc(S.area+'|'+j+'|'+des)}">Repasar</button></span>`
     :enCurso?`<span class="rs64btns"><button data-a="les" data-v="${esc(S.area+'|'+j+'|'+pend)}">Continuar</button></span>`:'';
    secs.push(`<div class="rs64et ${est}" role="button" tabindex="0" data-a="etapa" data-v="${j}" aria-expanded="${j===e}">`+
     `<span class="rs64num">${j+1}</span>`+
@@ -631,7 +643,7 @@ function repaso0(u){const d=u.rev.filter(x=>x.due<=Date.now()).length;
  return`<div class="card"><b>Repaso</b><p>${u.rev.length?`Tienes <b>${u.rev.length}</b> pregunta(s) para repasar, <b>${d}</b> lista(s) hoy. Aquí no hay tiempo límite ni se gastan vidas, y te explico cada error.`:'No tienes errores por repasar. Las preguntas que falles aparecerán aquí.'}</p><button data-a="rev" ${u.rev.length?'':'disabled'}>${d||!u.rev.length?'Repasar ahora':'Adelantar repaso'}</button></div>`}
 function liga(u){const rows=Object.values(DB.users).filter(x=>x!==u&&x.liga===u.liga&&x.wk===wk()).map(x=>({n:x.name,xp:x.wxp})).concat([{n:u.name,xp:u.wxp,me:1}]),b=board(wk(),u.liga,(dow()+1)/7,rows);
  return`<div class="card"><b>⟦liga⟧ Liga ${LG[u.liga]}</b><p class="mu">Los 3 primeros suben y los 3 últimos bajan al cerrar la semana. Con la nube activa compites contra estudiantes reales; si no, contra cuentas de este dispositivo o rivales de ejemplo.</p>${b.map((x,i)=>`<div class="lg ${x.me?'me':''} ${i<3?'up':i>=b.length-3?'dn':''}"><b>${i+1}</b><span>${esc(x.n)}${x.me?' (tú)':''}</span>${x.xp} XP${x.me?'':` <button class="g rs41d" data-a="rs41d" data-v="${encodeURIComponent(x.n)}" aria-label="Duelo contra ${esc(x.n)}">Duelo</button>`}</div>`).join('')}</div>`}
-function perfil0(u){return`<div class="card"><b>${esc(u.name)}</b> <span class="mu">${esc(u.email)} ${esc(u.grado)}</span><p>⟦estrella⟧ ${Math.max(0,(u.xp|0)-(u.gasto||0))} monedas · ⟦fuego⟧ racha ${u.streak} (${u.pr||0} protector(es)) · ⟦corazon⟧ ${u.v}/5 · ⟦medalla⟧ ${LG[u.liga]}<br>Aciertos: ${u.ok} de ${u.tot}${u.tot?` (${Math.round(u.ok/u.tot*100)}%)`:''}</p></div>
+function perfil0(u){return`<div class="card"><b>${esc(u.name)}</b> <span class="mu">${esc(u.email)} ${esc(u.grado)}</span><p>⟦estrella⟧ ${Math.max(0,(u.xp|0)+(u.bono|0)-(u.gasto||0))} monedas · ⟦fuego⟧ racha ${u.streak} (${u.pr||0} protector(es)) · ⟦corazon⟧ ${u.v}/5 · ⟦medalla⟧ ${LG[u.liga]}<br>Aciertos: ${u.ok} de ${u.tot}${u.tot?` (${Math.round(u.ok/u.tot*100)}%)`:''}</p></div>
 ${ST(u).diag?`<div class="card"><b>Examen de conocimientos básicos</b>${diagRes(ST(u).diag,ST(u).hist)}<button class="g" data-a="diag">Repetir el examen</button></div>`:''}
 <div class="card"><div class="row"><button class="g" data-a="out">Cerrar sesión</button><button class="g" data-a="del">Eliminar cuenta</button></div><p class="mu">${(window.RS27&&RS27.sesion&&RS27.sesion())?'Tu progreso se guarda en la nube: entra con el mismo correo en otro dispositivo y lo verás igual.':'Esta cuenta todavía no está conectada a la nube. Para verla en el celular o en otro computador, cierra sesión y entra con tu correo y contraseña.'}${mem?' ⟦alerta⟧ Tu navegador bloqueó el guardado: el progreso se perderá al cerrar.':''}</p></div>${window.RS68?window.RS68.tarjeta(u):''}`}
 function fb(q,sel,to){if(sel===q.respuesta)return`<div class="fb ok"><b>¡Correcto!</b><br>${esc(q.explicacion)}</div>`;
@@ -649,12 +661,12 @@ function finB(L,u){const n=L.qs.length,hechas=Math.min(n,L.i+1),malas=new Set((L
  return`<div class="card fb-res" data-finb="1"><div class="fb-top"><svg class="fb-ring" viewBox="0 0 80 80" role="img" aria-label="${pct} por ciento de aciertos"><circle cx="40" cy="40" r="${R}" fill="none" stroke="var(--br)" stroke-width="9"/><circle cx="40" cy="40" r="${R}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(C*pct/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">${pct}%</text></svg><div><h2>${tit}</h2><p class="mu">${esc(L.qs[0]&&L.qs[0].area||'')} · Aciertos: ${L.ok} de ${n}</p><p class="fb-st" aria-label="${st} de 3 estrellas">${'<b>★</b>'.repeat(st)}${'<i>★</i>'.repeat(3-st)}</p></div></div>
  <div class="fb-box"><b>Tus respuestas</b><div class="fb-qs">${chips}</div><p class="mu fb-sub">${nota}</p></div>${cr}${tipH}<p class="fb-mon">+${L.end.xp} monedas</p><button data-a="home">Continuar</button></div>`}
 function lesson(){const L=S.L,q=L.qs[L.i],u=U();
- if(L.intro)return introView(L);if(L.kind==='sim')return simView(L);if(L.blk)return blk();if(L.end&&L.kind==='cu')return cuEnd(L);if(L.end&&L.kind==='vid')return vEnd(L);if(L.end&&L.kind==='ds')return dsEnd(L);if(L.end&&L.kind==='les'&&L.end.st!=null)return finB(L,u)+plan(u);if(L.end){const t=L.kind==='diag'?`<h2>Examen listo</h2>${diagRes(ST(u).diag,ST(u).hist)}`:`<h2>${L.kind==='rev'?'Repaso terminado':L.dead?'Te quedaste sin vidas':L.ok>=3?'¡Lección superada!':'Sigue practicando'}</h2><p>Aciertos: ${L.ok} de ${L.qs.length}${L.kind==='les'?' · '+'★'.repeat(L.end.st)+'☆'.repeat(3-L.end.st):''}${L.kind==='les'&&L.seg!=null?`<br>⟦reloj⟧ Tiempo: ${mmss(L.seg)} · estrellas por aciertos: ${L.sa} · por tiempo: ${L.stt}<br><span class="mu">Metas de tiempo: 3 estrellas hasta ${mmss(CR_META(L.qs.length)[0])}, 2 hasta ${mmss(CR_META(L.qs.length)[1])}.</span>`:''}<br>+${L.end.xp} monedas${L.dead?'<br>Puedes recuperar vidas con una evaluación o esperar 24 horas.':''}</p>`;
+ if(L.intro)return introView(L);if(L.kind==='sim')return simView(L);if(L.blk)return blk();if(L.end&&L.kind==='cu')return cuEnd(L);if(L.end&&L.kind==='vid')return vEnd(L);if(L.end&&L.kind==='ds')return dsEnd(L);if(L.end&&L.kind==='les'&&L.end.st!=null)return finB(L,u)+plan(u);if(L.end&&L.kind==='diag')return diagFin(u);if(L.end){const t=L.kind==='diag'?`<h2>Examen listo</h2>${diagRes(ST(u).diag,ST(u).hist)}`:`<h2>${L.kind==='rev'?'Repaso terminado':L.dead?'Te quedaste sin vidas':L.ok>=3?'¡Lección superada!':'Sigue practicando'}</h2><p>Aciertos: ${L.ok} de ${L.qs.length}${L.kind==='les'?' · '+'★'.repeat(L.end.st)+'☆'.repeat(3-L.end.st):''}${L.kind==='les'&&L.seg!=null?`<br>⟦reloj⟧ Tiempo: ${mmss(L.seg)} · estrellas por aciertos: ${L.sa} · por tiempo: ${L.stt}<br><span class="mu">Metas de tiempo: 3 estrellas hasta ${mmss(CR_META(L.qs.length)[0])}, 2 hasta ${mmss(CR_META(L.qs.length)[1])}.</span>`:''}<br>+${L.end.xp} monedas${L.dead?'<br>Puedes recuperar vidas con una evaluación o esperar 24 horas.':''}</p>`;
   return`<div class="card">${t}<button data-a="home">Continuar</button></div>${L.kind==='les'?plan(u):''}`}
  const o=q.opciones.map(p=>{let c=L.sel===p.id?'sel':'';if(L.chk)c=p.id===q.respuesta?'ok':L.sel===p.id?'no':'';return`<button class="opt ${c}" data-a="pick" data-v="${p.id}"><b>${p.id}.</b> ${esc(p.texto)}</button>`}).join('');
  const tm=L.kind==='les'&&L.cr?`<p class="rscr" aria-label="Cronómetro de la lección">⟦reloj⟧ <b id="crono">${mmss((Date.now()-L.cr)/1000)}</b> <span class="mu">· 3 estrellas: todo bien en menos de ${mmss(CR_META(L.qs.length)[0])}</span></p>`:L.t0&&!L.chk?`<div class="bar tm"><i id="tm" style="width:100%"></i></div><span id="ts" class="mu">${TL()} s</span>`:'';
  return`<div class="top"><button class="g" data-a="home" aria-label="Salir">✕</button><div class="bar" style="flex:1"><i style="width:${(L.i+(L.chk?1:0))/L.qs.length*100}%"></i></div>${L.kind==='les'?`<b>⟦corazon⟧ ${u.v}</b>`:''}</div><div class="card"><p class="mu">${L.kind==='diag'?'Examen de conocimientos básicos · ':''}${esc(q.area)} · ${esc(q.competencia)} · ${L.i+1}/${L.qs.length}</p>${tm}<p>${esc(q.enunciado)}</p>${q.graf?barras(q.graf):''}${q.audio?audioUi(q):''}${q.audio?'':leer()}${o}${L.chk?fb(q,L.sel,L.to)+extra(q,L)+rep(q):cfUi(L)+idk(L,q)}<button data-a="go" ${L.sel||L.chk?'':'disabled'}>${L.chk?(L.dead||L.i>=L.qs.length-1?'Terminar':'Continuar'):'Comprobar'}</button><p class="mu">${esc(q.marcaContenido)}</p><p class="mu">Atajos: teclas 1 a 4 para responder, Enter para continuar.</p></div>`}
-function tiendaTab(u){const mon=Math.max(0,(u.xp|0)-(u.gasto|0)),it=(DB.pref&&DB.pref.avit)||{},I=n=>{try{return(window.RS35&&RS35.ico(n))||''}catch(e){return''}};
+function tiendaTab(u){const mon=Math.max(0,(u.xp|0)+(u.bono|0)-(u.gasto|0)),it=(DB.pref&&DB.pref.avit)||{},I=n=>{try{return(window.RS35&&RS35.ico(n))||''}catch(e){return''}};
  const fila=(k,n,d,p,extra)=>{const ll=k.indexOf('c:')===0?'c'+k.slice(2):(k.indexOf('a:')===0?({7:'m',8:'d',9:'s',10:'f',11:'b',12:'t',13:'g',14:'l',15:'bi',16:'or',17:'me',18:'la',19:'ag',20:'li'})[+k.slice(2)]:null);
   const pl79=(()=>{try{return (window.RS79&&window.RS79.plan)||'basico'}catch(e){return'basico'}})();
   const incl=(k.indexOf('c:')===0)?(pl79==='pro'||pl79==='premium'||pl79==='educativo'||pl79==='desarrollador'):(k.indexOf('a:')===0)?(pl79==='premium'||pl79==='desarrollador'):false;
@@ -701,8 +713,10 @@ function tiendaTab(u){const mon=Math.max(0,(u.xp|0)-(u.gasto|0)),it=(DB.pref&&DB
 function render0(){const app=document.getElementById('app'),u=U();
  if(S.view==='auth'||!u){S.view='auth';app.innerHTML=auth();return}
  vidas(u);
+ /* v112: con Saber 11 elegido no hay pestana Carreras (es de Saber Pro y TyT); el desarrollador ve todo */
+ const sinCar=(()=>{try{return !!(window.rsExamFijo&&rsExamFijo()==='Saber 11')&&!(window.rsEsDev&&rsEsDev())}catch(e){return false}})();if(sinCar&&S.tab==='carreras')S.tab='camino';
  const m=S.L?lesson():S.R?reader(u):S.tab==='camino'?camino(u):S.tab==='cuentos'?cuentos(u):S.tab==='carreras'?carreras(u):S.tab==='repaso'?repaso(u):S.tab==='liga'?liga(u):S.tab==='tienda'?tiendaTab(u):perfil(u);
- const tb=[['camino','⟦camino⟧','Camino'],['tienda','⟦tienda⟧','Tienda'],['repaso','⟦repaso⟧','Repaso'],['carreras','⟦carreras⟧','Carreras']].concat([['liga','⟦liga⟧','Liga']],[['perfil','⟦perfil⟧','Perfil']]).map(t=>`<button class="${S.tab===t[0]?'on':''}" data-a="tab" data-v="${t[0]}" aria-label="${t[2]}"><span>${t[1]}</span>${t[2]}</button>`).join('');
+ const tb=[['camino','⟦camino⟧','Camino'],['tienda','⟦tienda⟧','Tienda'],['repaso','⟦repaso⟧','Repaso']].concat(sinCar?[]:[['carreras','⟦carreras⟧','Carreras']],[['liga','⟦liga⟧','Liga']],[['perfil','⟦perfil⟧','Perfil']]).map(t=>`<button class="${S.tab===t[0]?'on':''}" data-a="tab" data-v="${t[0]}" aria-label="${t[2]}"><span>${t[1]}</span>${t[2]}</button>`).join('');
  app.innerHTML=`<main><div class="top"><b>⟦perfil⟧ ${esc(u.name)}</b><span class="rs42st"><button class="stb" data-a="rs42v" aria-label="Vidas: toca para ver tus vidas">⟦corazon⟧ ${u.v}</button><button class="stb" data-a="rs42r" aria-label="Racha de dias">⟦fuego⟧ ${u.streak}</button><button class="stb" data-a="rs42m" aria-label="Misiones del dia">⟦diana⟧ ${u.mis&&u.mis.ok&&u.mis.d===day()?u.mis.ok.length:0}</button></span></div>${m}${S.L?'':note}</main>${S.L?'':`<nav>${tb}</nav>`}`;const pa=document.querySelector('.path'),dd=pa&&[...pa.querySelectorAll('.dot')].find(d=>!d.disabled&&d.textContent!=='✓');if(dd)pa.scrollLeft=dd.offsetLeft-pa.clientWidth/2}
 
 /* ---- v4: pentágono, modo estudio/reto, no lo sé, bloques, Cuentos ---- */
@@ -763,7 +777,9 @@ Object.assign(A,{
  dgr:()=>{const d=ST(U()).dg;S.L=mk('diag',d.qs,{i:d.i,hist:d.hist,ok:d.ok});render()},
  diag:()=>{const u=U();if(canPlay(u)){ST(u).dg=null;S.L=mk('diag',AR.flatMap(a=>draw(a,null,10)));render()}},
  vid:()=>{const u=U();vidas(u);if(u.v>0||u.vr>=3)return;S.L=mk('vid',AR.map(a=>draw(a,null,1)[0]),{});render()},
- sug:v=>{const p=v.split('|');S.area=p[0];S.niv=null;S.etapa=[0,Math.floor(NETAPAS*.45),Math.floor(NETAPAS*.8)][Math.max(0,Math.min(2,+p[1]||0))];S.tab='camino';render()},
+ sug:v=>{const p=v.split('|');S.area=p[0];S.niv=null;S.etapa=Math.max(0,Math.min(NETAPAS-1,+p[1]||0));S.tab='camino';render()},
+ dgini:v=>{const u=U(),s=ST(u),d=s.diag||{};if(v==='1'){s.ini='intel';s.sk={};AR.forEach(a=>{const x=d[a];if(x&&x.tot){const g=etRec(x.ok/x.tot)*POR_ETAPA;if(g>0)s.sk[a]=g}})}else{s.ini='inicio';s.sk={}}
+  save();S.L=null;S.R=null;S.area=null;S.etapa=null;S.tab='camino';render()},
  reto:()=>{const u=U();u.reto=u.reto?0:1;save();render()},
  ro:v=>{const p=String(v).split('|'),e=Math.max(0,Math.min(+p[0],3));const a=ET[e];const uu=U();const cc=(p[1]!=null&&p[1]!=='')?Math.max(0,+p[1]):Math.max(0,(typeof uu.cun==='number'?uu.cun:0));S.R={e,t:{nar:a.nar,res:a.res,enu:0},c:cc,i:-1,l:p[2]==='es'?'es':'en'};uu.cun=cc;save();render()},
  tg:v=>{S.R.t[v]=S.R.t[v]?0:1;if(!S.R.t.nar)stopTTS();render()},
@@ -834,7 +850,7 @@ function dsEnd(L){return`<div class="card"><h2>Desafío de la semana completado<
 function banner(u){vidas(u);let h='';
  if(u.v<=0)h+=`<div class="card">⟦corazonroto⟧ <b>Te quedaste sin vidas</b><p>${u.vr<3?`Haz una evaluación de 5 preguntas (3 aciertos para aprobar) y recupera 1 vida. Recuperadas: ${u.vr} de 3.`:'Ya recuperaste 3 vidas con evaluaciones.'} Si no la haces, todas tus vidas vuelven en ${tleft(u)}.</p>${u.vr<3?'<button data-a="vid">Evaluación para recuperar una vida</button>':''}</div>`;else if(u.vt&&u.v<5)h+=`<p class="mu">⟦corazon⟧ Tus vidas se completan en ${tleft(u)}.</p>`;
  const s=ST(u);if(s.dg)h+=`<div class="card">⟦pausa⟧ <b>Examen en pausa</b><p>Vas por la pregunta ${s.dg.i+1} de ${s.dg.qs.length}.</p><button data-a="dgr">Continuar</button></div>`;
- if(s.diag&&!s.dg){const c=sc(s.diag),o=AR.slice().sort((a,b)=>c[a]-c[b]);h+=`<div class="card">⟦brujula⟧ <b>Ruta recomendada</b> <span class="mu">(opcional)</span><p class="mu">De mayor a menor oportunidad de mejora. Tú decides si la sigues.</p>${o.map((a,i)=>{const x=s.diag[a]||{ok:0,tot:1};return`<button class="opt" data-a="sug" data-v="${esc(a+'|'+rec(x.ok/x.tot))}">${i+1}. ${esc(a)} · ${c[a]}/100 · ir a mi etapa sugerida</button>`}).join('')}</div>`;
+ if(s.diag&&!s.dg){const c=sc(s.diag),o=AR.slice().sort((a,b)=>c[a]-c[b]);h+=`<div class="card">⟦brujula⟧ <b>Ruta recomendada</b> <span class="mu">(opcional)</span><p class="mu">De mayor a menor oportunidad de mejora. Tú decides si la sigues.</p>${o.map((a,i)=>{const x=s.diag[a]||{ok:0,tot:1};return`<button class="opt" data-a="sug" data-v="${esc(a+'|'+etRec(x.ok/x.tot))}">${i+1}. ${esc(a)} · ${c[a]}/100 · ir a mi etapa sugerida (etapa ${etRec(x.ok/x.tot)+1})</button>`}).join('')}</div>`;
   const l=(s.hist||[]).slice(-1)[0];if(l&&Date.now()-l.t>12096e5)h+='<p class="mu">⟦calendario⟧ Hace más de 2 semanas que no te evalúas. Repite la evaluación desde Perfil para ver tu evolución.</p>'}
  return h}
 function evo(u){const h=ST(u).hist||[],per=S.per===undefined?30:S.per,now=Date.now(),w=per?h.filter(x=>now-x.t<=per*864e5):h;
@@ -2884,9 +2900,9 @@ window.RS35={ico:ico,colorDe:colorDe,pase:paseFull,iconificar:iconificar,pintar:
 (function(){
 'use strict';
 
-const FORMAS=['punto','chiguiro','zorro','robot','tucan','perezoso','gato','buho'];
-const OJOS=4,BOCAS=4,ACCS=21;/* 13=gema, 14=llave, 15=birrete, 16=orquidea, 17=medalla, 18=lapiz, 19=aguadeno, 20=libro *//* 7=bigote, 8=diadema de estrella, 9=sombrero vueltiao, 10=bufanda sabia, 11=mochila escolar, 12=corbata de honor (articulos de la tienda) */
-const COLORES=['','#f59e0b','#ef4444','#8b5cf6','#3b82f6','#10b981','#ec4899','#14b8a6','#f97316','#64748b','#0ea5e9','#84cc16','#a855f7'];
+const FORMAS=['punto','chiguiro','zorro','robot','tucan','perezoso','gato','buho','oso','conejo','rana','dino'];/* v113: oso, conejo, rana y dino */
+const OJOS=7,BOCAS=7,ACCS=27;/* v113: 3 ojos, 3 bocas y 6 accesorios nuevos (21-26, gratis) *//* 13=gema, 14=llave, 15=birrete, 16=orquidea, 17=medalla, 18=lapiz, 19=aguadeno, 20=libro *//* 7=bigote, 8=diadema de estrella, 9=sombrero vueltiao, 10=bufanda sabia, 11=mochila escolar, 12=corbata de honor (articulos de la tienda) */
+const COLORES=['','#f59e0b','#ef4444','#8b5cf6','#3b82f6','#10b981','#ec4899','#14b8a6','#f97316','#64748b','#0ea5e9','#84cc16','#a855f7','#1e40af','#b45309','#be185d','#65a30d','#0f766e','#c8a97e'];
 
 /* anclas por forma: altura de ojos (ey), tope de la cabeza (ty),
    ancho de la cabeza en la línea de ojos (cw) y centro (x siempre 50) */
@@ -2898,13 +2914,17 @@ const FINFO={
  tucan   :{ey:42,ty:24,cw:44},
  perezoso:{ey:45,ty:28,cw:48},
  gato    :{ey:49,ty:30,cw:46},
- buho    :{ey:45,ty:28,cw:50}
+ buho    :{ey:45,ty:28,cw:50},
+ oso     :{ey:50,ty:28,cw:52},
+ conejo  :{ey:54,ty:36,cw:48},
+ rana    :{ey:40,ty:30,cw:56},
+ dino    :{ey:48,ty:28,cw:50}
 };
-const NOMF={punto:'Punto',chiguiro:'Chigüiro',zorro:'Zorro',robot:'Robot',tucan:'Tucán',perezoso:'Perezoso',gato:'Gato',buho:'Búho'};
-const NOMC=['Automático','Miel','Coral rojo','Violeta','Azul cielo','Esmeralda','Rosa fucsia','Turquesa','Naranja','Gris pizarra','Celeste','Lima','Orquídea'];
-const NOMO=['Normales','Brillo de estrellas','Guiño','Felices (∧)'];
-const NOMB=['Sonrisa','Asombro (o)','Lengua fuera','Seria'];
-const NOMA=['Ninguno','Gorra','Gafas','Moño lateral','Corona','Lentes de sol','Auriculares' ,'Bigote','Diadema de estrella','Sombrero vueltiao','Bufanda sabia','Mochila escolar','Corbata de honor','Gema del saber','Llave maestra','Birrete de grado','Orquídea','Medalla de oro','Lápiz en la oreja','Sombrero aguadeño','Libro flotante'];const PREMC=['#f5c542','#22d3ee','#e879f9','#fbbf24','#34d399','#f472b6','#a78bfa','#f97316','#14b8a6','#e11d48','#7c3aed','#15803d','#0369a1','#92400e'];const PREMN=['Oro real','Cian hielo','Lila neon','Ambar sol','Menta fresca','Rosa chicle','Violeta pastel','Naranja atardecer','Turquesa caribe','Carmesi real','Morado uva','Verde selva','Azul Pacífico','Café de montaña'];
+const NOMF={punto:'Punto',chiguiro:'Chigüiro',zorro:'Zorro',robot:'Robot',tucan:'Tucán',perezoso:'Perezoso',gato:'Gato',buho:'Búho',oso:'Oso',conejo:'Conejo',rana:'Rana',dino:'Dino'};
+const NOMC=['Automático','Miel','Coral rojo','Violeta','Azul cielo','Esmeralda','Rosa fucsia','Turquesa','Naranja','Gris pizarra','Celeste','Lima','Orquídea','Azul marino','Canela','Frambuesa','Oliva','Petróleo','Arena'];
+const NOMO=['Normales','Brillo de estrellas','Guiño','Felices (∧)','Dormilones','Corazones','Sorprendidos'];
+const NOMB=['Sonrisa','Asombro (o)','Lengua fuera','Seria','Carcajada','Dientes de conejo','Gatuna (w)'];
+const NOMA=['Ninguno','Gorra','Gafas','Moño lateral','Corona','Lentes de sol','Auriculares' ,'Bigote','Diadema de estrella','Sombrero vueltiao','Bufanda sabia','Mochila escolar','Corbata de honor','Gema del saber','Llave maestra','Birrete de grado','Orquídea','Medalla de oro','Lápiz en la oreja','Sombrero aguadeño','Libro flotante','Gorro de lana','Pañoleta','Corbatín','Lazo','Gafas redondas','Casco de explorador'];const PREMC=['#f5c542','#22d3ee','#e879f9','#fbbf24','#34d399','#f472b6','#a78bfa','#f97316','#14b8a6','#e11d48','#7c3aed','#15803d','#0369a1','#92400e'];const PREMN=['Oro real','Cian hielo','Lila neon','Ambar sol','Menta fresca','Rosa chicle','Violeta pastel','Naranja atardecer','Turquesa caribe','Carmesi real','Morado uva','Verde selva','Azul Pacífico','Café de montaña'];
 
 
 function cfg(){
@@ -2957,6 +2977,12 @@ function ojo(x,y,tipo,col){
 }
 function ojos(f,tipo,col){
   const g=FINFO[f]||FINFO.punto,d=Math.min(14,g.cw*0.24);
+  if(tipo>=4){ /* v113: dormilones, corazones, sorprendidos */
+    const par=fn=>fn(50-d)+fn(50+d),y=g.ey;
+    if(tipo===4)return par(x=>`<path d="M${x-4.5} ${y}q4.5 3.5 9 0" style="fill:none;stroke:${col};stroke-width:2.2;stroke-linecap:round"/><path d="M${x-4} ${y-2.5}h8" style="stroke:${col};stroke-width:1.4;stroke-linecap:round;opacity:.55"/>`);
+    if(tipo===5)return par(x=>`<path d="M${x} ${y+4}l-4.6-4.4a2.7 2.7 0 0 1 4.6-3.2 2.7 2.7 0 0 1 4.6 3.2z" style="fill:#e11d48;stroke:rgba(0,0,0,.25);stroke-width:.8"/>`);
+    return par(x=>`<circle cx="${x}" cy="${y}" r="4.4" style="fill:#fff;stroke:rgba(0,0,0,.2);stroke-width:.8"/><circle cx="${x}" cy="${y}" r="1.7" style="fill:${col}"/>`);
+  }
   if(f==='robot'&&tipo!==2){
     if(tipo===3)return`<path d="M${50-d-5} ${g.ey+2}q5 -7 10 0" style="fill:none;stroke:${col};stroke-width:2.2;stroke-linecap:round"/><path d="M${50+d-5} ${g.ey+2}q5 -7 10 0" style="fill:none;stroke:${col};stroke-width:2.2;stroke-linecap:round"/>`;
     return`<rect x="${50-d-5}" y="${g.ey-4.5}" width="10" height="9" rx="2.5" style="fill:${col}"/><rect x="${50+d-5}" y="${g.ey-4.5}" width="10" height="9" rx="2.5" style="fill:${col}"/>`;
@@ -2970,6 +2996,9 @@ function boca(f,tipo){
   if(tipo===1)return`<circle cx="50" cy="${y+1}" r="2.8" style="fill:rgba(0,0,0,.6)"/>`;
   if(tipo===2)return`<path d="M46 ${y}q4 5.5 8 0" style="${s}"/><path d="M49.2 ${y+3.4}q2.4 3.4 4.8 .2l-1.1 3.8z" style="fill:#e75480"/>`;
   if(tipo===3)return`<path d="M46 ${y+1.5}h8" style="${s}"/>`;
+  if(tipo===4)return`<path d="M44.5 ${y-1.5}h11q0 8-5.5 8t-5.5-8z" style="fill:rgba(0,0,0,.62)"/><path d="M47 ${y+4.2}q3-2.4 6 0" style="fill:#f87171"/>`;
+  if(tipo===5)return`<path d="M45.5 ${y-1}q4.5 5.5 9 0" style="${s}"/><rect x="47.6" y="${y+0.6}" width="4.8" height="3.6" rx=".8" style="fill:#fff;stroke:rgba(0,0,0,.35);stroke-width:.8"/><path d="M50 ${y+0.8}v3.2" style="stroke:rgba(0,0,0,.3);stroke-width:.7"/>`;
+  if(tipo===6)return`<path d="M44.5 ${y-0.5}q2.75 3.5 5.5 0q2.75 3.5 5.5 0" style="${s}"/>`;
   return`<path d="M45.5 ${y-1}q4.5 5.5 9 0" style="${s}"/>`;
 }
 
@@ -3107,6 +3136,36 @@ function accesorio(tipo,f,colBase){
       +`<path d="M50 ${y+2.5}L45.8 ${y+16.5}L50 ${y+21}L54.2 ${y+16.5}z" style="fill:#1d4ed8;stroke:rgba(0,0,0,.18);stroke-width:1"/>`
       +`<path d="M47.6 ${y+13}L50 ${y+19.5}" style="fill:none;stroke:rgba(255,255,255,.30);stroke-width:1.6;stroke-linecap:round"/>`;
   }
+  /* v113: accesorios gratis nuevos */
+  if(tipo===21){ /* gorro de lana con pompon */
+    return`<path d="M${x0+2} ${ty+6}q0-19 ${cw/2-2} -19t${cw/2-2} 19z" style="fill:#2563eb"/>`
+      +`<rect x="${x0}" y="${ty+1}" width="${cw}" height="7" rx="3.5" style="fill:#1d4ed8"/>`
+      +`<path d="M${x0+5} ${ty+2}v5M${x0+11} ${ty+2}v5M${x0+17} ${ty+2}v5M${x0+cw-5} ${ty+2}v5M${x0+cw-11} ${ty+2}v5M${x0+cw-17} ${ty+2}v5" style="stroke:rgba(255,255,255,.28);stroke-width:1.4"/>`
+      +`<circle cx="50" cy="${ty-14}" r="5" style="fill:#f8fafc;stroke:rgba(0,0,0,.15);stroke-width:1"/>`;
+  }
+  if(tipo===22){ /* panoleta: banda roja con puntos y nudo */
+    return`<path d="M${x0} ${ty+4}q${cw/2} -12 ${cw} 0v5q-${cw/2} -10 -${cw} 0z" style="fill:#dc2626"/>`
+      +`<circle cx="${x0+10}" cy="${ty+1}" r="1.1" style="fill:#fff"/><circle cx="50" cy="${ty-2}" r="1.1" style="fill:#fff"/><circle cx="${x0+cw-10}" cy="${ty+1}" r="1.1" style="fill:#fff"/>`
+      +`<path d="M${x0+cw} ${ty+6}l7 -3-2 6 5 3-7 1z" style="fill:#b91c1c"/>`;
+  }
+  if(tipo===23){ /* corbatin */
+    const y=Math.max(62,g.ey+15);
+    return`<path d="M50 ${y+2}l-9-5v10zM50 ${y+2}l9-5v10z" style="fill:#7c3aed;stroke:rgba(0,0,0,.2);stroke-width:1"/><rect x="47.5" y="${y-0.5}" width="5" height="5" rx="1.5" style="fill:#6d28d9"/>`;
+  }
+  if(tipo===24){ /* lazo grande arriba de la cabeza */
+    return`<path d="M50 ${ty-2}c-6-9-15-6-13 1 1.5 5 8 4 13-1zM50 ${ty-2}c6-9 15-6 13 1-1.5 5-8 4-13-1z" style="fill:#f472b6;stroke:rgba(0,0,0,.18);stroke-width:1"/><circle cx="50" cy="${ty-2}" r="2.6" style="fill:#db2777"/>`;
+  }
+  if(tipo===25){ /* gafas redondas */
+    const gx=Math.min(14,cw*0.24);
+    return`<circle cx="${50-gx}" cy="${g.ey}" r="6.5" style="fill:rgba(255,255,255,.12);stroke:#78350f;stroke-width:1.8"/><circle cx="${50+gx}" cy="${g.ey}" r="6.5" style="fill:rgba(255,255,255,.12);stroke:#78350f;stroke-width:1.8"/>`
+      +`<path d="M${50-gx+6.5} ${g.ey}h${2*gx-13}M${50-gx-6.5} ${g.ey}l-6-1.5M${50+gx+6.5} ${g.ey}l6-1.5" style="fill:none;stroke:#78350f;stroke-width:1.6;stroke-linecap:round"/>`;
+  }
+  if(tipo===26){ /* casco de explorador */
+    return`<path d="M${x0+4} ${ty+4}q0-16 ${cw/2-4} -16t${cw/2-4} 16z" style="fill:#d6b98c;stroke:rgba(0,0,0,.2);stroke-width:1"/>`
+      +`<ellipse cx="50" cy="${ty+4}" rx="${cw*0.58}" ry="4" style="fill:#c8a97e;stroke:rgba(0,0,0,.2);stroke-width:1"/>`
+      +`<path d="M${x0+5} ${ty}h${cw-10}" style="stroke:#7c5a2e;stroke-width:2.4"/>`
+      +`<path d="M50 ${ty-12}v10" style="stroke:rgba(255,255,255,.3);stroke-width:1.4;stroke-linecap:round"/>`;
+  }
   return'';
 }
 
@@ -3174,6 +3233,35 @@ function baseForma(f,c){
      +`<path d="M24 70q8 4 12 12M76 70q-8 4-12 12" style="fill:none;stroke:rgba(0,0,0,.18);stroke-width:2.6;stroke-linecap:round"/>`;
     s=`<path d="M28 70q22 10 44 0-4 12-22 12t-22-12z" style="fill:${sombra}"/>`;
     l=`<circle cx="38" cy="38" r="6" style="fill:${luz}"/>`;
+  }else if(f==='oso'){ /* v113 */
+    p=`<circle cx="28" cy="30" r="10" style="fill:${col}"/><circle cx="72" cy="30" r="10" style="fill:${col}"/>`
+     +`<circle cx="28" cy="30" r="5" style="fill:rgba(255,255,255,.3)"/><circle cx="72" cy="30" r="5" style="fill:rgba(255,255,255,.3)"/>`
+     +`<circle cx="50" cy="55" r="28" style="fill:${col};stroke:${edge};stroke-width:2"/>`
+     +`<ellipse cx="50" cy="65" rx="11" ry="8" style="fill:rgba(255,255,255,.38)"/><ellipse cx="50" cy="61" rx="3.6" ry="2.6" style="fill:rgba(0,0,0,.55)"/>`;
+    s=`<path d="M25 66a28 28 0 0 0 50 0 28 20 0 0 1-50 0z" style="fill:${sombra}"/>`;
+    l=`<circle cx="40" cy="44" r="6" style="fill:${luz}"/>`;
+  }else if(f==='conejo'){
+    p=`<ellipse cx="38" cy="24" rx="7" ry="20" style="fill:${col}"/><ellipse cx="62" cy="24" rx="7" ry="20" style="fill:${col}"/>`
+     +`<ellipse cx="38" cy="25" rx="3.4" ry="14" style="fill:rgba(244,114,182,.55)"/><ellipse cx="62" cy="25" rx="3.4" ry="14" style="fill:rgba(244,114,182,.55)"/>`
+     +`<ellipse cx="50" cy="60" rx="26" ry="24" style="fill:${col};stroke:${edge};stroke-width:2"/>`
+     +`<path d="M47 62.5h6l-3 3z" style="fill:#f472b6"/>`;
+    s=`<path d="M26 66a26 24 0 0 0 48 0 26 16 0 0 1-48 0z" style="fill:${sombra}"/>`;
+    l=`<circle cx="40" cy="50" r="5.5" style="fill:${luz}"/>`;
+  }else if(f==='rana'){
+    p=`<circle cx="36" cy="38" r="11" style="fill:${col}"/><circle cx="64" cy="38" r="11" style="fill:${col}"/>`
+     +`<ellipse cx="50" cy="58" rx="32" ry="24" style="fill:${col};stroke:${edge};stroke-width:2"/>`
+     +`<ellipse cx="50" cy="70" rx="17" ry="8" style="fill:rgba(255,255,255,.3)"/>`
+     +`<circle cx="32" cy="58" r="3" style="fill:rgba(244,114,182,.45)"/><circle cx="68" cy="58" r="3" style="fill:rgba(244,114,182,.45)"/>`;
+    s=`<path d="M20 64a32 24 0 0 0 60 0 32 16 0 0 1-60 0z" style="fill:${sombra}"/>`;
+    l=`<circle cx="33" cy="33" r="4" style="fill:${luz}"/>`;
+  }else if(f==='dino'){
+    p=`<path d="M36 26l5-9 5 8 4-10 4 10 5-8 5 9z" style="fill:rgba(0,0,0,.22)"/>`
+     +`<path d="M25 50q0-26 25-26t25 26v6q0 26-25 26T25 56z" style="fill:${col};stroke:${edge};stroke-width:2"/>`
+     +`<path d="M33 70q17 8 34 0" style="fill:none;stroke:rgba(255,255,255,.4);stroke-width:3;stroke-linecap:round"/>`
+     +`<circle cx="44" cy="64" r="1.5" style="fill:rgba(0,0,0,.4)"/><circle cx="56" cy="64" r="1.5" style="fill:rgba(0,0,0,.4)"/>`
+     +`<circle cx="33" cy="40" r="2.4" style="fill:rgba(0,0,0,.14)"/><circle cx="68" cy="45" r="3" style="fill:rgba(0,0,0,.14)"/>`;
+    s=`<path d="M27 66q23 16 46 0-3 15-23 15T27 66z" style="fill:${sombra}"/>`;
+    l=`<circle cx="38" cy="38" r="5.5" style="fill:${luz}"/>`;
   }else{p=`<circle cx="50" cy="52" r="31" style="fill:${col}"/>`}
   return p+s+l;
 }
@@ -3239,8 +3327,8 @@ function tilesDe(k,actual){
   var vals,nombres;
   if(k==='f'){vals=FORMAS;nombres=FORMAS.map(function(x){return NOMF[x]})}
   else if(k==='c'){return tilesColor(actual)}
-  else if(k==='o'){vals=[0,1,2,3];nombres=NOMO}
-  else if(k==='b'){vals=[0,1,2,3];nombres=NOMB}
+  else if(k==='o'){vals=NOMO.map(function(_,i){return i});nombres=NOMO}
+  else if(k==='b'){vals=NOMB.map(function(_,i){return i});nombres=NOMB}
   else{vals=NOMA.map(function(_,i){return i});nombres=NOMA}
   return vals.map(function(v,i){
     var valor=String(v);
@@ -3900,7 +3988,7 @@ function css(){
 }
 
 /* ---------- 2) helpers de monedas ---------- */
-function monedas(u){return Math.max(0,(u.xp|0)-(u.gasto|0))}
+function monedas(u){return Math.max(0,(u.xp|0)+(u.bono|0)-(u.gasto|0))}
 function I(n){try{return(window.RS35&&RS35.ico(n))||''}catch(e){return''}}
 function pool(){if(!DB.pref)DB.pref={};if(!DB.pref.avit)DB.pref.avit={};return DB.pref.avit}
 function tengo(llave){return !!(DB.pref&&DB.pref.avit&&DB.pref.avit[llave])}
@@ -5230,7 +5318,7 @@ try{var app97=document.getElementById('app');if(app97&&!app97.querySelector('[da
 (function(){
 'use strict';
 if(typeof window==='undefined')return;
-window.RS79=window.RS79||{rol:'',plan:'basico'};
+window.RS79=window.RS79||{rol:'',plan:'basico'};window.RS79norm=normalizarPlan79;
 function normalizarPlan79(p){try{p=String(p||'').trim().toLowerCase();if(p==='gratis'||p==='')return'basico';if(p==='premium_plus')return'premium';return p}catch(e){return'basico'}}
 
 /* ---------- (a) secciones plegables ---------- */
@@ -5243,7 +5331,19 @@ try{
       '.rs59off>*{display:none!important}',
       '.rs59off>.rs59hd{display:inline-flex!important;align-items:center;gap:8px;vertical-align:middle;margin-right:6px}',
       '.rs59off>.rs59hd b{font-size:15px}',
-      '.rs59off>.rs59tg{display:block!important}'
+      '.rs59off>.rs59tg{display:block!important}',
+      /* v110: tabla del panel mas compacta; en pantallas angostas cada estudiante es un bloque */
+      '.rs59t{width:100%;border-collapse:collapse;font-size:13.5px}',
+      '.rs59t th{text-align:left;padding:6px 8px;border-bottom:2px solid var(--br);white-space:nowrap}',
+      '.rs59t td{padding:8px;border-bottom:1px solid var(--br);vertical-align:middle}',
+      '.rs59t .rs59n b{display:block;overflow-wrap:anywhere}',
+      '.rs59t .rs59n small{color:var(--mu);white-space:nowrap}',
+      '.rs59t .rs59e{font-size:12.5px;line-height:1.3;min-width:96px}',
+      '.rs59t .rs59a{white-space:nowrap;min-width:210px}',
+      '.rs59ac{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}',
+      '.rs59ac select{padding:6px;border:2px solid var(--br);border-radius:var(--r1);background:var(--cd);color:var(--tx);min-width:104px}',
+      '.rs59ac button,.rs59t .rs59a>button{white-space:nowrap;padding:8px 12px;flex:none}',
+      '@media(max-width:600px){.rs59t thead{display:none}.rs59t tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--br)}.rs59t td{padding:0;border:0}.rs59t .rs59e{text-align:right;min-width:0}.rs59t .rs59a{grid-column:1/-1;min-width:0;margin-top:6px}.rs59ac select{flex:1}}'
     ].join('');
     document.head.appendChild(st);
   }
@@ -5345,16 +5445,15 @@ function panelHtml(){
   if(filas==null)h+='<p class="mu">La nube no esta disponible ahora. Toca Actualizar para reintentar.</p>';
   else if(!filas.length)h+='<p class="mu">Todavia no hay estudiantes registrados'+(sup59.rol==='profesor'&&sup59.grado?' en tu grado':'')+'.</p>';
   else{
-    h+='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13.5px">';
-    h+='<thead><tr>'+['Estudiante','Grado','Monedas','Estado','Acci\u00f3n'].map(function(x){return '<th style="text-align:left;padding:6px 8px;border-bottom:2px solid var(--br)">'+x+'</th>'}).join('')+'</tr></thead><tbody>';
+    h+='<div style="overflow-x:auto"><table class="rs59t">';
+    h+='<thead><tr>'+['Estudiante','Estado','Acci\u00f3n'].map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>';
     filas.forEach(function(f){
-      h+='<tr><td style="padding:6px 8px;border-bottom:1px solid var(--br)">'+esc(f.nombre||f.email||'')+'</td>'+
-        '<td style="padding:6px 8px;border-bottom:1px solid var(--br)">'+esc(f.grado||'')+'</td>'+
-        '<td style="padding:6px 8px;border-bottom:1px solid var(--br)">'+(f.puntos|0)+'</td>'+
-        '<td style="padding:6px 8px;border-bottom:1px solid var(--br)">'+estadoBan(f)+'</td>'+
-        '<td style="padding:6px 8px;border-bottom:1px solid var(--br)">'+(banActivo(f)
+      var nom=esc(f.nombre||f.email||'');
+      h+='<tr><td class="rs59n"><b>'+nom+'</b><small>'+(f.grado?esc(f.grado)+' \u00b7 ':'')+(f.puntos|0)+' monedas</small></td>'+
+        '<td class="rs59e">'+estadoBan(f)+'</td>'+
+        '<td class="rs59a">'+(banActivo(f)
           ?'<button class="g" data-a="rs59ban" data-v="'+f.id+'|0">Quitar baneo</button>'
-          :'<div class="row" style="gap:6px;flex-wrap:nowrap"><select id="rsbd-'+f.id+'" aria-label="Duración del baneo de '+esc(f.nombre||f.email||'')+'" style="padding:6px;border:2px solid var(--br);border-radius:var(--r1);background:var(--cd);color:var(--tx)">'+DUR.map(function(d){return '<option value="'+d[0]+'"'+(d[0]===7?' selected':'')+'>'+d[1]+'</option>'}).join('')+'</select><button class="g" data-a="rs59bant" data-v="'+f.id+'">Banear</button></div>')+'</td></tr>';
+          :'<div class="rs59ac"><select id="rsbd-'+f.id+'" aria-label="Duración del baneo de '+nom+'">'+DUR.map(function(d){return '<option value="'+d[0]+'"'+(d[0]===7?' selected':'')+'>'+d[1]+'</option>'}).join('')+'</select><button class="g" data-a="rs59bant" data-v="'+f.id+'">Banear</button></div>')+'</td></tr>';
     });
     h+='</tbody></table></div>';
   }
@@ -5402,11 +5501,11 @@ function miPerfil(){
         try{if(DB.cur!==em0){limpiarSup();return}}catch(e){}
         if(r&&r.data){
           sup59.rol=r.data.rol||'';sup59.grado=r.data.grado||'';sup59.plan=normalizarPlan79(r.data.plan);if(sup59.rol!=='estudiante'&&sup59.rol!=='profesor')sup59.rol='estudiante';
-          window.RS79.rol=sup59.rol;window.RS79.plan=sup59.plan;
+          window.RS79.rol=sup59.rol;window.RS79.plan=sup59.plan;try{window.RS79bono&&RS79bono()}catch(e){}
           c.rpc('rs_mi_plan').then(function(rp){
             try{if(DB.cur!==em0){limpiarSup();return}}catch(e){}
             var p=rp&&rp.data?normalizarPlan79(rp.data):'';
-            if(p&&p!==sup59.plan){sup59.plan=p;window.RS79.plan=p;repintarSup();try{window.RS63UI&&RS63UI.inyectar&&RS63UI.inyectar()}catch(e){}}
+            if(p&&p!==sup59.plan){sup59.plan=p;window.RS79.plan=p;try{window.RS79bono&&RS79bono()}catch(e){}repintarSup();try{window.RS63UI&&RS63UI.inyectar&&RS63UI.inyectar()}catch(e){}}
           }).catch(function(){});
           if(r.data.baneado)return;
           traerSup(true);repintarSup();
@@ -6004,7 +6103,8 @@ function csvInyectar(){
   try{
     var sec=document.querySelector('[data-rs59sup]');
     if(!sec||sec.querySelector('[data-rs63csv]'))return;
-    var fila=sec.querySelector('.row');
+    /* v110: va junto a Actualizar, no dentro de la fila del primer estudiante */
+    var ref=sec.querySelector('[data-a="rs59supref"]'),fila=ref&&ref.parentNode;
     if(!fila)return;
     var b=document.createElement('button');
     b.className='g';b.setAttribute('data-a','rs63csv');b.setAttribute('data-rs63csv','1');
@@ -6328,22 +6428,90 @@ function simbInyectar(){
 }
 
 /* ---------- (k) PLAN Y HERRAMIENTAS DE DESARROLLO (v79) ---------- */
+/* v111: normalizarPlan79 vive en otro bloque de script y aqui no se veia: plan79 devolvia
+   siempre 'basico' (Mi plan y las herramientas de desarrollo no reconocian el plan). */
+var normalizarPlan79=window.RS79norm||function(p){return String(p||'basico').trim().toLowerCase()};
 function plan79(){try{if(!miSesion())return'basico';return normalizarPlan79((window.RS79&&window.RS79.plan)||'basico')}catch(e){return'basico'}}
 function rol79(){try{return (window.RS79&&window.RS79.rol)||''}catch(e){return''}}
 function email79(){try{return (window.RS79&&window.RS79.email)||''}catch(e){return''}}
+/* v117: bonificacion unica de 1500 monedas al tener plan Premium (u.bono suma a las monedas; no cuenta para XP ni ligas) */
+var BONO_PREMIUM79=1500;
+function bonoPremium79(){try{if(plan79()!=='premium')return;var u=U();if(!u||u.bonoPrem)return;u.bonoPrem=1;u.bono=(u.bono|0)+BONO_PREMIUM79;save();render()}catch(e){}}
+window.RS79bono=bonoPremium79;
 function esDev79(){try{return !!miSesion()&&plan79()==='desarrollador'}catch(e){return false}}
+/* v111 (11-dic, pedido de la duena): tarjeta Mi plan con el diseno elegido, adaptada al
+   juego: icono y color por plan, etiqueta Actual, sin flechas (no hay compra todavia),
+   tema claro y oscuro, y en el celular todo en una columna sin texto cortado. */
+var PL79={
+  basico:{n:'Básico',c:'#2563eb',d:'Camino, lecciones, repaso, ligas y tienda con monedas.',
+    i:'<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>'},
+  educativo:{n:'Educativo',c:'#059669',d:'Para colegios: lo de Pro para todo un grupo, con panel para el profesor.',
+    i:'<path d="M3 9.5L12 4l9 5.5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/>'},
+  pro:{n:'Pro',c:'#7c3aed',d:'Todos los colores premium de la tienda.',
+    i:'<path d="M4 17l-1-9 5 4 4-6 4 6 5-4-1 9z"/><path d="M5 20h14"/>'},
+  premium:{n:'Premium',c:'#d97706',d:'Todo lo de Pro, más los artículos de avatar premium y 1500 monedas de bonificación.',
+    i:'<path d="M7 4h10l4 5-9 11L3 9z"/><path d="M3 9h18M9.5 4L8 9l4 11 4-11-1.5-5"/>'},
+  desarrollador:{n:'Desarrollador',c:'#0891b2',d:'Todos los beneficios, supervisión y baneo. Solo se otorga desde la base de datos.',
+    i:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>'}};
+/* v116: beneficios de cada plan; se ven al tocar el plan en «Mi plan» */
+var BEN79={
+  basico:['Camino por etapas en las 5 áreas, con lecciones y repaso','Examen de conocimientos básicos con etapa recomendada por área','Simulacros y resultados por área','Cuentos en español y en inglés dentro del camino','Herramientas de práctica: prueba antes y después, cálculo mental, álbum de Colombia y por turnos','Ligas semanales, racha y vidas','Tienda y avatar con monedas que ganas jugando'],
+  educativo:['Todo lo del plan Básico','Todo lo del plan Pro para cada estudiante del grupo','Panel del profesor para ver el avance de sus estudiantes','Exportar el avance del grupo en CSV','Pensado para colegios e instituciones'],
+  pro:['Todo lo del plan Básico','Todos los colores premium de la tienda, sin gastar monedas'],
+  premium:['Todo lo del plan Pro','Todos los artículos de avatar premium, sin gastar monedas','Bonificación de 1500 monedas, una sola vez, al activar el plan'],
+  desarrollador:['Todos los beneficios de los demás planes','Todas las pruebas, pestañas y cursos del juego','Panel de supervisión con baneo','Herramientas de desarrollo','Solo se otorga desde la base de datos']};
+function ico79(k,t){var x=PL79[k];return '<svg viewBox="0 0 24 24" width="'+t+'" height="'+t+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+x.i+'</svg>'}
+function planCss79(){
+  if(document.getElementById('rs79plcss'))return;
+  var st=document.createElement('style');st.id='rs79plcss';
+  st.textContent=[
+    '.pl79{display:grid;grid-template-columns:1fr;gap:16px;overflow:hidden}',
+    '.pl79-art{display:none}',
+    '@media(min-width:760px){.pl79{grid-template-columns:200px minmax(0,1fr);gap:24px}.pl79-art{display:flex;align-items:center;justify-content:center;border-right:1px solid var(--br);padding-right:20px}}',
+    '.pl79-hd{display:flex;align-items:center;gap:10px;margin:0 0 6px}',
+    '.pl79-hd h2{margin:0;font-size:22px;line-height:1.2}',
+    '.pl79-hd svg{color:var(--ac);flex:none}',
+    '.pl79-ls{list-style:none;margin:0;padding:0}',
+    '.pl79-it{border-bottom:1px solid var(--br);min-width:0;border-radius:12px}',
+    '.pl79-it:last-child{border-bottom:0}',
+    '.pl79-it>details>summary{display:flex;align-items:center;gap:12px;padding:12px 8px;cursor:pointer;list-style:none;border-radius:12px;min-height:44px}',
+    '.pl79-it>details>summary::-webkit-details-marker{display:none}',
+    '.pl79-it>details>summary:hover{box-shadow:inset 0 0 0 1.5px var(--ac)}',
+    '.pl79-it>details>summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}',
+    '.pl79-fl{flex:none;width:20px;height:20px;color:var(--mu);transition:transform .2s}',
+    '.pl79-it>details[open] .pl79-fl{transform:rotate(180deg)}',
+    '.pl79-bn{list-style:none;margin:0 8px 12px 64px;padding:0;display:grid;gap:8px}',
+    '.pl79-bn li{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;line-height:1.4;overflow-wrap:anywhere;min-width:0}',
+    '.pl79-bn svg{flex:none;margin-top:2px}',
+    '.pl79-ay{font-size:13px;color:var(--mu);margin:0 0 6px}',
+    '@media(max-width:420px){.pl79-bn{margin-left:8px}}',
+    '@media(prefers-reduced-motion:reduce){.pl79-fl{transition:none}}',
+    '.pl79-ic{flex:none;width:44px;height:44px;border-radius:50%;border:2.5px solid currentColor;display:grid;place-items:center}',
+    '.pl79-tx{min-width:0;flex:1}',
+    '.pl79-tt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-weight:800;font-size:16px;line-height:1.25}',
+    '.pl79-tx p{margin:2px 0 0;color:var(--mu);font-size:14px;line-height:1.35;overflow-wrap:anywhere}',
+    '.pl79-ac{font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--ac);color:var(--ac-tx,#fff);white-space:nowrap}',
+    '.pl79-it.on{box-shadow:inset 0 0 0 2px var(--ac)}',
+    '.pl79-nt{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;color:var(--mu);font-size:13.5px;line-height:1.4}',
+    '.pl79-nt svg{flex:none;margin-top:1px}',
+    '@media(prefers-color-scheme:dark){:root:not([data-th=light]) .pl79-ic{filter:brightness(1.55)}}',
+    ':root[data-th=dark] .pl79-ic{filter:brightness(1.55)}'
+  ].join('');
+  document.head.appendChild(st);
+}
 function planHtml(){
-  var p=plan79();
-  var filas79=[
-    ['basico','Plan basico: camino, lecciones, repaso, ligas y tienda con monedas.'],
-    ['educativo','Para colegios e instituciones: mismos beneficios de pro para todo un grupo; la tarjeta de supervision y baneo es solo del profesor.'],
-    ['pro','Plan de pago: incluye todos los colores premium de la tienda.'],
-    ['premium','Plan de pago: todo lo de pro, mas los articulos de avatar premium.']];
-  if(esDev79())filas79.push(['desarrollador','Plan exclusivo del dueno del proyecto: todos los beneficios, supervision y baneo totales. Solo se otorga desde la base de datos, nunca desde la app.']);
-  var h='<section class="card" data-rs79pl="1"><b>Mi plan</b><p class="mu">Plan actual: <b>'+esc0(p)+'</b></p><ul style="margin:8px 0;padding-left:20px">';
-  filas79.forEach(function(f){h+='<li'+(f[0]===p?'':' class="mu"')+'><b>'+esc0(f[0])+'</b>: '+esc0(f[1])+'</li>'});
-  h+='</ul><p class="mu">Los planes de pago se activan proximamente; tu progreso y tus monedas no dependen del plan.</p></section>';
-  return h;
+  var p=plan79();try{planCss79()}catch(e){}
+  var orden=['basico','educativo','pro','premium'];if(esDev79())orden.push('desarrollador');
+  if(!PL79[p])p='basico';
+  var art='<div class="pl79-art" aria-hidden="true"><svg viewBox="0 0 160 130" width="160" height="130"><rect x="14" y="38" width="112" height="72" rx="12" fill="#2563eb" opacity=".28" transform="rotate(-10 70 74)"/><rect x="26" y="28" width="112" height="72" rx="12" fill="#2563eb" transform="rotate(-10 82 64)"/><path d="M52 52l4.2 8.6 9.4 1.4-6.8 6.6 1.6 9.4L52 73.6 43.6 78l1.6-9.4-6.8-6.6 9.4-1.4z" fill="#93c5fd"/><path d="M72 72l46-8M74 84l30-5" stroke="#93c5fd" stroke-width="6" stroke-linecap="round"/><circle cx="132" cy="28" r="17" fill="var(--cd,#fff)" stroke="#f59e0b" stroke-width="3"/><path d="M124 34l-1-10 5 4 4-6 4 6 5-4-1 10z" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linejoin="round"/></svg></div>';
+  var h='<section class="card" data-rs79pl="1"><div class="pl79">'+art+'<div style="min-width:0">';
+  h+='<div class="pl79-hd"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M12 8.5l1.3 2.6 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z" fill="currentColor" stroke="none"/></svg><h2>Mi plan</h2></div>';
+  h+='<p class="pl79-ay">Toca un plan para ver todos sus beneficios.</p><ul class="pl79-ls">';
+  orden.forEach(function(k){var x=PL79[k],on=k===p;
+    var bn=(BEN79[k]||[]).map(function(t){return '<li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="'+x.c+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>'+esc0(t)+'</span></li>'}).join('');
+    h+='<li class="pl79-it'+(on?' on':'')+'"'+(on?' aria-current="true"':'')+' data-pl79="'+k+'"><details name="pl79"><summary aria-label="'+esc0(x.n)+(on?' (tu plan actual)':'')+': ver todos los beneficios"><span class="pl79-ic" style="color:'+x.c+'">'+ico79(k,22)+'</span><div class="pl79-tx"><div class="pl79-tt">'+esc0(x.n)+(on?'<span class="pl79-ac">Actual</span>':'')+'</div><p>'+esc0(x.d)+'</p></div><svg class="pl79-fl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary><ul class="pl79-bn" aria-label="Beneficios del plan '+esc0(x.n)+'">'+bn+'</ul></details></li>'});
+  h+='</ul><p class="pl79-nt"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Los planes de pago se activan próximamente. Tu progreso y tus monedas no dependen del plan.</span></p>';
+  return h+'</div></div></section>';
 }
 function devHtml(){
   var ban=0,gen=0;
@@ -7005,7 +7173,9 @@ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.targe
 (function(){
 var PRUEBAS=['Saber 11','Saber Pro','Saber TyT'];
 function usu(){try{return S.view==='app'&&DB&&DB.cur?DB.users[DB.cur]:null}catch(e){return null}}
-window.rsExamFijo=function(){var u=usu();return u&&PRUEBAS.indexOf(u.examen)>=0?u.examen:null};
+/* v112: el desarrollador no queda fijo en una prueba: ve los tres caminos, la ficha de las
+   tres y todas las pestanas (pedido de la duena, 11-dic). */
+window.rsExamFijo=function(){var u=usu();if(window.rsEsDev&&window.rsEsDev())return null;return u&&PRUEBAS.indexOf(u.examen)>=0?u.examen:null};
 function aplicar(ex){
   if(S.exam===ex)return;
   S.exam=ex;S.area=null;S.niv=null;S.etapa=null;
@@ -7151,23 +7321,6 @@ try{
 .fb-tip.ok>i{background:rgba(245,158,11,.18);color:#d97706}
 .fb-mon{font-weight:800;margin:6px 0 10px}
 @media (prefers-reduced-motion:no-preference){@keyframes fbq{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}.fb-q{animation:fbq .35s ease both}.fb-q:nth-child(2){animation-delay:.08s}.fb-q:nth-child(3){animation-delay:.16s}.fb-q:nth-child(4){animation-delay:.24s}.fb-q:nth-child(5){animation-delay:.32s}}
-.rh-e{background:linear-gradient(160deg,#0891b2,#0e7490)!important;color:#fff!important}
-.rh-f{background:linear-gradient(160deg,#db2777,#be185d)!important;color:#fff!important}
-.rh-g{background:linear-gradient(160deg,#4f46e5,#4338ca)!important;color:#fff!important}
-.rh-texto{line-height:1.6}
-.rh-frase{cursor:pointer;border-radius:6px;padding:1px 2px;border-bottom:2px dotted var(--br)}
-.rh-frase:hover,.rh-frase:focus-visible{background:rgba(59,130,246,.12)}
-.rh-frase.sel{background:rgba(250,204,21,.35);border-bottom-color:#ca8a04}
-.rh-frase.ev{background:rgba(22,163,74,.2);border-bottom-color:#16a34a}
-.rh-op.sel{border-color:var(--ac)!important;background:rgba(59,130,246,.12)!important;color:var(--tx)!important}
-.rh-tx{width:100%;min-height:180px;font-size:16px;line-height:1.5;box-sizing:border-box}
-.rh-cheq label{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
-.rh-plan{list-style:none;padding:0;margin:8px 0 0}
-.rh-plan li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-top:1px solid var(--br)}
-.rh-plan li small{grid-column:1/-1}
-.rh-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-.rh-chips button{font-size:14px;padding:6px 10px}
-.rh-nota{background:rgba(250,204,21,.16);border-left:4px solid #ca8a04;padding:8px 10px;border-radius:8px;margin:8px 0}
 .rs-tut{border:2px solid var(--ac)!important;background:linear-gradient(160deg,rgba(59,130,246,.12),rgba(59,130,246,.02)),var(--cd)!important}
 .rs-tut-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .rs-tut-t{margin:8px 0;line-height:1.4}
@@ -7389,156 +7542,13 @@ function turnos(){
   });
 }
 
-/* ---------- (5) toca la evidencia: textos de practica originales ---------- */
-var TEXTOS=[
- {t:'La huerta escolar',f:['Hace dos años, un colegio convirtió un patio sin uso en una huerta.','Al principio, solo cinco estudiantes se encargaban de regar las plantas.','Con el tiempo, cada curso adoptó un cultivo y llevó un registro semanal de su crecimiento.','Este año, la cosecha de tomate y cilantro alcanzó para tres semanas de ensaladas en el restaurante escolar.','La rectora afirma que lo más valioso no es la cosecha, sino que los estudiantes aprendieron a medir, registrar y comparar datos.'],
-  p:'Según la rectora, ¿cuál es el principal aporte de la huerta?',o:['Que la cosecha alcanzó para tres semanas de ensaladas.','Que los estudiantes aprendieron a medir, registrar y comparar datos.','Que el patio dejó de estar sin uso.','Que cada curso adoptó un cultivo.'],r:1,ev:4,
-  x:'La última frase dice qué es «lo más valioso» para la rectora. Las demás opciones son hechos ciertos del texto, pero no responden a lo que ella considera más importante.'},
- {t:'Ciclistas y cruces',f:['En muchas ciudades, el número de personas que va en bicicleta al trabajo ha crecido en la última década.','Sin embargo, crecer en número no significa que las vías sean seguras.','Un estudio local encontró que la mayoría de los accidentes ocurren en cruces sin señalización.','Por eso, los autores recomiendan señalizar los cruces antes que construir nuevas ciclorrutas.','La idea es sencilla: arreglar primero donde ocurre el problema.'],
-  p:'¿Qué recomiendan los autores del estudio?',o:['Construir nuevas ciclorrutas de inmediato.','Reducir el número de ciclistas en la ciudad.','Señalizar los cruces antes de construir más ciclorrutas.','Prohibir la bicicleta en los cruces.'],r:2,ev:3,
-  x:'La cuarta frase empieza con «Por eso, los autores recomiendan…»: es la evidencia directa. Las otras opciones no aparecen en el texto.'},
- {t:'Antes de salir',f:['Una estudiante revisó tres veces el pronóstico antes de salir de su casa.','Guardó en la maleta un impermeable y unas medias de repuesto.','Al llegar a la parada, vio a varias personas mirando el cielo con preocupación.','Ella sonrió: esa mañana no tendría que correr a buscar refugio.'],
-  p:'¿Qué se puede inferir del texto?',o:['Ella olvidó revisar el pronóstico.','Ella esperaba lluvia y se preparó para ella.','Las demás personas llevaban impermeable.','Ese día hizo un sol intenso.'],r:1,ev:1,
-  x:'Es una inferencia: el texto no dice «iba a llover», pero el impermeable y las medias de repuesto muestran que se preparó para la lluvia.'},
- {t:'La biblioteca del barrio',f:['La biblioteca del barrio abría solo tres tardes por semana.','Los vecinos propusieron que algunos jóvenes la atendieran como voluntarios los sábados.','En el primer mes, los préstamos de libros se duplicaron.','Sin embargo, la mayoría de los nuevos lectores eran niños que antes no tenían con quién ir entre semana.','Para la junta del barrio, eso demuestra que el problema nunca fue la falta de interés, sino el horario.'],
-  p:'¿Qué conclusión saca la junta del barrio?',o:['Que los niños no estaban interesados en leer.','Que el horario era lo que impedía a muchos usar la biblioteca.','Que los voluntarios saben más que los bibliotecarios.','Que hay que comprar más libros.'],r:1,ev:4,
-  x:'La última frase dice qué demuestra la experiencia para la junta: el problema era el horario. Que los préstamos se duplicaran es un dato, no la conclusión.'},
- {t:'Agua en el colegio',f:['Un grupo de estudiantes midió cuánta agua se perdía por las llaves dañadas del colegio.','Durante una semana pusieron un recipiente bajo cada llave que goteaba.','Al final, sumaron más de doscientos litros perdidos.','Con esos datos, el consejo estudiantil pidió a la rectoría cambiar los empaques.','El arreglo costó menos que el agua que se perdía en un solo mes.'],
-  p:'¿Por qué fue convincente la petición del consejo estudiantil?',o:['Porque la rectoría ya sabía del problema.','Porque se basó en datos medidos por los mismos estudiantes.','Porque las llaves eran nuevas.','Porque el colegio no tenía agua.'],r:1,ev:3,
-  x:'La cuarta frase dice «Con esos datos…»: la petición se apoyó en la medición. Las opciones A, C y D no aparecen en el texto o lo contradicen.'}];
-function evidencia(n){
-  var u=usu();if(!u)return;n=(n|0)%TEXTOS.length;var T=TEXTOS[n],sel=null,eleg=null;
-  u.evid=u.evid&&typeof u.evid==='object'?u.evid:{ok:0,hechos:0};
-  function pinta(fin){
-    cuerpo('<h2>Toca la evidencia</h2><p class="mu">Texto '+(n+1)+' de '+TEXTOS.length+' · '+e(T.t)+'. Elige la respuesta y luego toca la frase del texto que la sostiene.</p><p class="rh-texto">'+
-     T.f.map(function(f,i){var c='rh-frase'+(fin&&i===T.ev?' ev':'')+(sel===i?' sel':'');return '<span class="'+c+'" role="button" tabindex="0" aria-pressed="'+(sel===i)+'" data-rh-fr="'+i+'">'+e(f)+'</span>'}).join(' ')+'</p><p><b>'+e(T.p)+'</b></p>'+
-     T.o.map(function(o,i){var c='opt rh-op'+(fin?(i===T.r?' ok':(i===eleg?' no':'')):(i===eleg?' sel':''));return '<button type="button" class="'+c+'" data-rh-op="'+i+'" aria-pressed="'+(i===eleg)+'"'+(fin?' disabled':'')+'><b>'+'ABCD'[i]+'.</b> '+e(o)+'</button>'}).join('')+
-     (fin?'<p><b>'+(eleg===T.r?'Respuesta correcta':'La respuesta era la '+'ABCD'[T.r])+'</b> · '+(sel===T.ev?'¡y encontraste la evidencia!':'la evidencia es la frase en verde.')+'</p><p>'+e(T.x)+'</p><p class="mu">Llevas '+u.evid.ok+' de '+u.evid.hechos+' con respuesta y evidencia correctas.</p><div class="row"><button type="button" data-rh-sig="1">Siguiente texto</button></div>':
-      '<p class="mu">'+(eleg===null?'1. Elige una opción. ':'')+(sel===null?'2. Toca la frase que la sostiene.':'')+'</p><div class="row"><button type="button" data-rh-ok="1"'+(eleg===null||sel===null?' disabled':'')+'>Comprobar</button></div>'));
-    Array.prototype.forEach.call(MOD.querySelectorAll('[data-rh-fr]'),function(s){function t(){if(fin)return;sel=+s.dataset.rhFr;pinta(false)}s.addEventListener('click',t);s.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();t()}})});
-    Array.prototype.forEach.call(MOD.querySelectorAll('[data-rh-op]'),function(b){b.addEventListener('click',function(){eleg=+b.dataset.rhOp;pinta(false)})});
-    var ok=MOD.querySelector('[data-rh-ok]');if(ok)ok.addEventListener('click',function(){u.evid.hechos++;if(eleg===T.r&&sel===T.ev)u.evid.ok++;guardar();pinta(true)});
-    var sg=MOD.querySelector('[data-rh-sig]');if(sg){try{sg.focus()}catch(_){}sg.addEventListener('click',function(){evidencia(n+1)})}
-  }
-  if(!MOD)ventana('');pinta(false);
-}
-
-/* ---------- (6) pregunta al reves: de la respuesta a la pregunta ---------- */
-function reves(){
-  var u=usu();if(!u)return;var ex=examen();
-  var todas=banco().filter(function(q){return usable(q)&&q.examen===ex});
-  var base=azar(todas.filter(function(q){var c=q.opciones.filter(function(o){return o.id===q.respuesta})[0];return c&&String(c.texto).length>=4})).slice(0,5);
-  var cort=function(s){s=String(s);return s.length>220?s.slice(0,217)+'…':s};
-  var qs=base.map(function(q){
-    var otras=azar(todas.filter(function(x){return x.area===q.area&&x.id!==q.id&&x.enunciado!==q.enunciado})).slice(0,3);if(otras.length<3)return null;
-    var mez=azar([q].concat(otras)),c=q.opciones.filter(function(o){return o.id===q.respuesta})[0];
-    return {area:q.area,txt:c.texto,op:mez.map(function(x){return cort(x.enunciado)}),r:mez.indexOf(q)};
-  }).filter(Boolean);
-  if(!qs.length){ventana('<h2>Pregunta al revés</h2><p>No hay preguntas suficientes para '+e(ex)+' en este momento.</p>');return}
-  var i=0,ok=0;
-  function pinta(){var q=qs[i];
-    cuerpo('<h2>Pregunta al revés</h2><div class="rh-barra" aria-hidden="true"><i style="width:'+Math.round(i/qs.length*100)+'%"></i></div><p class="mu">'+(i+1)+' de '+qs.length+' · '+e(q.area)+'</p><p>La respuesta correcta es: <b>«'+e(q.txt)+'»</b>. ¿A cuál de estas preguntas corresponde?</p>'+
-     q.op.map(function(o,j){return '<button type="button" class="opt rh-op" data-o="'+j+'"><b>'+'ABCD'[j]+'.</b> '+e(o)+'</button>'}).join(''));
-    Array.prototype.forEach.call(MOD.querySelectorAll('.rh-op'),function(b){b.addEventListener('click',function(){responde(+b.dataset.o)})})}
-  function responde(s){var q=qs[i],bien=s===q.r;if(bien)ok++;
-    Array.prototype.forEach.call(MOD.querySelectorAll('.rh-op'),function(b){b.disabled=true;if(+b.dataset.o===q.r)b.classList.add('ok');else if(+b.dataset.o===s)b.classList.add('no')});
-    var d=document.createElement('div');d.innerHTML='<p><b>'+(bien?'¡Correcto!':'Era la '+'ABCD'[q.r]+'.')+'</b> Fíjate en qué pide cada enunciado: eso es la mitad del trabajo.</p><div class="row"><button type="button" data-rh-sig="1">'+(i<qs.length-1?'Siguiente':'Ver resultado')+'</button></div>';
-    MOD.querySelector('[data-rh-c]').appendChild(d);var sg=d.querySelector('[data-rh-sig]');try{sg.focus()}catch(_){}
-    sg.addEventListener('click',function(){i++;if(i<qs.length)pinta();else fin()})}
-  function fin(){u.rev2=u.rev2&&typeof u.rev2==='object'?u.rev2:{mejor:0,rondas:0};u.rev2.rondas++;if(ok>(u.rev2.mejor|0))u.rev2.mejor=ok;guardar();
-    cuerpo('<h2>'+ok+' de '+qs.length+'</h2><p>Entrenar al revés ayuda a leer con cuidado qué pide cada enunciado antes de buscar la respuesta.</p><p class="mu">Mejor ronda: '+u.rev2.mejor+' de 5.</p><div class="row"><button type="button" data-rh-otra="1">Otra ronda</button><button type="button" class="g" data-rh-x="1">Listo</button></div>');
-    MOD.querySelector('[data-rh-otra]').addEventListener('click',reves)}
-  ventana('');pinta();
-}
-
-/* ---------- (7) escritura guiada (Comunicacion escrita de Saber Pro y TyT) ---------- */
-var TEMAS=['¿Debería ser obligatorio el servicio social para graduarse de la universidad? Toma una posición y defiéndela.','¿El celular en el aula ayuda o perjudica el aprendizaje? Argumenta tu respuesta.','¿Las ciudades deberían dar prioridad al transporte público sobre el carro particular? Defiende tu posición.','¿Deberían los colegios enseñar finanzas personales como materia obligatoria? Argumenta tu posición.'];
-var CHEQ=['Escribí una tesis clara en el primer párrafo.','Di al menos dos argumentos con ejemplos o datos.','Respondí a una posible objeción.','Usé conectores (además, sin embargo, por lo tanto).','Cerré con una conclusión que retoma la tesis.','Revisé ortografía y puntuación.'];
-function palabras(s){return (String(s).trim().match(/\S+/g)||[]).length}
-function escritura(n){
-  var u=usu();if(!u)return;n=(n|0)%TEMAS.length;u.esc=u.esc&&typeof u.esc==='object'?u.esc:{};var g=u.esc[n]||{t:'',c:[]};
-  ventana('<h2>Escritura guiada</h2><p class="mu">Para la prueba de Comunicación escrita de Saber Pro y Saber TyT. Escribe entre 150 y 300 palabras y revisa tu texto con la lista. No hay corrección automática: la lista te ayuda a autoevaluarte.</p><p><b>Tema '+(n+1)+' de '+TEMAS.length+':</b> '+e(TEMAS[n])+'</p><textarea class="rh-tx" data-rh-tx="1" maxlength="4000" aria-label="Tu texto">'+e(g.t)+'</textarea><p class="mu" data-rh-pal="1" aria-live="polite"></p><div class="rh-cheq">'+
-   CHEQ.map(function(c,i){return '<label><input type="checkbox" data-rh-ch="'+i+'"'+(g.c.indexOf(i)>=0?' checked':'')+'> '+e(c)+'</label>'}).join('')+'</div><p data-rh-res="1" class="rh-prog"></p><div class="row"><button type="button" class="g" data-rh-otro="1">Otro tema</button></div><p class="mu">Tu texto se guarda con tu progreso.</p>');
-  var tx=MOD.querySelector('[data-rh-tx]'),pal=MOD.querySelector('[data-rh-pal]'),res=MOD.querySelector('[data-rh-res]'),tmo=0;
-  function upd(){var w=palabras(tx.value),c=[].map.call(MOD.querySelectorAll('[data-rh-ch]:checked'),function(x){return +x.dataset.rhCh});
-    pal.textContent=w+' palabras'+(w<150?' · te faltan '+(150-w)+' para el mínimo':w>300?' · te pasaste por '+(w-300):' · buena extensión');
-    res.textContent='Lista: '+c.length+' de '+CHEQ.length+(c.length===CHEQ.length&&w>=150&&w<=300?' · ¡Texto completo!':'');
-    u.esc[n]={t:String(tx.value).slice(0,4000),c:c};clearTimeout(tmo);tmo=setTimeout(guardar,600)}
-  tx.addEventListener('input',upd);[].forEach.call(MOD.querySelectorAll('[data-rh-ch]'),function(x){x.addEventListener('change',upd)});upd();
-  MOD.querySelector('[data-rh-otro]').addEventListener('click',function(){clearTimeout(tmo);guardar();escritura(n+1)});
-}
-
-/* ---------- (8) aciertos por area de cada cuenta (para el plan semanal) ---------- */
-try{var AN0=answer;answer=function(sel){var L=S.L,q=L&&L.qs&&L.qs[L.i],r=AN0.apply(this,arguments);
-  try{if(q&&L.kind!=='sim'&&q.area){var u=usu();if(u){u.ra=u.ra&&typeof u.ra==='object'?u.ra:{};var k=(q.examen||examen())+'|'+q.area,a=u.ra[k]||(u.ra[k]=[0,0]);a[0]++;if(sel===q.respuesta)a[1]++}}}catch(_){}
-  return r};window.answer=answer}catch(_){}
-
-/* ---------- (9) mi plan semanal hacia la fecha del examen ---------- */
-function planHTML(u){
-  var ex=examen(),areas=areasDe(ex);if(!areas.length)return '';
-  var tit='<b>⟦calendario⟧ Mi plan semanal · '+e(ex)+'</b>';
-  if(!u.fex)return '<div class="card" data-rhplan="1">'+tit+'<p class="mu">Guarda la fecha de tu examen en «Mi examen» y aquí verás cuántas semanas faltan y cuántas lecciones hacer de cada área esta semana.</p></div>';
-  var t=new Date(u.fex+'T00:00:00'),h=new Date();h.setHours(0,0,0,0);var dias=Math.round((t-h)/864e5);if(isNaN(dias))return '';
-  if(dias<0)return '<div class="card" data-rhplan="1">'+tit+'<p class="mu">La fecha guardada ya pasó. Actualízala en «Mi examen».</p></div>';
-  var sem=Math.max(1,Math.ceil(dias/7)),meta=Math.max(5,Math.min(15,Math.ceil(30/sem)+3)),ra=u.ra||{};
-  var ps=areas.map(function(a){var r=ra[ex+'|'+a],p=r&&r[0]>=3?r[1]/r[0]:0.5;return {a:a,p:p,d:!!(r&&r[0]>=3),w:1.5-p}});
-  var tw=ps.reduce(function(s,x){return s+x.w},0),tot=0;ps.forEach(function(x){x.l=Math.max(1,Math.round(meta*x.w/tw));tot+=x.l});
-  ps.sort(function(a,b){return a.p-b.p});
-  return '<div class="card" data-rhplan="1">'+tit+'<p>Faltan <b>'+dias+(dias===1?' día':' días')+'</b> ('+sem+(sem===1?' semana':' semanas')+'). Meta de esta semana: <b>'+tot+' lecciones</b>, más en lo que más te cuesta.</p><ul class="rh-plan">'+
-   ps.map(function(x){return '<li><b>'+e(x.a)+'</b><span>'+x.l+(x.l===1?' lección':' lecciones')+'</span><small class="mu">'+(x.d?'aciertos '+Math.round(x.p*100)+' %':'sin datos todavía')+'</small></li>'}).join('')+'</ul></div>';
-}
-
-/* ---------- (10) ¿por que falle? dentro de la leccion, y tu error mas comun en Repaso ---------- */
-var CAUSAS=[['rapido','Leí muy rápido','Subraya qué te preguntan antes de mirar las opciones y vuelve a leer la última línea del enunciado.'],
- ['tema','No sabía el tema','Lee la explicación y practica esa competencia en el Camino; anota la idea clave en una frase.'],
- ['calculo','Me confundí en el cálculo','Escribe cada paso y compara el resultado con una estimación rápida antes de elegir.'],
- ['trampa','La otra opción me convenció','Antes de elegir, busca la frase del texto que respalda la opción; si no está, descártala.']];
-var YA={};
-function causaUI(){try{
-  var L=S.L;if(!L||!L.chk||L.end||!L.qs)return;var q=L.qs[L.i];if(!q||!q.opciones||L.sel===q.respuesta||L.sel==='?'||L.sel==null)return;
-  var main=document.querySelector('#app main'),card=main&&main.querySelector('.card'),go=card&&card.querySelector('button[data-a="go"]');if(!go||card.querySelector('[data-rhcausa]'))return;
-  var k=q.id+'#'+L.i,ya=YA[k],d=document.createElement('div');d.setAttribute('data-rhcausa','1');
-  d.innerHTML=ya?'<p class="rh-nota">Anotado: '+e(ya[1])+'. '+e(ya[2])+'</p>':'<p class="mu" style="margin:8px 0 4px">¿Por qué fallaste? (opcional)</p><div class="rh-chips">'+CAUSAS.map(function(c){return '<button type="button" class="g" data-rhc="'+c[0]+'">'+e(c[1])+'</button>'}).join('')+'</div>';
-  card.insertBefore(d,go);
-  Array.prototype.forEach.call(d.querySelectorAll('[data-rhc]'),function(b){b.addEventListener('click',function(){
-    var c=CAUSAS.filter(function(x){return x[0]===b.dataset.rhc})[0],u=usu();if(!c||!u)return;
-    u.causas=u.causas&&typeof u.causas==='object'?u.causas:{};u.causas[c[0]]=(u.causas[c[0]]|0)+1;guardar();YA[k]=c;
-    d.innerHTML='<p class="rh-nota">Anotado: '+e(c[1])+'. '+e(c[2])+'</p>'})});
-}catch(_){}}
-function errorHTML(u){
-  var cs=u.causas||{},tot=0,max=null;CAUSAS.forEach(function(c){var n=cs[c[0]]|0;tot+=n;if(n&&(!max||n>(cs[max[0]]|0)))max=c});
-  if(!tot)return '<div class="card" data-rherr="1"><b>⟦idea⟧ ¿Por qué fallo?</b><p class="mu">Cuando falles una pregunta en una lección, toca la causa. Aquí verás tu error más común y un consejo para evitarlo.</p></div>';
-  return '<div class="card" data-rherr="1"><b>⟦idea⟧ Tu error más común: '+e(max[1].toLowerCase())+'</b><p>'+e(max[2])+'</p><p class="mu">'+CAUSAS.map(function(c){return e(c[1])+': '+(cs[c[0]]|0)}).join(' · ')+'</p></div>';
-}
-/* Aviso suave si una pregunta se lleva mas de 75 segundos */
-var RJ={L:null,i:-1,t0:0,av:0};
-setInterval(function(){try{
-  var L=S.L;if(!L||L.end||!L.qs||L.intro){RJ.L=null;return}
-  if(RJ.L!==L||RJ.i!==L.i){RJ={L:L,i:L.i,t0:Date.now(),av:0};return}
-  if(L.chk||RJ.av||Date.now()-RJ.t0<75000)return;
-  var main=document.querySelector('#app main'),card=main&&main.querySelector('.card'),go=card&&card.querySelector('button[data-a="go"]');if(!go||card.querySelector('[data-rhreloj]'))return;
-  var p=document.createElement('p');p.className='rh-nota';p.setAttribute('data-rhreloj','1');
-  p.textContent='Llevas más de un minuto en esta pregunta. En el examen conviene elegir la opción más probable y seguir: luego vuelves si te sobra tiempo.';
-  card.insertBefore(p,go);RJ.av=1;
-}catch(_){}},3000);
-
 /* ---------- acceso: tarjeta en el Camino ---------- */
-window.RSHERR={pad:pad,calc:calc,album:album,turnos:turnos,evidencia:evidencia,reves:reves,escritura:escritura,planHTML:planHTML,errorHTML:errorHTML,LAM:LAM,TEXTOS:TEXTOS,CAUSAS:CAUSAS};
+window.RSHERR={pad:pad,calc:calc,album:album,turnos:turnos,LAM:LAM};
 function tarjeta(){var u=usu();if(!u)return '';var ex=examen(),p=estadoPad(u,ex),C=u.calc||{};
   var sub=p?(function(){var d=Math.max(0,ESPERA-diasDesde(p.int[p.int.length-1].f));return d?'Salida en '+d+(d===1?' día':' días'):'Ya puedes medir tu avance'})():'Mide tu punto de partida';
-  return '<div class="card" data-rh="1"><b>Herramientas de práctica</b><div class="rh-tiles"><button type="button" class="rh-tile rh-a" data-a="rhpad"><i aria-hidden="true">⟦diana⟧</i><b>Prueba antes y después</b><small>'+e(sub)+'</small></button><button type="button" class="rh-tile rh-b" data-a="rhcalc"><i aria-hidden="true">⟦relojarena⟧</i><b>Cálculo mental</b><small>60 s · mejor marca: '+(C.mejor|0)+'</small></button><button type="button" class="rh-tile rh-c" data-a="rhalb"><i aria-hidden="true">⟦bandera⟧</i><b>Álbum de Colombia</b><small>'+abiertas(u)+' de '+LAM.length+' láminas'+(abiertas(u)>(u.alb|0)?' · ¡hay nuevas!':'')+'</small></button><button type="button" class="rh-tile rh-d" data-a="rhtur"><i aria-hidden="true">⟦perfil⟧</i><b>Por turnos</b><small>Dos personas, un equipo</small></button><button type="button" class="rh-tile rh-e" data-a="rhev"><i aria-hidden="true">⟦dedo⟧</i><b>Toca la evidencia</b><small>Lectura crítica con pruebas</small></button><button type="button" class="rh-tile rh-f" data-a="rhrev"><i aria-hidden="true">⟦brujula⟧</i><b>Pregunta al revés</b><small>De la respuesta a la pregunta</small></button><button type="button" class="rh-tile rh-g" data-a="rhesc"><i aria-hidden="true">⟦cuaderno⟧</i><b>Escritura guiada</b><small>Texto con lista de chequeo</small></button></div></div>'}
-try{A.rhpad=function(){pad()};A.rhcalc=function(){calc()};A.rhalb=function(){album()};A.rhtur=function(){turnos()};A.rhev=function(){evidencia(0)};A.rhrev=function(){reves()};A.rhesc=function(){escritura(0)}}catch(_){}
-function ins(main,sel,html){var old=main.querySelector(sel);if(old){if(old._h===html)return;old.remove()}if(!html)return;
-  var d=document.createElement('div');d.innerHTML=html;var n=d.firstChild;n._h=html;
-  var pie=main.lastElementChild;if(pie&&pie.tagName==='P')main.insertBefore(n,pie);else main.appendChild(n);
-  try{if(window.RS35&&RS35.iconos)RS35.iconos(n)}catch(_){}}
-function extras(){try{
-  if(typeof S==='undefined'||S.view!=='app')return;if(S.L){causaUI();return}if(S.R)return;
-  var main=document.querySelector('#app main'),u=usu();if(!main||!u)return;
-  if(S.tab==='camino')ins(main,'[data-rhplan]',planHTML(u));
-  if(S.tab==='repaso')ins(main,'[data-rherr]',errorHTML(u));
-}catch(_){}}
-function poner(){extras();try{
+  return '<div class="card" data-rh="1"><b>Herramientas de práctica</b><div class="rh-tiles"><button type="button" class="rh-tile rh-a" data-a="rhpad"><i aria-hidden="true">⟦diana⟧</i><b>Prueba antes y después</b><small>'+e(sub)+'</small></button><button type="button" class="rh-tile rh-b" data-a="rhcalc"><i aria-hidden="true">⟦relojarena⟧</i><b>Cálculo mental</b><small>60 s · mejor marca: '+(C.mejor|0)+'</small></button><button type="button" class="rh-tile rh-c" data-a="rhalb"><i aria-hidden="true">⟦bandera⟧</i><b>Álbum de Colombia</b><small>'+abiertas(u)+' de '+LAM.length+' láminas'+(abiertas(u)>(u.alb|0)?' · ¡hay nuevas!':'')+'</small></button><button type="button" class="rh-tile rh-d" data-a="rhtur"><i aria-hidden="true">⟦perfil⟧</i><b>Por turnos</b><small>Dos personas, un equipo</small></button></div></div>'}
+try{A.rhpad=function(){pad()};A.rhcalc=function(){calc()};A.rhalb=function(){album()};A.rhtur=function(){turnos()}}catch(_){}
+function poner(){try{
   if(typeof S==='undefined'||S.view!=='app'||S.L||S.R||S.tab!=='camino')return;
   var main=document.querySelector('#app main');if(!main)return;var html=tarjeta();if(!html)return;
   var old=main.querySelector('[data-rh]');if(old){if(old._h===html)return;old.remove()}
@@ -7559,8 +7569,7 @@ var T={
   ['Tu ruta de lecciones','Cada etapa tiene 26 lecciones. Toca la lección que brilla para seguir donde vas.'],
   ['Cuentos de lectura','Cada 2 o 3 lecciones aparece un cuento de lectura crítica. En los cuentos no hay tiempo: lee con calma.'],
   ['Estrellas por aciertos y tiempo','Las lecciones tienen cronómetro. Ganas más estrellas si aciertas todo y terminas a buen ritmo.'],
-  ['Herramientas de práctica','Al final del Camino están la prueba de antes y después, el cálculo mental, el álbum de Colombia, el modo por turnos, Toca la evidencia, Pregunta al revés y Escritura guiada.'],
-  ['Mi plan semanal','Si guardas la fecha de tu examen, el plan te dice cuántas lecciones hacer de cada área esta semana.']]],
+  ['Herramientas de práctica','Al final del Camino están la prueba de antes y después, el cálculo mental, el álbum de Colombia y el modo por turnos.']]],
  tienda:['Tienda',[
   ['Tus monedas','Cada punto de XP que ganas te da una moneda. Las ves arriba, en la tarjeta de la tienda.'],
   ['Objetos','El protector de racha, recuperar vidas y doble de monedas te ayudan a jugar.'],
@@ -7568,8 +7577,7 @@ var T={
  repaso:['Repaso',[
   ['Tus errores vuelven','Las preguntas que fallas regresan días después para que las fijes.'],
   ['Cuatro accesos','Ver errores, Practicar, Consultar y Ver consejos están en los cuadros de arriba.'],
-  ['Tu rendimiento','La gráfica cambia entre Días, Semana y Mes. Toca una barra para ver el detalle.'],
-  ['¿Por qué fallo?','Cuando fallas en una lección puedes tocar la causa. Aquí verás tu error más común y un consejo.']]],
+  ['Tu rendimiento','La gráfica cambia entre Días, Semana y Mes. Toca una barra para ver el detalle.']]],
  carreras:['Carreras',[
   ['Elige un área','Arriba están las áreas o carreras: toca la que quieres practicar.'],
   ['Etapas en orden','Todo empieza en Fundamentos. La siguiente etapa se abre cuando superas la anterior.']]],
