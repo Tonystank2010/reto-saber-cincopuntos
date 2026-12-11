@@ -23,6 +23,7 @@ test('el registro marca los errores sin borrar lo escrito y sugiere el correo', 
   await expect(page.locator('#em')).toHaveValue('ana.prueba@gmail.com')
 
   await page.locator('#pw').fill('Clave123')
+  await page.locator('input[name="rsex"][value="Saber 11"]').check()
   await page.locator('#cn').check()
   await page.locator('button[data-a="new"]').click()
   await page.waitForFunction(() => { try { return S.view === 'app' } catch (e) { return false } })

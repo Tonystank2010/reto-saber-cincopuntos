@@ -32,6 +32,7 @@ export async function registrar(page, nombre, correo) {
     await page.locator('#nm').fill(nombre)
     await page.locator('#em').fill(correo)
     await page.locator('#pw').fill('Clave123')
+    { const ex = page.locator('input[name="rsex"][value="Saber 11"]'); if (await ex.count()) await ex.check() }
     await page.locator('#cn').check()
     const lleno = await page.evaluate(([n, e]) => {
       const v = id => (document.getElementById(id) || {}).value

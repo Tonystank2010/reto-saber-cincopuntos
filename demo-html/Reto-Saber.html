@@ -459,7 +459,7 @@ function canPlay(u){vidas(u);if(u.v>0)return 1;S.tab='camino';S.L=null;render();
 function vEnd(L){const u=U();return`<div class="card"><h2>${L.end.st?'¡Recuperaste una vida!':'No alcanzaste los 3 aciertos'}</h2><p>Aciertos: ${L.ok} de 5. ${L.end.st?`Ahora tienes ${u.v} vida(s).`:(u.vr<3?'Puedes intentarlo de nuevo con otra evaluación.':'')}</p><button data-a="home">Continuar</button></div>`}
 function revUp(u,id,ok){const x=u.rev.find(y=>y.q.id===id);if(!x)return;
  if(ok){x.box++;if(x.box>3)u.rev=u.rev.filter(y=>y!==x);else x.due=Date.now()+[0,1,3,7][x.box]*864e5}else{x.box=0;x.due=Date.now()}}
-const mk=(kind,qs,m)=>Object.assign({kind,qs:qs.map(sh),q0:Date.now(),cf:null,i:0,sel:null,chk:0,ok:0,bad:[],hist:[],end:null,t0:(kind==='les'||kind==='diag'||kind==='vid')?Date.now():0,to:0,dead:0},m);
+const mk=(kind,qs,m)=>Object.assign({kind,qs:qs.map(sh),q0:Date.now(),cf:null,i:0,sel:null,chk:0,ok:0,bad:[],hist:[],end:null,t0:(kind==='diag'||kind==='vid')?Date.now():0,cr:kind==='les'?Date.now():0,to:0,dead:0},m);
 function fin(){const u=U(),L=S.L;if(L.kind==='les')touch(u);let xp=0,st=0;
  if(L.kind==='diag'){const d={};L.hist.forEach(h=>{d[h.a]=d[h.a]||{ok:0,tot:0};d[h.a].tot++;d[h.a].ok+=h.ok});ST(u).diag=d}
  else{if(L.kind==='les'){st=L.dead?0:L.ok===5?3:L.ok===4?2:L.ok>=3?1:0;xp=L.ok*10+(L.ok===5?10:0);if(st)u.done[L.k]=Math.max(u.done[L.k]||0,st);
@@ -468,6 +468,7 @@ function fin(){const u=U(),L=S.L;if(L.kind==='les')touch(u);let xp=0,st=0;
 function answer(sel,to){const L=S.L,q=L.qs[L.i],u=U(),ok=sel===q.respuesta;L.chk=1;L.sel=sel;L.to=to;u.tot++;est(q,ok);say(ok?'Respuesta correcta.':sel==='?'?'Marcaste no lo sé.':sel===null?'Se acabó el tiempo.':'Respuesta incorrecta.');
  if(ok){L.ok++;u.ok++;fcn(q,1)}else{L.bad.push({q,pick:sel,cf:L.cf});fcn(q,0);if(L.kind==='les'){u.v=Math.max(0,u.v-1);if(!u.v){u.vt=Date.now();L.dead=1}}}
  if(L.kind==='diag')L.hist.push({a:q.area,ok:ok?1:0});if(L.kind==='rev')revUp(u,q.id,ok);save()}
+setInterval(()=>{const L=S.L;if(L&&L.kind==='les'&&L.cr&&!L.end){const c=document.getElementById('crono');if(c)c.textContent=mmss((Date.now()-L.cr)/1000)}},500);
 setInterval(()=>{const L=S.L;if(!L||L.end||L.chk||!L.t0||L.intro||L.kind==='rev')return;const s=TL()-(Date.now()-L.t0)/1000,b=document.getElementById('tm');
  if(b){b.style.width=Math.max(0,s/TL()*100)+'%';document.getElementById('ts').textContent=Math.ceil(Math.max(0,s))+' s'}if(s<=0){answer(null,1);render()}},250);
 const A={
@@ -476,13 +477,14 @@ const A={
  diag:()=>{if(canPlay(U())){S.L=mk('diag',AR.flatMap(a=>draw(a,null,10)));render()}},
  rev:()=>{const u=U(),d=u.rev.filter(x=>x.due<=Date.now());S.L=mk('rev',(d.length?d:u.rev).slice(0,5).map(x=>x.q),{t0:0});render()},
  pick:v=>{if(!S.L.chk){S.L.sel=v;render()}},
- go:()=>{const L=S.L;if(!L.chk)answer(L.sel,0);else if(L.dead||L.i>=L.qs.length-1)fin();else{L.i++;L.sel=null;L.chk=0;L.to=0;L.t0=L.kind==='rev'?0:Date.now()}render()},
- new:async()=>{const g=i=>document.getElementById(i).value,nm=g('nm').replace(/\s+/g,' ').trim(),em=g('em').trim().toLowerCase(),pw=g('pw');S.f={nm,em};
-  if(nm.length<2||nm.length>24)S.err='El nombre de usuario debe tener entre 2 y 24 caracteres.';
+ go:()=>{const L=S.L;if(!L.chk)answer(L.sel,0);else if(L.dead||L.i>=L.qs.length-1)fin();else{L.i++;L.sel=null;L.chk=0;L.to=0;L.t0=(L.kind==='rev'||L.kind==='les')?0:Date.now()}render()},
+ new:async()=>{const g=i=>document.getElementById(i).value,nm=g('nm').replace(/\s+/g,' ').trim(),em=g('em').trim().toLowerCase(),pw=g('pw'),exEl=document.querySelector('input[name="rsex"]:checked'),ex=exEl?exEl.value:'';S.f={nm,em,ex};
+  if(!['Saber 11','Saber Pro','Saber TyT'].includes(ex))S.err='Elige qué prueba vas a estudiar: Saber 11, Saber Pro o Saber TyT.';
+  else if(nm.length<2||nm.length>24)S.err='El nombre de usuario debe tener entre 2 y 24 caracteres.';
   else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))S.err='Escribe un correo válido.';
   else if(pw.length<6)S.err='La contraseña debe tener al menos 6 caracteres.';
   else if(DB.users[em])S.err='Ese correo ya tiene una cuenta. Entra con él.';
-  else{const u=mkU(nm,em,g('gr'));u.salt=Math.random().toString(36).slice(2);u.ph=await phNueva(pw,u.salt);u.phv=u.ph.slice(0,3)==='p2.'?2:0;DB.users[em]=u;DB.cur=em;S.view='app';S.tab='camino';S.err='';save()}render()},
+  else{const u=mkU(nm,em,g('gr'));u.examen=ex;u.salt=Math.random().toString(36).slice(2);u.ph=await phNueva(pw,u.salt);u.phv=u.ph.slice(0,3)==='p2.'?2:0;DB.users[em]=u;DB.cur=em;S.view='app';S.tab='camino';S.err='';save()}render()},
  in:async()=>{const em=document.getElementById('em').value.trim().toLowerCase(),u=DB.users[em];S.f={em};const pw=document.getElementById('pw').value;
   if(u&&u.ph===await(u.phv===2?H2(pw,u.salt):H(pw,u.salt))){
    if(u.phv!==2&&window.crypto&&crypto.subtle){try{u.salt=Math.random().toString(36).slice(2);u.ph=await H2(pw,u.salt);u.phv=2;save()}catch(e){}}
@@ -513,9 +515,10 @@ const LEGAL=(location.origin&&location.origin.indexOf('http')===0)?location.orig
 function auth(){const t=`<div class="row"><button class="chip ${S.at==='in'?'on':''}" data-a="at" data-v="in">Entrar</button><button class="chip ${S.at==='new'?'on':''}" data-a="at" data-v="new">Crear cuenta</button></div>`;
  const F=S.f||{},em=`<label>Correo electrónico<input id="em" type="email" autocomplete="email" value="${esc(F.em||'')}"></label><br><br>`,pw=`<label>Contraseña<input id="pw" type="password" autocomplete="${S.at==='in'?'current':'new'}-password"></label><br><br>`;
  const b=S.at==='in'?em+pw+'<button data-a="in">Entrar</button><p class="mu">No hay recuperación de contraseña en la app.</p>'
- :`<label>Nombre de usuario (el que quieras)<input id="nm" maxlength="24" autocomplete="nickname" value="${esc(F.nm||'')}"></label><br><br>${em}${pw}<label>Grado o nivel (opcional)<select id="gr"><option value="">Prefiero no decirlo</option><option>9.º</option><option>10.º</option><option>11.º</option><option>Universitario</option><option>Técnico o tecnólogo</option></select></label><br><br><label style="display:flex;gap:8px;align-items:flex-start;font-weight:500"><input id="cn" type="checkbox" style="width:auto;min-height:0;margin-top:4px"> Tengo 18 años o más, o cuento con la autorización de mi acudiente. Acepto los <a href="${LEGAL}/legal/terminos.html" target="_blank" rel="noopener">Términos y condiciones</a> y la <a href="${LEGAL}/legal/privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>. Entiendo que mis datos (usuario, correo, grado y progreso) se guardan en este dispositivo y, si uso la nube, en Supabase, y que puedo borrarlos desde Perfil.</label><br><button data-a="new">Crear cuenta y jugar</button>`;
- return`<main><h1>Reto 5aber</h1>${t}<div class="card">${b}${S.err?`<p class="err">${esc(S.err)}</p>`:''}</div><div class="card mu">⟦alerta⟧ La contraseña se guarda cifrada con un hash y, si eliges recordarlas, cifrada además con una clave de este dispositivo. Si activas la nube (Supabase), tu correo y tu progreso se guardan también en tu propia base de datos de Supabase y puedes borrarlos desde Perfil › Ajustes. No hay verificación de correo ni recuperación de contraseña.</div>${note}</main>`}
+ :`<fieldset id="rsex" class="rsex"><legend>¿Qué prueba vas a estudiar? <span class="mu">(obligatorio)</span></legend>${['Saber 11','Saber Pro','Saber TyT'].map(x=>`<label><input type="radio" name="rsex" value="${x}" ${F.ex===x?'checked':''}> ${x}</label>`).join('')}<p class="mu">Solo verás esta prueba en tu camino y en la ficha para imprimir.</p></fieldset><br><label>Nombre de usuario (el que quieras)<input id="nm" maxlength="24" autocomplete="nickname" value="${esc(F.nm||'')}"></label><br><br>${em}${pw}<label>Grado o nivel (opcional)<select id="gr"><option value="">Prefiero no decirlo</option><option>9.º</option><option>10.º</option><option>11.º</option><option>Universitario</option><option>Técnico o tecnólogo</option></select></label><br><br><label style="display:flex;gap:8px;align-items:flex-start;font-weight:500"><input id="cn" type="checkbox" style="width:auto;min-height:0;margin-top:4px"> Tengo 18 años o más, o cuento con la autorización de mi acudiente. Acepto los <a href="${LEGAL}/legal/terminos.html" target="_blank" rel="noopener">Términos y condiciones</a> y la <a href="${LEGAL}/legal/privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>. Entiendo que mis datos (usuario, correo, grado y progreso) se guardan en este dispositivo y, si uso la nube, en la nube del juego, y que puedo borrarlos desde Perfil.</label><br><button data-a="new">Crear cuenta y jugar</button>`;
+ return`<main><h1>Reto 5aber</h1>${t}<div class="card">${b}${S.err?`<p class="err">${esc(S.err)}</p>`:''}</div><div class="card mu">⟦alerta⟧ La contraseña se guarda cifrada con un hash y, si eliges recordarlas, cifrada además con una clave de este dispositivo. Si activas la nube, tu correo y tu progreso se guardan también en la nube del juego y puedes borrarlos desde Perfil › Ajustes. No hay verificación de correo ni recuperación de contraseña.</div>${note}</main>`}
 const POR_ETAPA=26,ETAPAS=['Despegue','Fundamentos','Práctica','Constancia','Avance','Reto','Nivel fuerte','Maestría','Élite','Cima','Dominio'],NETAPAS=ETAPAS.length;
+const CU_POS=[3,5,8,10,13,15,18,20,23,25];
 const leccDe=a=>Math.ceil(((window.RS10K&&RS10K.cuota&&RS10K.cuota[a])||1429)/5);
 const preExam=()=>S.exam==='Saber 11'?'':S.exam+'|';
 const leccHechas=(u,a)=>{const p=preExam();let n=0;for(let gi=0,m=leccDe(a);gi<m;gi++)if(u.done[p+a+'|L|'+gi])n++;return n};
@@ -540,7 +543,7 @@ function cer90(){if(CER90)return CER90;
   `<path d="${t}" stroke-width=".4" opacity=".55"/><path d="M50 13 C47 34 53 50 50 68 S47 104 50 126" stroke-width=".7" opacity=".65"/></g>`+
   `<g fill="#a5f3fc" opacity=".85">${pads}</g></svg>`;
  return CER90}
-function camino0(u){const ex=CAT.examenes.map(e=>`<button class="chip ${e.id===S.exam?'on':''}" ${e.disponible?`data-a="exam" data-v="${esc(e.id)}"`:'disabled'}>${e.id}${e.disponible?'':' · pronto'}</button>`).join('');
+function camino0(u){const ex=CAT.examenes.filter(e=>{const f=window.rsExamFijo&&rsExamFijo();return!f||e.id===f}).map(e=>`<button class="chip ${e.id===S.exam?'on':''}" ${e.disponible?`data-a="exam" data-v="${esc(e.id)}"`:'disabled'}>${e.id}${e.disponible?'':' · pronto'}</button>`).join('');
  const areas=CAT.areas.filter(a=>a.examen===S.exam);
  const dg=ST(u).diag?'':`<div class="card">⟦plan⟧ <b>Examen de conocimientos básicos</b><p>5 bloques, uno por área (45 s por pregunta); puedes pausar entre bloques. Estima tu nivel por área y sugiere por dónde empezar. Si no sabes una respuesta, marca «No lo sé». No gasta vidas.</p><button data-a="diag">Empezar el examen</button></div>`;
  let b,lg77='';
@@ -578,8 +581,11 @@ function camino0(u){const ex=CAT.examenes.map(e=>`<button class="chip ${e.id===S
    const sub=hoy?'Tu siguiente lección':lk?'Supera la anterior para abrirla':st?(st===3?'Superada · puntaje perfecto':'Superada · puedes mejorarla'):'Disponible';
    items.push({lk:lk,ok:!!st,h:`<div class="node rs91n${hoy?' rs67h':''}${st?' ok':''}${lk?' lk':''}"><button class="dot ${lk?'lk':''}${hoy?' hoy':''}" ${lk?'disabled':''} data-a="les" data-v="${esc(S.area+'|'+e+'|'+gi)}" aria-label="Lección ${gi+1}${lk?' (bloqueada: supera la anterior)':hoy?' (tu siguiente lección)':''}"><span class="rs91m">${lk?'⟦candado⟧':st?'✓':gi+1}</span><span class="rs91t"><b>Lección ${gi+1}</b><small>${sub}</small></span>${hoy?'<span class="rs77emp">EMPEZAR</span>':`<span class="rs91s" aria-label="${st} de 3 estrellas">${'★'.repeat(st)}<i class="rs90e">${'☆'.repeat(3-st)}</i></span>`}</button></div>`});
    const lc92=S.area==='Lectura Crítica',in92=S.area==='Inglés';
-   if((lc92||in92)&&(gi+1)%5===0){const lg=lc92?'es':'en',mp=lc92?u.cufes:u.cuf,ci=(Math.floor((gi+1)/5)-1)%NC,cf=(mp&&(mp[ci]|0))||0,ce=Math.min(cf,3),tc=(window.RS54&&RS54.DATOS&&RS54.DATOS[ci])||{};
-    items.push({lk:false,ok:cf>=4,h:`<div class="node rs91n cu${cf>=4?' ok':''}"><button class="dot cun ${cf>=4?'ok':''}" data-a="ro" data-v="${ce}|${ci}|${lg}" aria-label="Cuento ${ci+1} de ${NC} en ${lc92?'español':'inglés'}, etapa ${ce+1} de 4${cf>=4?' (completo)':''}"><span class="rs91m">${cf>=4?'⟦check⟧':'⟦cuentos⟧'}</span><span class="rs91t"><b>${esc(lc92?(tc.tes||'Cuento '+(ci+1)):(tc.t||'Story '+(ci+1)))}</b><small>Cuento ${ci+1} en ${lc92?'español':'inglés'} · etapa ${ce+1} de 4${cf>=4?' · completo':''}</small></span></button></div>`})}};
+   /* v102: un cuento cada 2 o 3 lecciones (tras las lecciones 3, 5, 8, 10, 13, 15, 18, 20, 23 y 25 de cada etapa de 26),
+      nunca dos seguidos; se abre al superar la lección anterior y sigue el orden de la colección */
+   const pl=gi%POR_ETAPA+1,pk=CU_POS.indexOf(pl);
+   if((lc92||in92)&&pk>=0){const lg=lc92?'es':'en',mp=lc92?u.cufes:u.cuf,ci=(Math.floor(gi/POR_ETAPA)*CU_POS.length+pk)%NC,cf=(mp&&(mp[ci]|0))||0,ce=Math.min(cf,3),tc=(window.RS54&&RS54.DATOS&&RS54.DATOS[ci])||{},clk=!u.done[k]&&cf<1;
+    items.push({lk:clk,cu:1,ok:cf>=4,h:`<div class="node rs91n cu${cf>=4?' ok':''}${clk?' lk':''}"><button class="dot cun ${cf>=4?'ok':''}${clk?' lk':''}" ${clk?'disabled':''} data-a="ro" data-v="${ce}|${ci}|${lg}" aria-label="Cuento ${ci+1} de ${NC} en ${lc92?'español':'inglés'}, etapa ${ce+1} de 4${clk?' (bloqueado: supera la lección anterior)':cf>=4?' (completo)':''}"><span class="rs91m">${clk?'⟦candado⟧':cf>=4?'⟦check⟧':'⟦cuentos⟧'}</span><span class="rs91t"><b>${esc(lc92?(tc.tes||'Cuento '+(ci+1)):(tc.t||'Story '+(ci+1)))}</b><small>${clk?'Supera la lección anterior para abrirlo':`Cuento ${ci+1} en ${lc92?'español':'inglés'} · etapa ${ce+1} de 4${cf>=4?' · completo':''}`}</small></span></button></div>`})}};
   const secs=[];
   for(let j=0;j<NETAPAS;j++){
    const des=Math.min(j*POR_ETAPA,tt-1),has=Math.min(des+POR_ETAPA,tt);
@@ -598,8 +604,8 @@ function camino0(u){const ex=CAT.examenes.map(e=>`<button class="chip ${e.id===S
   }
   items.length=0;{const des=Math.min(e*POR_ETAPA,tt-1),has=Math.min(des+POR_ETAPA,tt);for(let gi=des;gi<has;gi++)nodo(gi)}
   /* v98: solo se muestra la primera lección bloqueada; las demás se resumen en una línea */
-  {let vista=[],ocultas=0,yaLk=false;items.forEach(it=>{if(it.lk){if(yaLk){ocultas++;return}yaLk=true}vista.push(it)});
-   if(ocultas)vista.push({lk:true,ok:false,h:`<div class="node rs91n lk rs98res" data-rs98res="${ocultas}"><div class="dot lk" role="note"><span class="rs91m">⟦candado⟧</span><span class="rs91t"><b>${ocultas} ${ocultas===1?'lección bloqueada más':'lecciones bloqueadas más'}</b><small>Se abren una a una al superar la anterior</small></span></div></div>`});
+  {let vista=[],ocultas=0,ocu=0,yaLk=false;items.forEach(it=>{if(it.lk){if(yaLk){if(it.cu)ocu++;else ocultas++;return}yaLk=true}vista.push(it)});
+   if(ocultas||ocu)vista.push({lk:true,ok:false,h:`<div class="node rs91n lk rs98res" data-rs98res="${ocultas}"><div class="dot lk" role="note"><span class="rs91m">⟦candado⟧</span><span class="rs91t"><b>${ocultas} ${ocultas===1?'lección bloqueada más':'lecciones bloqueadas más'}${ocu?` y ${ocu} ${ocu===1?'cuento':'cuentos'}`:''}</b><small>Se abren una a una al superar la anterior</small></span></div></div>`});
    items.splice(0,items.length,...vista)}
   const pathHtml=`<div class="path rs91p">${items.map((it,q)=>(q?cnx(items[q-1],it):'')+it.h).join('')}</div>`;
   const pct=Math.round(h/tt*100),AR_=2*Math.PI*26,of_=(AR_*(1-h/tt)).toFixed(1);
@@ -626,10 +632,10 @@ function fb(q,sel,to){if(sel===q.respuesta)return`<div class="fb ok"><b>¡Correc
  const p=q.opciones.find(o=>o.id===sel),c=q.opciones.find(o=>o.id===q.respuesta);
  return`<div class="fb no"><b>${to?'⟦reloj⟧ Se acabó el tiempo.':'Tu error:'}</b> ${p?`elegiste «${esc(p.texto)}». ${esc(p.why||'Esa opción no responde a lo que se pregunta.')}`:''}<br><b>Correcta: ${c.id}. ${esc(c.texto)}</b><br>${esc(q.explicacion)}</div>`}
 function lesson(){const L=S.L,q=L.qs[L.i],u=U();
- if(L.intro)return introView(L);if(L.kind==='sim')return simView(L);if(L.blk)return blk();if(L.end&&L.kind==='cu')return cuEnd(L);if(L.end&&L.kind==='vid')return vEnd(L);if(L.end&&L.kind==='ds')return dsEnd(L);if(L.end){const t=L.kind==='diag'?`<h2>Examen listo</h2>${diagRes(ST(u).diag,ST(u).hist)}`:`<h2>${L.kind==='rev'?'Repaso terminado':L.dead?'Te quedaste sin vidas':L.ok>=3?'¡Lección superada!':'Sigue practicando'}</h2><p>Aciertos: ${L.ok} de ${L.qs.length}${L.kind==='les'?' · '+'★'.repeat(L.end.st)+'☆'.repeat(3-L.end.st):''}<br>+${L.end.xp} monedas${L.dead?'<br>Puedes recuperar vidas con una evaluación o esperar 24 horas.':''}</p>`;
+ if(L.intro)return introView(L);if(L.kind==='sim')return simView(L);if(L.blk)return blk();if(L.end&&L.kind==='cu')return cuEnd(L);if(L.end&&L.kind==='vid')return vEnd(L);if(L.end&&L.kind==='ds')return dsEnd(L);if(L.end){const t=L.kind==='diag'?`<h2>Examen listo</h2>${diagRes(ST(u).diag,ST(u).hist)}`:`<h2>${L.kind==='rev'?'Repaso terminado':L.dead?'Te quedaste sin vidas':L.ok>=3?'¡Lección superada!':'Sigue practicando'}</h2><p>Aciertos: ${L.ok} de ${L.qs.length}${L.kind==='les'?' · '+'★'.repeat(L.end.st)+'☆'.repeat(3-L.end.st):''}${L.kind==='les'&&L.seg!=null?`<br>⟦reloj⟧ Tiempo: ${mmss(L.seg)} · estrellas por aciertos: ${L.sa} · por tiempo: ${L.stt}<br><span class="mu">Metas de tiempo: 3 estrellas hasta ${mmss(CR_META(L.qs.length)[0])}, 2 hasta ${mmss(CR_META(L.qs.length)[1])}.</span>`:''}<br>+${L.end.xp} monedas${L.dead?'<br>Puedes recuperar vidas con una evaluación o esperar 24 horas.':''}</p>`;
   return`<div class="card">${t}<button data-a="home">Continuar</button></div>${L.kind==='les'?plan(u):''}`}
  const o=q.opciones.map(p=>{let c=L.sel===p.id?'sel':'';if(L.chk)c=p.id===q.respuesta?'ok':L.sel===p.id?'no':'';return`<button class="opt ${c}" data-a="pick" data-v="${p.id}"><b>${p.id}.</b> ${esc(p.texto)}</button>`}).join('');
- const tm=L.t0&&!L.chk?`<div class="bar tm"><i id="tm" style="width:100%"></i></div><span id="ts" class="mu">${TL()} s</span>`:'';
+ const tm=L.kind==='les'&&L.cr?`<p class="rscr" aria-label="Cronómetro de la lección">⟦reloj⟧ <b id="crono">${mmss((Date.now()-L.cr)/1000)}</b> <span class="mu">· 3 estrellas: todo bien en menos de ${mmss(CR_META(L.qs.length)[0])}</span></p>`:L.t0&&!L.chk?`<div class="bar tm"><i id="tm" style="width:100%"></i></div><span id="ts" class="mu">${TL()} s</span>`:'';
  return`<div class="top"><button class="g" data-a="home" aria-label="Salir">✕</button><div class="bar" style="flex:1"><i style="width:${(L.i+(L.chk?1:0))/L.qs.length*100}%"></i></div>${L.kind==='les'?`<b>⟦corazon⟧ ${u.v}</b>`:''}</div><div class="card"><p class="mu">${L.kind==='diag'?'Examen de conocimientos básicos · ':''}${esc(q.area)} · ${esc(q.competencia)} · ${L.i+1}/${L.qs.length}</p>${tm}<p>${esc(q.enunciado)}</p>${q.graf?barras(q.graf):''}${q.audio?audioUi(q):''}${q.audio?'':leer()}${o}${L.chk?fb(q,L.sel,L.to)+extra(q,L)+rep(q):cfUi(L)+idk(L,q)}<button data-a="go" ${L.sel||L.chk?'':'disabled'}>${L.chk?(L.dead||L.i>=L.qs.length-1?'Terminar':'Continuar'):'Comprobar'}</button><p class="mu">${esc(q.marcaContenido)}</p><p class="mu">Atajos: teclas 1 a 4 para responder, Enter para continuar.</p></div>`}
 function tiendaTab(u){const mon=Math.max(0,(u.xp|0)-(u.gasto|0)),it=(DB.pref&&DB.pref.avit)||{},I=n=>{try{return(window.RS35&&RS35.ico(n))||''}catch(e){return''}};
  const fila=(k,n,d,p,extra)=>{const ll=k.indexOf('c:')===0?'c'+k.slice(2):(k.indexOf('a:')===0?({7:'m',8:'d',9:'s',10:'f',11:'b',12:'t',13:'g',14:'l'})[+k.slice(2)]:null);
@@ -696,10 +702,16 @@ function canPlay(u){if(!u.reto)return 1;if(u.v<=0&&Date.now()>=u.vt+864e5){u.v=5
 function answer(sel,to){const L=S.L,q=L.qs[L.i],u=U(),ok=sel===q.respuesta;L.chk=1;L.sel=sel;L.to=to;u.tot++;est(q,ok);say(ok?'Respuesta correcta.':sel==='?'?'Marcaste no lo sé.':sel===null?'Se acabó el tiempo.':'Respuesta incorrecta.');
  if(ok){L.ok++;u.ok++;fcn(q,1)}else{L.bad.push({q,pick:sel,cf:L.cf});fcn(q,0);if(L.kind==='les'&&sel!=='?'){u.v=Math.max(0,u.v-1);if(!u.v){if(!u.vt)u.vt=Date.now();L.dead=1}}}
  if(L.kind==='diag')L.hist.push({a:q.area,ok:ok?1:0});if(L.kind==='rev')revUp(u,q.id,ok);save()}
+/* v102: cronometro en las lecciones (ya no hay cuenta regresiva por pregunta).
+   Estrellas = la menor entre las de aciertos (5 = 3, 4 = 2, 3 = 1) y las de tiempo:
+   3 estrellas hasta 40 s por pregunta en promedio, 2 hasta 70 s, 1 si tarda mas. Con "duplicar tiempos" las metas se doblan. */
+const CR_META=n=>{const f=TL()===90?2:1;return[n*40*f,n*70*f]};
+const mmss=x=>{x=Math.max(0,Math.round(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+function crono(L){const seg=L.cr?(Date.now()-L.cr)/1000:0,m=CR_META(L.qs.length);return{seg,st:seg<=m[0]?3:seg<=m[1]?2:1,m}}
 function fin(){const u=U(),L=S.L;if(L.kind==='les')touch(u);let xp=0,st=0;
  if(L.kind==='diag'){const d={};L.hist.forEach(h=>{d[h.a]=d[h.a]||{ok:0,tot:0};d[h.a].tot++;d[h.a].ok+=h.ok});ST(u).diag=d;ST(u).dg=null;ST(u).hist.push({t:Date.now(),s:sc(d)})}
  else if(L.kind==='vid'){st=L.ok>=3?1:0;if(st){u.v=Math.min(5,u.v+1);u.vr++}}else if(L.kind==='cu'){st=L.ok>=2?1:0;if(st){const ck=L.l==='es'?'cufes':'cuf';u[ck]=u[ck]||{};const kk=L.c|0;if((u[ck][kk]|0)<L.e+1)u[ck][kk]=L.e+1}xp=L.ok*10;xpAdd(u,xp)}
- else{if(L.kind==='les'){st=L.dead?0:L.ok===5?3:L.ok===4?2:L.ok>=3?1:0;xp=L.ok*10+(L.ok===5?10:0);if(st)u.done[L.k]=Math.max(u.done[L.k]||0,st)}else xp=L.ok*5;xpAdd(u,xp)}
+ else{if(L.kind==='les'){const sa=L.dead?0:L.ok===5?3:L.ok===4?2:L.ok>=3?1:0,cr=crono(L);L.seg=cr.seg;L.sa=sa;L.stt=cr.st;st=Math.min(sa,cr.st);xp=L.ok*10+(L.ok===5?10:0)+(st===3?10:0);if(st)u.done[L.k]=Math.max(u.done[L.k]||0,st)}else xp=L.ok*5;xpAdd(u,xp)}
  L.bad.forEach(b=>{if(!u.rev.some(x=>x.q.id===b.q.id))u.rev.push({q:b.q,pk:b.pick,cf:b.cf,box:0,due:Date.now()})});L.end={xp,st};cuenta(L);save()}
 function pe(q){return S.L&&S.L.kind==='cu'&&ET[S.L.e].pis===2&&q.pista?`<br>⟦idea⟧ ${esc(q.pista)}`:''}
 function fb(q,sel,to){if(sel===q.respuesta)return`<div class="fb ok"><b>¡Correcto!</b><br>${esc(q.explicacion)}${pe(q)}</div>`;
@@ -710,10 +722,10 @@ function blk(){const L=S.L;return`<div class="card"><h2>Bloque ${(L.i+1)/10} de 
 function cuEnd(L){const ok=L.ok>=2;return`<div class="card"><h2>${ok?'¡Etapa superada!':'Sigue practicando'}</h2><p>Aciertos: ${L.ok} de ${L.qs.length}${ok?'':'. Necesitas 2 de '+L.qs.length+' para avanzar.'}</p>${L.e>=2?'<label>Tu diario de lectura (privado: nadie lo evalúa ni lo ve)<textarea id="dr" rows="3"></textarea></label>':''}${L.e===3?'<p><b>Resumen con rúbrica</b></p><textarea id="rs" rows="3" placeholder="Resume el cuento en 2 o 3 frases"></textarea>'+['Dice la idea central','Incluye ideas de apoyo','Usa evidencia del texto','Se entiende con claridad'].map(x=>`<label><input type="checkbox" class="rb"> ${x}</label>`).join(''):''}<br><button data-a="svd">Continuar</button></div>`}
 const camino=u=>camino0(u);
 const pctabs=()=>{const t=(S.ptab||'prog');return `<div class="row rs41pc" style="margin-bottom:6px">${[['perso','Personalización'],['prog','Progreso'],['ajus','Ajustes']].map(x=>`<button class="chip${t===x[0]?' on':''}" data-a="ptab" data-v="${x[0]}" aria-pressed="${t===x[0]}">${x[1]}</button>`).join('')}</div>`};
-const perfil=u=>{if(!S.ptab)S.ptab='prog';const seg={perso:acc(),prog:perfil0(u)+dominioCard(u)+metaCard(u)+evo(u)+ins(u)+histCard(u)+marcCard(u)+(window.calCard?window.calCard(u):''),ajus:fichaCard()+vozCard()+pilotoCard(u)+panelCard(u)+copiaCard()+`<div class="card"><b>Privacidad y términos</b><p class="mu">Resumen de tus derechos y los documentos completos de la plataforma (versión 1, v72): términos, tratamiento de datos y cookies.</p><div class="row"><button class="g" data-a="pol">Ver privacidad y términos</button><button class="g" data-a="rs61nube">Borrar mis datos de la nube</button></div></div>`+bancoCard()+`<div class="card"><b>Tiempo por pregunta</b><p class="mu">Cada pregunta de las lecciones y evaluaciones tiene 45 s; si se agota, cuenta como fallada y pierdes una vida. En el Repaso y en Cuentos no hay límite. Si necesitas más tiempo por accesibilidad, puedes duplicarlo.</p><button class="${u.reto?'':'g'}" data-a="reto">${u.reto?'Volver a 45 s':'Ampliar a 90 s'}</button><p class="mu">⟦cuaderno⟧ Diario de lectura: ${u.diario.length} entrada(s), solo visibles para ti.</p></div>`}[S.ptab]||'';return pctabs()+seg};
+const perfil=u=>{if(!S.ptab)S.ptab='prog';const seg={perso:acc(),prog:perfil0(u)+dominioCard(u)+metaCard(u)+evo(u)+ins(u)+histCard(u)+marcCard(u)+(window.calCard?window.calCard(u):''),ajus:fichaCard()+vozCard()+pilotoCard(u)+panelCard(u)+copiaCard()+`<div class="card"><b>Privacidad y términos</b><p class="mu">Resumen de tus derechos y los documentos completos de la plataforma (versión 1, v72): términos, tratamiento de datos y cookies.</p><div class="row"><button class="g" data-a="pol">Ver privacidad y términos</button><button class="g" data-a="rs61nube">Borrar mis datos de la nube</button></div></div>`+bancoCard()+`<div class="card"><b>Tiempo</b><p class="mu">Las lecciones tienen cronómetro: no se acaba el tiempo, pero las estrellas dependen de tus aciertos y de cuánto tardas (3 estrellas con todo bien en menos de ${mmss(CR_META(5)[0])}). Las evaluaciones tienen ${TL()} s por pregunta. En el Repaso y en Cuentos no hay límite. Si necesitas más tiempo por accesibilidad, puedes duplicarlo.</p><button class="${u.reto?'':'g'}" data-a="reto">${u.reto?'Volver a los tiempos normales':'Duplicar los tiempos'}</button><p class="mu">⟦cuaderno⟧ Diario de lectura: ${u.diario.length} entrada(s), solo visibles para ti.</p></div>`}[S.ptab]||'';return pctabs()+seg};
 A.ptab=v=>{S.ptab=v;S.L=null;S.R=null;stopTTS();render()};
 A.calm=v=>{S.calOff=Math.min(0,(S.calOff|0)+(+v||0));render()};
-function cuentos(u){const es=S.cul!=='en',cf=(es?u.cufes:u.cuf)||{};const L=(window.RS54&&RS54.DATOS&&RS54.DATOS.length)?RS54.DATOS:[];const sup=L.map((_,i)=>Math.min((cf[i]|0),4));const tot=sup.reduce((a,b)=>a+b,0);const mx=Math.max(1,L.length*4);const tab=`<div class="row rs67f" style="margin:6px 0 10px"><button class="chip ${es?'on':''}" data-a="cul" data-v="es" aria-pressed="${es}">En español · Lectura Crítica</button><button class="chip ${es?'':'on'}" data-a="cul" data-v="en" aria-pressed="${!es}">En inglés · Inglés</button></div>`;return`<div class="card"><b>⟦cuentos⟧ Cuentos</b>${tab}<p class="mu">${es?`${L.length} cuentos en español con 4 etapas alineadas con Lectura Crítica del Icfes: cada etapa entrena una competencia (información explícita, palabras en contexto, inferencias y reflexión) y reduce las ayudas hasta leer sin asistencia. En el camino aparecen en el área de Lectura Crítica, después de cada 5 lecciones.`:`Los mismos ${L.length} cuentos en inglés, con preguntas en inglés y narración en inglés, para practicar la comprensión de lectura de la prueba de Inglés. En el camino aparecen en el área de Inglés, después de cada 5 lecciones.`}</p><div class="mu">Madurez lectora: ${Math.round(tot/mx*100)} % (sube al superar etapas con buena comprensión)</div><div class="bar"><i style="width:${Math.min(100,Math.round(tot/mx*100))}%"></i></div>${L.map((o,i)=>{const e=sup[i],nv=Math.min(e,3);return`<div class="rs54st"><div class="rs54inf"><b>${esc(es?(o.tes||o.t):o.t)}</b><span class="mu">Cuento ${i+1} de ${L.length} · etapa ${Math.min(e+1,4)} de 4 · ${ET[nv].n}${(es?o.qes:o.q)&&(es?o.qes:o.q).length?'':' (en preparación)'}</span></div><div class="bar"><i style="width:${Math.round(e/4*100)}%"></i></div><div class="row">${ET.map((x,j)=>`<button class="opt" data-a="ro" data-v="${j}|${i}|${es?'es':'en'}" ${j>e?'disabled':''}>${j>e?'⟦candado⟧':j<e?'✓':'⟦reproducir⟧'} Etapa ${j+1} · ${x.n}</button>`).join('')}</div></div>`}).join('')}${L.length?'':'<p class="mu">Cargando los cuentos…</p>'}</div>`}
+function cuentos(u){const es=S.cul!=='en',cf=(es?u.cufes:u.cuf)||{};const L=(window.RS54&&RS54.DATOS&&RS54.DATOS.length)?RS54.DATOS:[];const sup=L.map((_,i)=>Math.min((cf[i]|0),4));const tot=sup.reduce((a,b)=>a+b,0);const mx=Math.max(1,L.length*4);const tab=`<div class="row rs67f" style="margin:6px 0 10px"><button class="chip ${es?'on':''}" data-a="cul" data-v="es" aria-pressed="${es}">En español · Lectura Crítica</button><button class="chip ${es?'':'on'}" data-a="cul" data-v="en" aria-pressed="${!es}">En inglés · Inglés</button></div>`;return`<div class="card"><b>⟦cuentos⟧ Cuentos</b>${tab}<p class="mu">${es?`${L.length} cuentos en español con 4 etapas alineadas con Lectura Crítica del Icfes: cada etapa entrena una competencia (información explícita, palabras en contexto, inferencias y reflexión) y reduce las ayudas hasta leer sin asistencia. En el camino aparecen en el área de Lectura Crítica: uno cada 2 o 3 lecciones.`:`Los mismos ${L.length} cuentos en inglés, con preguntas en inglés y narración en inglés, para practicar la comprensión de lectura de la prueba de Inglés. En el camino aparecen en el área de Inglés: uno cada 2 o 3 lecciones.`}</p><div class="mu">Madurez lectora: ${Math.round(tot/mx*100)} % (sube al superar etapas con buena comprensión)</div><div class="bar"><i style="width:${Math.min(100,Math.round(tot/mx*100))}%"></i></div>${L.map((o,i)=>{const e=sup[i],nv=Math.min(e,3);return`<div class="rs54st"><div class="rs54inf"><b>${esc(es?(o.tes||o.t):o.t)}</b><span class="mu">Cuento ${i+1} de ${L.length} · etapa ${Math.min(e+1,4)} de 4 · ${ET[nv].n}${(es?o.qes:o.q)&&(es?o.qes:o.q).length?'':' (en preparación)'}</span></div><div class="bar"><i style="width:${Math.round(e/4*100)}%"></i></div><div class="row">${ET.map((x,j)=>`<button class="opt" data-a="ro" data-v="${j}|${i}|${es?'es':'en'}" ${j>e?'disabled':''}>${j>e?'⟦candado⟧':j<e?'✓':'⟦reproducir⟧'} Etapa ${j+1} · ${x.n}</button>`).join('')}</div></div>`}).join('')}${L.length?'':'<p class="mu">Cargando los cuentos…</p>'}</div>`}
 A.cul=v=>{S.cul=v==='en'?'en':'es';render()};
 function reader(u){const R=S.R,a=ET[R.e],c=(window.RS54&&RS54.DATOS&&RS54.DATOS[R.c|0])||CU,es=R.l==='es',en=es?(c.s||[]):((c.en&&c.en.length)?c.en:c.s);return`<div class="top"><button class="g" data-a="home" aria-label="Salir">✕</button><b>Etapa ${R.e+1} · ${a.n}</b></div><div class="card" lang="${es?'es':'en'}"><h3>${esc(es?(c.tes||c.t):c.t)}</h3><p class="mu" lang="es">${es?'Cuento en español: práctica de Lectura Crítica.':'Cuento en inglés: práctica de comprensión de lectura en inglés.'}</p><p id="st">${en.map((x,i)=>`<span class="${R.t.res&&R.i===i?'hl':''}">${esc(x)}</span>`).join(' ')}</p><div class="row"><label><input type="checkbox" data-a="tg" data-v="nar" ${R.t.nar?'checked':''}> Narración</label><label><input type="checkbox" data-a="tg" data-v="res" ${R.t.res?'checked':''}> Resaltado</label></div>${R.t.nar?'<div class="row"><button class="g" data-a="sp">⟦reproducir⟧ Escuchar</button><select id="vel"><option value="1">Velocidad normal</option><option value=".8">Pausada</option><option value="1.2">Rápida</option></select></div>':''}<p class="mu" lang="es">Esta etapa entrena: <b>${esc(a.tema)}</b> · ${es?'competencia oficial de Lectura Crítica':'comprensión de lectura en inglés'}. ${a.pis===1?'Tendrás pistas durante las preguntas.':a.pis===2?'Las pistas aparecen al terminar cada pregunta.':'Sin pistas en esta etapa.'}</p><button data-a="rq">Ir a las preguntas</button></div>`}
 const stopTTS=()=>{if(window.speechSynthesis)speechSynthesis.cancel()},nx=L=>{L.i++;L.sel=null;L.chk=0;L.to=0;L.hint=0;L.tr=0;L.q0=Date.now();L.cf=null;L.t0=L.t0?Date.now():0};
@@ -808,7 +820,7 @@ function ins(u){const dg=u.diag||Object.values(u.x||{}).some(e=>e&&e.diag),L=[['
  u.bd=u.bd||{};let n=0;L.forEach(x=>{if(x[2]&&!u.bd[x[1]]){u.bd[x[1]]=1;n=1}});if(n)save();
  return`<div class="card"><b>Insignias</b><div class="row" style="margin-top:8px">${L.map(x=>`<span class="chip ${u.bd[x[1]]?'on':'rsbq'}"${u.bd[x[1]]?'':' title="Por desbloquear"'}>${x[0]} ${x[1]}</span>`).join('')}</div><p class="mu">Se ganan por constancia y por demostrar lo aprendido. Una vez ganadas, no se pierden.</p></div>`}
 function carreras(u){const i=S.car||0,c=CAR[i],d=((u.x||{})['Saber Pro']||(u.x||{})['Saber TyT']||{}).diag,m=d?Math.round(Object.values(d).reduce((a,x)=>a+x.ok/x.tot*100,0)/Object.keys(d).length):null,TH=[0,50,65,80],cur=m==null?0:TH.reduce((a,t,j)=>m>=t?j:a,0);
- return`<div class="row sc">${CAR.map((x,j)=>`<button class="chip ${j===i?'on':''}" data-a="car" data-v="${j}">${esc(x[1])}</button>`).join('')}</div><div class="card"><b>${esc(c[0])}</b><p class="mu">Ruta de referencia por etapas, paralela a los niveles de formación. ${m==null?'Haz el examen de conocimientos básicos de Saber Pro para ubicar tu etapa.':'Etapa sugerida según tu evaluación de Saber Pro: <b>'+ETP[cur][0]+'</b> (promedio '+m+'/100).'}</p>${c[2].map((t,j)=>`<div class="card" style="${j===cur&&m!=null?'border-color:var(--ac)':''};opacity:${m==null||j<=cur?1:.65}"><b>${j+1}. ${ETP[j][0]}</b> <span class="mu">· ${ETP[j][1]}${j?' · se abre con '+TH[j]+'/100 de promedio':''}</span><p>${esc(t)}</p></div>`).join('')}<p class="mu"><b>Núcleo transversal en todas las etapas:</b> lectura crítica, razonamiento cuantitativo, comunicación escrita, inglés, ética y ciudadanía y herramientas digitales.</p><button data-a="cn">Practicar el núcleo (Saber Pro)</button><p class="mu">Propuesta de referencia, no currículo oficial: debe validarse con docentes. Los umbrales de apertura son una propuesta. Aún no hay preguntas por carrera.</p></div>`}
+ return`<div class="row sc">${CAR.map((x,j)=>`<button class="chip ${j===i?'on':''}" data-a="car" data-v="${j}">${esc(x[1])}</button>`).join('')}</div><div class="card"><b>${esc(c[0])}</b><p class="mu">Ruta de referencia por etapas, paralela a los niveles de formación. ${m==null?'Haz el examen de conocimientos básicos de Saber Pro para ubicar tu etapa.':'Etapa sugerida según tu evaluación de Saber Pro: <b>'+ETP[cur][0]+'</b> (promedio '+m+'/100).'}</p>${c[2].map((t,j)=>`<div class="card" data-est="${j<cur?'ok':j===cur?'act':'lk'}" style="${j===cur&&m!=null?'border-color:var(--ac)':''};opacity:${j<=cur?1:.65}"><b>${j+1}. ${ETP[j][0]}</b> <span class="mu">· ${ETP[j][1]}${j?' · se abre con '+TH[j]+'/100 de promedio':''}</span><p>${esc(t)}</p></div>`).join('')}<p class="mu"><b>Núcleo transversal en todas las etapas:</b> lectura crítica, razonamiento cuantitativo, comunicación escrita, inglés, ética y ciudadanía y herramientas digitales.</p>${(window.rsExamFijo&&rsExamFijo()&&rsExamFijo()!=='Saber Pro')?'':'<button data-a="cn">Practicar el núcleo (Saber Pro)</button>'}<p class="mu">Propuesta de referencia, no currículo oficial: debe validarse con docentes. Los umbrales de apertura son una propuesta. Aún no hay preguntas por carrera.</p></div>`}
 const an=A.new;
 Object.assign(A,{
  go:()=>{const L=S.L;if(!L.chk)answer(L.sel,0);else if(L.dead||L.i>=L.qs.length-1)(L.kind==='ds'?finDs:fin)();else if(L.kind==='diag'&&L.qs[L.i+1].area!==L.qs[L.i].area)L.blk=1;else nx(L);render()},
@@ -926,7 +938,7 @@ function est(q,ok){const u=U(),hoy=new Date().toISOString().slice(0,10);u.dd=u.d
 const les0=A.les;
 Object.assign(A,{
  les:v=>{les0(v);if(S.L&&S.L.kind==='les')S.L.intro=v.split('|').slice(0,2);render()},
- ini:()=>{const L=S.L;L.intro=null;L.q0=Date.now();if(L.t0)L.t0=Date.now();render()},
+ ini:()=>{const L=S.L;L.intro=null;L.q0=Date.now();if(L.t0)L.t0=Date.now();if(L.cr)L.cr=Date.now();render()},
  cf:v=>{S.L.cf=v;render()},lee:()=>{const L=S.L,q=L.qs[L.i],ss=window.speechSynthesis;if(!ss){alert('Tu navegador no ofrece voz.');return}ss.cancel();const t=new SpeechSynthesisUtterance((q.graf?'Gráfica '+q.graf.t+': '+q.graf.e.map((x,i)=>x+' '+q.graf.v[i]).join(', ')+'. ':'')+q.enunciado+'. '+q.opciones.map(o=>'Opción '+o.id+': '+o.texto).join('. '));t.lang='es-ES';t.rate=.95;ss.speak(t)},
  rsec:v=>{S.rsec=+v;S.fi=0;S.fv=0;render()},fv:()=>{S.fv=1;render()},fn:v=>{S.fi=Math.max(0,(S.fi||0)+ +v);S.fv=0;render()},gla:v=>{S.gla=+v;render()},
  lf:()=>{DB.pref=DB.pref||{};DB.pref.lf=DB.pref.lf?0:1;save();ap();render()},
@@ -1019,7 +1031,7 @@ window.calCard=function(u){
 window.histCard=function(u){const s=Array.isArray(u.ses)?u.ses:[];return`<div class="card"><b>⟦reloj⟧ Historial de sesiones</b>${s.length?s.slice(0,15).map(x=>`<div class="lg"><span>${new Date(x.t).toLocaleDateString('es-CO',{day:'numeric',month:'short'})} · ${esc(x.m)}</span>${x.ok}/${x.tot} · +${x.xp} monedas</div>`).join('')+`<p class="mu">Se guardan las últimas 40 sesiones.</p>`:'<p class="mu">Aún no hay sesiones registradas.</p>'}</div>`};
 window.marcCard=function(u){const k=Object.keys(isO(u.mrk)?u.mrk:{});if(!k.length)return'<div class="card"><b>★ Preguntas marcadas</b><p class="mu">Marca preguntas con «☆ Marcar» mientras practicas y aparecerán aquí con tus notas.</p></div>';
  return`<div class="card"><b>★ Preguntas marcadas (${k.length})</b><div class="row" style="margin:8px 0"><button data-a="pmk">Practicar marcadas</button></div>${k.map((id,i)=>{const m=u.mrk[id],en=String(m.q.enunciado);return`<div class="fb" style="margin-top:10px"><span class="mu">${esc(m.q.area)} · ${esc(m.q.competencia||'')}</span><br>${esc(en.slice(0,110))}${en.length>110?'…':''}<label>Mi nota<textarea id="nt${i}" rows="2" maxlength="400">${esc(m.n||'')}</textarea></label><div class="row"><button class="g" data-a="nota" data-v="${i}">Guardar nota</button><button class="g" data-a="qmk" data-v="${i}">Quitar</button></div></div>`}).join('')}</div>`};
-window.fichaCard=function(){const ex=['Saber 11','Saber TyT','Saber Pro'];return`<div class="card" data-ficha="1"><b>⟦impresora⟧ Ficha de práctica imprimible</b><p class="mu">¿De qué examen quieres la ficha? Cada descarga trae 20 preguntas distintas, elegidas al azar (4 por área), y una hoja de respuestas. Ábrela y usa «Imprimir → Guardar como PDF».</p><div class="row" style="flex-wrap:wrap;gap:8px">${ex.map(e=>`<button class="g" data-a="ficha" data-v="${e}" aria-label="Descargar ficha de ${e}">${e}</button>`).join('')}</div></div>`};
+window.fichaCard=function(){const f=window.rsExamFijo&&rsExamFijo(),ex=f?[f]:['Saber 11','Saber TyT','Saber Pro'];return`<div class="card" data-ficha="1"><b>⟦impresora⟧ Ficha de práctica imprimible</b><p class="mu">${f?'Ficha de '+f+'.':'¿De qué examen quieres la ficha?'} Cada descarga trae 20 preguntas distintas, elegidas al azar (4 por área), y una hoja de respuestas. Ábrela y usa «Imprimir → Guardar como PDF».</p><div class="row" style="flex-wrap:wrap;gap:8px">${ex.map(e=>`<button class="g" data-a="ficha" data-v="${e}" aria-label="Descargar ficha de ${e}">${e}</button>`).join('')}</div></div>`};
 window.vozCard=function(){const p=DB.pref||{},rt=p.rate||1;return`<div class="card"><b>⟦altavoz⟧ Voz</b><p class="mu">Velocidad de lectura y lectura automática de las explicaciones. Usa la voz de tu navegador.</p><div class="row">${[[.8,'Lenta ×0.8'],[1,'Normal ×1'],[1.3,'Rápida ×1.3']].map(x=>`<button class="chip ${rt===x[0]?'on':''}" data-a="rate" data-v="${x[0]}">${x[1]}</button>`).join('')}</div><div class="row" style="margin-top:8px"><button class="chip ${p.tts?'on':''}" data-a="tts">${p.tts?'✓ ':''}Leer la explicación al responder</button></div></div>`};
 function insX(u){u.bd2=isO(u.bd2)?u.bd2:{};const L=[['⟦duelo⟧','Duelo ganado',u.duel&&u.duel.w>=1],['⟦duelo⟧','3 duelos ganados',u.duel&&u.duel.w>=3],['⟦reloj⟧','Contrarreloj: 8 aciertos',u.con&&u.con.best>=8],['⟦pin⟧','50 tarjetas',u.flk&&u.flk.n>=50],['⟦fuego⟧','Racha de 14 días',u.streak>=14],['⟦diana⟧','10 misiones',u.mis&&u.mis.tot>=10],['⟦gema⟧','1000 monedas',u.xp>=1000]];let n=0;L.forEach(x=>{if(x[2]&&!u.bd2[x[1]]){u.bd2[x[1]]=1;n=1}});if(n)save();
  return`<div class="card"><b>Insignias extra</b><div class="row" style="margin-top:8px">${L.map(x=>`<span class="chip ${u.bd2[x[1]]?'on':'rsbq'}"${u.bd2[x[1]]?'':' title="Por desbloquear"'}>${x[0]} ${x[1]}</span>`).join('')}</div></div>`}
@@ -1045,7 +1057,7 @@ Object.assign(A,{
  rate:v=>{DB.pref=DB.pref||{};DB.pref.rate=+v;save();render()},tts:()=>{DB.pref=DB.pref||{};DB.pref.tts=DB.pref.tts?0:1;save();render()},
  lee:()=>{const L=S.L,q=L.qs[L.i],ss=window.speechSynthesis;if(!ss){alert('Tu navegador no ofrece voz.');return}ss.cancel();const t=new SpeechSynthesisUtterance((q.graf?'Gráfica '+q.graf.t+': '+q.graf.e.map((x,i)=>x+' '+q.graf.v[i]).join(', ')+'. ':'')+q.enunciado+'. '+q.opciones.map(o=>'Opción '+o.id+': '+o.texto).join('. '));t.lang='es-ES';t.rate=(DB.pref&&DB.pref.rate)||1;ss.speak(t)},
  aud:()=>{const q=S.L.qs[S.L.i],ss=window.speechSynthesis;if(!ss){alert('Tu navegador no ofrece voz. Usa «Ver texto».');return}ss.cancel();const t=new SpeechSynthesisUtterance(q.audio);t.lang='en-US';t.rate=.9*((DB.pref&&DB.pref.rate)||1);ss.speak(t)},
- ficha:v=>{const ex=['Saber 11','Saber TyT','Saber Pro'].includes(v)?v:S.exam,hoy=new Date().toLocaleDateString('es-CO');
+ ficha:v=>{const ex=(window.rsExamFijo&&rsExamFijo())||(['Saber 11','Saber TyT','Saber Pro'].includes(v)?v:S.exam),hoy=new Date().toLocaleDateString('es-CO');
   const desdeJuego=()=>{const e0=S.exam,a0=AR.slice();S.exam=ex;AR.splice(0,AR.length,...CAT.areas.filter(a=>a.examen===ex).map(a=>a.id));try{return AR.flatMap(a=>shuf(sinAudio(a,8)).slice(0,4))}finally{S.exam=e0;AR.splice(0,AR.length,...a0)}};
   const armar=qs=>{qs=qs.map(sh);
   const body=qs.map((q,i)=>`<section class="q"><p><b>${i+1}.</b> <span class="a">${esc(q.area)} · ${esc(q.competencia)}</span></p><p>${esc(q.enunciado)}</p>${q.graf?barras(q.graf):''}${q.opciones.map(o=>`<p class="o">${o.id}. ${esc(o.texto)}</p>`).join('')}</section>`).join(''),hoja=qs.map(q=>`<li><b>${q.respuesta}</b> — ${esc(q.explicacion)}</li>`).join('');
@@ -1633,7 +1645,7 @@ try{Object.assign(A,{rs61nube:async()=>{try{const c=(window.RS27&&RS27.cliente)?
  try{await c.from('push_suscripciones').delete().eq('usuario',se.user.id)}catch(e){}
  try{await c.from('duelos').delete().or('anfitrion.eq.'+se.user.id+',rival.eq.'+se.user.id)}catch(e){}
  try{window.RS27.salir&&RS27.salir()}catch(e){}
- alert('Datos borrados de la nube. La cuenta de acceso (correo) se elimina desde Supabase Authentication por un administrador.')}catch(e){alert('No se pudo borrar ahora. Intenta de nuevo.')}}})}catch(e){}
+ alert('Datos borrados de la nube. La cuenta de acceso (correo) la elimina un administrador cuando lo pidas.')}catch(e){alert('No se pudo borrar ahora. Intenta de nuevo.')}}})}catch(e){}
 window.RS61={cifrar:cifrar,desbloquear:desbloquear};
 })();
 </script>
@@ -2087,17 +2099,17 @@ function estado(){
 function html(){
   var st=estado();
   var t,m;
-  if(!st){ t='⟦nube⟧ Nube (Supabase)'; m='Panel no disponible: el módulo de nube no está activo en esta copia.'; }
+  if(!st){ t='⟦nube⟧ Nube'; m='Panel no disponible: el módulo de nube no está activo en esta copia.'; }
   else if(!st.configurado){ t='⟦nube⟧ Modo local'; m='El juego funciona sin nube. Todo tu progreso se guarda en este dispositivo.'; }
-  else if(st.uid){ t='⟦check⟧ Conectado a la nube'; m='Cuenta sincronizada ('+String(st.uid).slice(0,8)+'…). Tu progreso se sube solo cada 30 s y al cambiar de pestaña.'; }
+  else if(st.uid){ t='⟦check⟧ Conectado a la nube'; m='Cuenta sincronizada'+(window.rsEsDev&&rsEsDev()?' ('+String(st.uid).slice(0,8)+'…)':'')+'. Tu progreso se sube solo cada 30 s y al cambiar de pestaña.'; }
   else { t='⟦relojarena⟧ Sin sesión en la nube'; m='Buscando tu cuenta… si persiste, ve a Perfil → Salir → Entrar escribiendo tu correo y contraseña.'; }
   var botones=st&&st.configurado
     ?'<div class="row" style="margin-top:8px"><button data-a="rs28up">Subir ahora</button><button class="g" data-a="rs28dn">Bajar de la nube</button></div>'
     :'';
-  var fila=st&&st.uid
+  var fila=st&&st.uid&&window.rsEsDev&&rsEsDev()
     ?'<p class="mu" style="margin-top:6px">Última fila visible en Supabase → Table Editor → <b>progreso</b> (user_id: '+String(st.uid).slice(0,8)+'…)</p>'
     :'';
-  return '<div class="card" data-v28="1"><b>⟦nube⟧ Nube (Supabase)</b><p class="mu" style="margin-top:6px">'+t+'</p><p class="mu">'+m+'</p>'+botones+fila+'</div>';
+  return '<div class="card" data-v28="1"><b>⟦nube⟧ Nube</b><p class="mu" style="margin-top:6px">'+t+'</p><p class="mu">'+m+'</p>'+botones+fila+'</div>';
 }
 
 function inyectar(){
@@ -2256,7 +2268,7 @@ function inyectaAuth(){
 function perfilLegal(u){
   var rec=!!DB.rec;
   return'<div class="card" data-v31="1"><b>⟦escudo⟧ Privacidad, fuentes y legal</b>'
-  +'<p class="mu">Tus datos viven en <b>este dispositivo</b> (localStorage del navegador); si activaste la nube, tu correo y tu progreso viven además en <b>tu propia base de datos de Supabase</b>. La app no usa rastreadores ni analítica de terceros.</p>'
+  +'<p class="mu">Tus datos viven en <b>este dispositivo</b> (en el navegador); si activaste la nube, tu correo y tu progreso viven además en <b>la nube del juego</b>. Los detalles están en la Política de privacidad. La app no usa rastreadores ni analítica de terceros.</p>'
   +'<p class="mu">Contenido de práctica original y no oficial. La estructura de las pruebas sigue los marcos de referencia públicos del ICFES; cuando se use material de esa institución se atribuirá siempre: «Fuente: Instituto Colombiano para la Evaluación de la Educación — ICFES». Esta aplicación <b>no está</b> afiliada, respaldada ni administrada por el ICFES ni por el Ministerio de Educación.</p>'
   +'<div class="row" style="margin-top:8px"><button class="g" data-a="rs31f">Olvidar este dispositivo</button></div>'
   +'<p class="mu">«Olvidar este dispositivo» borra la contraseña recordada y cierra la sesión de nube aquí (sin borrar tu progreso local). Estado: '+(rec?'hay una clave recordada en este dispositivo.':'no hay clave recordada en este dispositivo.')+'</p></div>';
@@ -2897,6 +2909,7 @@ function ojos(f,tipo,col){
   return ojo(50-d,g.ey,tipo,col)+ojo(50+d,g.ey,tipo,col);
 }
 function boca(f,tipo){
+  if(f==='tucan')return'';/* el pico es la boca del tucan */
   const g=FINFO[f]||FINFO.punto,y=g.ey+9.5,s='fill:none;stroke:rgba(0,0,0,.6);stroke-width:2;stroke-linecap:round';
   if(tipo===1)return`<circle cx="50" cy="${y+1}" r="2.8" style="fill:rgba(0,0,0,.6)"/>`;
   if(tipo===2)return`<path d="M46 ${y}q4 5.5 8 0" style="${s}"/><path d="M49.2 ${y+3.4}q2.4 3.4 4.8 .2l-1.1 3.8z" style="fill:#e75480"/>`;
@@ -3030,14 +3043,20 @@ function baseForma(f,c){
     s=`<path d="M26 68h48a13 13 0 0 1-13 8H39a13 13 0 0 1-13-8z" style="fill:${sombra}"/>`;
     l=`<rect x="30" y="33" width="12" height="6" rx="3" style="fill:${luz}"/>`;
   }else if(f==='tucan'){
-    p=`<path d="M50 16q22 0 22 26 0 22-12 32-10 8-20 1-12-10-12-33 0-26 22-26z" style="fill:#1f2430"/>`
-     +`<path d="M36 48q-14-2-24 4t-2 14q10 6 22 2t4-20z" style="fill:#f59e0b"/>`
-     +`<path d="M36 48q-11 0-18 5" style="fill:none;stroke:#d97706;stroke-width:3;stroke-linecap:round"/>`
-     +`<path d="M12 66q4 6 12 3" style="fill:none;stroke:#1f2430;stroke-width:2.6;stroke-linecap:round"/>`
-     +`<path d="M44 62q8 2 12-2l4 14q-9 6-16-2z" style="fill:${col};opacity:.92"/>`
-     +`<path d="M48 60q4 3 8 0" style="fill:none;stroke:rgba(0,0,0,.4);stroke-width:2;stroke-linecap:round"/>`;
-    s=`<path d="M30 66q20 8 40 0-2 8-20 9t-20-9z" style="fill:rgba(255,255,255,.08)"/>`;
-    l=`<circle cx="42" cy="26" r="5" style="fill:rgba(255,255,255,.22)"/>`;
+    /* 11-dic: tucan reconocible: cuerpo negro, babero claro, anillo de color en los ojos y pico
+       grande curvo (amarillo y naranja, punta roja, borde negro). El color elegido pinta los
+       anillos de los ojos y el pecho. */
+    p=`<path d="M50 14q27 0 27 31 0 31-27 37-27-6-27-37 0-31 27-31z" style="fill:#1f2430"/>`
+     +`<ellipse cx="50" cy="66" rx="15" ry="12" style="fill:#fef3c7"/>`
+     +`<path d="M38 74q12 7 24 0-3 7-12 8-9-1-12-8z" style="fill:${col}"/>`
+     +`<circle cx="39.5" cy="42" r="8" style="fill:${col}"/><circle cx="60.5" cy="42" r="8" style="fill:${col}"/>`
+     +`<path d="M45 50q2-6 12-6 22 0 34 13 4 5-1 7-17-7-40-1-6-5-5-13z" style="fill:#fbbf24"/>`
+     +`<path d="M57 44q22 0 34 13l-2 3q-14-11-33-10z" style="fill:#f97316"/>`
+     +`<path d="M84 52q6 3 7 5 4 5-1 7-4-2-8-3z" style="fill:#ef4444"/>`
+     +`<path d="M50 63q20-5 39 1-6 7-17 7-13 0-22-8z" style="fill:#f59e0b"/>`
+     +`<path d="M45 50q2-6 12-6 22 0 34 13 4 5-1 7-17-7-40-1-6-5-5-13zM50 63q20-5 39 1" style="fill:none;stroke:#111827;stroke-width:1.6;stroke-linejoin:round"/>`;
+    s=`<path d="M30 70q20 10 40 0-2 9-20 11t-20-11z" style="fill:rgba(255,255,255,.06)"/>`;
+    l=`<circle cx="40" cy="24" r="5" style="fill:rgba(255,255,255,.22)"/>`;
   }else if(f==='perezoso'){
     p=`<ellipse cx="50" cy="54" rx="27" ry="30" style="fill:${col}"/>`
      +`<circle cx="38" cy="${FINFO.perezoso.ey}" r="8.5" style="fill:rgba(109,72,42,.45)"/><circle cx="62" cy="${FINFO.perezoso.ey}" r="8.5" style="fill:rgba(109,72,42,.45)"/>`
@@ -3075,7 +3094,7 @@ function escena(happy){
    al final, la capa de evolucion (v45): destellos, cometa, insignia y
    constelacion segun el XP total; si v45 no esta, el avatar queda igual */
 function avatarSVG(c,mood){
-  const f='punto';
+  const f=FORMAS.includes(c.f)?c.f:'punto';
   const ojoT=(mood==='happy')?3:c.o;
   const bocT=(mood==='animo')?1:(mood==='happy'?0:c.b);
   const col2='rgba(0,0,0,.72)';
@@ -3115,8 +3134,8 @@ function css(){
 }
 
 /* ---------- editor v40: consola de creacion (preview grande a la izquierda, categorias en columna y rejilla de opciones a la derecha) ---------- */
-var RSCAT='c';
-var CATS=[['c','paleta','color'],['o','ojo','ojos'],['b','boca','boca'],['a','gorra','accesorio']];
+var RSCAT='f';
+var CATS=[['f','forma','forma'],['c','paleta','color'],['o','ojo','ojos'],['b','boca','boca'],['a','gorra','accesorio']];
 function ic40(n){try{return(window.RS35&&RS35.ico)?RS35.ico(n):''}catch(e){return''}}
 function nombreCat(k){for(var i=0;i<CATS.length;i++)if(CATS[i][0]===k)return CATS[i][2];return'forma'}
 function tilesDe(k,actual){
@@ -3215,7 +3234,7 @@ function css40(){
 }
 function cardAvatar(){
   const c=cfg();
-  const cat=(RSCAT&&CATS.some(x=>x[0]===RSCAT))?RSCAT:'c';
+  const cat=(RSCAT&&CATS.some(x=>x[0]===RSCAT))?RSCAT:'f';
   const rail=CATS.map(x=>`<button class="rs40c${x[0]===cat?' on':''}" data-a="rs37cat" data-v="${x[0]}" title="${x[2]}" aria-label="Editar ${x[2]}" aria-pressed="${x[0]===cat?'true':'false'}">${ic40(x[1])}</button>`).join('');
   return`<div class="card" data-v37="1" data-v40="1">`
    +`<div class="rs40">`
@@ -3292,7 +3311,7 @@ window.addEventListener('message',function(e){
 });
 
 
-try{Object.assign(A,{rs37v:function(v){const p=String(v).split(':');delta(p[0],p.slice(1).join(':'))},rs37r:function(){random()},rs37cat:function(v){RSCAT=(v&&CATS.some(x=>x[0]===v))?v:'c';render()}})}catch(e){}
+try{Object.assign(A,{rs37v:function(v){const p=String(v).split(':');delta(p[0],p.slice(1).join(':'))},rs37r:function(){random()},rs37cat:function(v){RSCAT=(v&&CATS.some(x=>x[0]===v))?v:'f';render()}})}catch(e){}
 
 /* API para pruebas (RS36 se mantiene como alias) */
 window.RS37={cfg:cfg,random:random,svg:avatarSVG,mini:miniAvatar,inyectar:inyectarTodo,inyectarFB:inyectarFBp,FORMAS:FORMAS,COLORES:COLORES};
@@ -5567,7 +5586,7 @@ function dueloRecuperarInyectar(){
 function dueloCard(){
   var c=cliente(),uid=miSesion();
   var h='<div class="card" data-rs63duel="1"><b>\ud83e\udd8a Duelo en vivo</b>';
-  if(!c||!uid)return h+'<p class="mu">Necesita la nube activa (sesi\u00f3n iniciada en Supabase). Mientras tanto, el duelo cl\u00e1sico reta a rivales de la app.</p></div>';
+  if(!c||!uid)return h+'<p class="mu">Necesita la nube activa (sesi\u00f3n iniciada en la nube). Mientras tanto, el duelo cl\u00e1sico reta a rivales de la app.</p></div>';
   if(dv.activo)return h+'<p class="mu">Sala <b>'+esc0(dv.codigo)+'</b> \u00b7 rival: '+esc0(dv.rival||'esperando...')+'</p>'+(dv.msg?'<p class="mu">'+esc0(dv.msg)+'</p>':'')+'<div class="row"><button class="g" data-a="rs63dsalir">Salir de la sala</button></div></div>';
   h+='<p class="mu">Crea una sala y comparte el c\u00f3digo con un compa\u00f1ero, o \u00fanete a la suya. 10 preguntas en tiempo real; gana quien m\u00e1s acierte.</p>';
   h+='<div class="row"><input id="rs63sala" style="max-width:130px" placeholder="C\u00f3digo" maxlength="6" aria-label="C\u00f3digo de sala" value="'+esc0(dv.codigo)+'"><button data-a="rs63dc">Crear sala</button><button class="g" data-a="rs63du">Unirse</button></div>';
@@ -6536,7 +6555,8 @@ html.ns .rs39ban[data-k=tienda]::before{content:"";position:absolute;left:0;righ
 .ns-ejes span{flex:1;text-align:center;min-width:10px}
 /* Carreras: pestanas y etapas */
 .ns-pills{gap:8px!important}
-.ns-pills .chip{border-radius:10px;padding:8px 16px}
+.ns-pills{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));overflow:visible!important;flex-wrap:wrap}
+.ns-pills .chip{border-radius:10px;padding:8px 10px;white-space:normal!important;text-align:center;justify-content:center;display:flex;align-items:center;line-height:1.2;min-height:44px;width:100%;margin:0;flex:none}
 #app .ns-pills .chip.on:not(.rs35a){background:linear-gradient(180deg,#3b82f6,#1d4ed8)!important;color:#fff!important;border-color:transparent!important;box-shadow:none!important}
 .ns-pills .chip.on{background:linear-gradient(180deg,#3b82f6,#1d4ed8)!important;color:#fff!important;border-color:transparent!important}
 .ns-carh{display:flex;gap:14px;align-items:center;margin-bottom:6px}
@@ -6545,7 +6565,8 @@ html.ns .rs39ban[data-k=tienda]::before{content:"";position:absolute;left:0;righ
 .ns-carh b{font-size:19px}
 .ns-etapas{margin:14px 0 6px;padding:14px;border-radius:14px;border:1px solid var(--br);background:var(--cd2)}
 .ns-etapas>b{display:block;margin-bottom:12px}
-@media(max-width:600px){.ns-etapas{overflow-x:auto;-webkit-overflow-scrolling:touch}.ns-etapas .ns-pasos{min-width:540px}}
+@media(max-width:600px){.ns-etapas{padding:12px 8px}.ns-pasos{gap:2px}.ns-paso{font-size:11px}.ns-paso i{width:38px;height:38px}.ns-pasos:before{top:18px}.ns-paso small{font-size:10px}}
+.ns-paso{min-width:0;overflow-wrap:anywhere;hyphens:auto}
 .ns-pasos{display:flex;align-items:flex-start;justify-content:space-between;position:relative;gap:6px}
 .ns-pasos:before{content:"";position:absolute;left:24px;right:24px;top:21px;height:3px;background:var(--br)}
 .ns-paso{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;font-size:13px;font-weight:800}
@@ -6663,12 +6684,13 @@ function carreras(main,ban){
     var desc=tit.nextElementSibling;card.insertBefore(h,tit);tit.remove();if(desc&&desc.tagName==='P')h.querySelector('div').appendChild(desc)}
   var et=Array.prototype.slice.call(card.querySelectorAll(':scope>.card'));if(!et.length)return;
   var pasos=et.map(function(e,i){var b=e.querySelector('b'),s=e.querySelector('span.mu');var nom=(b?b.textContent:'').replace(/^\d+\.\s*/,'');
-    var niv=(s?s.textContent:'').replace(/^\s*·\s*/,'').split('·')[0].trim();var abierta=!(parseFloat(e.style.opacity)<1);
-    return {nom:nom,niv:niv,abierta:abierta}});
-  var act=0;pasos.forEach(function(p,i){if(p.abierta)act=i});
+    var niv=(s?s.textContent:'').replace(/^\s*·\s*/,'').split('·')[0].trim();
+    /* v102: el estado lo da la vista (data-est); sin evaluacion solo Fundamentos esta en curso y nada aparece superado */
+    var est=e.getAttribute('data-est')||(i===0?'act':'lk');
+    return {nom:nom,niv:niv,est:est,abierta:est!=='lk'}});
   var box=document.createElement('div');box.className='ns-etapas';
-  box.innerHTML='<b>Etapas de formación</b><div class="ns-pasos">'+pasos.map(function(p,i){var cl=!p.abierta?'':(i<act?'ok':'act');
-    return '<div class="ns-paso '+cl+'"><i aria-hidden="true">'+(!p.abierta?IC.candado:(i<act?IC.check:(i+1)))+'</i>'+esc2(p.nom)+'<small>'+esc2(p.niv)+(p.abierta?'':' · bloqueada')+'</small></div>'}).join('')+'</div>';
+  box.innerHTML='<b>Etapas de formación</b><div class="ns-pasos">'+pasos.map(function(p,i){var cl=p.est==='lk'?'':p.est;
+    return '<div class="ns-paso '+cl+'"><i aria-hidden="true">'+(p.est==='lk'?IC.candado:(p.est==='ok'?IC.check:(i+1)))+'</i>'+esc2(p.nom)+'<small>'+esc2(p.niv)+(p.abierta?'':' · bloqueada')+'</small></div>'}).join('')+'</div>';
   var det=document.createElement('details');det.className='ns-det';det.innerHTML='<summary>Ver qué se estudia en cada etapa</summary>';
   et[0].parentNode.insertBefore(box,et[0]);box.parentNode.insertBefore(det,box.nextSibling);et.forEach(function(e){det.appendChild(e)});
 }
@@ -6715,6 +6737,75 @@ function decorar(){
 }
 try{var R101=render;render=function(){var r=R101.apply(this,arguments);try{decorar()}catch(e){}return r}}catch(e){}
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-ns-tt]');if(!b)return;TT=b.getAttribute('data-ns-tt');try{render()}catch(e){}});
+})();
+</script>
+<style id="rs-examen">
+/* v102 (11 de diciembre de 2026): cada cuenta estudia una sola prueba. */
+#app .rsex{border:2px solid var(--br);border-radius:12px;padding:10px 12px;margin:0}
+#app .rsex legend{font-weight:700;padding:0 4px}
+#app .rsex label{display:flex;align-items:center;gap:8px;font-weight:600;margin:6px 0;cursor:pointer}
+#app .rsex input{width:auto;min-height:0;margin:0}
+#app .rsex-el{display:grid;gap:10px;margin-top:12px}
+#app .rsex-el button{font-size:1.05em;padding:14px}
+</style>
+<script>
+/* v102 (11-dic-2026, pedido de la duena): (1) al registrarse se elige, obligatoriamente, la prueba
+   (Saber 11, Saber Pro o Saber TyT). Esa prueba queda fija en la cuenta (u.examen): el camino y
+   la ficha descargable solo muestran esa. Las cuentas que ya existian la eligen una vez al entrar. */
+(function(){
+var PRUEBAS=['Saber 11','Saber Pro','Saber TyT'];
+function usu(){try{return S.view==='app'&&DB&&DB.cur?DB.users[DB.cur]:null}catch(e){return null}}
+window.rsExamFijo=function(){var u=usu();return u&&PRUEBAS.indexOf(u.examen)>=0?u.examen:null};
+function aplicar(ex){
+  if(S.exam===ex)return;
+  S.exam=ex;S.area=null;S.niv=null;S.etapa=null;
+  try{AR.splice(0,AR.length,...CAT.areas.filter(function(a){return a.examen===ex}).map(function(a){return a.id}))}catch(e){}
+}
+var EX0=A.exam;
+A.exam=function(v){var f=rsExamFijo();return EX0.call(this,f||v)};
+A.rsexElegir=function(v){var u=usu();if(!u||PRUEBAS.indexOf(v)<0)return;u.examen=v;aplicar(v);S.tab='camino';S.L=null;S.R=null;try{save()}catch(e){}render()};
+function eleccion(){
+  document.getElementById('app').innerHTML='<main><h1>Reto 5aber</h1><div class="card"><h2>¿Qué prueba vas a estudiar?</h2>'+
+    '<p class="mu">Elige una. Tu camino y la ficha para imprimir mostrarán solo esa prueba.</p><div class="rsex-el">'+
+    PRUEBAS.map(function(x){return'<button data-a="rsexElegir" data-v="'+x+'">'+x+'</button>'}).join('')+'</div></div></main>';
+}
+/* Usuarios comunes no ven nombres de proveedores ni datos tecnicos (11-dic, pedido de la duena):
+   solo la cuenta con plan desarrollador los ve. Los proveedores se nombran en los Terminos y la
+   Politica de privacidad (vista legal S.pol y paginas /legal). */
+window.rsEsDev=function(){try{return !!(window.RS27&&RS27.sesion&&RS27.sesion())&&!!window.RS79&&RS79.plan==='desarrollador'}catch(e){return false}};
+var TEC=/supabase|vercel|table editor|user_id/i;
+function limpiarTexto(t){
+  return t.replace(/\s*\((?:Supabase|Vercel)\)/g,'').replace(/Supabase Realtime/g,'la nube')
+    .replace(/\b(en|de|desde|por|a) Supabase\b/g,'$1 la nube').replace(/Supabase/g,'la nube').replace(/Vercel/g,'el servidor');
+}
+function limpiar(raiz){
+  try{
+    if(!raiz||S.pol||rsEsDev())return;
+    var w=document.createTreeWalker(raiz,NodeFilter.SHOW_TEXT,null),n,ocultar=[];
+    while((n=w.nextNode())){
+      if(!TEC.test(n.nodeValue))continue;
+      var p=n.parentNode;if(!p||p.closest&&p.closest('script,style'))continue;
+      if(/table editor|user_id/i.test(n.nodeValue)){var bl=p.closest('p,li,small,div');if(bl)ocultar.push(bl);continue}
+      n.nodeValue=limpiarTexto(n.nodeValue);
+    }
+    ocultar.forEach(function(e){e.hidden=true});
+  }catch(e){}
+}
+window.rsLimpiarTecnico=limpiar;
+try{new MutationObserver(function(ms){var app=document.getElementById('app');if(!app||S.pol||rsEsDev())return;
+  ms.forEach(function(m){m.addedNodes.forEach(function(x){if(x.nodeType===1)limpiar(x);else if(x.nodeType===3&&x.parentNode)limpiar(x.parentNode)})})})
+  .observe(document.getElementById('app'),{childList:true,subtree:true})}catch(e){}
+var R102=render;
+render=function(){
+  var u=usu();
+  if(u&&!S.pol){
+    if(PRUEBAS.indexOf(u.examen)<0){eleccion();return}
+    aplicar(u.examen);
+  }
+  var r=R102.apply(this,arguments);
+  limpiar(document.getElementById('app'));
+  return r;
+};
 })();
 </script>
 <style id="rs94btn">
