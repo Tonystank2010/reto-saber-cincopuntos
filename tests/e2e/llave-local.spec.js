@@ -156,3 +156,25 @@ test('entrar: el enlace de olvide mi contrasena se ve sin escribir el correo y p
   expect(await page.evaluate(() => RS100.claveOk('clave1234'))).toBe(false)
   expect(await page.evaluate(() => RS100.claveOk('Clave1234'))).toBe(true)
 })
+
+// v128 (11-dic): una cuenta ya registrada en la nube que no tiene llave anotada es anterior a las llaves y entra sin pedirla.
+test('cuenta anterior a las llaves (con sesion en la nube y sin llave) no pide llave', async ({ page }) => {
+  const estado = { v: 'no_existe' }
+  await crearCuenta(page, estado)
+  await page.evaluate(() => { delete U().llave; save() })
+  await page.evaluate(() => {
+    RS27.sesion = () => 'uid-anterior'
+    RS27.cliente = () => ({ rpc: async f => ({ data: f === 'rs_mi_llave' ? null : 'no_existe', error: null }) })
+    return RSBAN.revisarLlave()
+  })
+  await expect(page.locator('[data-ban]')).toHaveCount(0)
+  await expect(page.locator('nav')).toBeVisible()
+})
+
+// v128 (11-dic): un correo similar (Gmail con puntos o +algo) cuenta como el mismo.
+test('registro: correo similar a uno existente se considera usado', async ({ page }) => {
+  await page.goto('/juego/Reto-Saber.html')
+  const r = await page.evaluate(() => [correoBase('A.B+x@Gmail.com'), correoBase('ab@gmail.com'), correoBase('a.b@colegio.edu.co'), correoBase('ab@colegio.edu.co')])
+  expect(r[0]).toBe(r[1])
+  expect(r[2]).not.toBe(r[3])
+})

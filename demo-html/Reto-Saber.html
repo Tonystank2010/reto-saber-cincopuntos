@@ -493,9 +493,10 @@ const A={
   else if(ed==='men'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(acu))S.err='Escribe el correo de tu acudiente: es obligatorio si tienes menos de 18 años.';
   else if(ed==='men'&&acu===em)S.err='El correo del acudiente debe ser distinto al tuyo.';
   else if(nm.length<2||nm.length>24)S.err='El nombre de usuario debe tener entre 2 y 24 caracteres.';
+  else if(Object.values(DB.users).some(x=>x&&String(x.name||'').trim().toLowerCase()===nm.toLowerCase()))S.err='Ese nombre de usuario ya está utilizado. Elige otro.';
   else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))S.err='Escribe un correo válido.';
   else if(pw.length<6)S.err='La contraseña debe tener al menos 6 caracteres.';
-  else if(DB.users[em])S.err='Ese correo ya tiene una cuenta. Entra con él.';
+  else if(DB.users[em]||Object.keys(DB.users).some(k=>correoBase(k)===correoBase(em)))S.err='Ese correo ya está utilizado por otra cuenta (aunque cambie algún punto, mayúscula o el +). Entra con él o usa otro correo.';
   else{const u=mkU(nm,em,g('gr'));u.examen=ex;u.menor=ed==='men'?1:0;if(ed==='men')u.acu=acu;window.RS_REG={nombre:nm,grado:gr,llave:hayLl?ll:'',menor:ed==='men',acudiente:ed==='men'?acu:'',examen:ex};u.salt=Math.random().toString(36).slice(2);u.ph=await phNueva(pw,u.salt);u.phv=u.ph.slice(0,3)==='p2.'?2:0;DB.users[em]=u;DB.cur=em;S.view='app';S.tab='camino';S.err='';save()}render()},
  in:async()=>{const em=document.getElementById('em').value.trim().toLowerCase(),u=DB.users[em];S.f={em};const pw=document.getElementById('pw').value;
   if(u&&u.ph===await(u.phv===2?H2(pw,u.salt):H(pw,u.salt))){
@@ -524,6 +525,7 @@ document.addEventListener('keydown',e=>{
 });
 const note='<p class="mu">Práctica para pruebas oficiales · Preguntas de práctica creadas por Reto 5aber · Sin afiliación al ICFES.<br>Uso licenciado. Prohibida su copia o redistribución.</p>';
 const LEGAL=(location.origin&&location.origin.indexOf('http')===0)?location.origin:'https://reto-5aber.vercel.app';
+function correoBase(e){e=String(e||'').trim().toLowerCase();const p=e.split('@');if(p.length!==2)return e;let l=p[0].split('+')[0],d=p[1];if(d==='gmail.com'||d==='googlemail.com'){l=l.replace(/\./g,'');d='gmail.com'}return l+'@'+d}
 function auth(){const t=`<div class="row"><button class="chip ${S.at==='in'?'on':''}" data-a="at" data-v="in">Entrar</button><button class="chip ${S.at==='new'?'on':''}" data-a="at" data-v="new">Crear cuenta</button></div>`;
  const F=S.f||{},em=`<label>Correo electrónico<input id="em" type="email" autocomplete="email" value="${esc(F.em||'')}"></label><br><br>`,pw=`<label>Contraseña<input id="pw" type="password" autocomplete="${S.at==='in'?'current':'new'}-password"></label><br><br>`;
  const b=S.at==='in'?em+pw+'<button data-a="in">Entrar</button><p class="mu">No hay recuperación de contraseña en la app.</p>'
@@ -7675,7 +7677,7 @@ async function revisarLlave(){
     if(!u.llave){
       var cs=sesionLlv();
       if(cs){var m=await cs.rpc('rs_mi_llave');if(DB.cur!==cur||g0!==genLlv||!m||m.error)return;
-        if(m.data){u.llave=String(m.data);try{save()}catch(_){}}else{marcar(u,'sinLlave',1);return}}
+        if(m.data){u.llave=String(m.data);try{save()}catch(_){}}else{/* v128: cuenta ya registrada en la nube sin llave anotada = cuenta anterior a las llaves (el servidor exige la llave al registrarse): entra sin pedirla */marcar(u,'sinLlave',0);marcar(u,'llvOff',0);return}}
       else{var p=await sb.rpc('rs_llave_estado',{p_codigo:''});if(DB.cur!==cur||g0!==genLlv)return;
         if(p&&!p.error&&typeof p.data==='string')marcar(u,'sinLlave',1);return}
     }
