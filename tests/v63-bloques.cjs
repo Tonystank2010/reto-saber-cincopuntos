@@ -264,7 +264,7 @@ check('3-dic: accesos directos del icono (leccion de hoy, repaso y liga) abren e
   html.includes("else if(IR==='liga')A.tab('liga');else if(IR==='leccion')irLeccion();") &&
   html.includes("function insignia(){try{if(!('setAppBadge' in navigator))return;") && html.includes('navigator.clearAppBadge()') && html.includes(';insignia()}') &&
   !html.includes("'':'opacity:.5'}") && html.includes('.chip.rsbq{') &&
-  landingPwa.includes('--gris:#5b6b80') && !landingPwa.includes('--gris:#64748b') &&
+  landingPwa.includes('.sub{color:#465274}') && !landingPwa.includes('#64748b') &&
   fs.existsSync(path.join(RAIZ, 'docs/ACCESIBILIDAD.md')) && fs.existsSync(path.join(RAIZ, 'tests/e2e/accesibilidad.spec.js')) &&
   Number((sw.match(/rscp-v(\d+)/) || [])[1]) >= 72);
 

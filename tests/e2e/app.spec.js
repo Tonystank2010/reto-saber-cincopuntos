@@ -9,11 +9,12 @@ import { registrar } from './local-account.js'
 test('la landing publica carga en la raiz y enlaza al juego', async ({ page }) => {
   await page.goto('/')
   await expect(page).toHaveTitle(/Reto 5aber/)
-  await expect(page.locator('h1')).toContainText('pruebas oficiales')
-  const cta = page.locator('a.cta', { hasText: 'Jugar ahora' }).first()
+  await expect(page.locator('h1')).toContainText('Prepárate para las pruebas oficiales')
+  const cta = page.locator('a.btn-play', { hasText: 'Jugar ahora' }).first()
   const href = await cta.getAttribute('href')
   expect(new URL(href, page.url()).pathname).toBe('/juego/Reto-Saber.html')
-  await expect(page.locator('.areas span.on')).toHaveCount(7)
+  await expect(page.locator('.area h3')).toHaveText(['Saber 11', 'Saber Pro y TyT'])
+  await expect(page.locator('a[href="#"]')).toHaveCount(0)
 })
 
 test('registro, leccion completa y XP local persiste tras recargar', async ({ page }) => {
