@@ -1,0 +1,52 @@
+[
+  {
+    "a": "Lectura Crítica",
+    "c": "Intención y propósito",
+    "d": "facil",
+    "ctx": "Estimadas familias: este mes abrimos la biblioteca del colegio los sábados, de 8 a 12. Queremos que cada estudiante tenga un libro en casa y que lo lea con alguien de su familia. No pedimos comprar nada: los libros se prestan gratis y solo hay que devolverlos en buen estado. También buscamos abuelos, tías y vecinos que quieran leer en voz alta durante media hora. Si puede acompañarnos, escriba su nombre en la lista de la portería. Leer en compañía cambia la forma en que los niños ven los libros.",
+    "e": "¿Para qué se escribió este texto?",
+    "o": ["Para invitar a las familias a leer los sábados", "Para vender libros a las familias", "Para informar las notas del periodo", "Para pedir dinero para la biblioteca"],
+    "k": "A",
+    "x": "El texto abre la biblioteca los sábados, presta libros gratis e invita a las familias a leer. No vende nada ni pide dinero."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Intención y propósito",
+    "d": "facil",
+    "ctx": "Estimadas familias: este mes abrimos la biblioteca del colegio los sábados, de 8 a 12. Queremos que cada estudiante tenga un libro en casa y que lo lea con alguien de su familia. No pedimos comprar nada: los libros se prestan gratis y solo hay que devolverlos en buen estado. También buscamos abuelos, tías y vecinos que quieran leer en voz alta durante media hora. Si puede acompañarnos, escriba su nombre en la lista de la portería. Leer en compañía cambia la forma en que los niños ven los libros.",
+    "e": "¿A quién está dirigido el texto?",
+    "o": ["A los estudiantes de otro colegio", "A las familias del colegio", "A los vecinos del barrio", "A los profesores de música"],
+    "k": "B",
+    "x": "El texto empieza con «Estimadas familias» y habla de los estudiantes del colegio. Su público son las familias de esa institución."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Intención y propósito",
+    "d": "media",
+    "ctx": "Estimadas familias: este mes abrimos la biblioteca del colegio los sábados, de 8 a 12. Queremos que cada estudiante tenga un libro en casa y que lo lea con alguien de su familia. No pedimos comprar nada: los libros se prestan gratis y solo hay que devolverlos en buen estado. También buscamos abuelos, tías y vecinos que quieran leer en voz alta durante media hora. Si puede acompañarnos, escriba su nombre en la lista de la portería. Leer en compañía cambia la forma en que los niños ven los libros.",
+    "e": "La frase «No pedimos comprar nada» busca:",
+    "o": ["Anunciar una rebaja de libros", "Pedir una donación de libros", "Aclarar que el servicio es gratuito", "Explicar cómo devolver los libros"],
+    "k": "C",
+    "x": "La frase evita que las familias crean que deben pagar. Aclara que los libros se prestan gratis y que solo hay que devolverlos."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Intención y propósito",
+    "d": "media",
+    "ctx": "Estimadas familias: este mes abrimos la biblioteca del colegio los sábados, de 8 a 12. Queremos que cada estudiante tenga un libro en casa y que lo lea con alguien de su familia. No pedimos comprar nada: los libros se prestan gratis y solo hay que devolverlos en buen estado. También buscamos abuelos, tías y vecinos que quieran leer en voz alta durante media hora. Si puede acompañarnos, escriba su nombre en la lista de la portería. Leer en compañía cambia la forma en que los niños ven los libros.",
+    "e": "¿Para qué el texto busca abuelos, tías y vecinos?",
+    "o": ["Para cuidar la portería", "Para donar libros nuevos", "Para enseñar a leer a los niños", "Para leer en voz alta"],
+    "k": "D",
+    "x": "El texto lo dice de forma directa: busca personas que quieran leer en voz alta durante media hora. No pide dinero ni libros."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Intención y propósito",
+    "d": "dificil",
+    "ctx": "Estimadas familias: este mes abrimos la biblioteca del colegio los sábados, de 8 a 12. Queremos que cada estudiante tenga un libro en casa y que lo lea con alguien de su familia. No pedimos comprar nada: los libros se prestan gratis y solo hay que devolverlos en buen estado. También buscamos abuelos, tías y vecinos que quieran leer en voz alta durante media hora. Si puede acompañarnos, escriba su nombre en la lista de la portería. Leer en compañía cambia la forma en que los niños ven los libros.",
+    "e": "La última frase, «Leer en compañía cambia la forma en que los niños ven los libros», cumple la función de:",
+    "o": ["Cerrar con una razón que motiva la invitación", "Pedir que devuelvan los libros", "Indicar el horario de la biblioteca", "Contradecir lo dicho antes en el aviso"],
+    "k": "A",
+    "x": "La frase no da instrucciones: da una razón para animar a las familias a participar. Funciona como cierre motivador del texto."
+  }
+]
