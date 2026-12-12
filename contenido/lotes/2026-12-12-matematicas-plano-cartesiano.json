@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Plano cartesiano",
+    "d": "facil",
+    "e": "¿Dónde se ubica el punto (0, 3) en el plano cartesiano?",
+    "o": ["Sobre el eje y", "Sobre el eje x", "En el origen", "En el cuadrante I"],
+    "k": "A",
+    "x": "La primera coordenada es 0, así que el punto no se mueve a la derecha ni a la izquierda. Queda sobre el eje y, a 3 unidades hacia arriba."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Plano cartesiano",
+    "d": "facil",
+    "e": "¿En qué cuadrante está el punto (-4, 2)?",
+    "o": ["Cuadrante I", "Cuadrante II", "Cuadrante III", "Cuadrante IV"],
+    "k": "B",
+    "x": "La coordenada x es negativa y la y es positiva. Esa combinación corresponde al cuadrante II, arriba a la izquierda del origen."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Plano cartesiano",
+    "d": "media",
+    "e": "¿Cuál es el punto medio entre (2, 1) y (6, 5)?",
+    "o": ["(3, 3)", "(4, 2)", "(4, 3)", "(8, 6)"],
+    "k": "C",
+    "x": "El punto medio se halla promediando cada coordenada: (2 + 6)/2 = 4 y (1 + 5)/2 = 3. Es (4, 3)."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Plano cartesiano",
+    "d": "media",
+    "e": "Una recta pasa por los puntos (0, 2) y (4, 10). ¿Cuál es su pendiente?",
+    "o": ["m = 0,5", "m = 4", "m = 8", "m = 2"],
+    "k": "D",
+    "x": "La pendiente es el cambio en y dividido entre el cambio en x: (10 - 2) ÷ (4 - 0) = 8 ÷ 4 = 2."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Plano cartesiano",
+    "d": "dificil",
+    "e": "El punto A está en (2, 3). Si se traslada 4 unidades a la derecha y 2 hacia abajo, ¿en qué punto queda?",
+    "o": ["(6, 1)", "(6, 5)", "(-2, 1)", "(4, 2)"],
+    "k": "A",
+    "x": "A la derecha se suma a x: 2 + 4 = 6. Hacia abajo se resta a y: 3 - 2 = 1. El punto queda en (6, 1)."
+  }
+]
