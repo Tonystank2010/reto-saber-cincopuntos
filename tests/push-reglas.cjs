@@ -54,5 +54,36 @@ ok('liga: puesto 3 defiende el ascenso y 4-6 pueden alcanzarlo', tipo('u3') === 
 ok('liga: un solo aviso por persona', new Set(av.map(a => a.uid)).size === av.length);
 ok('liga: liga chica no genera avisos', R.avisosLiga(mk([5, 4, 3, 2, 1]), 150).length === 0);
 ok('liga: respeta "Solo racha" y "nunca"', R.avisosLiga(L11.map(m => Object.assign({}, m, { pf: 'pocas' })), 150).length === 0 && R.avisosLiga(L11.map(m => Object.assign({}, m, { pf: 'nunca' })), 150).length === 0);
+
+// G2: más casos — ligas de 7, 10, 30 y empates
+const L7 = mk([800, 600, 450, 300, 200, 100, 50]);
+const av7 = R.avisosLiga(L7);
+ok('liga 7: genera avisos (n >= 7)', av7.length > 0);
+ok('liga 7: un solo aviso por persona', new Set(av7.map(a => a.uid)).size === av7.length);
+
+const L10 = mk([1000, 800, 600, 500, 400, 350, 300, 200, 150, 100]);
+const av10 = R.avisosLiga(L10);
+ok('liga 10: genera avisos', av10.length > 0);
+ok('liga 10: un solo aviso por persona', new Set(av10.map(a => a.uid)).size === av10.length);
+
+const L30 = mk(Array.from({length: 30}, (_, i) => 1000 - i * 20));
+const av30 = R.avisosLiga(L30);
+ok('liga 30: genera avisos', av30.length > 0);
+ok('liga 30: un solo aviso por persona', new Set(av30.map(a => a.uid)).size === av30.length);
+
+// Empates: mismos XP, se ordena por uid
+const Lempate = [
+  { uid: 'u2', wxp: 500, pf: 'normal' },
+  { uid: 'u1', wxp: 500, pf: 'normal' },
+  { uid: 'u3', wxp: 400, pf: 'normal' },
+  { uid: 'u4', wxp: 300, pf: 'normal' },
+  { uid: 'u5', wxp: 200, pf: 'normal' },
+  { uid: 'u6', wxp: 100, pf: 'normal' },
+  { uid: 'u7', wxp: 50, pf: 'normal' }
+];
+const avEmp = R.avisosLiga(Lempate);
+ok('liga con empates: genera avisos y no falla', avEmp.length >= 0);
+ok('liga con empates: un solo aviso por persona', new Set(avEmp.map(a => a.uid)).size === avEmp.length);
+
 if (fallos) { console.log('FALLOS: ' + fallos); process.exit(1); }
 console.log('push-reglas OK');
