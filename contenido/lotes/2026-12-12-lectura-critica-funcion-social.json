@@ -1,0 +1,52 @@
+[
+  {
+    "a": "Lectura Crítica",
+    "c": "Función social del texto",
+    "d": "facil",
+    "ctx": "AVISO A LOS VECINOS DEL BARRIO EL PORVENIR. Desde el lunes, el agua llegará solo entre las 5 y las 8 de la mañana. La empresa explica que el tanque del sector se está reparando y que la obra dura dos semanas. Pedimos llenar solo lo necesario y avisar a los vecinos mayores. La junta recuerda que el agua es de todos y que el desperdicio de unos afecta a los demás. Cualquier duda se atiende en la caseta de la junta, de 9 a 11 de la mañana.",
+    "e": "¿Cuál es el propósito principal del aviso?",
+    "o": ["Informar el nuevo horario y pedir cuidado", "Vender tanques de agua a los vecinos", "Contar la historia del barrio", "Quejarse de la empresa que repara el tanque"],
+    "k": "A",
+    "x": "El texto informa el nuevo horario del agua y pide llenar solo lo necesario. No vende nada ni cuenta la historia del barrio."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Función social del texto",
+    "d": "facil",
+    "ctx": "AVISO A LOS VECINOS DEL BARRIO EL PORVENIR. Desde el lunes, el agua llegará solo entre las 5 y las 8 de la mañana. La empresa explica que el tanque del sector se está reparando y que la obra dura dos semanas. Pedimos llenar solo lo necesario y avisar a los vecinos mayores. La junta recuerda que el agua es de todos y que el desperdicio de unos afecta a los demás. Cualquier duda se atiende en la caseta de la junta, de 9 a 11 de la mañana.",
+    "e": "¿A quién se dirige el texto?",
+    "o": ["A los empleados de la empresa de agua", "A los vecinos del barrio El Porvenir", "A los estudiantes de un colegio", "A los visitantes de la ciudad"],
+    "k": "B",
+    "x": "El aviso empieza con «A LOS VECINOS DEL BARRIO EL PORVENIR» y les pide avisar a los vecinos mayores. Su público son los habitantes del barrio."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Función social del texto",
+    "d": "media",
+    "ctx": "AVISO A LOS VECINOS DEL BARRIO EL PORVENIR. Desde el lunes, el agua llegará solo entre las 5 y las 8 de la mañana. La empresa explica que el tanque del sector se está reparando y que la obra dura dos semanas. Pedimos llenar solo lo necesario y avisar a los vecinos mayores. La junta recuerda que el agua es de todos y que el desperdicio de unos afecta a los demás. Cualquier duda se atiende en la caseta de la junta, de 9 a 11 de la mañana.",
+    "e": "¿Qué función cumple la frase «el agua es de todos» dentro del aviso?",
+    "o": ["Explicar cuánto cuesta el agua", "Justificar la reparación del tanque", "Recordar que el cuidado es responsabilidad común", "Anunciar el horario del servicio"],
+    "k": "C",
+    "x": "La frase aparece junto al pedido de no desperdiciar. Sirve para recordar que el cuidado del agua es tarea de toda la comunidad."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Función social del texto",
+    "d": "media",
+    "ctx": "AVISO A LOS VECINOS DEL BARRIO EL PORVENIR. Desde el lunes, el agua llegará solo entre las 5 y las 8 de la mañana. La empresa explica que el tanque del sector se está reparando y que la obra dura dos semanas. Pedimos llenar solo lo necesario y avisar a los vecinos mayores. La junta recuerda que el agua es de todos y que el desperdicio de unos afecta a los demás. Cualquier duda se atiende en la caseta de la junta, de 9 a 11 de la mañana.",
+    "e": "El aviso pide avisar a los vecinos mayores. ¿Para qué lo pide?",
+    "o": ["Para que paguen el agua", "Para que reclamen a la empresa", "Para que llenen más tanques", "Para que no se queden sin agua"],
+    "k": "D",
+    "x": "Como el agua llega solo tres horas, quien no se entera puede quedarse sin agua. Por eso piden avisar a los mayores."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Función social del texto",
+    "d": "dificil",
+    "ctx": "AVISO A LOS VECINOS DEL BARRIO EL PORVENIR. Desde el lunes, el agua llegará solo entre las 5 y las 8 de la mañana. La empresa explica que el tanque del sector se está reparando y que la obra dura dos semanas. Pedimos llenar solo lo necesario y avisar a los vecinos mayores. La junta recuerda que el agua es de todos y que el desperdicio de unos afecta a los demás. Cualquier duda se atiende en la caseta de la junta, de 9 a 11 de la mañana.",
+    "e": "¿Qué tipo de texto es y qué papel cumple en la comunidad?",
+    "o": ["Un aviso de la junta que organiza el cuidado del agua", "Una carta personal entre dos vecinos", "Un cuento sobre un barrio sin agua", "Una receta para ahorrar agua en casa"],
+    "k": "A",
+    "x": "El texto es un aviso de la junta del barrio. Informa, pide colaboración y da un lugar de contacto: así organiza el cuidado del agua."
+  }
+]
