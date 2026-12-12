@@ -1,0 +1,52 @@
+[
+  {
+    "a": "Inglés",
+    "c": "Palabras en contexto",
+    "d": "facil",
+    "ctx": "Last Saturday, my neighbor Lucia found a small dog near the park. The dog had a red collar but no name tag. Lucia knocked on every door in the street, but nobody knew the owner. She gave the dog water and a piece of bread, and then she called the animal center. Two hours later, a boy arrived on his bicycle. He was crying. The dog ran to him and jumped into his arms. The boy said the dog's name was Rocky and that he had escaped through the garden gate. Lucia smiled and said, 'Next time, close the gate.'",
+    "e": "In the text, 'collar' means:",
+    "o": ["a dog's neck band", "a piece of bread", "a garden gate", "a bicycle wheel"],
+    "k": "A",
+    "x": "A collar is the band a dog wears around its neck. The text says the dog had a red collar but no name tag."
+  },
+  {
+    "a": "Inglés",
+    "c": "Palabras en contexto",
+    "d": "facil",
+    "ctx": "Last Saturday, my neighbor Lucia found a small dog near the park. The dog had a red collar but no name tag. Lucia knocked on every door in the street, but nobody knew the owner. She gave the dog water and a piece of bread, and then she called the animal center. Two hours later, a boy arrived on his bicycle. He was crying. The dog ran to him and jumped into his arms. The boy said the dog's name was Rocky and that he had escaped through the garden gate. Lucia smiled and said, 'Next time, close the gate.'",
+    "e": "'Knocked on every door' means Lucia:",
+    "o": ["opened all the doors", "hit the doors to ask for help", "painted the doors red", "closed the doors quickly"],
+    "k": "B",
+    "x": "When you knock on a door, you hit it to let people know you are there. Lucia did that to ask about the dog."
+  },
+  {
+    "a": "Inglés",
+    "c": "Palabras en contexto",
+    "d": "media",
+    "ctx": "Last Saturday, my neighbor Lucia found a small dog near the park. The dog had a red collar but no name tag. Lucia knocked on every door in the street, but nobody knew the owner. She gave the dog water and a piece of bread, and then she called the animal center. Two hours later, a boy arrived on his bicycle. He was crying. The dog ran to him and jumped into his arms. The boy said the dog's name was Rocky and that he had escaped through the garden gate. Lucia smiled and said, 'Next time, close the gate.'",
+    "e": "The boy was crying because:",
+    "o": ["he lost his bicycle", "the dog bit him", "he found his dog", "Lucia was angry with him"],
+    "k": "C",
+    "x": "The boy cries when he sees his dog again. The text shows a happy reunion, not a bicycle problem or a bite."
+  },
+  {
+    "a": "Inglés",
+    "c": "Palabras en contexto",
+    "d": "media",
+    "ctx": "Last Saturday, my neighbor Lucia found a small dog near the park. The dog had a red collar but no name tag. Lucia knocked on every door in the street, but nobody knew the owner. She gave the dog water and a piece of bread, and then she called the animal center. Two hours later, a boy arrived on his bicycle. He was crying. The dog ran to him and jumped into his arms. The boy said the dog's name was Rocky and that he had escaped through the garden gate. Lucia smiled and said, 'Next time, close the gate.'",
+    "e": "In 'he had escaped through the garden gate', 'escaped' means:",
+    "o": ["slept in the garden", "ate something", "jumped with joy", "got out of the place"],
+    "k": "D",
+    "x": "'Escape' means to get out of a place where you were kept. The dog got out through the garden gate."
+  },
+  {
+    "a": "Inglés",
+    "c": "Palabras en contexto",
+    "d": "dificil",
+    "ctx": "Last Saturday, my neighbor Lucia found a small dog near the park. The dog had a red collar but no name tag. Lucia knocked on every door in the street, but nobody knew the owner. She gave the dog water and a piece of bread, and then she called the animal center. Two hours later, a boy arrived on his bicycle. He was crying. The dog ran to him and jumped into his arms. The boy said the dog's name was Rocky and that he had escaped through the garden gate. Lucia smiled and said, 'Next time, close the gate.'",
+    "e": "What does Lucia's last sentence suggest?",
+    "o": ["The boy should close the gate", "She wants to keep the dog", "The dog is dangerous for children", "The boy should buy a new collar"],
+    "k": "A",
+    "x": "Lucia returns the dog and asks the boy to close the gate next time. That suggests he should be more careful so the dog does not escape again."
+  }
+]
