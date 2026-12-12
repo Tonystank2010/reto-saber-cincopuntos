@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Sociales y Ciudadanas",
+    "c": "Deberes ciudadanos",
+    "d": "facil",
+    "e": "¿Cuál de estos es un deber ciudadano?",
+    "o": ["Respetar las normas y los derechos de los demás", "Votar solo cuando le conviene a uno", "Pagar impuestos solo si sobra dinero", "Ignorar las normas que no gustan"],
+    "k": "A",
+    "x": "Cumplir las normas y respetar los derechos de los demás es un deber de toda persona. Votar y pagar impuestos no son opcionales."
+  },
+  {
+    "a": "Sociales y Ciudadanas",
+    "c": "Deberes ciudadanos",
+    "d": "facil",
+    "e": "Pagar los impuestos sirve para:",
+    "o": ["Aumentar las ganancias privadas", "Financiar bienes y servicios públicos", "Reducir la población del país", "Elegir al presidente del país"],
+    "k": "B",
+    "x": "Con los impuestos se financian escuelas, hospitales, vías y seguridad. No son una ganancia privada ni sirven para elegir gobernantes."
+  },
+  {
+    "a": "Sociales y Ciudadanas",
+    "c": "Deberes ciudadanos",
+    "d": "media",
+    "e": "¿Cuál acción muestra cuidado del espacio público?",
+    "o": ["Dejar basura en el parque", "Pintar paredes sin permiso", "Usar las canchas y dejarlas limpias", "Ocupar la ciclovía con carros"],
+    "k": "C",
+    "x": "Usar los espacios comunes y dejarlos en buen estado es cuidar lo que es de todos. Las otras acciones dañan o privan del espacio a los demás."
+  },
+  {
+    "a": "Sociales y Ciudadanas",
+    "c": "Deberes ciudadanos",
+    "d": "media",
+    "e": "El voto es un derecho y también:",
+    "o": ["Una obligación para los menores", "Un privilegio de algunas familias", "Una compra que se puede negociar", "Una responsabilidad ciudadana"],
+    "k": "D",
+    "x": "Votar es un derecho y una responsabilidad con la comunidad. No es un privilegio ni algo que se compre o se negocie."
+  },
+  {
+    "a": "Sociales y Ciudadanas",
+    "c": "Deberes ciudadanos",
+    "d": "dificil",
+    "e": "Una persona ve que su vecino arroja escombros a una quebrada. ¿Cuál es la conducta más ciudadana?",
+    "o": ["Avisar a la autoridad y buscar una solución", "Hacer lo mismo para no perder", "Grabarlo y no hacer nada después", "Mudarse a otro barrio de la ciudad"],
+    "k": "A",
+    "x": "Informar a la autoridad y buscar una solución protege el agua y la comunidad. Copiar la conducta o no hacer nada empeora el daño."
+  }
+]
