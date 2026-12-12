@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Ecuaciones cuadráticas",
+    "d": "facil",
+    "e": "¿Cuál es la solución positiva de x² = 49?",
+    "o": ["x = 7", "x = 5", "x = 14", "x = 24,5"],
+    "k": "A",
+    "x": "Al sacar raíz cuadrada a 49 se obtiene 7, porque 7 × 7 = 49. La ecuación también tiene la solución -7, pero la pregunta pide la positiva."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Ecuaciones cuadráticas",
+    "d": "facil",
+    "e": "¿Cuál de estas ecuaciones es cuadrática?",
+    "o": ["2x + 1 = 5 + x", "x² - 3x + 2 = 0", "3x + 2 = 14 + x", "x/2 + 4 = 2 + x"],
+    "k": "B",
+    "x": "Una ecuación es cuadrática cuando el mayor exponente de la incógnita es 2. Solo x² - 3x + 2 = 0 cumple eso."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Ecuaciones cuadráticas",
+    "d": "media",
+    "e": "¿Cuál es la suma de las soluciones de x² - 5x + 6 = 0?",
+    "o": ["1", "6", "5", "10"],
+    "k": "C",
+    "x": "Las soluciones son 2 y 3, porque (x - 2)(x - 3) = 0. Su suma es 2 + 3 = 5, que también coincide con -b/a = 5/1."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Ecuaciones cuadráticas",
+    "d": "media",
+    "e": "Un terreno rectangular tiene área 24 m² y su largo mide 2 m más que el ancho. Si el ancho es x, ¿cuál ecuación representa la situación?",
+    "o": ["x + 2 = 24", "2x + 2(x + 2) = 24", "x² = 24", "x(x + 2) = 24"],
+    "k": "D",
+    "x": "El área de un rectángulo es ancho por largo: x(x + 2). Como el área es 24, la ecuación es x(x + 2) = 24. Las otras opciones son perímetro o sumas."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Ecuaciones cuadráticas",
+    "d": "dificil",
+    "e": "La altura de una pelota, en metros, sigue el modelo h = -t² + 4t, donde t es el tiempo en segundos. ¿En qué tiempo alcanza su altura máxima?",
+    "o": ["2 segundos", "4 segundos", "1 segundo", "3 segundos"],
+    "k": "A",
+    "x": "La parábola h = -(t² - 4t) = -(t - 2)² + 4 tiene su vértice en t = 2. Allí la altura es 4 m, la máxima."
+  }
+]
