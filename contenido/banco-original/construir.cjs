@@ -115,6 +115,47 @@ fs.writeFileSync(path.join(DIR, 'banco.json'), JSON.stringify({
 const paraJuego = [];
 for (const p of pruebas) for (const a of p.areas) for (const b of a.bloques) for (const q of b.preguntas)
   paraJuego.push({ id: q.id, p: p.nombre, a: a.nombre, c: q.comp, ctx: b.contexto || undefined, e: q.e, o: q.o, k: q.k, x: q.x });
+// ---------- lotes nuevos (contenido/lotes/*.json, Saber 11) ----------
+// Se anexan al banco del juego. No cuentan en el control 40/20, en banco.json ni en el PDF.
+// Orden de opciones: la correcta rota A-B-C-D y las demás se mezclan de forma determinista.
+const AREA_LOTE = {
+  'Matemáticas': ['MA', 'Matemáticas'], 'Lectura Crítica': ['LC', 'Lectura Crítica'], 'Ciencias Naturales': ['CN', 'Ciencias Naturales'],
+  'Sociales': ['SC', 'Sociales y Ciudadanas'], 'Sociales y Ciudadanas': ['SC', 'Sociales y Ciudadanas'], 'Inglés': ['IN', 'Inglés']
+};
+const DIR_LOTES = path.join(RAIZ, 'contenido', 'lotes');
+const vistosLote = new Set(paraJuego.map(q => q.e));
+const contLote = {};
+let nLotes = 0;
+if (fs.existsSync(DIR_LOTES)) {
+  for (const f of fs.readdirSync(DIR_LOTES).filter(x => x.endsWith('.json')).sort()) {
+    const lote = JSON.parse(fs.readFileSync(path.join(DIR_LOTES, f), 'utf8'));
+    for (const q of lote) {
+      const ar = AREA_LOTE[q.a];
+      if (!ar) { errores.push(`${f}: área desconocida ${q.a}`); continue; }
+      contLote[ar[0]] = (contLote[ar[0]] || 0) + 1;
+      const id = `S11-${ar[0]}-F${String(contLote[ar[0]]).padStart(3, '0')}`;
+      if (!q.e || !Array.isArray(q.o) || q.o.length !== 4 || !LETRAS.includes(q.k) || !q.x || !q.c) errores.push(`${id} (${f}): estructura inválida`);
+      else if (new Set(q.o).size !== 4) errores.push(`${id} (${f}): opciones repetidas`);
+      else if (vistosLote.has(q.e)) errores.push(`${id} (${f}): enunciado repetido`);
+      else {
+        vistosLote.add(q.e);
+        const correcta = q.o[LETRAS.indexOf(q.k)];
+        let op = q.o.slice();
+        if (!op.every(t => /^[0-9, ]+$/.test(t))) {
+          const rnd = prng(hash(id));
+          const otras = op.filter(t => t !== correcta);
+          for (let i = otras.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [otras[i], otras[j]] = [otras[j], otras[i]]; }
+          otras.splice((contLote[ar[0]] - 1 + hash('lotes' + ar[0])) % 4, 0, correcta);
+          op = otras;
+        }
+        paraJuego.push({ id, p: 'Saber 11', a: ar[1], c: q.c, ctx: q.ctx || undefined, e: q.e, o: op, k: LETRAS[op.indexOf(correcta)], x: q.x });
+        nLotes++;
+      }
+    }
+  }
+}
+if (errores.length) { console.error('ERRORES en lotes:\n' + errores.join('\n')); process.exit(1); }
+
 fs.writeFileSync(path.join(RAIZ, 'public', 'juego', 'banco-original.js'),
   '/* Reto 5aber v97: banco original de 5PUNTOS SAS (generado por contenido/banco-original/construir.cjs; no editar a mano).\n' +
   '   Preguntas originales estilo Saber, sin preguntas ni marca del Icfes. Se carga solo al abrir la práctica. */\n' +
