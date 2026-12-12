@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Tablas de frecuencia",
+    "d": "facil",
+    "e": "Una tabla muestra que 3 estudiantes eligieron fútbol, 5 básquet y 2 natación. ¿Cuántos estudiantes respondieron?",
+    "o": ["10 estudiantes", "8 estudiantes", "12 estudiantes", "15 estudiantes"],
+    "k": "A",
+    "x": "El total es la suma de las frecuencias: 3 + 5 + 2 = 10. Elegir el mayor o multiplicar da las otras cifras."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Tablas de frecuencia",
+    "d": "facil",
+    "e": "En esa misma tabla, el deporte más elegido es:",
+    "o": ["Fútbol", "Básquet", "Natación", "No se puede saber"],
+    "k": "B",
+    "x": "La frecuencia más alta es 5, que corresponde a básquet. Por eso es el deporte más elegido."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Tablas de frecuencia",
+    "d": "media",
+    "e": "En una tabla de frecuencias, la frecuencia relativa de un dato se calcula:",
+    "o": ["Sumando todas las frecuencias", "Restando la frecuencia absoluta del total", "Dividiendo su frecuencia entre el total", "Multiplicando la frecuencia por el total"],
+    "k": "C",
+    "x": "La frecuencia relativa compara una frecuencia con el total: se divide la frecuencia del dato entre el número total de datos."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Tablas de frecuencia",
+    "d": "media",
+    "e": "De 20 estudiantes, 8 prefieren música, 6 deporte y 6 lectura. ¿Qué porcentaje prefiere música?",
+    "o": ["20 %", "30 %", "35 %", "40 %"],
+    "k": "D",
+    "x": "La frecuencia relativa es 8 ÷ 20 = 0,4. Al pasarla a porcentaje, 0,4 × 100 = 40 %."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Tablas de frecuencia",
+    "d": "dificil",
+    "e": "En una tabla, las frecuencias son 4, 6, 10 y 5. ¿Qué porcentaje del total representa la frecuencia 10?",
+    "o": ["40 %", "25 %", "30 %", "50 %"],
+    "k": "A",
+    "x": "El total es 4 + 6 + 10 + 5 = 25. La frecuencia 10 representa 10 ÷ 25 = 0,4, es decir, 40 %."
+  }
+]
