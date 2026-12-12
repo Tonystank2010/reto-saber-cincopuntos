@@ -4,7 +4,7 @@
     "c": "Conteo y combinatoria",
     "d": "facil",
     "e": "Una camisa se ofrece en 4 colores y un pantalón en 3 colores. ¿Cuántos conjuntos distintos de camisa y pantalón se pueden formar?",
-    "o": ["12 menús", "7 menús", "3 menús", "24 menús"],
+    "o": ["12 conjuntos", "7 conjuntos", "3 conjuntos", "24 conjuntos"],
     "k": "A",
     "x": "Por cada camisa se puede elegir cualquiera de los 3 pantalones. Son 4 × 3 = 12 combinaciones distintas."
   },
