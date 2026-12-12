@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Sociales y Ciudadanas",
+    "c": "Territorio y conflictos",
+    "d": "facil",
+    "e": "Un conflicto territorial ocurre cuando:",
+    "o": ["Dos grupos reclaman el mismo espacio", "Un país cambia de moneda", "Una ciudad aumenta su población", "Un río se seca en verano"],
+    "k": "A",
+    "x": "El conflicto territorial surge cuando dos o más grupos consideran que un espacio les pertenece. Los otros hechos no implican disputa por el territorio."
+  },
+  {
+    "a": "Sociales y Ciudadanas",
+    "c": "Territorio y conflictos",
+    "d": "facil",
+    "e": "En Colombia, muchos conflictos por la tierra se relacionan con:",
+    "o": ["La falta de ríos navegables", "La concentración de la propiedad", "El exceso de vivienda urbana", "La disminución del turismo"],
+    "k": "B",
+    "x": "La concentración de la tierra en pocas manos ha sido una causa histórica de conflictos. El acceso desigual genera disputas por el uso y la propiedad."
+  },
+  {
+    "a": "Sociales y Ciudadanas",
+    "c": "Territorio y conflictos",
+    "d": "media",
+    "e": "Un acuerdo de paz busca, entre otras cosas:",
+    "o": ["Aumentar todos los impuestos", "Cambiar la Constitución completa", "Resolver las causas del conflicto", "Eliminar las elecciones"],
+    "k": "C",
+    "x": "Un acuerdo de paz no solo detiene la violencia: también busca atender las causas, como la tierra, la pobreza y la falta de participación."
+  },
+  {
+    "a": "Sociales y Ciudadanas",
+    "c": "Territorio y conflictos",
+    "d": "media",
+    "e": "¿Qué actor suele mediar en un conflicto entre comunidades por límites de tierra?",
+    "o": ["Un banco privado", "Una empresa de transporte", "Un club deportivo", "Una autoridad del Estado"],
+    "k": "D",
+    "x": "Las autoridades del Estado, como las alcaldías o las oficinas de tierras, pueden mediar y aplicar la ley. Los actores privados no tienen esa función."
+  },
+  {
+    "a": "Sociales y Ciudadanas",
+    "c": "Territorio y conflictos",
+    "d": "dificil",
+    "e": "Dos veredas reclaman un terreno. ¿Cuál acción ayuda más a resolver el conflicto de forma pacífica?",
+    "o": ["Buscar un acuerdo con apoyo de una autoridad", "Bloquear el paso a la otra vereda", "Destruir los linderos del terreno", "Ignorar el problema hasta que se olvide"],
+    "k": "A",
+    "x": "El diálogo con una autoridad neutral permite revisar documentos y llegar a un acuerdo. Bloquear o destruir linderos aumenta el conflicto."
+  }
+]
