@@ -108,7 +108,8 @@ check('X-Content-Type-Options: nosniff', globales['x-content-type-options'] === 
 check('X-Frame-Options contra clickjacking', /^(DENY|SAMEORIGIN)$/.test(globales['x-frame-options'] || ''))
 check('Referrer-Policy estricta', /strict-origin|no-referrer/.test(globales['referrer-policy'] || ''))
 check('Permissions-Policy bloquea camara, microfono y ubicacion', /camera=\(\)/.test(globales['permissions-policy'] || '') && /microphone=\(\)/.test(globales['permissions-policy']) && /geolocation=\(\)/.test(globales['permissions-policy']))
-const e2e = leer('tools/servidor-e2e.cjs')
+// Windows: el archivo puede tener CRLF; se normaliza para comparar la CSP.
+const e2e = leer('tools/servidor-e2e.cjs').replace(/\r\n/g, '\n')
 const cspE2e = (e2e.match(/const CSP =([\s\S]*?)\n\n/) || ['', ''])[1].match(/"([^"]*)"/g)
 check('el servidor E2E usa la misma CSP que produccion', !!cspE2e && cspE2e.map(s => s.slice(1, -1)).join('') === csp)
 check('el servidor E2E impide salir de public/ (path traversal)', /startsWith\(path\.join\(RAIZ, 'public'\)\)/.test(e2e))

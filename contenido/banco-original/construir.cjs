@@ -104,7 +104,7 @@ todas.forEach(q => claves[q.k]++);
 
 if (errores.length) { console.error('ERRORES:\n' + errores.join('\n')); process.exit(1); }
 
-fs.writeFileSync(path.join(DIR, 'banco.json'), JSON.stringify({
+if (!process.argv.includes('--check')) fs.writeFileSync(path.join(DIR, 'banco.json'), JSON.stringify({
   titulo: 'Banco original de preguntas estilo Saber', version: '2.0',
   autores: 'Samuel y Sergio', titular: '5PUNTOS SAS', total: todas.length,
   nota: 'Preguntas originales. No provienen de los cuadernillos ni del banco del Icfes y no usan su marca.',
@@ -156,10 +156,33 @@ if (fs.existsSync(DIR_LOTES)) {
 }
 if (errores.length) { console.error('ERRORES en lotes:\n' + errores.join('\n')); process.exit(1); }
 
-fs.writeFileSync(path.join(RAIZ, 'public', 'juego', 'banco-original.js'),
+const cargoBanco =
   '/* Reto 5aber v97: banco original de 5PUNTOS SAS (generado por contenido/banco-original/construir.cjs; no editar a mano).\n' +
   '   Preguntas originales estilo Saber, sin preguntas ni marca del Icfes. Se carga solo al abrir la práctica. */\n' +
-  'window.RS97BANCO=' + JSON.stringify(paraJuego) + ';\n');
+  'window.RS97BANCO=' + JSON.stringify(paraJuego) + ';\n';
+
+const copias = [
+  path.join(RAIZ, 'public', 'juego', 'banco-original.js'),
+  path.join(RAIZ, 'demo-html', 'banco-original.js'),
+  path.join(RAIZ, 'desktop', 'app', 'banco-original.js')
+];
+
+// --check: no escribe nada; falla si alguna de las tres copias no esta al dia con los lotes.
+if (process.argv.includes('--check')) {
+  const sinCR = s => s.replace(/\r\n/g, '\n');
+  const viejas = copias.filter(d => {
+    try { return sinCR(fs.readFileSync(d, 'utf8')) !== sinCR(cargoBanco) } catch (e) { return true }
+  });
+  if (viejas.length) {
+    console.error('Banco desincronizado con contenido/lotes/: ' + viejas.map(d => path.relative(RAIZ, d)).join(', '));
+    console.error('Corre: node contenido/banco-original/construir.cjs --sin-pdf y node tools/sincronizar-copias.cjs');
+    process.exit(1);
+  }
+  console.log('banco al dia (' + paraJuego.length + ' preguntas)');
+  process.exit(0);
+}
+
+fs.writeFileSync(copias[0], cargoBanco);
 
 // ---------- HTML ----------
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');

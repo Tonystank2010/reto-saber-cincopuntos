@@ -67,7 +67,9 @@ if (require.main === module) {
   const nuevo = demo(canonico())
   if (process.argv.includes('--check')) {
     const actual = fs.existsSync(DESTINO) ? fs.readFileSync(DESTINO, 'utf8') : ''
-    if (actual !== nuevo) {
+    // Windows: el archivo del repositorio puede tener CRLF y el generador escribe LF.
+    const sinCR = s => s.replace(/\r\n/g, '\n')
+    if (sinCR(actual) !== sinCR(nuevo)) {
       console.error('La demo no esta al dia: corre node tools/generar-demo.cjs')
       process.exit(1)
     }
