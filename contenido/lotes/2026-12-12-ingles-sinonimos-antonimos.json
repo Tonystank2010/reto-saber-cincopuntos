@@ -13,9 +13,9 @@
     "c": "Sinónimos y antónimos",
     "d": "facil",
     "e": "Which word is the opposite of 'expensive'?",
-    "o": ["large size", "cheap price", "new model", "slow speed"],
+    "o": ["large", "cheap", "fresh", "quick"],
     "k": "B",
-    "x": "'Cheap' is the opposite of 'expensive'. Large, new and slow do not refer to price."
+    "x": "'Cheap' is the opposite of 'expensive'. 'Large', 'fresh' and 'quick' do not refer to price."
   },
   {
     "a": "Inglés",
