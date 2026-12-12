@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Sucesiones y patrones",
+    "d": "facil",
+    "e": "En la sucesión 2, 4, 6, 8, ¿qué número sigue?",
+    "o": ["10 unidades", "9 unidades", "12 unidades", "16 unidades"],
+    "k": "A",
+    "x": "Cada término aumenta de 2 en 2. Después del 8 viene el 10, no el 9 ni el 12."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Sucesiones y patrones",
+    "d": "facil",
+    "e": "La sucesión 1, 4, 9, 16 corresponde a:",
+    "o": ["Los números pares del conjunto", "Los cuadrados de los naturales", "Los números primos del conjunto", "Los múltiplos de tres del conjunto"],
+    "k": "B",
+    "x": "1 = 1², 4 = 2², 9 = 3² y 16 = 4². Por eso la sucesión son los cuadrados de los números naturales."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Sucesiones y patrones",
+    "d": "media",
+    "e": "¿Cuál es el término 10 de la sucesión que empieza 5, 8, 11, 14?",
+    "o": ["29", "30", "32", "35"],
+    "k": "C",
+    "x": "La sucesión crece de 3 en 3. El término 10 es 5 + 9 × 3 = 32. Contar mal los saltos da 29 o 35."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Sucesiones y patrones",
+    "d": "media",
+    "e": "La sucesión 3, 6, 12, 24 sigue la regla de:",
+    "o": ["Sumar 3 unidades cada vez", "Sumar 6 unidades cada vez", "Multiplicar por 3 cada vez", "Multiplicar por 2 cada vez"],
+    "k": "D",
+    "x": "Cada término es el doble del anterior: 3 × 2 = 6, 6 × 2 = 12 y 12 × 2 = 24. Por eso la regla es multiplicar por 2."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Sucesiones y patrones",
+    "d": "dificil",
+    "e": "En una sucesión, cada término es la suma de los dos anteriores: 1, 1, 2, 3, 5. ¿Cuál es el siguiente término?",
+    "o": ["8", "6", "7", "10"],
+    "k": "A",
+    "x": "El siguiente término es la suma de 3 y 5: 3 + 5 = 8. Sumar solo el último término daría 6 o 7, y eso rompe la regla."
+  }
+]
