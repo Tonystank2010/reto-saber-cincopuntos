@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Inglés",
+    "c": "Sinónimos y antónimos",
+    "d": "facil",
+    "e": "Which word is a synonym of 'happy'?",
+    "o": ["glad", "sad", "angry", "tired"],
+    "k": "A",
+    "x": "'Glad' means the same as 'happy'. The other words describe different feelings, not joy."
+  },
+  {
+    "a": "Inglés",
+    "c": "Sinónimos y antónimos",
+    "d": "facil",
+    "e": "Which word is the opposite of 'expensive'?",
+    "o": ["large size", "cheap price", "new model", "slow speed"],
+    "k": "B",
+    "x": "'Cheap' is the opposite of 'expensive'. Large, new and slow do not refer to price."
+  },
+  {
+    "a": "Inglés",
+    "c": "Sinónimos y antónimos",
+    "d": "media",
+    "e": "'The soup was delicious.' Which word could replace 'delicious'?",
+    "o": ["dirty", "cold", "tasty", "empty"],
+    "k": "C",
+    "x": "'Tasty' keeps the idea that the soup was good to eat. The other words describe other qualities."
+  },
+  {
+    "a": "Inglés",
+    "c": "Sinónimos y antónimos",
+    "d": "media",
+    "e": "Which pair are antonyms?",
+    "o": ["big – large", "quick – fast", "small – little", "early – late"],
+    "k": "D",
+    "x": "'Early' and 'late' have opposite meanings. The other pairs are synonyms."
+  },
+  {
+    "a": "Inglés",
+    "c": "Sinónimos y antónimos",
+    "d": "dificil",
+    "e": "'The instructions were clear.' Which word is the opposite of 'clear' here?",
+    "o": ["a bit confusing", "very simple", "quite short", "really useful"],
+    "k": "A",
+    "x": "If instructions are not clear, they are confusing. 'Simple' and 'short' do not mean the opposite of clear."
+  }
+]
