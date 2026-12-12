@@ -1,0 +1,52 @@
+[
+  {
+    "a": "Inglés",
+    "c": "Propósito comunicativo",
+    "d": "facil",
+    "ctx": "NOTICE: The school library will close at 2 p.m. on Friday for repairs. Students who need books for the weekend must borrow them before 1:30 p.m. on Thursday. The return date moves to Monday. We are sorry for the change. If you have a test on Friday, ask your teacher for a copy of the reading. The library will open again on Saturday at 8 a.m.",
+    "e": "What is the purpose of the notice?",
+    "o": ["To announce a schedule change", "To sell used books to students", "To announce a school party", "To explain how to write a report"],
+    "k": "A",
+    "x": "The notice explains new times for borrowing books and the new return date. It informs students about a change in the schedule."
+  },
+  {
+    "a": "Inglés",
+    "c": "Propósito comunicativo",
+    "d": "facil",
+    "ctx": "NOTICE: The school library will close at 2 p.m. on Friday for repairs. Students who need books for the weekend must borrow them before 1:30 p.m. on Thursday. The return date moves to Monday. We are sorry for the change. If you have a test on Friday, ask your teacher for a copy of the reading. The library will open again on Saturday at 8 a.m.",
+    "e": "When must students borrow books for the weekend?",
+    "o": ["On Friday at 2 p.m.", "Before 1:30 p.m. on Thursday", "On Saturday at 8 a.m.", "On Monday morning early"],
+    "k": "B",
+    "x": "The notice says students must borrow the books before 1:30 p.m. on Thursday, because the library closes on Friday."
+  },
+  {
+    "a": "Inglés",
+    "c": "Propósito comunicativo",
+    "d": "media",
+    "ctx": "NOTICE: The school library will close at 2 p.m. on Friday for repairs. Students who need books for the weekend must borrow them before 1:30 p.m. on Thursday. The return date moves to Monday. We are sorry for the change. If you have a test on Friday, ask your teacher for a copy of the reading. The library will open again on Saturday at 8 a.m.",
+    "e": "Why will the library close on Friday?",
+    "o": ["For a school party", "For the weekend", "For repairs", "For a test"],
+    "k": "C",
+    "x": "The first sentence says the library will close 'for repairs'. The test and the weekend are mentioned for other reasons."
+  },
+  {
+    "a": "Inglés",
+    "c": "Propósito comunicativo",
+    "d": "media",
+    "ctx": "NOTICE: The school library will close at 2 p.m. on Friday for repairs. Students who need books for the weekend must borrow them before 1:30 p.m. on Thursday. The return date moves to Monday. We are sorry for the change. If you have a test on Friday, ask your teacher for a copy of the reading. The library will open again on Saturday at 8 a.m.",
+    "e": "What should a student do if they have a test on Friday?",
+    "o": ["Buy the book at the library", "Go to the library at 2 p.m.", "Wait until Monday to study", "Ask the teacher for a copy"],
+    "k": "D",
+    "x": "The notice tells students with a Friday test to ask their teacher for a copy of the reading, because the library will be closed."
+  },
+  {
+    "a": "Inglés",
+    "c": "Propósito comunicativo",
+    "d": "dificil",
+    "ctx": "NOTICE: The school library will close at 2 p.m. on Friday for repairs. Students who need books for the weekend must borrow them before 1:30 p.m. on Thursday. The return date moves to Monday. We are sorry for the change. If you have a test on Friday, ask your teacher for a copy of the reading. The library will open again on Saturday at 8 a.m.",
+    "e": "The sentence 'We are sorry for the change' shows:",
+    "o": ["a polite tone from the library", "a warning about a fine", "a rule for teachers", "a joke about the weekend"],
+    "k": "A",
+    "x": "The library apologizes for the inconvenience. That shows a polite tone toward the students."
+  }
+]
