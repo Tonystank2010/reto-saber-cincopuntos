@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Sociales y Ciudadanas",
+    "c": "Conflicto y memoria",
+    "d": "facil",
+    "e": "¿Para qué sirve la memoria histórica?",
+    "o": ["Recordar el pasado para no repetirlo", "Olvidar los conflictos del país", "Cambiar los hechos ocurridos", "Elegir a los gobernantes"],
+    "k": "A",
+    "x": "La memoria histórica conserva lo ocurrido y las voces de las víctimas. Su fin es aprender del pasado para evitar que se repita."
+  },
+  {
+    "a": "Sociales y Ciudadanas",
+    "c": "Conflicto y memoria",
+    "d": "facil",
+    "e": "El testimonio de una víctima del conflicto es una fuente:",
+    "o": ["Una fuente escrita oficial", "Una fuente oral directa", "Una ley aprobada", "Una estadística del Estado"],
+    "k": "B",
+    "x": "El testimonio lo cuenta quien vivió el hecho. Por eso es una fuente oral directa, no una ley ni una estadística."
+  },
+  {
+    "a": "Sociales y Ciudadanas",
+    "c": "Conflicto y memoria",
+    "d": "media",
+    "e": "¿Por qué se conservan archivos y museos de la memoria?",
+    "o": ["Para vender más entradas", "Para cambiar la historia", "Para que las víctimas sean recordadas", "Para cerrar el debate público"],
+    "k": "C",
+    "x": "Los archivos y museos guardan documentos y testimonios. Así las víctimas son recordadas y la sociedad puede conocer lo que pasó."
+  },
+  {
+    "a": "Sociales y Ciudadanas",
+    "c": "Conflicto y memoria",
+    "d": "media",
+    "e": "La Comisión de la Verdad en Colombia buscó:",
+    "o": ["Juzgar y condenar a todas las personas", "Cambiar las leyes electorales", "Repartir tierras entre campesinos", "Aclarar lo ocurrido en el conflicto"],
+    "k": "D",
+    "x": "La Comisión investigó y explicó lo ocurrido en el conflicto armado. No tenía la función de juzgar ni de repartir tierras."
+  },
+  {
+    "a": "Sociales y Ciudadanas",
+    "c": "Conflicto y memoria",
+    "d": "dificil",
+    "e": "Un informe de memoria incluye voces de víctimas y de excombatientes. ¿Qué aporta incluir ambas?",
+    "o": ["Una visión más completa del conflicto", "Una sola versión oficial", "Menos pruebas para juzgar", "Una historia sin fuentes"],
+    "k": "A",
+    "x": "Escuchar a los dos lados permite entender el conflicto desde varios lugares y no desde una sola versión. Eso enriquece la memoria."
+  }
+]
