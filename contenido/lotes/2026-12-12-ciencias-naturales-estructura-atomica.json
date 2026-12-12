@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Ciencias Naturales",
+    "c": "Estructura atómica y tabla periódica",
+    "d": "facil",
+    "e": "¿Qué partícula del átomo tiene carga negativa?",
+    "o": ["El electrón", "El protón", "El neutrón", "El núcleo"],
+    "k": "A",
+    "x": "El electrón tiene carga negativa. El protón tiene carga positiva, el neutrón no tiene carga y el núcleo es la zona central, no una partícula."
+  },
+  {
+    "a": "Ciencias Naturales",
+    "c": "Estructura atómica y tabla periódica",
+    "d": "facil",
+    "e": "El número atómico de un elemento indica:",
+    "o": ["La cantidad de neutrones", "La cantidad de protones", "Los electrones del último nivel", "La masa total del átomo"],
+    "k": "B",
+    "x": "El número atómico es la cantidad de protones del núcleo y es lo que identifica al elemento. Los neutrones pueden variar entre isótopos."
+  },
+  {
+    "a": "Ciencias Naturales",
+    "c": "Estructura atómica y tabla periódica",
+    "d": "media",
+    "e": "Un átomo tiene 11 protones y 12 neutrones. ¿Cuál es su número másico?",
+    "o": ["11", "12", "23", "24"],
+    "k": "C",
+    "x": "El número másico es la suma de protones y neutrones: 11 + 12 = 23. No se cuentan los electrones porque su masa es muy pequeña."
+  },
+  {
+    "a": "Ciencias Naturales",
+    "c": "Estructura atómica y tabla periódica",
+    "d": "media",
+    "e": "El litio y el sodio reaccionan de forma parecida. ¿Por qué ocurre eso?",
+    "o": ["Tienen el mismo número de neutrones", "Comparten la misma masa atómica", "Tienen igual número de niveles", "Tienen igual número de electrones externos"],
+    "k": "D",
+    "x": "El litio y el sodio están en la misma columna de la tabla periódica y tienen un electrón en el último nivel. Esa configuración explica su forma parecida de reaccionar."
+  },
+  {
+    "a": "Ciencias Naturales",
+    "c": "Estructura atómica y tabla periódica",
+    "d": "dificil",
+    "e": "El sodio (Na) tiene 11 electrones: 2 en el primer nivel, 8 en el segundo y 1 en el tercero. ¿Qué tiende a hacer para estabilizarse?",
+    "o": ["Perder un electrón y quedar positivo", "Ganar un electrón y quedar con carga negativa", "Ganar dos electrones y quedar negativo", "No cambia su configuración"],
+    "k": "A",
+    "x": "Al sodio le sobra un electrón para completar el tercer nivel. Por eso lo cede y queda con carga positiva, como ocurre en el NaCl."
+  }
+]
