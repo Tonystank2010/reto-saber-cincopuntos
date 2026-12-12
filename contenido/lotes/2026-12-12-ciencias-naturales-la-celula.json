@@ -4,7 +4,7 @@
     "c": "La célula",
     "d": "facil",
     "e": "¿Qué organelo produce la mayor parte de la energía que usa la célula?",
-    "o": ["La mitocondria", "El núcleo", "El ribosoma", "La vacuola"],
+    "o": ["La mitocondria", "El núcleo", "El ribosoma celular", "La vacuola"],
     "k": "A",
     "x": "La mitocondria obtiene energía a partir de los nutrientes mediante la respiración celular. El núcleo guarda el material genético y el ribosoma arma proteínas."
   },

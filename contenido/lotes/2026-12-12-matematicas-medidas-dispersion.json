@@ -40,7 +40,7 @@
     "c": "Medidas de dispersión",
     "d": "dificil",
     "e": "El conjunto A tiene los datos 4, 5, 5 y 6. El conjunto B tiene 1, 5, 5 y 9. Los dos tienen media 5. ¿Qué se puede afirmar?",
-    "o": ["El conjunto B tiene mayor desviación estándar", "Los dos conjuntos tienen la misma desviación", "El conjunto A tiene mayor dispersión", "No se pueden comparar sin más datos"],
+    "o": ["El conjunto B tiene mayor desviación estándar", "Los dos conjuntos tienen la misma desviación estándar", "El conjunto A tiene mayor dispersión", "No se pueden comparar sin más datos"],
     "k": "A",
     "x": "En B hay datos más lejos de la media (1 y 9) que en A (4 y 6). Por eso B tiene mayor desviación estándar, aunque las medias sean iguales."
   }

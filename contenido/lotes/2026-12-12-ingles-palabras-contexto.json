@@ -5,7 +5,7 @@
     "d": "facil",
     "ctx": "Last Saturday, my neighbor Lucia found a small dog near the park. The dog had a red collar but no name tag. Lucia knocked on every door in the street, but nobody knew the owner. She gave the dog water and a piece of bread, and then she called the animal center. Two hours later, a boy arrived on his bicycle. He was crying. The dog ran to him and jumped into his arms. The boy said the dog's name was Rocky and that he had escaped through the garden gate. Lucia smiled and said, 'Next time, close the gate.'",
     "e": "In the text, 'collar' means:",
-    "o": ["a dog's neck band", "a piece of bread", "a garden gate", "a bicycle wheel"],
+    "o": ["a dog's neck band", "a piece of bread", "a gate for the garden", "a bicycle wheel"],
     "k": "A",
     "x": "A collar is the band a dog wears around its neck. The text says the dog had a red collar but no name tag."
   },
@@ -15,7 +15,7 @@
     "d": "facil",
     "ctx": "Last Saturday, my neighbor Lucia found a small dog near the park. The dog had a red collar but no name tag. Lucia knocked on every door in the street, but nobody knew the owner. She gave the dog water and a piece of bread, and then she called the animal center. Two hours later, a boy arrived on his bicycle. He was crying. The dog ran to him and jumped into his arms. The boy said the dog's name was Rocky and that he had escaped through the garden gate. Lucia smiled and said, 'Next time, close the gate.'",
     "e": "'Knocked on every door' means Lucia:",
-    "o": ["opened all the doors", "hit the doors to ask for help", "painted the doors red", "closed the doors quickly"],
+    "o": ["opened all the doors", "hit doors to ask for help", "painted the doors red", "closed the doors very quickly"],
     "k": "B",
     "x": "When you knock on a door, you hit it to let people know you are there. Lucia did that to ask about the dog."
   },
@@ -35,7 +35,7 @@
     "d": "media",
     "ctx": "Last Saturday, my neighbor Lucia found a small dog near the park. The dog had a red collar but no name tag. Lucia knocked on every door in the street, but nobody knew the owner. She gave the dog water and a piece of bread, and then she called the animal center. Two hours later, a boy arrived on his bicycle. He was crying. The dog ran to him and jumped into his arms. The boy said the dog's name was Rocky and that he had escaped through the garden gate. Lucia smiled and said, 'Next time, close the gate.'",
     "e": "In 'he had escaped through the garden gate', 'escaped' means:",
-    "o": ["slept in the garden", "ate something", "jumped with joy", "got out of the place"],
+    "o": ["slept in the garden", "ate something", "jumped for joy in the street", "got out of the place"],
     "k": "D",
     "x": "'Escape' means to get out of a place where you were kept. The dog got out through the garden gate."
   },
