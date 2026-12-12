@@ -25,7 +25,7 @@
     "d": "media",
     "ctx": "AVISO A LOS VECINOS DEL BARRIO EL PORVENIR. Desde el lunes, el agua llegará solo entre las 5 y las 8 de la mañana. La empresa explica que el tanque del sector se está reparando y que la obra dura dos semanas. Pedimos llenar solo lo necesario y avisar a los vecinos mayores. La junta recuerda que el agua es de todos y que el desperdicio de unos afecta a los demás. Cualquier duda se atiende en la caseta de la junta, de 9 a 11 de la mañana.",
     "e": "¿Qué función cumple la frase «el agua es de todos» dentro del aviso?",
-    "o": ["Explicar cuánto cuesta el agua", "Justificar la reparación del tanque", "Recordar que el cuidado es responsabilidad común", "Anunciar el horario del servicio"],
+    "o": ["Explicar cuánto cuesta el agua", "Justificar la reparación del tanque", "Recordar que cuidarla es de todos", "Anunciar el horario del servicio"],
     "k": "C",
     "x": "La frase aparece junto al pedido de no desperdiciar. Sirve para recordar que el cuidado del agua es tarea de toda la comunidad."
   },
@@ -45,7 +45,7 @@
     "d": "dificil",
     "ctx": "AVISO A LOS VECINOS DEL BARRIO EL PORVENIR. Desde el lunes, el agua llegará solo entre las 5 y las 8 de la mañana. La empresa explica que el tanque del sector se está reparando y que la obra dura dos semanas. Pedimos llenar solo lo necesario y avisar a los vecinos mayores. La junta recuerda que el agua es de todos y que el desperdicio de unos afecta a los demás. Cualquier duda se atiende en la caseta de la junta, de 9 a 11 de la mañana.",
     "e": "¿Qué tipo de texto es y qué papel cumple en la comunidad?",
-    "o": ["Un aviso de la junta que organiza el cuidado del agua", "Una carta personal entre dos vecinos", "Un cuento sobre un barrio sin agua", "Una receta para ahorrar agua en casa"],
+    "o": ["Un aviso de la junta de vecinos", "Una carta personal entre dos vecinos", "Un cuento sobre un barrio sin agua", "Una receta para ahorrar agua en casa"],
     "k": "A",
     "x": "El texto es un aviso de la junta del barrio. Informa, pide colaboración y da un lugar de contacto: así organiza el cuidado del agua."
   }

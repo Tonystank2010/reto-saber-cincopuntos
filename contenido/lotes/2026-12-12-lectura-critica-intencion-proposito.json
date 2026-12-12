@@ -5,7 +5,7 @@
     "d": "facil",
     "ctx": "Estimadas familias: este mes abrimos la biblioteca del colegio los sábados, de 8 a 12. Queremos que cada estudiante tenga un libro en casa y que lo lea con alguien de su familia. No pedimos comprar nada: los libros se prestan gratis y solo hay que devolverlos en buen estado. También buscamos abuelos, tías y vecinos que quieran leer en voz alta durante media hora. Si puede acompañarnos, escriba su nombre en la lista de la portería. Leer en compañía cambia la forma en que los niños ven los libros.",
     "e": "¿Para qué se escribió este texto?",
-    "o": ["Para invitar a las familias a leer los sábados", "Para vender libros a las familias", "Para informar las notas del periodo", "Para pedir dinero para la biblioteca"],
+    "o": ["Para invitar a las familias a leer", "Para vender libros a las familias", "Para informar las notas del periodo", "Para pedir dinero para la biblioteca"],
     "k": "A",
     "x": "El texto abre la biblioteca los sábados, presta libros gratis e invita a las familias a leer. No vende nada ni pide dinero."
   },
@@ -25,7 +25,7 @@
     "d": "media",
     "ctx": "Estimadas familias: este mes abrimos la biblioteca del colegio los sábados, de 8 a 12. Queremos que cada estudiante tenga un libro en casa y que lo lea con alguien de su familia. No pedimos comprar nada: los libros se prestan gratis y solo hay que devolverlos en buen estado. También buscamos abuelos, tías y vecinos que quieran leer en voz alta durante media hora. Si puede acompañarnos, escriba su nombre en la lista de la portería. Leer en compañía cambia la forma en que los niños ven los libros.",
     "e": "La frase «No pedimos comprar nada» busca:",
-    "o": ["Anunciar una rebaja de libros", "Pedir una donación de libros", "Aclarar que el servicio es gratuito", "Explicar cómo devolver los libros"],
+    "o": ["Anunciar una rebaja de libros en la feria", "Pedir una donación de libros", "Aclarar que el servicio es gratuito", "Explicar cómo devolver los libros"],
     "k": "C",
     "x": "La frase evita que las familias crean que deben pagar. Aclara que los libros se prestan gratis y que solo hay que devolverlos."
   },
@@ -45,7 +45,7 @@
     "d": "dificil",
     "ctx": "Estimadas familias: este mes abrimos la biblioteca del colegio los sábados, de 8 a 12. Queremos que cada estudiante tenga un libro en casa y que lo lea con alguien de su familia. No pedimos comprar nada: los libros se prestan gratis y solo hay que devolverlos en buen estado. También buscamos abuelos, tías y vecinos que quieran leer en voz alta durante media hora. Si puede acompañarnos, escriba su nombre en la lista de la portería. Leer en compañía cambia la forma en que los niños ven los libros.",
     "e": "La última frase, «Leer en compañía cambia la forma en que los niños ven los libros», cumple la función de:",
-    "o": ["Cerrar con una razón que motiva la invitación", "Pedir que devuelvan los libros", "Indicar el horario de la biblioteca", "Contradecir lo dicho antes en el aviso"],
+    "o": ["Cerrar con una razón para aceptar", "Pedir que devuelvan los libros", "Indicar el horario de la biblioteca", "Contradecir lo dicho antes en el aviso"],
     "k": "A",
     "x": "La frase no da instrucciones: da una razón para animar a las familias a participar. Funciona como cierre motivador del texto."
   }

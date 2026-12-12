@@ -4,7 +4,7 @@
     "c": "Estructura atómica y tabla periódica",
     "d": "facil",
     "e": "¿Qué partícula del átomo tiene carga negativa?",
-    "o": ["El electrón", "El protón", "El neutrón", "El núcleo"],
+    "o": ["El electrón", "El protón", "El neutrón del átomo", "El núcleo"],
     "k": "A",
     "x": "El electrón tiene carga negativa. El protón tiene carga positiva, el neutrón no tiene carga y el núcleo es la zona central, no una partícula."
   },
@@ -31,7 +31,7 @@
     "c": "Estructura atómica y tabla periódica",
     "d": "media",
     "e": "El litio y el sodio reaccionan de forma parecida. ¿Por qué ocurre eso?",
-    "o": ["Tienen el mismo número de neutrones", "Comparten la misma masa atómica", "Tienen igual número de niveles", "Tienen igual número de electrones externos"],
+    "o": ["Tienen el mismo número de neutrones", "Comparten la misma masa atómica", "Tienen igual número de niveles", "Tienen iguales electrones externos"],
     "k": "D",
     "x": "El litio y el sodio están en la misma columna de la tabla periódica y tienen un electrón en el último nivel. Esa configuración explica su forma parecida de reaccionar."
   },

@@ -5,7 +5,7 @@
     "d": "facil",
     "ctx": "Defiendo que el colegio abra sus canchas los domingos. No lo digo porque el deporte sea la única opción: lo digo porque hoy los jóvenes del barrio no tienen dónde jugar. Las críticas hablan de ruido y de gastos, pero no presentan datos. En cambio, en los barrios donde ya se abrieron las canchas bajaron los problemas de convivencia, según la junta local. Además, el mantenimiento puede pagarse con una cuota pequeña de los equipos. Si de verdad nos preocupa la juventud, no basta con quejarse: hay que ofrecer espacios.",
     "e": "¿Cuál es la postura de quien escribe?",
-    "o": ["Que el colegio abra sus canchas los domingos", "Que se cierren todas las canchas del barrio", "Que los jóvenes no hagan deporte", "Que se suba el precio del mantenimiento"],
+    "o": ["Que abran las canchas los domingos", "Que se cierren todas las canchas del barrio", "Que los jóvenes no hagan deporte", "Que se suba el precio del mantenimiento"],
     "k": "A",
     "x": "La primera frase lo dice de forma directa: «Defiendo que el colegio abra sus canchas los domingos». El resto del texto apoya esa idea."
   },
@@ -45,7 +45,7 @@
     "d": "dificil",
     "ctx": "Defiendo que el colegio abra sus canchas los domingos. No lo digo porque el deporte sea la única opción: lo digo porque hoy los jóvenes del barrio no tienen dónde jugar. Las críticas hablan de ruido y de gastos, pero no presentan datos. En cambio, en los barrios donde ya se abrieron las canchas bajaron los problemas de convivencia, según la junta local. Además, el mantenimiento puede pagarse con una cuota pequeña de los equipos. Si de verdad nos preocupa la juventud, no basta con quejarse: hay que ofrecer espacios.",
     "e": "¿Qué evidencia usa el autor para apoyar su idea?",
-    "o": ["Barrios donde bajó la conflictividad", "Encuestas sobre el ruido", "El costo del mantenimiento", "La opinión de los críticos"],
+    "o": ["Barrios donde bajó la conflictividad", "Encuestas sobre el ruido de las canchas", "El costo del mantenimiento", "La opinión de los críticos"],
     "k": "A",
     "x": "El autor cita el caso de barrios donde ya se abrieron las canchas y bajaron los problemas de convivencia, según la junta local."
   }

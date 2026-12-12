@@ -15,7 +15,7 @@
     "d": "facil",
     "ctx": "Cuando la profesora entró al salón, todos guardaron el celular. Ella miró la fila del fondo y esperó un momento. «Lo que acabo de ver no me gusta», dijo, y dejó los exámenes sobre el escritorio. Nadie respondió. Al final, un estudiante levantó la mano y explicó que el teléfono era de su mamá y que la llamada era urgente. La profesora lo escuchó, respiró y respondió: «Está bien, pero avísame antes. Aquí las reglas valen para todos, también para mí».",
     "e": "¿A quién se refiere el pronombre «lo» en «La profesora lo escuchó»?",
-    "o": ["Al celular que sonó en clase", "Al estudiante que levantó la mano", "Al examen sobre el escritorio", "A la mamá del estudiante"],
+    "o": ["Al celular que sonó en medio de la clase", "Al estudiante que levantó la mano", "Al examen sobre el escritorio", "A la mamá del estudiante"],
     "k": "B",
     "x": "El pronombre remite al estudiante, que acaba de hablar y explicar la llamada. La profesora escucha a la persona, no al teléfono."
   },
