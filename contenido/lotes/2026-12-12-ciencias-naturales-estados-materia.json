@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Ciencias Naturales",
+    "c": "Estados de la materia",
+    "d": "facil",
+    "e": "En el estado sólido, las partículas están:",
+    "o": ["Muy juntas y ordenadas", "Muy separadas y libres", "En movimiento caótico", "Sin ninguna interacción"],
+    "k": "A",
+    "x": "En un sólido las partículas están cerca y ordenadas, por eso mantiene su forma. En los gases se mueven con libertad."
+  },
+  {
+    "a": "Ciencias Naturales",
+    "c": "Estados de la materia",
+    "d": "facil",
+    "e": "Al pasar de líquido a gas, el proceso se llama:",
+    "o": ["Fusión", "Evaporación", "Solidificación", "Condensación"],
+    "k": "B",
+    "x": "La evaporación es el paso de líquido a gas. La fusión es de sólido a líquido y la condensación es de gas a líquido."
+  },
+  {
+    "a": "Ciencias Naturales",
+    "c": "Estados de la materia",
+    "d": "media",
+    "e": "El hielo se derrite porque:",
+    "o": ["Pierde masa y volumen", "Gana protones del ambiente", "Recibe energía y se separa", "Cambia de composición química"],
+    "k": "C",
+    "x": "Al recibir calor, las partículas del hielo se mueven más y se separan hasta pasar a líquido. La sustancia sigue siendo agua."
+  },
+  {
+    "a": "Ciencias Naturales",
+    "c": "Estados de la materia",
+    "d": "media",
+    "e": "El vapor de agua que se convierte en gotas sobre una tapa fría pasa por:",
+    "o": ["La fusión del sólido", "La sublimación", "La evaporación", "La condensación"],
+    "k": "D",
+    "x": "El paso de gas a líquido se llama condensación. Ocurre cuando el vapor se enfría al tocar la tapa."
+  },
+  {
+    "a": "Ciencias Naturales",
+    "c": "Estados de la materia",
+    "d": "dificil",
+    "e": "Un globo con aire se calienta y se expande. ¿Cuál es la mejor explicación?",
+    "o": ["Las partículas se mueven más rápido", "Entra aire nuevo por el nudo", "Las partículas crecen de tamaño", "El aire se vuelve sólido"],
+    "k": "A",
+    "x": "Al calentarse, las partículas del aire se mueven más rápido y se separan. Por eso el globo se expande, sin entrar aire nuevo."
+  }
+]
