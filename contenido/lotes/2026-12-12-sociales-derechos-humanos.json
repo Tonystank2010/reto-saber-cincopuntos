@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Sociales y Ciudadanas",
+    "c": "Derechos humanos",
+    "d": "facil",
+    "e": "Los derechos humanos son:",
+    "o": ["Garantías de todas las personas", "Beneficios solo para los adultos", "Normas que cambian cada mes", "Premios que entrega el Estado"],
+    "k": "A",
+    "x": "Los derechos humanos corresponden a toda persona por su condición humana. No dependen de la edad, del dinero ni de la nacionalidad."
+  },
+  {
+    "a": "Sociales y Ciudadanas",
+    "c": "Derechos humanos",
+    "d": "facil",
+    "e": "¿Cuál de estos es un derecho fundamental?",
+    "o": ["Tener un automóvil", "La libertad de expresión", "Viajar al exterior cada año", "Ser dueño de una empresa"],
+    "k": "B",
+    "x": "La libertad de expresión es un derecho fundamental. Tener carro, viajar o ser dueño de una empresa depende de otros factores y no son derechos básicos."
+  },
+  {
+    "a": "Sociales y Ciudadanas",
+    "c": "Derechos humanos",
+    "d": "media",
+    "e": "Cuando un derecho es vulnerado, la persona puede:",
+    "o": ["Ignorar la situación presente", "Cambiar de país por unos días", "Acudir a una autoridad de protección", "Dejar de pagar impuestos"],
+    "k": "C",
+    "x": "Existen autoridades e instancias, como jueces o defensorías, para proteger los derechos. Ignorar el hecho o dejar de pagar impuestos no los protege."
+  },
+  {
+    "a": "Sociales y Ciudadanas",
+    "c": "Derechos humanos",
+    "d": "media",
+    "e": "El derecho a la educación implica que el Estado debe:",
+    "o": ["Cobrar matrícula a todos", "Elegir la carrera de cada persona", "Dar cupos solo en las ciudades", "Ofrecer acceso sin discriminación"],
+    "k": "D",
+    "x": "El derecho a la educación exige acceso sin discriminación. No obliga a estudiar una carrera ni limita los cupos a las ciudades."
+  },
+  {
+    "a": "Sociales y Ciudadanas",
+    "c": "Derechos humanos",
+    "d": "dificil",
+    "e": "Una empresa vierte residuos a un río y afecta a una comunidad. ¿Qué derecho se vulnera con más claridad?",
+    "o": ["El derecho a un ambiente sano", "El derecho al voto", "El derecho a la propiedad", "El derecho a la libertad de culto"],
+    "k": "A",
+    "x": "El agua contaminada afecta la salud y el ambiente de la comunidad. Eso vulnera el derecho a un ambiente sano, reconocido en la Constitución."
+  }
+]
