@@ -1,0 +1,52 @@
+[
+  {
+    "a": "Lectura Crítica",
+    "c": "Referentes y pronombres",
+    "d": "facil",
+    "ctx": "Cuando la profesora entró al salón, todos guardaron el celular. Ella miró la fila del fondo y esperó un momento. «Lo que acabo de ver no me gusta», dijo, y dejó los exámenes sobre el escritorio. Nadie respondió. Al final, un estudiante levantó la mano y explicó que el teléfono era de su mamá y que la llamada era urgente. La profesora lo escuchó, respiró y respondió: «Está bien, pero avísame antes. Aquí las reglas valen para todos, también para mí».",
+    "e": "¿A qué se refiere «Lo que acabo de ver»?",
+    "o": ["Al uso del celular en clase", "A los exámenes sobre el escritorio", "A la fila del fondo", "A la llamada de la mamá"],
+    "k": "A",
+    "x": "La frase aparece justo después de que todos guardaron el celular al entrar la profesora. Eso es lo que ella vio y no le gustó."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Referentes y pronombres",
+    "d": "facil",
+    "ctx": "Cuando la profesora entró al salón, todos guardaron el celular. Ella miró la fila del fondo y esperó un momento. «Lo que acabo de ver no me gusta», dijo, y dejó los exámenes sobre el escritorio. Nadie respondió. Al final, un estudiante levantó la mano y explicó que el teléfono era de su mamá y que la llamada era urgente. La profesora lo escuchó, respiró y respondió: «Está bien, pero avísame antes. Aquí las reglas valen para todos, también para mí».",
+    "e": "¿A quién se refiere el pronombre «lo» en «La profesora lo escuchó»?",
+    "o": ["Al celular que sonó en clase", "Al estudiante que levantó la mano", "Al examen sobre el escritorio", "A la mamá del estudiante"],
+    "k": "B",
+    "x": "El pronombre remite al estudiante, que acaba de hablar y explicar la llamada. La profesora escucha a la persona, no al teléfono."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Referentes y pronombres",
+    "d": "media",
+    "ctx": "Cuando la profesora entró al salón, todos guardaron el celular. Ella miró la fila del fondo y esperó un momento. «Lo que acabo de ver no me gusta», dijo, y dejó los exámenes sobre el escritorio. Nadie respondió. Al final, un estudiante levantó la mano y explicó que el teléfono era de su mamá y que la llamada era urgente. La profesora lo escuchó, respiró y respondió: «Está bien, pero avísame antes. Aquí las reglas valen para todos, también para mí».",
+    "e": "En «Aquí las reglas valen para todos, también para mí», el pronombre «mí» se refiere a:",
+    "o": ["El estudiante", "La mamá", "La docente", "Los del fondo"],
+    "k": "C",
+    "x": "Quien habla en esa frase es la profesora y usa «mí» para incluirse. Las reglas también la obligan a ella."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Referentes y pronombres",
+    "d": "media",
+    "ctx": "Cuando la profesora entró al salón, todos guardaron el celular. Ella miró la fila del fondo y esperó un momento. «Lo que acabo de ver no me gusta», dijo, y dejó los exámenes sobre el escritorio. Nadie respondió. Al final, un estudiante levantó la mano y explicó que el teléfono era de su mamá y que la llamada era urgente. La profesora lo escuchó, respiró y respondió: «Está bien, pero avísame antes. Aquí las reglas valen para todos, también para mí».",
+    "e": "¿A quién pertenece la mamá que se menciona en «el teléfono era de su mamá»?",
+    "o": ["A la docente del curso", "Al lector del texto", "A un compañero del salón", "Al estudiante que habla"],
+    "k": "D",
+    "x": "El posesivo «su» remite al estudiante que está explicando. Él dice que el teléfono es de su propia mamá."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Referentes y pronombres",
+    "d": "dificil",
+    "ctx": "Cuando la profesora entró al salón, todos guardaron el celular. Ella miró la fila del fondo y esperó un momento. «Lo que acabo de ver no me gusta», dijo, y dejó los exámenes sobre el escritorio. Nadie respondió. Al final, un estudiante levantó la mano y explicó que el teléfono era de su mamá y que la llamada era urgente. La profesora lo escuchó, respiró y respondió: «Está bien, pero avísame antes. Aquí las reglas valen para todos, también para mí».",
+    "e": "¿Por qué el lector entiende «Lo que acabo de ver» sin que el texto repita qué fue?",
+    "o": ["Porque la escena anterior da la pista", "Porque el texto lo explica al final", "Porque el pronombre no tiene referente", "Porque el lector debe inventarlo"],
+    "k": "A",
+    "x": "El texto cuenta antes que los estudiantes guardaron el celular. Esa escena es la pista que permite entender el pronombre."
+  }
+]
