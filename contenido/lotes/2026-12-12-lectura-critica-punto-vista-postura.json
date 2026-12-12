@@ -1,0 +1,52 @@
+[
+  {
+    "a": "Lectura Crítica",
+    "c": "Punto de vista y postura",
+    "d": "facil",
+    "ctx": "Defiendo que el colegio abra sus canchas los domingos. No lo digo porque el deporte sea la única opción: lo digo porque hoy los jóvenes del barrio no tienen dónde jugar. Las críticas hablan de ruido y de gastos, pero no presentan datos. En cambio, en los barrios donde ya se abrieron las canchas bajaron los problemas de convivencia, según la junta local. Además, el mantenimiento puede pagarse con una cuota pequeña de los equipos. Si de verdad nos preocupa la juventud, no basta con quejarse: hay que ofrecer espacios.",
+    "e": "¿Cuál es la postura de quien escribe?",
+    "o": ["Que el colegio abra sus canchas los domingos", "Que se cierren todas las canchas del barrio", "Que los jóvenes no hagan deporte", "Que se suba el precio del mantenimiento"],
+    "k": "A",
+    "x": "La primera frase lo dice de forma directa: «Defiendo que el colegio abra sus canchas los domingos». El resto del texto apoya esa idea."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Punto de vista y postura",
+    "d": "facil",
+    "ctx": "Defiendo que el colegio abra sus canchas los domingos. No lo digo porque el deporte sea la única opción: lo digo porque hoy los jóvenes del barrio no tienen dónde jugar. Las críticas hablan de ruido y de gastos, pero no presentan datos. En cambio, en los barrios donde ya se abrieron las canchas bajaron los problemas de convivencia, según la junta local. Además, el mantenimiento puede pagarse con una cuota pequeña de los equipos. Si de verdad nos preocupa la juventud, no basta con quejarse: hay que ofrecer espacios.",
+    "e": "El autor menciona la falta de espacios para jugar con el fin de:",
+    "o": ["Cerrar el debate", "Apoyar su posición", "Criticar a los jóvenes", "Explicar el mantenimiento"],
+    "k": "B",
+    "x": "Ese dato le sirve para justificar por qué las canchas deben abrirse. Es una razón a favor de su postura."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Punto de vista y postura",
+    "d": "media",
+    "ctx": "Defiendo que el colegio abra sus canchas los domingos. No lo digo porque el deporte sea la única opción: lo digo porque hoy los jóvenes del barrio no tienen dónde jugar. Las críticas hablan de ruido y de gastos, pero no presentan datos. En cambio, en los barrios donde ya se abrieron las canchas bajaron los problemas de convivencia, según la junta local. Además, el mantenimiento puede pagarse con una cuota pequeña de los equipos. Si de verdad nos preocupa la juventud, no basta con quejarse: hay que ofrecer espacios.",
+    "e": "¿Qué hace el autor con las críticas sobre el ruido y los gastos?",
+    "o": ["Las acepta sin discutir", "Las repite como prueba", "Dice que no presentan datos", "Las usa para cambiar de tema"],
+    "k": "C",
+    "x": "El autor reconoce que existen esas críticas, pero señala que no traen datos. Así las debilita sin ignorarlas."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Punto de vista y postura",
+    "d": "media",
+    "ctx": "Defiendo que el colegio abra sus canchas los domingos. No lo digo porque el deporte sea la única opción: lo digo porque hoy los jóvenes del barrio no tienen dónde jugar. Las críticas hablan de ruido y de gastos, pero no presentan datos. En cambio, en los barrios donde ya se abrieron las canchas bajaron los problemas de convivencia, según la junta local. Además, el mantenimiento puede pagarse con una cuota pequeña de los equipos. Si de verdad nos preocupa la juventud, no basta con quejarse: hay que ofrecer espacios.",
+    "e": "La frase «no basta con quejarse» muestra una postura:",
+    "o": ["Indiferente ante el problema", "En contra de todo deporte", "Partidaria de cerrar las canchas", "A favor de actuar y proponer"],
+    "k": "D",
+    "x": "El autor pide pasar de la queja a la acción: ofrecer espacios. Eso muestra una postura activa, no indiferente."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Punto de vista y postura",
+    "d": "dificil",
+    "ctx": "Defiendo que el colegio abra sus canchas los domingos. No lo digo porque el deporte sea la única opción: lo digo porque hoy los jóvenes del barrio no tienen dónde jugar. Las críticas hablan de ruido y de gastos, pero no presentan datos. En cambio, en los barrios donde ya se abrieron las canchas bajaron los problemas de convivencia, según la junta local. Además, el mantenimiento puede pagarse con una cuota pequeña de los equipos. Si de verdad nos preocupa la juventud, no basta con quejarse: hay que ofrecer espacios.",
+    "e": "¿Qué evidencia usa el autor para apoyar su idea?",
+    "o": ["Barrios donde bajó la conflictividad", "Encuestas sobre el ruido", "El costo del mantenimiento", "La opinión de los críticos"],
+    "k": "A",
+    "x": "El autor cita el caso de barrios donde ya se abrieron las canchas y bajaron los problemas de convivencia, según la junta local."
+  }
+]
