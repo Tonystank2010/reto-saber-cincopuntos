@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Medidas de dispersión",
+    "d": "facil",
+    "e": "¿Qué medida indica cuánto se alejan los datos de la media?",
+    "o": ["La desviación estándar", "La media aritmética del grupo", "La moda de los datos", "La mediana de los datos"],
+    "k": "A",
+    "x": "La desviación estándar mide la distancia típica entre los datos y la media. La media, la moda y la mediana describen el centro, no la dispersión."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Medidas de dispersión",
+    "d": "facil",
+    "e": "Dos grupos tienen la misma media. El grupo con datos más dispersos tiene:",
+    "o": ["Datos más parecidos entre sí", "Mayor desviación estándar", "Menor rango de valores", "La misma moda que el otro"],
+    "k": "B",
+    "x": "Si los datos están más lejos de la media, la desviación estándar es mayor. El rango también crece, no disminuye."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Medidas de dispersión",
+    "d": "media",
+    "e": "Los datos 2, 4, 6, 8 y 10 tienen un rango de:",
+    "o": ["5", "6", "8", "10"],
+    "k": "C",
+    "x": "El rango es la diferencia entre el mayor y el menor: 10 - 2 = 8."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Medidas de dispersión",
+    "d": "media",
+    "e": "Las notas 4, 6, 8 y 10 tienen una media de:",
+    "o": ["5", "6", "6,5", "7"],
+    "k": "D",
+    "x": "La media es la suma dividida entre el número de datos: (4 + 6 + 8 + 10) ÷ 4 = 28 ÷ 4 = 7."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Medidas de dispersión",
+    "d": "dificil",
+    "e": "El conjunto A tiene los datos 4, 5, 5 y 6. El conjunto B tiene 1, 5, 5 y 9. Los dos tienen media 5. ¿Qué se puede afirmar?",
+    "o": ["El conjunto B tiene mayor desviación estándar", "Los dos conjuntos tienen la misma desviación", "El conjunto A tiene mayor dispersión", "No se pueden comparar sin más datos"],
+    "k": "A",
+    "x": "En B hay datos más lejos de la media (1 y 9) que en A (4 y 6). Por eso B tiene mayor desviación estándar, aunque las medias sean iguales."
+  }
+]
