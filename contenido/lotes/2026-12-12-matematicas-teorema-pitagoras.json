@@ -23,7 +23,7 @@
     "d": "media",
     "e": "Una escalera de 5 m se apoya en una pared. Su base está a 3 m de la pared. ¿A qué altura llega la escalera?",
     "o": ["3 m", "4 m", "5 m", "6 m"],
-    "k": "C",
+    "k": "B",
     "x": "La escalera es la hipotenusa. La altura es 5² - 3² = 25 - 9 = 16, y su raíz es 4 m."
   },
   {
