@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Regla de tres",
+    "d": "facil",
+    "e": "Si 3 cuadernos iguales cuestan $12.000, ¿cuánto cuestan 5 cuadernos del mismo tipo?",
+    "o": ["$20.000", "$18.000", "$24.000", "$15.000"],
+    "k": "A",
+    "x": "Cada cuaderno cuesta 12.000 ÷ 3 = 4.000. Entonces 5 cuadernos cuestan 5 × 4.000 = 20.000."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Regla de tres",
+    "d": "facil",
+    "e": "Una receta para 4 personas usa 300 gramos de arroz. Si se quiere cocinar para 6 personas manteniendo la misma proporción, ¿cuántos gramos de arroz se necesitan?",
+    "o": ["400 gramos", "450 gramos", "500 gramos", "600 gramos"],
+    "k": "B",
+    "x": "Para una persona se usan 300 ÷ 4 = 75 gramos. Para 6 personas: 75 × 6 = 450 gramos."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Regla de tres",
+    "d": "media",
+    "e": "Cuatro obreros tardan 9 días en pintar una casa. Si trabajan al mismo ritmo, ¿cuántos días tardan 6 obreros en pintar la misma casa?",
+    "o": ["4 días", "5 días", "6 días", "13,5 días"],
+    "k": "C",
+    "x": "El trabajo total es 4 × 9 = 36 días de un obrero. Repartido entre 6 obreros: 36 ÷ 6 = 6 días. Más obreros implican menos días, así que la proporción es inversa."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Regla de tres",
+    "d": "media",
+    "e": "Un carro recorre 180 kilómetros con 12 galones de gasolina. Si mantiene el mismo consumo, ¿cuántos galones necesita para recorrer 300 kilómetros?",
+    "o": ["16 galones", "18 galones", "24 galones", "20 galones"],
+    "k": "D",
+    "x": "El carro recorre 180 ÷ 12 = 15 kilómetros por galón. Para 300 kilómetros necesita 300 ÷ 15 = 20 galones."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Regla de tres",
+    "d": "dificil",
+    "e": "Cinco máquinas iguales producen 1.200 piezas en 6 horas. Si todas trabajan al mismo ritmo, ¿cuántas piezas producen 8 máquinas en 9 horas?",
+    "o": ["2.880 piezas", "2.400 piezas", "3.200 piezas", "1.920 piezas"],
+    "k": "A",
+    "x": "Una máquina produce 1.200 ÷ 5 = 240 piezas en 6 horas, es decir, 40 piezas por hora. Ocho máquinas en 9 horas producen 8 × 9 × 40 = 2.880 piezas."
+  }
+]
