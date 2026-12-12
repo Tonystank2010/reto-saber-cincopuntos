@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Inglés",
+    "c": "Expresiones cotidianas",
+    "d": "facil",
+    "e": "Someone says 'How are you?' You answer:",
+    "o": ["I'm fine, thanks", "It's ten o'clock", "My name is Ana", "See you tomorrow"],
+    "k": "A",
+    "x": "'How are you?' asks about a person's state. 'I'm fine, thanks' is the right answer."
+  },
+  {
+    "a": "Inglés",
+    "c": "Expresiones cotidianas",
+    "d": "facil",
+    "e": "You want to know the price of something. You ask:",
+    "o": ["How old are you?", "How much is it?", "Where do you live?", "What time is it?"],
+    "k": "B",
+    "x": "'How much is it?' asks for the price. The other questions ask about age, address or time."
+  },
+  {
+    "a": "Inglés",
+    "c": "Expresiones cotidianas",
+    "d": "media",
+    "e": "A friend says 'Thank you.' A good answer is:",
+    "o": ["Good morning", "I'm sorry", "You're welcome", "Excuse me"],
+    "k": "C",
+    "x": "'You're welcome' is the usual answer to 'Thank you'. The other phrases belong to different situations."
+  },
+  {
+    "a": "Inglés",
+    "c": "Expresiones cotidianas",
+    "d": "media",
+    "e": "You arrive late to class. You say:",
+    "o": ["Nice to meet you", "How much is it?", "See you later", "I'm sorry I'm late"],
+    "k": "D",
+    "x": "When you arrive late, you apologize. 'I'm sorry I'm late' is the correct phrase for that moment."
+  },
+  {
+    "a": "Inglés",
+    "c": "Expresiones cotidianas",
+    "d": "dificil",
+    "e": "A waiter asks 'Are you ready to order?' You answer:",
+    "o": ["Yes, I'd like a soup, please", "Yes, I'm from Colombia", "No, it's ten dollars", "Yes, she is my sister"],
+    "k": "A",
+    "x": "The waiter asks about food, so the answer should name a dish. The other answers do not respond to the question."
+  }
+]
