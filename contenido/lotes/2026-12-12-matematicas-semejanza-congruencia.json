@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Semejanza y congruencia",
+    "d": "facil",
+    "e": "Dos triángulos son semejantes cuando:",
+    "o": ["Ángulos iguales y lados proporcionales", "Tienen el mismo perímetro", "Tienen la misma área y el mismo perímetro", "Tienen todos los lados iguales"],
+    "k": "A",
+    "x": "La semejanza conserva la forma: los ángulos son iguales y los lados correspondientes son proporcionales. El tamaño puede cambiar."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Semejanza y congruencia",
+    "d": "facil",
+    "e": "Dos triángulos congruentes tienen:",
+    "o": ["La misma forma pero distinto tamaño", "La misma forma y el mismo tamaño", "Distinta forma y distinto tamaño", "La misma área pero distinta forma"],
+    "k": "B",
+    "x": "La congruencia conserva la forma y el tamaño. Los triángulos coinciden si se superponen, aunque estén girados."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Semejanza y congruencia",
+    "d": "media",
+    "e": "Un triángulo tiene lados de 3, 4 y 5 cm. Otro triángulo semejante tiene el lado menor de 6 cm. ¿Cuánto mide su lado mayor?",
+    "o": ["8 cm", "9 cm", "10 cm", "12 cm"],
+    "k": "C",
+    "x": "El lado menor pasa de 3 a 6 cm, así que la razón es 2. El lado mayor también se duplica: 5 × 2 = 10 cm."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Semejanza y congruencia",
+    "d": "media",
+    "e": "Una fotografía de 6 cm por 9 cm se amplía de modo que el lado de 6 cm pasa a medir 10 cm. ¿Cuánto mide el otro lado?",
+    "o": ["12 cm", "13,5 cm", "18 cm", "15 cm"],
+    "k": "D",
+    "x": "La razón de ampliación es 10 ÷ 6. El otro lado mide 9 × 10 ÷ 6 = 15 cm. La forma se conserva."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Semejanza y congruencia",
+    "d": "dificil",
+    "e": "A la misma hora, un poste de 2 m proyecta una sombra de 3 m y otro poste proyecta una sombra de 7,5 m. ¿Cuánto mide el segundo poste?",
+    "o": ["5 m", "4,5 m", "6 m", "7,5 m"],
+    "k": "A",
+    "x": "Los triángulos que forman los postes con sus sombras son semejantes: 2/3 = h/7,5. Entonces h = 2 × 7,5 ÷ 3 = 5 m."
+  }
+]
