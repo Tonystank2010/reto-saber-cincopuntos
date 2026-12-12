@@ -4,7 +4,7 @@
     "c": "Falacias y errores",
     "d": "facil",
     "e": "«Todos mis amigos usan ese celular, así que es el mejor.» ¿Qué error tiene el argumento?",
-    "o": ["Tomar la popularidad como prueba de calidad", "Dar datos que se puedan verificar", "Citar una fuente confiable y reconocida", "Usar una definición precisa del término"],
+    "o": ["Tomar la popularidad como prueba de calidad", "Dar datos que se puedan verificar en fuentes", "Citar una fuente confiable y reconocida", "Usar una definición precisa del término"],
     "k": "A",
     "x": "Que muchas personas usen algo no demuestra que sea mejor. El argumento confunde popularidad con calidad."
   },

@@ -15,7 +15,7 @@
     "d": "facil",
     "ctx": "NOTICE: The school library will close at 2 p.m. on Friday for repairs. Students who need books for the weekend must borrow them before 1:30 p.m. on Thursday. The return date moves to Monday. We are sorry for the change. If you have a test on Friday, ask your teacher for a copy of the reading. The library will open again on Saturday at 8 a.m.",
     "e": "When must students borrow books for the weekend?",
-    "o": ["On Friday at 2 p.m.", "Before 1:30 p.m. on Thursday", "On Saturday at 8 a.m.", "On Monday morning early"],
+    "o": ["On Friday afternoon at 2 p.m.", "Before 1:30 p.m. on Thursday", "On Saturday at 8 a.m.", "On Monday morning early"],
     "k": "B",
     "x": "The notice says students must borrow the books before 1:30 p.m. on Thursday, because the library closes on Friday."
   },
@@ -45,7 +45,7 @@
     "d": "dificil",
     "ctx": "NOTICE: The school library will close at 2 p.m. on Friday for repairs. Students who need books for the weekend must borrow them before 1:30 p.m. on Thursday. The return date moves to Monday. We are sorry for the change. If you have a test on Friday, ask your teacher for a copy of the reading. The library will open again on Saturday at 8 a.m.",
     "e": "The sentence 'We are sorry for the change' shows:",
-    "o": ["a polite tone from the library", "a warning about a fine", "a rule for teachers", "a joke about the weekend"],
+    "o": ["a polite tone of apology", "a warning about paying a fine", "a rule for teachers", "a joke about the weekend"],
     "k": "A",
     "x": "The library apologizes for the inconvenience. That shows a polite tone toward the students."
   }

@@ -13,8 +13,8 @@
     "c": "Teorema de Pitágoras",
     "d": "facil",
     "e": "El teorema de Pitágoras se usa para:",
-    "o": ["Hallar el área de un círculo", "Hallar un lado de un triángulo rectángulo", "Sumar fracciones con distinto denominador", "Calcular porcentajes de descuento"],
-    "k": "B",
+    "o": ["Hallar el área de un círculo", "Sumar fracciones que tienen distinto denominador", "Hallar un lado de un triángulo rectángulo", "Calcular porcentajes de descuento"],
+    "k": "C",
     "x": "El teorema relaciona los tres lados de un triángulo rectángulo. Sirve para hallar un lado cuando se conocen los otros dos."
   },
   {

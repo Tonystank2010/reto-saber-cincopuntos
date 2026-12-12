@@ -4,7 +4,7 @@
     "c": "Enlaces químicos",
     "d": "facil",
     "e": "¿Cuándo se forma un enlace iónico?",
-    "o": ["Un átomo cede electrones y otro los recibe", "Dos átomos comparten electrones", "Dos átomos comparten protones", "Un átomo pierde todo su núcleo"],
+    "o": ["Un átomo cede electrones a otro", "Dos átomos comparten electrones", "Dos átomos comparten protones", "Un átomo pierde todo su núcleo"],
     "k": "A",
     "x": "En el enlace iónico un átomo transfiere electrones a otro y se forman iones con cargas opuestas que se atraen. Compartir electrones es un enlace covalente."
   },
@@ -40,7 +40,7 @@
     "c": "Enlaces químicos",
     "d": "dificil",
     "e": "El cloruro de sodio funde a 801 °C. ¿Cuál es la mejor explicación de ese punto de fusión alto?",
-    "o": ["Las fuerzas entre sus iones son fuertes", "Sus moléculas son muy pequeñas", "Comparte electrones por igual", "No tiene cargas eléctricas"],
+    "o": ["Sus iones se atraen con fuerza", "Sus moléculas son muy pequeñas", "Comparte electrones por igual", "No tiene cargas eléctricas"],
     "k": "A",
     "x": "El NaCl forma una red de iones con cargas opuestas. Las atracciones entre ellos son fuertes y se necesita mucha energía para separarlos."
   }

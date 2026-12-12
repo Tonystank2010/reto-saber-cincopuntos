@@ -173,3 +173,36 @@ Documentar y conservar:
 - Este documento no sustituye a un abogado. Las tasas, requisitos y clases deben comprobarse en las páginas oficiales de la DNDA y la SIC antes de radicar.
 - No se incluyen en este documento datos personales de usuarios, claves ni hojas de docentes.
 - Los pagos con tarjeta no están activos y no forman parte de esta presentación.
+
+---
+
+## Parte C. Revisión del PDF «Banco original de preguntas» (versión 2.0, 2 de diciembre de 2026)
+
+Archivo: `contenido/banco-original/Banco-original-preguntas-Saber.pdf` (158 páginas).
+
+### C.1 Lo que ya resuelve
+
+| Pendiente del dossier | Qué dice el PDF |
+|---|---|
+| Titular | **5PUNTOS SAS** (portada y pie de cada página) |
+| Autores | **Samuel y Sergio** (solo nombres de pila; faltan nombres completos y cédulas) |
+| Aviso © | «© 2026 5PUNTOS SAS. Autores: Samuel y Sergio. Obra original. Prohibida su reproducción sin autorización del titular.» |
+| Declaración de originalidad | Incluida, con la verificación automática contra 153 documentos del Icfes (0 coincidencias de 8 palabras; similitud máxima por pregunta 0,18) |
+| Contenido | 840 preguntas (Saber 11, TyT y Pro) con clave y explicación, más 20 consignas de escritura con rúbrica |
+
+### C.2 Lo que falta o hay que corregir antes de usarlo para registrar
+
+1. **Está desactualizado.** Tiene 840 preguntas, del 2 de diciembre. El banco original del juego tiene hoy 1.090 (900 + 190 de Saber 11 de Freebuff) y el banco principal tiene 1.590. Hay que regenerarlo (`node contenido/banco-original/construir.cjs`, sin `--sin-pdf`) y confirmar la cifra que se declara.
+2. **Es el banco completo con claves y explicaciones.** No debe subirse entero a la DNDA ni enviarse por WhatsApp. Para el registro basta una muestra de 20 preguntas con su clave, más la descripción de la base de datos. El PDF completo queda como copia interna.
+3. **Las dos últimas páginas (157 y 158) traen ideas de negocio y comandos para IA** («Hábito diario», «Alianzas con colegios», con instrucciones tipo «Eres especialista en…»). No pertenecen a una obra que se registra: hay que quitarlas del PDF de registro.
+4. **Autores sin identificar.** Hay que poner nombres completos y números de documento de Samuel y Sergio, y firmar la **cesión de derechos patrimoniales** a 5PUNTOS SAS (o el contrato de obra por encargo). Sin eso, la titularidad de la SAS no queda probada.
+5. **Contenido hecho con ayuda de IA.** El PDF dice que las preguntas «fueron redactadas para el proyecto», pero no explica el proceso. Hay que añadir una nota de proceso: quién dirigió, quién revisó y corrigió (ver Parte B, sección 9).
+6. **Faltan los 190 lotes de Freebuff y sus revisiones docentes.** Hay que decidir si esas preguntas se incluyen en el registro (sí, si se registran como parte del banco) y dejar constancia de que la revisión docente está pendiente.
+7. **El PDF solo cubre el banco.** Para registrar el juego faltan los anexos de la Parte B, sección 11: capturas de pantalla, reglamento del juego, extracto del código y logo.
+8. **Ya existe un documento de verificación (`auditoria-resumen.json`).** Conviene conservar la fecha de la auditoría y repetirla sobre las preguntas nuevas con `tools/validar-lote.cjs` (que compara contra los bancos, no contra el Icfes).
+9. **El PDF está en el repositorio.** Mientras el repositorio sea privado no hay problema; si algún día se hace público, ese archivo regala todas las claves.
+
+### C.3 Qué no dice el PDF y la dueña debe confirmar
+
+- NIT, domicilio y representante legal de 5PUNTOS SAS.
+- Si 5PUNTOS SAS ya es la **titular** del nombre del juego (marca) o solo de la empresa; la marca del producto se registra aparte en la SIC.

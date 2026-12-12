@@ -40,7 +40,7 @@
     "c": "Sinónimos y antónimos",
     "d": "dificil",
     "e": "'The instructions were clear.' Which word is the opposite of 'clear' here?",
-    "o": ["a bit confusing", "very simple", "quite short", "really useful"],
+    "o": ["a bit confusing", "very simple and short", "quite short", "really useful"],
     "k": "A",
     "x": "If instructions are not clear, they are confusing. 'Simple' and 'short' do not mean the opposite of clear."
   }
