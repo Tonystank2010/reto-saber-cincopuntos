@@ -85,7 +85,9 @@ for (const [ex, ids] of Object.entries(muestra)) {
 archivos['ANEXO-CLAVES.md'] = anexo.join('\n')
 
 if (process.argv.includes('--check')) {
-  const viejas = Object.entries(archivos).filter(([f, t]) => { try { return fs.readFileSync(path.join(SALIDA, f), 'utf8') !== t } catch (e) { return true } }).map(([f]) => f)
+  // Windows: los archivos del repositorio pueden tener CRLF y el generador escribe LF.
+  const sinCR = s => s.replace(/\r\n/g, '\n')
+  const viejas = Object.entries(archivos).filter(([f, t]) => { try { return sinCR(fs.readFileSync(path.join(SALIDA, f), 'utf8')) !== sinCR(t) } catch (e) { return true } }).map(([f]) => f)
   if (viejas.length) { console.error('hojas-docentes: no están al día con el banco: ' + viejas.join(', ') + '. Corre «node tools/hojas-docentes.cjs».'); process.exit(1) }
   console.log('hojas-docentes: al día')
 } else {

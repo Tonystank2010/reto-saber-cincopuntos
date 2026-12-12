@@ -12,7 +12,10 @@ const JUEGO = canonico()
 const DEMO = demo(JUEGO)
 
 test('la demo esta al dia con el juego (node tools/generar-demo.cjs)', () => {
-  assert.equal(fs.readFileSync(path.join(__dirname, '../../public/juego/demo.html'), 'utf8'), DEMO)
+  // El generador escribe LF. En Windows el archivo del repositorio puede tener CRLF:
+  // se comparan los dos textos con el mismo final de linea.
+  const sinCR = s => s.replace(/\r\n/g, '\n')
+  assert.equal(sinCR(fs.readFileSync(path.join(__dirname, '../../public/juego/demo.html'), 'utf8')), sinCR(DEMO))
 })
 
 test('la demo no se conecta a la nube del juego ni crea cuentas', () => {
