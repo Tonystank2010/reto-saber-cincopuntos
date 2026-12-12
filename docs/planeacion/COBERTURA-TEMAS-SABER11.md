@@ -2,6 +2,8 @@
 
 > Calculada con palabras clave sobre el banco 5PUNTOS (840+) y el banco curado, solo Saber 11. Es una **guía**: no cuenta las preguntas que el juego genera solo (Matemáticas con números al azar), así que algunos temas de Matemáticas pueden estar mejor cubiertos de lo que se ve. una pregunta puede contar en varios temas y algunas pueden no detectarse. Los 85 temas salen de una lista pública de otra cuenta; aquí solo se usan como referencia y no se copia su diseño ni sus textos.
 
+> Los temas con estado Poca ya tienen un PR en borrador; el número va junto al estado. El estado sigue en Poca hasta que el PR se fusione.
+
 ## Lectura Crítica
 
 | Tema | Preguntas aprox. | Estado |
@@ -9,18 +11,18 @@
 | Significado por contexto | 10 | Ok |
 | Idea principal y secundarias | 5 | Ok |
 | Información explícita | 22 | Ok |
-| Referentes y pronombres | 1 | Poca |
-| Tipos de texto | 1 | Poca |
+| Referentes y pronombres | 1 | Poca (PR #244) |
+| Tipos de texto | 1 | Poca (PR #247) |
 | Paráfrasis | 0 | FALTA |
 | Inferencias | 8 | Ok |
 | Sentido global | 10 | Ok |
 | Estructura del texto | 23 | Ok |
 | Conectores y su función | 51 | Ok |
-| Intención y propósito | 4 | Poca |
+| Intención y propósito | 4 | Poca (PR #240) |
 | Causa y efecto | 6 | Ok |
 | Tesis y argumentos | 7 | Ok |
-| Falacias y errores | 1 | Poca |
-| Punto de vista y postura | 4 | Poca |
+| Falacias y errores | 1 | Poca (PR #248) |
+| Punto de vista y postura | 4 | Poca (PR #249) |
 | Función social del texto | 0 | FALTA |
 | Validez de un argumento | 26 | Ok |
 | Contexto y enunciación | 0 | FALTA |
@@ -29,25 +31,25 @@
 
 | Tema | Preguntas aprox. | Estado |
 |---|---|---|
-| Números reales y operaciones | 4 | Poca |
+| Números reales y operaciones | 4 | Poca (PR #243) |
 | Razones, proporciones y porcentajes | 47 | Ok |
 | Regla de tres | 0 | FALTA |
 | Lenguaje algebraico | 0 | FALTA |
 | Ecuaciones lineales y sistemas | 10 | Ok |
 | Ecuaciones cuadráticas | 0 | FALTA |
 | Funciones lineal, cuadrática y exponencial | 11 | Ok |
-| Sucesiones y patrones | 2 | Poca |
+| Sucesiones y patrones | 2 | Poca (PR #245) |
 | Variación y tasas de cambio | 23 | Ok |
 | Figuras planas | 8 | Ok |
 | Perímetro, área y volumen | 10 | Ok |
-| Teorema de Pitágoras | 1 | Poca |
+| Teorema de Pitágoras | 1 | Poca (PR #246) |
 | Semejanza y congruencia | 0 | FALTA |
 | Ángulos y rectas | 8 | Ok |
 | Plano cartesiano | 0 | FALTA |
 | Transformaciones | 0 | FALTA |
-| Sólidos geométricos | 1 | Poca |
-| Lectura de gráficos | 3 | Poca |
-| Tablas de frecuencia | 3 | Poca |
+| Sólidos geométricos | 1 | Poca (PR #253) |
+| Lectura de gráficos | 3 | Poca (PR #242) |
+| Tablas de frecuencia | 3 | Poca (PR #252) |
 | Tendencia central | 18 | Ok |
 | Medidas de dispersión | 0 | FALTA |
 | Probabilidad básica | 16 | Ok |
@@ -60,16 +62,16 @@
 |---|---|---|
 | Regiones de Colombia | 5 | Ok |
 | Recursos y ambiente | 6 | Ok |
-| Población y migración | 2 | Poca |
-| Territorio y conflictos | 4 | Poca |
+| Población y migración | 2 | Poca (PR #250) |
+| Territorio y conflictos | 4 | Poca (PR #251) |
 | Procesos históricos de Colombia | 16 | Ok |
 | La Constitución de 1991 | 12 | Ok |
-| Conflicto y memoria | 2 | Poca |
+| Conflicto y memoria | 2 | Poca (PR #256) |
 | Economía e historia mundial | 10 | Ok |
 | Mecanismos de participación | 26 | Ok |
 | Ramas del poder público | 27 | Ok |
-| Derechos humanos | 4 | Poca |
-| Deberes ciudadanos | 2 | Poca |
+| Derechos humanos | 4 | Poca (PR #255) |
+| Deberes ciudadanos | 2 | Poca (PR #254) |
 | Organización del Estado | 47 | Ok |
 
 ## Ciencias Naturales
@@ -86,11 +88,11 @@
 | Energía y trabajo | 5 | Ok |
 | Ondas y sonido | 13 | Ok |
 | Electricidad y magnetismo | 13 | Ok |
-| Estructura atómica y tabla periódica | 2 | Poca |
+| Estructura atómica y tabla periódica | 2 | Poca (PR #241) |
 | Enlaces químicos | 0 | FALTA |
 | Reacciones y ecuaciones | 0 | FALTA |
 | Mezclas y soluciones | 15 | Ok |
-| Estados de la materia | 2 | Poca |
+| Estados de la materia | 2 | Poca (PR #259) |
 | Ácidos y bases | 13 | Ok |
 
 ## Inglés
@@ -98,9 +100,9 @@
 | Tema | Preguntas aprox. | Estado |
 |---|---|---|
 | Vocabulario temático | 23 | Ok |
-| Sinónimos y antónimos | 1 | Poca |
-| Palabras en contexto | 4 | Poca |
-| Expresiones cotidianas | 2 | Poca |
+| Sinónimos y antónimos | 1 | Poca (PR #258) |
+| Palabras en contexto | 4 | Poca (PR #257) |
+| Expresiones cotidianas | 2 | Poca (PR #261) |
 | Tiempos verbales | 54 | Ok |
 | Preposiciones | 45 | Ok |
 | Comparativos y superlativos | 13 | Ok |
@@ -108,8 +110,8 @@
 | Artículos y cuantificadores | 72 | Ok |
 | Avisos y señales | 26 | Ok |
 | Diálogos cortos | 5 | Ok |
-| Idea principal | 4 | Poca |
-| Propósito comunicativo | 2 | Poca |
+| Idea principal | 4 | Poca (PR #260) |
+| Propósito comunicativo | 2 | Poca (PR #262) |
 | Lectura de textos | 38 | Ok |
 
 ## Resumen: temas con falta o poca cobertura
