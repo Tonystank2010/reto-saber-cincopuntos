@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Lectura de gráficos",
+    "d": "facil",
+    "e": "En una gráfica de barras, la barra de Matemáticas marca 40 estudiantes y la de Ciencias marca 25. ¿Cuántos estudiantes más eligieron Matemáticas?",
+    "o": ["15 estudiantes", "25 estudiantes", "40 estudiantes", "65 estudiantes"],
+    "k": "A",
+    "x": "La diferencia entre las dos barras es 40 - 25 = 15. Por eso 15 estudiantes más eligieron Matemáticas."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Lectura de gráficos",
+    "d": "facil",
+    "e": "En un gráfico de líneas, la temperatura fue de 18 °C a las 6 de la mañana y de 24 °C a las 12 del mediodía. ¿Cuánto subió la temperatura?",
+    "o": ["4 °C", "6 °C", "8 °C", "42 °C"],
+    "k": "B",
+    "x": "El cambio se halla restando el valor inicial al final: 24 - 18 = 6. La temperatura subió 6 °C."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Lectura de gráficos",
+    "d": "media",
+    "e": "Una tabla muestra las visitas a una feria: lunes 12, martes 15, miércoles 9 y jueves 18. ¿Qué día hubo más visitas?",
+    "o": ["El lunes", "El martes", "El jueves", "El miércoles"],
+    "k": "C",
+    "x": "Al comparar los valores, 18 es el mayor. Ese valor corresponde al jueves, que tuvo más visitas."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Lectura de gráficos",
+    "d": "media",
+    "e": "En una gráfica circular de 200 estudiantes, el 50 % eligió deporte, el 25 % música y el 25 % lectura. ¿Cuántos estudiantes eligieron deporte?",
+    "o": ["25 estudiantes", "50 estudiantes", "75 estudiantes", "100 estudiantes"],
+    "k": "D",
+    "x": "El 50 % de 200 es la mitad: 200 ÷ 2 = 100. Por eso 100 estudiantes eligieron deporte."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Lectura de gráficos",
+    "d": "dificil",
+    "e": "En un gráfico de líneas, las ventas de una tienda pasan de 20 a 50 entre enero y marzo, y en abril bajan a 30. ¿Qué se puede concluir?",
+    "o": ["Subieron hasta marzo y bajaron", "Las ventas solo bajaron", "Las ventas fueron iguales todo el tiempo", "En abril hubo más ventas que en marzo"],
+    "k": "A",
+    "x": "La línea sube de 20 a 50 hasta marzo y después cae a 30 en abril. Eso muestra un aumento seguido de una baja, no una subida constante."
+  }
+]
