@@ -158,7 +158,7 @@
 ## Cierre de cobertura (2026-12-12)
 
 - Los 85 temas ya tienen preguntas escritas. Los temas en Ok salen del banco; los 38 temas con Poca o FALTA tienen un lote propio de 5 preguntas en `contenido/lotes/`.
-- El PR #266 corrige el reparto de claves de Teorema de Pitágoras y el sesgo de longitud de 6 lotes.
-- El PR de reparto de claves de la misma fecha corrige Sistemas del cuerpo humano, Contexto y enunciación y Transformaciones. Con los dos PR, los 38 lotes pasan el validador sin errores ni avisos.
+- El PR de reparto de claves de la misma fecha corrige Sistemas del cuerpo humano, Contexto y enunciación, Transformaciones y Teorema de Pitágoras. Con ese PR, los 38 lotes pasan el validador sin errores ni avisos.
+- El PR #266 quita el sesgo de longitud de 6 lotes. No cambia ninguna respuesta correcta.
 - Los estados de la tabla siguen en Poca o FALTA hasta que un docente apruebe cada lote. Cuando se apruebe, pasan a Ok.
 - Falta la revisión de Claude y la aprobación de un docente.
