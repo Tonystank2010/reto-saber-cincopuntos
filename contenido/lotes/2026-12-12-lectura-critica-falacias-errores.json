@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Lectura Crítica",
+    "c": "Falacias y errores",
+    "d": "facil",
+    "e": "«Todos mis amigos usan ese celular, así que es el mejor.» ¿Qué error tiene el argumento?",
+    "o": ["Tomar la popularidad como prueba de calidad", "Dar datos que se puedan verificar", "Citar una fuente confiable y reconocida", "Usar una definición precisa del término"],
+    "k": "A",
+    "x": "Que muchas personas usen algo no demuestra que sea mejor. El argumento confunde popularidad con calidad."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Falacias y errores",
+    "d": "facil",
+    "e": "«Si no estudias, vas a terminar mal.» ¿Qué tipo de argumento es?",
+    "o": ["Una estadística sin fuente", "Una amenaza o falsa disyuntiva", "Una cita de autoridad", "Un dato histórico comprobado"],
+    "k": "B",
+    "x": "El argumento presenta solo dos caminos y anuncia un castigo. Eso es una amenaza con falsa disyuntiva, no una prueba."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Falacias y errores",
+    "d": "media",
+    "e": "«Una persona sin estudios dice que la universidad no sirve. Por eso la universidad no sirve.» El error está en:",
+    "o": ["Aportar demasiados datos", "Citar bien la fuente consultada", "Atacar a la persona", "Definir los términos con cuidado"],
+    "k": "C",
+    "x": "El argumento descalifica a quien habla en vez de revisar lo que dice. Eso se llama ataque a la persona."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Falacias y errores",
+    "d": "media",
+    "e": "«Nadie ha demostrado que ese alimento sea dañino, así que es seguro.» El error es:",
+    "o": ["Repetir la misma idea varias veces", "Generalizar con solo dos casos", "Cambiar de tema sin avisar", "Suponer que falta prueba es prueba"],
+    "k": "D",
+    "x": "Que no se haya probado un daño no prueba que no exista. El argumento invierte la carga de la prueba."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Falacias y errores",
+    "d": "dificil",
+    "e": "«O compras el libro nuevo o tus notas bajarán.» ¿Qué falacia contiene?",
+    "o": ["Falsa disyuntiva", "Generalización apresurada", "Apelación a la autoridad", "Ataque personal"],
+    "k": "A",
+    "x": "El argumento presenta solo dos opciones cuando existen otras, como usar un libro prestado. Eso es una falsa disyuntiva."
+  }
+]
