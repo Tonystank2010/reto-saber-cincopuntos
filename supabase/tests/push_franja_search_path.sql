@@ -82,14 +82,14 @@ select is(
 -- 3) Hallazgo H1: antes de la correccion, search_path NO es vacia
 -- ---------------------------------------------------------------------
 select is(
-  (select proconfig ->> 'search_path' from pg_proc
+  (select (select replace(substring(c from '^search_path=(.*)$'), '"', '') from unnest(proconfig) c where c like 'search_path=%') from pg_proc
     where proname = 'rs_push_franja'
       and pronamespace = 'public'::regnamespace),
   'public, vault, extensions',
   'P3 sin la correccion, la search_path es "public, vault, extensions" (H1)');
 
 select isnt(
-  (select coalesce(proconfig ->> 'search_path', '') from pg_proc
+  (select coalesce((select replace(substring(c from '^search_path=(.*)$'), '"', '') from unnest(proconfig) c where c like 'search_path=%'), '') from pg_proc
     where proname = 'rs_push_franja'
       and pronamespace = 'public'::regnamespace),
   '',
@@ -101,7 +101,7 @@ select isnt(
 alter function public.rs_push_franja(text) set search_path = '';
 
 select is(
-  (select coalesce(proconfig ->> 'search_path', '') from pg_proc
+  (select coalesce((select replace(substring(c from '^search_path=(.*)$'), '"', '') from unnest(proconfig) c where c like 'search_path=%'), '') from pg_proc
     where proname = 'rs_push_franja'
       and pronamespace = 'public'::regnamespace),
   '',

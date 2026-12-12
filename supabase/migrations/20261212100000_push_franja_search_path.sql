@@ -35,7 +35,7 @@ begin
                     and pronamespace = 'public'::regnamespace) then
     raise exception 'VERIFICACION: no existe public.rs_push_franja(text); aplicar antes 20261211150000_push_cinco_avisos.sql';
   end if;
-  select coalesce((select proconfig ->> 'search_path' from pg_proc
+  select coalesce((select (select replace(substring(c from '^search_path=(.*)$'), '"', '') from unnest(proconfig) c where c like 'search_path=%') from pg_proc
                     where proname = 'rs_push_franja'
                       and pronamespace = 'public'::regnamespace), '') into v_config;
   if v_config <> '' then
