@@ -155,7 +155,10 @@
 - Inglés: Idea principal (4)
 - Inglés: Propósito comunicativo (2)
 
-## Siguiente paso sugerido
+## Cierre de cobertura (2026-12-12)
 
-- Tarea para Grok (redacción de preguntas originales, sin copiar del Icfes): 5 preguntas por cada tema marcado FALTA, empezando por Ciencias Naturales (célula, cuerpo humano, enlaces, reacciones) y Matemáticas (regla de tres, álgebra, cuadráticas, plano cartesiano, combinatoria).
-- Revisión de un docente antes de publicarlas.
+- Los 85 temas ya tienen preguntas escritas. Los temas en Ok salen del banco; los 38 temas con Poca o FALTA tienen un lote propio de 5 preguntas en `contenido/lotes/`.
+- El PR de reparto de claves de la misma fecha corrige Sistemas del cuerpo humano, Contexto y enunciación, Transformaciones y Teorema de Pitágoras. Con ese PR, los 38 lotes pasan el validador sin errores ni avisos.
+- El PR #266 quita el sesgo de longitud de 6 lotes. No cambia ninguna respuesta correcta.
+- Los estados de la tabla siguen en Poca o FALTA hasta que un docente apruebe cada lote. Cuando se apruebe, pasan a Ok.
+- Falta la revisión de Claude y la aprobación de un docente.

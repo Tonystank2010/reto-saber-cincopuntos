@@ -22,8 +22,8 @@
     "c": "Sistemas del cuerpo humano",
     "d": "media",
     "e": "Una enfermedad daña los riñones de una persona. ¿Qué función se afecta directamente?",
-    "o": ["La filtración de la sangre", "La producción de insulina", "El intercambio de gases", "La digestión de grasas"],
-    "k": "A",
+    "o": ["La producción de insulina", "El intercambio de gases", "La filtración de la sangre", "La digestión de grasas"],
+    "k": "C",
     "x": "Los riñones filtran la sangre y forman la orina para eliminar desechos. La insulina la produce el páncreas y el intercambio de gases ocurre en los pulmones."
   },
   {
