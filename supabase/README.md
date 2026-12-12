@@ -10,7 +10,7 @@ Que script ejecutar segun la variante que uses. **No mezclar conjuntos.**
 
 La configuracion de nube del juego vive en `window.RS_NUBE` (bloque b10 del HTML): URL y anon key. La anon key es publica por diseno; la proteccion real es la RLS de cada tabla.
 
-## Estado de produccion (actualizado el 5 de diciembre de 2026; actualizar en cada aplicacion)
+## Estado de produccion (actualizado el 12 de diciembre de 2026; actualizar en cada aplicacion)
 
 Sin evidencia no se marca nada como aplicado: un PR fusionado no prueba que el SQL se haya
 ejecutado en produccion. Lo acredita la persona duena tras ejecutarlo en el SQL Editor, y
@@ -37,10 +37,25 @@ Claude o Mistral lo comprueban con una consulta de solo lectura.
 | `20261210100000_definer_a_privado.sql` | M10: cuerpos de `rs_registrar_puntos` y `rs_mi_plan` en `privado` (definer, `search_path = ''`) con envoltorios publicos SECURITY INVOKER; quita los dos avisos del linter | Aplicada por la duena y verificada por Claude (10-dic) | Produccion (solo lectura, 10-dic): envoltorios de `public` sin definer, cuerpos de `privado` definer con `search_path=""` y con el rechazo de op nula, anon sin EXECUTE en las 4 y authenticated con EXECUTE en las 4; el linter ya no avisa de estas dos funciones (solo queda la proteccion de contrasenas filtradas de Auth). Prueba local: `supabase/tests/definer_a_privado.sql` (26 casos) |
 | `20261210130000_senales_piloto.sql` | Senales del piloto: `rs_senales()` agrega por dia regresos y personas del dia anterior (senal 1 de P03), sin nombres ni ids | Aplicada por la duena y verificada por Claude (10-dic) | Produccion (solo lectura, 10-dic): `rs_senales` invoker y `privado.rs_senales_datos` definer; los cuerpos coinciden con este archivo salvo los comentarios. Prueba `supabase/tests/senales_piloto.sql` (17 casos); documento `docs/piloto/SENALES.md` |
 | `20261210150000_rol_solo_estudiante_y_alinear.sql` | **Seguridad + H3.** (1) Toda cuenta nueva nace `estudiante`: en produccion `handle_new_user` copiaba el rol de los metadatos del registro, y una cuenta creada como `profesor` veia y podia banear a los estudiantes de su grado. (2) Deja la base reconstruida desde estas migraciones igual a produccion (`creado_en`, tipos y obligatoriedad de columnas, EXECUTE de 4 funciones de trigger); en produccion esa parte no cambia nada | Aplicada por la duena (con respaldo previo) y verificada por Claude (10-dic): `handle_new_user` igual al de este archivo, sin EXECUTE para anon ni authenticated, 4 cuentas como estudiante | Prueba `supabase/tests/rol_solo_estudiante.sql` (14 casos; con la funcion de produccion fallan 6). Ensayo de recuperacion: las 19 migraciones sobre base vacia dan la misma huella de estructura que produccion (ver `BACKUP.md`, seccion 6) |
+| `20261211170000_correo_unico_normalizado.sql` | Correo unico por cuenta, comparado en minusculas y sin espacios: no se puede duplicar una cuenta cambiando mayusculas o espacios del correo | Aplicada por la duena (11-dic) | Plan del 12 de diciembre (tarea M14, issue 271) |
+| `20261211180000_nombre_unico.sql` | Nombre de usuario unico para las cuentas nuevas (juego y base alineados) | Aplicada por la duena (11-dic) | Plan del 12 de diciembre (tarea M14, issue 271) |
+
+**Nota sobre llaves y acudientes:** en produccion existen las tablas de llaves y acudientes en el
+esquema `privado` (`llaves_acceso`, `llaves_usos`, `correos_permitidos`, `acudientes`,
+`acudiente_semanas`), creadas fuera del historial de migraciones versionado. La estructura de
+referencia esta en `20261211100000_llaves_y_acudientes.sql` (revisada en
+`docs/calidad/REVISION-M11.md`, PR 215: apta; aplicar el lote `11100000` → `113000` → `114000`
+→ `116000` con backup, nunca la `11100000` sola si el juego nuevo ya esta desplegado). La guia de
+uso esta en `docs/ACUDIENTES-Y-LLAVES.md`. Las migraciones `20261211100000`, `113000`, `114000`,
+`115000` y `116000` siguen pendientes de aplicacion; la `115000` (cinco avisos push) se aplica
+tras desplegar la Edge Function `enviar-push` con las 5 franjas y junto con la correccion de
+search_path `20261212100000_push_franja_search_path.sql` (revision M13 en
+`docs/calidad/REVISION-M13.md`).
 
 Pruebas pgTAP en `supabase/tests/` (solo en local o en una base desechable): `rls.sql`,
 `demo_control.sql`, `uso_diario.sql`, `push_endpoint_auditoria.sql`, `definer_a_privado.sql`,
-`senales_piloto.sql` y `rol_solo_estudiante.sql`.
+`senales_piloto.sql`, `rol_solo_estudiante.sql`, `llaves_acudientes.sql`, `baneo_temporal.sql` y
+`llave_local.sql`.
 
 Respaldo de datos sin instalar nada (plan gratuito): `respaldos/exportar-datos.sql` (solo
 lectura) y `respaldos/restaurar-datos.sql`; instrucciones en `BACKUP.md`.
