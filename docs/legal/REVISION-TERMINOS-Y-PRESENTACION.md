@@ -27,7 +27,7 @@ Antes de registrar nada, hay que **elegir un solo nombre legal**, el que figura 
 
 ## 4. Cobros, licencias y consumidores
 
-- La sección 5 dice que no hay reembolso por periodos ya iniciados. En ventas a distancia o por internet, el consumidor puede tener **derecho de retracto** (Ley 1480 de 2011, estatuto del consumidor). Hay que pedir al abogado que ajuste esa cláusula antes de cobrar. Hoy los pagos con tarjeta no están activos.
+- La sección 5 dice que no hay reembolso por periodos ya iniciados, aunque aclara que se aplica «sin perjuicio de los derechos irrenunciables del consumidor». En ventas a distancia o por internet, el consumidor puede tener **derecho de retracto** (Ley 1480 de 2011). El propio documento lo lista como pendiente; hay que pedir al abogado que lo resuelva antes de cobrar. Hoy los pagos con tarjeta no están activos.
 - Hay que fijar quién es el vendedor (el mismo nombre legal del punto 1), canal de peticiones, quejas y reclamos, y datos de contacto.
 - La licencia «por sesión, curso, estudiante, programa o institución» queda a lo que diga la cotización; conviene tener una **plantilla de contrato** para colegios.
 
@@ -42,7 +42,8 @@ Antes de registrar nada, hay que **elegir un solo nombre legal**, el que figura 
 
 - «Patrocinadores» en la versión gratuita (4.1): definir qué datos reciben, si alguno.
 - «Prohibición de copia» (7): es coherente con el modelo de licencia, pero hoy el banco completo se descarga con el juego (ver dossier, A.3). Una cláusula no sustituye una protección técnica.
-- Cláusula de **ley aplicable y jurisdicción** y **modificación unilateral de los términos** (con aviso previo): no las vi en la parte que revisé; confirmar que existan.
+- La sección 16 (modificación de los términos, con aviso y nueva aceptación cuando corresponda) y la 17 (ley colombiana) ya existen. Falta definir **jurisdicción o mecanismo de solución de controversias** (por ejemplo, conciliación previa). Las **Canales de contacto** tienen campos sin llenar (correo, web, soporte, domicilio).
+- El documento termina con su propia lista de pendientes (razón social y NIT, política de datos independiente, condiciones de uso de materiales del Icfes, retracto, protección de la marca ante la SIC) y recomienda revisión jurídica: coincide con lo que se dice aquí. Hay que cumplirla antes de publicarlo.
 - «Educación sin garantía de resultados» (3): bien redactada. Mantener.
 
 ## 7. Qué cambiaría yo en el juego (cuando la dueña decida el nombre legal)
