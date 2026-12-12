@@ -8,6 +8,7 @@ test('el registro marca los errores sin borrar lo escrito y sugiere el correo', 
   page.on('pageerror', e => errores.push(e.message))
   await page.goto('/juego/Reto-Saber.html')
   await page.waitForLoadState('networkidle')
+  await page.waitForTimeout(1200) /* v136: el service worker ya no retrasa networkidle; se espera el primer repintado de arranque */
   await page.getByRole('button', { name: 'Crear cuenta', exact: true }).click()
   await page.locator('#nm').fill('Ana Prueba')
   await page.locator('#em').fill('ana.prueba@gmial.com')
@@ -35,6 +36,7 @@ test('el registro marca los errores sin borrar lo escrito y sugiere el correo', 
 test('el nombre de usuario no puede ser un correo y el texto de aceptacion se lee en un bloque', async ({ page }) => {
   await page.goto('/juego/Reto-Saber.html')
   await page.waitForLoadState('networkidle')
+  await page.waitForTimeout(1200) /* v136: el service worker ya no retrasa networkidle; se espera el primer repintado de arranque */
   await page.getByRole('button', { name: 'Crear cuenta', exact: true }).click()
   await page.locator('#nm').fill('ana@correo.com')
   await page.locator('#em').fill('ana@correo.com')
@@ -54,6 +56,7 @@ test('con nube, la pantalla de entrar ofrece recuperar la contrasena', async ({ 
   })
   await page.goto('/juego/Reto-Saber.html')
   await page.waitForLoadState('networkidle')
+  await page.waitForTimeout(1200) /* v136: el service worker ya no retrasa networkidle; se espera el primer repintado de arranque */
   await expect(page.locator('#rs100olv')).toBeVisible()
   await page.locator('#rs100olv').click()
   await expect(page.locator('#rs100olvm')).toContainText('Escribe arriba el correo')

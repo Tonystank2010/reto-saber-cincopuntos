@@ -374,7 +374,7 @@ html.ns[data-th=dark]:is(:not([data-fondo]),[data-fondo=""]) nav{background:rgba
   html.ns:not([data-th=light]):is(:not([data-fondo]),[data-fondo=""]) nav{background:rgba(6,18,48,.94);border-color:var(--br);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 }
 </style>
-</head><body><div class="app" id="app"><main aria-busy="true"><h1>Reto 5aber</h1><div class="card"><p>Preparando tus preguntas…</p><p class="mu">Práctica para Saber 11, Saber Pro y Saber TyT.</p></div></main></div><div id="live" class="sr" aria-live="polite"></div><noscript>Activa JavaScript para usar la app.</noscript>
+</head><body><div class="app" id="app"><main aria-busy="true"><h1>Reto 5aber</h1><div class="card"><p>Preparando tus preguntas…</p><p class="mu">Práctica para Saber 11, Saber Pro y Saber TyT.</p></div></main></div><script>setTimeout(function(){var m=document.querySelector('#app main[aria-busy="true"]');if(m){var c=m.querySelector(".card");if(c&&!c.querySelector("[data-lenta]")){var p=document.createElement("p");p.className="mu";p.setAttribute("data-lenta","1");p.textContent="Tu señal está lenta, pero sigue cargando. No cierres la página.";c.appendChild(p)}}},6000)</script><div id="live" class="sr" aria-live="polite"></div><noscript>Activa JavaScript para usar la app.</noscript>
 <script src="banco-rs68.js"></script><script>/* Simulación de fallas 4-dic: si el banco no llega (red cortada en la primera visita),
    el juego quedaba roto sin explicación. Se muestra un aviso con «Reintentar» y se aparta #app
    para que el resto de scripts no lo pinte a medias. */
@@ -1152,7 +1152,9 @@ if(DB.cur&&DB.users[DB.cur]){S.view='app';roll(U())}else DB.cur=null;
 render();
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 try{if(false&&('serviceWorker' in navigator)&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
- navigator.serviceWorker.register('../sw.js',{updateViaCache:'none'}).then(reg=>{try{reg.update()}catch(e){}setInterval(()=>{try{reg.update()}catch(e){}},36e5)}).catch(()=>{});
+ /* v136: el service worker baja todo el juego otra vez para guardarlo; se registra al terminar de cargar y tras 3 s para no competir con la descarga inicial en redes lentas */
+ const regSW=()=>navigator.serviceWorker.register('../sw.js',{updateViaCache:'none'}).then(reg=>{try{reg.update()}catch(e){}setInterval(()=>{try{reg.update()}catch(e){}},36e5)}).catch(()=>{});
+ if(document.readyState==='complete')setTimeout(regSW,3000);else window.addEventListener('load',()=>setTimeout(regSW,3000));
  let habia=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{try{if(habia&&!sessionStorage.getItem('rs.swrec')){sessionStorage.setItem('rs.swrec','1');location.reload()}}catch(e){}})
 }}catch(e){}

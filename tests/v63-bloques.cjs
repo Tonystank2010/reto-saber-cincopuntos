@@ -7,7 +7,7 @@ const check = (nombre, ok) => { console.log((ok ? '\u2713' : '\u2717') + ' ' + n
 
 const html = fs.readFileSync(path.join(RAIZ, 'public/juego/Reto-Saber.html'), 'utf8');
 const bloques = html.match(/<script>[\s\S]*?<\/script>/g) || [];
-check('el juego tiene 39 bloques de script (33 + modulo push v68 + registro v100 + aviso de banco caido 4-dic + bocetos v101 + examen unico v102 + herramientas v102)', bloques.length === 39);
+check('el juego tiene 40 bloques de script (33 + modulo push v68 + registro v100 + aviso de banco caido 4-dic + bocetos v101 + examen unico v102 + herramientas v102 + aviso de señal lenta v136)', bloques.length === 40);
 bloques.forEach((b, i) => {
   try { new vm.Script(b.replace(/^<script>/, '').replace(/<\/script>$/, ''), { filename: 'b' + i }); }
   catch (e) { fallos++; console.log('\u2717 bloque ' + i + ': ' + e.message); }
