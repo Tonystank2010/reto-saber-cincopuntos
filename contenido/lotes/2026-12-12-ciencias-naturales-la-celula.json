@@ -22,8 +22,8 @@
     "c": "La célula",
     "d": "media",
     "e": "Se coloca una célula animal en agua destilada, que tiene menos solutos que el interior de la célula. ¿Qué ocurre con el agua a través de la membrana?",
-    "o": ["El agua sale y la célula se encoge", "El agua entra y la célula se hincha", "No hay paso de agua en ningún sentido", "La célula pierde solutos y se seca"],
-    "k": "B",
+    "o": ["El agua sale y la célula se encoge", "No hay paso de agua en ningún sentido", "El agua entra y la célula se hincha", "La célula pierde solutos y se seca"],
+    "k": "C",
     "x": "El agua se mueve por osmosis hacia donde hay más solutos. Como el interior de la célula tiene más solutos que el agua destilada, el agua entra y la célula se hincha."
   },
   {
