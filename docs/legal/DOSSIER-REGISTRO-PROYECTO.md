@@ -56,7 +56,7 @@ El texto aconseja "no regalen el banco completo" y mantener una versión demo co
 - **Los más viables como marca (de fantasía, poco descriptivos):** Sinapsis 5, Axón, Brillante 5, La Rompe 5, Full Mente, Wau Saber. Todos requieren antecedentes.
 - **Los más arriesgados:** cualquiera que lleve "Saber Pro", "Saber 11" o "ICFES"; los genéricos ("La Prueba", "Hipótesis", "Genoma 5").
 - **Los que se conectan con el nombre actual:** "Desafío 5", "Saber 5", "Puntos Saber", "Mente 5". Mantienen el "5" de Cinco Puntos.
-- **Recomendación:** que la titular elija 3 finalistas y los lleve a la búsqueda de antecedentes; la decisión final después de ese resultado.
+- **Decisión (12 de diciembre):** el nombre del juego es **Reto 5aber**. Se mantiene el riesgo señalado en A.2: contiene «5aber», muy cercano a «Saber» (signo del Icfes), así que la búsqueda de antecedentes y la opinión del abogado siguen siendo necesarias antes de radicar. Los 30 nombres de la guía quedan como alternativas por si la SIC lo objeta.
 
 ---
 
@@ -66,7 +66,7 @@ El texto aconseja "no regalen el banco completo" y mantener una versión demo co
 
 | Campo | Dato |
 |---|---|
-| Nombre actual del producto | Reto 5aber · Cinco Puntos (nombre definitivo: `[por decidir tras búsqueda de antecedentes]`) |
+| Nombre actual del producto | **Reto 5aber** (nombre definitivo, decidido por la titular el 12 de diciembre de 2026; empresa: Cinco Puntos) |
 | Tipo de obra | Programa de computador (juego educativo web/PWA), base de datos de preguntas y contenidos audiovisuales y gráficos |
 | Titular de los derechos | `[nombre completo y documento de la titular o de la empresa Cinco Puntos]` |
 | Autores | `[nombres de las personas naturales que crearon la obra]` |
@@ -161,7 +161,7 @@ Documentar y conservar:
 ### 12. Hoja de ruta de protección (orden sugerido)
 
 1. Confirmar autores y titular por escrito. **(titular)**
-2. Elegir 3 nombres finalistas y pedir la búsqueda de antecedentes marcarios en la SIC. **(titular)**
+2. Pedir la **búsqueda de antecedentes marcarios** del nombre «Reto 5aber» en la SIC (el nombre ya está decidido; la búsqueda dice si es viable, por su cercanía con «Saber»). **(titular)**
 3. Poner el aviso © y los términos de uso en el juego. **(yo, cuando la titular dicte el texto exacto)**
 4. Decidir si el banco completo se protege con el servidor (A.3). **(titular y Mistral)**
 5. Radicar en la DNDA: software, base de datos y obra gráfica. **(titular)**
