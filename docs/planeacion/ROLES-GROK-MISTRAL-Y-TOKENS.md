@@ -9,7 +9,9 @@ Fecha: 11 de diciembre de 2026. Mantiene la dueña (Tonystank2010).
 | **Claude** (jefe) | Reparte tareas, revisa PRs, hace el juego (`public/juego/**`), pruebas E2E y documentos. | Todo menos SQL remoto |
 | **Mistral** | Base de datos y servidor: SQL, RLS, `supabase/**`, `vercel.json`, funciones edge. | `supabase/**`, `vercel.json` |
 | **Grok** | Tareas pequeñas y bien acotadas: pruebas, documentación, revisión de textos, contenido del banco que Claude le indique. | `tests/**`, `docs/**`, `tools/**` (no el juego ni `supabase/**`) |
-| **Copilot** | Pruebas E2E y revisiones menores cuando la dueña lo pida. | `tests/e2e/**` |
+| **Freebuff** (12-dic) | Reemplaza a Copilot y a DeepSeek: pruebas E2E y revisiones menores, y redacción de preguntas nuevas para el banco (borradores en JSON). Agente gratuito de terminal con publicidad: no darle claves ni datos de estudiantes. | `tests/e2e/**`, `docs/**`, `tools/**`, borradores en `contenido/` (no el juego ni `supabase/**`) |
+| ~~Copilot~~ | Retirado el 12-dic: sus tareas pasan a Freebuff. | — |
+| ~~DeepSeek~~ | Retirado el 12-dic: la redacción de preguntas pasa a Freebuff (usa `PROMPT-DEEPSEEK-PREGUNTAS.md`). | — |
 
 Claude es el jefe de Grok y de Mistral: Claude escribe cada tarea (con archivo, criterio de
 "hecho" y qué NO tocar), ellos la hacen y Claude revisa el PR antes de que la dueña decida fusionar.
@@ -77,3 +79,10 @@ La dueña conectó Notion como conector. Propuesta mínima: una base "Tareas" co
 Agente (Claude/Mistral/Grok), Estado (Pendiente/En curso/Revisión/Hecha), Semana y Enlace al PR.
 Se llena con las tablas de arriba; la fuente de verdad sigue siendo este documento y los issues
 `plan-diario` hasta que la dueña confirme que prefiere Notion.
+
+## 7. Freebuff (desde el 12-dic)
+
+- Reglas: las de `AGENTS.md` (autor Tonystank2010, sin `--force` ni rebase, sin emojis en la pantalla del juego, un PR por tarea y Claude revisa antes de fusionar).
+- Preguntas nuevas: seguir `docs/planeacion/PROMPT-DEEPSEEK-PREGUNTAS.md`, guardar el lote como JSON en `contenido/lotes/` y pasarlo por `node tools/validar-lote.cjs lote.json`. Claude revisa las respuestas y las pasa al banco; un docente aprueba antes de publicar.
+- Temas prioritarios: `docs/planeacion/COBERTURA-TEMAS-SABER11.md`.
+- Antes de darle el repositorio, revisar la política de privacidad de Freebuff (la privacidad depende de lo que declara el proveedor).
