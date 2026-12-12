@@ -1,0 +1,52 @@
+[
+  {
+    "a": "Inglés",
+    "c": "Idea principal",
+    "d": "facil",
+    "ctx": "Many students study with music on. They say it helps them focus, but research shows different results. When a task needs reading and memory, music with words can compete with the words on the page. Instrumental music seems less harmful. The best advice is simple: try both ways and notice your results. If you remember more in silence, study in silence. If music helps you start, use it for easy tasks. The goal is not to follow a rule, but to find what works for you.",
+    "e": "What is the main idea of the text?",
+    "o": ["Music can help or hurt studying", "Students should never listen to music", "Instrumental music is always better", "All students study with music"],
+    "k": "A",
+    "x": "The text shows both sides: music sometimes helps and sometimes interferes. The main idea is that it depends on the task."
+  },
+  {
+    "a": "Inglés",
+    "c": "Idea principal",
+    "d": "facil",
+    "ctx": "Many students study with music on. They say it helps them focus, but research shows different results. When a task needs reading and memory, music with words can compete with the words on the page. Instrumental music seems less harmful. The best advice is simple: try both ways and notice your results. If you remember more in silence, study in silence. If music helps you start, use it for easy tasks. The goal is not to follow a rule, but to find what works for you.",
+    "e": "According to the text, music with words can:",
+    "o": ["improve memory for reading", "compete with reading", "replace silence at night", "help with math problems"],
+    "k": "B",
+    "x": "The text says songs with words 'compete with the words on the page' when the task needs reading and memory."
+  },
+  {
+    "a": "Inglés",
+    "c": "Idea principal",
+    "d": "media",
+    "ctx": "Many students study with music on. They say it helps them focus, but research shows different results. When a task needs reading and memory, music with words can compete with the words on the page. Instrumental music seems less harmful. The best advice is simple: try both ways and notice your results. If you remember more in silence, study in silence. If music helps you start, use it for easy tasks. The goal is not to follow a rule, but to find what works for you.",
+    "e": "The text recommends:",
+    "o": ["following a fixed rule", "studying only in silence", "testing what works for you", "listening to loud music"],
+    "k": "C",
+    "x": "The last lines say the goal is not to follow a rule but to find what works for you. That means trying and checking your results."
+  },
+  {
+    "a": "Inglés",
+    "c": "Idea principal",
+    "d": "media",
+    "ctx": "Many students study with music on. They say it helps them focus, but research shows different results. When a task needs reading and memory, music with words can compete with the words on the page. Instrumental music seems less harmful. The best advice is simple: try both ways and notice your results. If you remember more in silence, study in silence. If music helps you start, use it for easy tasks. The goal is not to follow a rule, but to find what works for you.",
+    "e": "Instrumental music is described as:",
+    "o": ["always harmful", "the best option for all tasks", "useless for studying", "less harmful than songs"],
+    "k": "D",
+    "x": "The text says instrumental music 'seems less harmful' than music with words. It does not say it is always the best."
+  },
+  {
+    "a": "Inglés",
+    "c": "Idea principal",
+    "d": "dificil",
+    "ctx": "Many students study with music on. They say it helps them focus, but research shows different results. When a task needs reading and memory, music with words can compete with the words on the page. Instrumental music seems less harmful. The best advice is simple: try both ways and notice your results. If you remember more in silence, study in silence. If music helps you start, use it for easy tasks. The goal is not to follow a rule, but to find what works for you.",
+    "e": "The author's purpose is to:",
+    "o": ["help students choose how to study", "sell a music app", "criticize students who listen to music", "explain the history of a song"],
+    "k": "A",
+    "x": "The author gives advice and explains when music helps or hurts. The purpose is to help students decide how to study."
+  }
+]
