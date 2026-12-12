@@ -22,7 +22,7 @@
     "c": "Expresiones cotidianas",
     "d": "media",
     "e": "A friend says 'Thank you.' A good answer is:",
-    "o": ["Good morning", "I'm sorry", "You're welcome", "Excuse me"],
+    "o": ["Good morning, teacher", "I'm sorry about that", "You're welcome", "Excuse me, please"],
     "k": "C",
     "x": "'You're welcome' is the usual answer to 'Thank you'. The other phrases belong to different situations."
   },
@@ -31,7 +31,7 @@
     "c": "Expresiones cotidianas",
     "d": "media",
     "e": "You arrive late to class. You say:",
-    "o": ["Nice to meet you", "How much is it?", "See you later", "I'm sorry I'm late"],
+    "o": ["Nice to meet you", "How much is it?", "See you later", "Sorry I'm late"],
     "k": "D",
     "x": "When you arrive late, you apologize. 'I'm sorry I'm late' is the correct phrase for that moment."
   },
@@ -40,7 +40,7 @@
     "c": "Expresiones cotidianas",
     "d": "dificil",
     "e": "A waiter asks 'Are you ready to order?' You answer:",
-    "o": ["Yes, I'd like a soup, please", "Yes, I'm from Colombia", "No, it's ten dollars", "Yes, she is my sister"],
+    "o": ["Yes, a soup, please", "Yes, I'm from Colombia", "No, it's ten dollars", "Yes, she is my sister"],
     "k": "A",
     "x": "The waiter asks about food, so the answer should name a dish. The other answers do not respond to the question."
   }

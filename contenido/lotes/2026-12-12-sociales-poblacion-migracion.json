@@ -4,7 +4,7 @@
     "c": "Población y migración",
     "d": "facil",
     "e": "La migración es:",
-    "o": ["El cambio de residencia de un lugar a otro", "El aumento de la natalidad en un país", "La disminución de la mortalidad", "El crecimiento natural de una ciudad"],
+    "o": ["Cambiar de lugar de residencia", "El aumento de la natalidad en un país", "La disminución de la mortalidad", "El crecimiento natural de una ciudad"],
     "k": "A",
     "x": "Migrar es cambiar de lugar de residencia, dentro del país o hacia otro país. La natalidad y la mortalidad son otros fenómenos."
   },
@@ -13,7 +13,7 @@
     "c": "Población y migración",
     "d": "facil",
     "e": "Una consecuencia de la migración del campo a la ciudad es:",
-    "o": ["Menos vivienda en el campo", "Mayor demanda de servicios urbanos", "Menos transporte en la ciudad", "Desaparición de las ciudades"],
+    "o": ["Menos vivienda en el campo", "Mayor demanda de servicios", "Menos transporte en la ciudad", "Desaparición de las ciudades"],
     "k": "B",
     "x": "Al llegar más personas a la ciudad crece la demanda de agua, vivienda, transporte y salud. Eso puede superar la oferta disponible."
   },
@@ -31,7 +31,7 @@
     "c": "Población y migración",
     "d": "media",
     "e": "¿Cuál dato permite calcular el crecimiento natural de una población?",
-    "o": ["Las llegadas desde otros países", "Las salidas hacia otras regiones", "El número de viviendas construidas", "La diferencia entre nacimientos y muertes"],
+    "o": ["Las llegadas desde otros países", "Las salidas hacia otras regiones", "El número de viviendas construidas", "Nacimientos menos muertes"],
     "k": "D",
     "x": "El crecimiento natural es la diferencia entre nacimientos y muertes. Las llegadas y salidas corresponden al crecimiento migratorio."
   },
@@ -40,7 +40,7 @@
     "c": "Población y migración",
     "d": "dificil",
     "e": "Una ciudad recibe muchos migrantes jóvenes en edad de trabajar. ¿Qué efecto es más directo?",
-    "o": ["Aumenta la población en edad de trabajar", "Disminuye la población total", "Sube la mortalidad infantil", "Cae la natalidad de inmediato"],
+    "o": ["Aumenta la población en edad de trabajar", "Disminuye la población total", "Sube la mortalidad infantil", "Cae la natalidad de inmediato en el país"],
     "k": "A",
     "x": "Si llegan personas jóvenes, crece el grupo en edad de trabajar. La población total sube, no baja, y la natalidad no cambia de inmediato."
   }
