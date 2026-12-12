@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Sólidos geométricos",
+    "d": "facil",
+    "e": "¿Cuántas caras tiene un cubo?",
+    "o": ["6", "4", "8", "12"],
+    "k": "A",
+    "x": "El cubo tiene 6 caras cuadradas iguales. Tiene 8 vértices y 12 aristas, que son otros datos."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Sólidos geométricos",
+    "d": "facil",
+    "e": "El volumen de un cubo de 3 cm de arista es:",
+    "o": ["9 cm³", "27 cm³", "18 cm³", "81 cm³"],
+    "k": "B",
+    "x": "El volumen del cubo es arista al cubo: 3 × 3 × 3 = 27 cm³. Multiplicar por 3 una sola vez da 9, que es el área de una cara."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Sólidos geométricos",
+    "d": "media",
+    "e": "Una caja mide 5 cm de largo, 4 cm de ancho y 2 cm de alto. ¿Cuál es su volumen?",
+    "o": ["11 cm³", "20 cm³", "40 cm³", "80 cm³"],
+    "k": "C",
+    "x": "El volumen de un prisma rectangular es largo por ancho por alto: 5 × 4 × 2 = 40 cm³. Sumar las medidas da 11, que no es volumen."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Sólidos geométricos",
+    "d": "media",
+    "e": "Un cilindro tiene radio de 2 cm y altura de 5 cm. ¿Cuál es su volumen, con π ≈ 3,14?",
+    "o": ["31,4 cm³", "40 cm³", "125,6 cm³", "62,8 cm³"],
+    "k": "D",
+    "x": "El volumen del cilindro es π × r² × h = 3,14 × 4 × 5 = 62,8 cm³. Elevar mal el radio o duplicarlo da las otras cifras."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Sólidos geométricos",
+    "d": "dificil",
+    "e": "Una esfera y un cilindro tienen el mismo radio. La altura del cilindro es igual a su diámetro. ¿Qué relación hay entre sus volúmenes?",
+    "o": ["La esfera tiene dos tercios del cilindro", "La esfera tiene el doble del volumen del cilindro", "Los dos tienen el mismo volumen", "La esfera tiene la mitad del volumen del cilindro"],
+    "k": "A",
+    "x": "La esfera mide 4/3 × π × r³ y el cilindro π × r² × 2r = 2πr³. Al comparar, la esfera tiene 2/3 del volumen del cilindro."
+  }
+]
