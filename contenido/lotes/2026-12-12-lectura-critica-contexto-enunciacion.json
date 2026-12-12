@@ -1,0 +1,52 @@
+[
+  {
+    "a": "Lectura Crítica",
+    "c": "Contexto y enunciación",
+    "d": "facil",
+    "ctx": "Cuando llegué a Bogotá en 1998, tenía dieciséis años y una maleta con dos mudas de ropa. Mi tía me consiguió trabajo en una panadería del barrio Restrepo. Al principio me perdía en las calles, porque las direcciones de mi pueblo no se parecían a las de la ciudad. Hoy, veinticinco años después, soy yo quien recibe a los recién llegados y les enseña a moverse en bus. Les digo lo mismo que mi tía me dijo: «Aquí nadie sobra; solo hay que aprender el camino».",
+    "e": "¿Quién habla en el texto?",
+    "o": ["Alguien que llegó joven", "La tía de la narradora", "Un profesor de geografía", "Un conductor de bus"],
+    "k": "A",
+    "x": "La voz narra en primera persona su llegada a Bogotá a los dieciséis años. La tía aparece mencionada, pero no es quien habla."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Contexto y enunciación",
+    "d": "facil",
+    "ctx": "Cuando llegué a Bogotá en 1998, tenía dieciséis años y una maleta con dos mudas de ropa. Mi tía me consiguió trabajo en una panadería del barrio Restrepo. Al principio me perdía en las calles, porque las direcciones de mi pueblo no se parecían a las de la ciudad. Hoy, veinticinco años después, soy yo quien recibe a los recién llegados y les enseña a moverse en bus. Les digo lo mismo que mi tía me dijo: «Aquí nadie sobra; solo hay que aprender el camino».",
+    "e": "Según el texto, ¿cuándo llegó la narradora a Bogotá?",
+    "o": ["En 1973", "En 1998", "En 2023", "El texto no lo dice"],
+    "k": "B",
+    "x": "La primera frase dice «Cuando llegué a Bogotá en 1998». Las otras fechas no aparecen en el texto."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Contexto y enunciación",
+    "d": "media",
+    "ctx": "Cuando llegué a Bogotá en 1998, tenía dieciséis años y una maleta con dos mudas de ropa. Mi tía me consiguió trabajo en una panadería del barrio Restrepo. Al principio me perdía en las calles, porque las direcciones de mi pueblo no se parecían a las de la ciudad. Hoy, veinticinco años después, soy yo quien recibe a los recién llegados y les enseña a moverse en bus. Les digo lo mismo que mi tía me dijo: «Aquí nadie sobra; solo hay que aprender el camino».",
+    "e": "En el contexto del texto, ¿qué significa «Aquí nadie sobra»?",
+    "o": ["Que en la ciudad no hay trabajo", "Que todos pueden tener un lugar en la ciudad", "Que sobran personas en la panadería", "Que la tía quiere que la narradora se vaya"],
+    "k": "C",
+    "x": "La frase se dice a los recién llegados, junto con «solo hay que aprender el camino». Significa que hay lugar para todos, aunque haya que adaptarse."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Contexto y enunciación",
+    "d": "media",
+    "ctx": "Cuando llegué a Bogotá en 1998, tenía dieciséis años y una maleta con dos mudas de ropa. Mi tía me consiguió trabajo en una panadería del barrio Restrepo. Al principio me perdía en las calles, porque las direcciones de mi pueblo no se parecían a las de la ciudad. Hoy, veinticinco años después, soy yo quien recibe a los recién llegados y les enseña a moverse en bus. Les digo lo mismo que mi tía me dijo: «Aquí nadie sobra; solo hay que aprender el camino».",
+    "e": "¿A quién dirige la narradora las palabras finales?",
+    "o": ["A su tía", "A los dueños de la panadería", "Al lector del periódico", "A los recién llegados"],
+    "k": "D",
+    "x": "El texto dice que hoy recibe a los recién llegados y les repite lo que su tía le dijo. Por eso las palabras van para ellos."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Contexto y enunciación",
+    "d": "dificil",
+    "ctx": "Cuando llegué a Bogotá en 1998, tenía dieciséis años y una maleta con dos mudas de ropa. Mi tía me consiguió trabajo en una panadería del barrio Restrepo. Al principio me perdía en las calles, porque las direcciones de mi pueblo no se parecían a las de la ciudad. Hoy, veinticinco años después, soy yo quien recibe a los recién llegados y les enseña a moverse en bus. Les digo lo mismo que mi tía me dijo: «Aquí nadie sobra; solo hay que aprender el camino».",
+    "e": "¿Qué cambio se produjo en la vida de la narradora entre su llegada y el presente?",
+    "o": ["Pasó de recién llegada a ayudar a otros", "Dejó Bogotá y volvió a su pueblo", "Cambió de trabajo y ahora conduce un bus", "Se mudó a otra ciudad hace veinticinco años"],
+    "k": "A",
+    "x": "Al principio se perdía en las calles; hoy recibe a los recién llegados y les enseña a moverse. Ese es el cambio que muestra el texto."
+  }
+]
