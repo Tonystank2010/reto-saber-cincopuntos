@@ -10,12 +10,24 @@ const hash = s => crypto.createHash('sha1').update(norm(s)).digest('hex').slice(
 const pal = s => new Set(norm(s).split(' ').filter(w => w.length > 3))
 const jac = (a, b) => { let i = 0; a.forEach(w => { if (b.has(w)) i++ }); return a.size + b.size - i ? i / (a.size + b.size - i) : 0 }
 
-function cargarBancos() {
+function cargarBancos(excepto) {
   global.window = global
   const out = []
   try { (0, eval)(fs.readFileSync(path.join(raiz, 'banco-rs68.js'), 'utf8') + ';global.__B=BANK')
     ;(function w(o, d) { if (Array.isArray(o)) o.forEach(x => { if (x && x.enunciado) out.push({ c: x.competencia, e: x.enunciado }); else w(x, d + 1) }); else if (o && typeof o === 'object' && d < 5) Object.values(o).forEach(x => w(x, d + 1)) })(global.__B, 0) } catch (e) {}
-  try { (0, eval)(fs.readFileSync(path.join(raiz, 'banco-original.js'), 'utf8')); (global.RS97BANCO || []).forEach(x => out.push({ c: x.c, e: x.e })) } catch (e) {}
+  // Las preguntas de contenido/lotes tienen id S11-XX-Fnnn. Ya estan en el banco, pero un lote
+  // que se vuelve a validar no debe chocar contra su propia copia importada.
+  try { (0, eval)(fs.readFileSync(path.join(raiz, 'banco-original.js'), 'utf8'))
+    ;(global.RS97BANCO || []).forEach(x => { if (!/-F\d{3}$/.test(String(x.id))) out.push({ c: x.c, e: x.e }) }) } catch (e) {}
+  // Los lotes que aun no se importan tambien cuentan: se comparan entre si, menos el archivo que se valida.
+  try {
+    const dir = path.join(__dirname, '..', 'contenido', 'lotes')
+    fs.readdirSync(dir).filter(x => x.endsWith('.json')).forEach(x => {
+      const p = path.join(dir, x)
+      if (excepto && path.resolve(p) === path.resolve(excepto)) return
+      JSON.parse(fs.readFileSync(p, 'utf8')).forEach(q => { if (q && q.e) out.push({ c: q.c, e: q.e }) })
+    })
+  } catch (e) {}
   return out
 }
 
@@ -26,7 +38,7 @@ try { lote = JSON.parse(fs.readFileSync(f, 'utf8')) } catch (e) { console.error(
 const errs = [], avisos = []
 if (!Array.isArray(lote)) { console.error('Debe ser un arreglo'); process.exit(1) }
 if (lote.length !== 5) avisos.push('El lote trae ' + lote.length + ' preguntas (se esperaban 5)')
-const banco = cargarBancos(), hs = new Set(banco.map(b => hash(b.e))), pb = banco.map(b => ({ p: pal(b.e), e: b.e }))
+const banco = cargarBancos(f), hs = new Set(banco.map(b => hash(b.e))), pb = banco.map(b => ({ p: pal(b.e), e: b.e }))
 const claves = new Set(), hl = new Set()
 lote.forEach((q, i) => {
   const t = 'Pregunta ' + (i + 1) + ': '
