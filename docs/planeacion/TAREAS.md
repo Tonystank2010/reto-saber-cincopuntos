@@ -69,4 +69,15 @@ siguen en archivo, sin aplicar (ver `supabase/README.md`).
   a los estudiantes sin poder activar avisos. Se aplica junto con `20261205120000`, en ese orden y
   con backup (instrucción vigente en `supabase/README.md` y en el plan del 10 de diciembre).
 
+## Cambios confirmados el 10 y 11 de diciembre
+
+Todo lo siguiente está fusionado en `main` (PRs [#211](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/211), [#213](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/213) y [#214](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/214), rama de Claude del 11-dic). Las migraciones nuevas del 10 y 11 de diciembre siguen en archivo, **sin aplicar** (ver `supabase/README.md` y la revisión M11 en `docs/calidad/REVISION-M11.md`): aplicarlas es tarea de la dueña, con respaldo previo y en el orden recomendado (lote `20261211100000` → `113000` → `114000` → `116000`).
+
+- **Piloto decidido (10-dic):** 15 estudiantes de Saber 11 durante 3 días; criterio de éxito: al menos 6 de 15 vuelven al día siguiente (`docs/piloto/SENALES.md`). Falta fecha de inicio y canal de invitación (`docs/piloto/PROTOCOLO-BETA.md`).
+- **Registro de estudiantes solo con llave (juego v102):** ninguna cuenta de estudiante se crea sin una llave activa `RS-XXXX-XXXX-XXXX`; la llave se valida y se gasta en el servidor (`privado.rs_exigir_llave`). El juego no contiene correos ni claves. Guía: `docs/ACUDIENTES-Y-LLAVES.md`.
+- **Acudientes para menores:** al registrar un menor se exige un acudiente distinto del propio estudiante; el acudiente consulta el avance por token (nombre, grado y conteos; nunca correos ni identificadores) y recibe un resumen semanal. Página: `public/acudiente.html`.
+- **Cronómetro con estrellas por tiempo:** en las lecciones el tiempo no se acaba, pero las estrellas dependen de los aciertos y de cuánto se tarda; en el Repaso y en los Cuentos no hay límite de tiempo (los cuentos no muestran tiempo). Con opción de duplicar los tiempos por accesibilidad.
+- **Pie de todas las pestañas:** «Práctica para pruebas oficiales · Preguntas de práctica creadas por Reto 5aber · Sin afiliación al ICFES. Uso licenciado. Prohibida su copia o redistribución.».
+- **Términos y condiciones 2.1 (11-dic):** agrega el aviso de uso licenciado del numeral 7 y la prohibición de copia o redistribución (`public/legal/terminos.html`, fuente `docs/legal/TERMINOS-v2-FUENTE.md`). Queda pendiente la revisión jurídica antes de operar con usuarios reales a escala.
+
 La hoja `planning/business/Empresa5_Guia_ABC_y_Misiones.xlsx` contiene un tablero de gestión más amplio. Sus estados, fechas, responsables y ejemplos deben ser confirmados por el equipo antes de tratarlos como vigentes.
