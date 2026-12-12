@@ -1,0 +1,52 @@
+[
+  {
+    "a": "Lectura Crítica",
+    "c": "Paráfrasis",
+    "d": "facil",
+    "ctx": "En muchos pueblos, el mercado semanal es más que un lugar para comprar. Allí se conocen las noticias, se cierran tratos y se resuelven pleitos menores. Una señora que vende mazorcas puede volver a casa con un préstamo para sembrar, conseguido gracias a la palabra de un vecino. Por eso, cuando el mercado se traslada a la plaza nueva y el espacio queda vacío, no solo se pierden ventas: también se debilita una red de confianza que tardó años en tejerse. Los habitantes lo saben y por eso insisten en volver.",
+    "e": "¿Cuál frase dice lo mismo que «el mercado semanal es más que un lugar para comprar»?",
+    "o": ["El mercado sirve para más que comprar", "En el mercado solo se compran alimentos", "El mercado semanal ya no existe", "Comprar en el mercado es más barato"],
+    "k": "A",
+    "x": "El texto dice que en el mercado también se conocen noticias, se cierran tratos y se resuelven pleitos. Por eso sirve para más que comprar y vender."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Paráfrasis",
+    "d": "facil",
+    "ctx": "En muchos pueblos, el mercado semanal es más que un lugar para comprar. Allí se conocen las noticias, se cierran tratos y se resuelven pleitos menores. Una señora que vende mazorcas puede volver a casa con un préstamo para sembrar, conseguido gracias a la palabra de un vecino. Por eso, cuando el mercado se traslada a la plaza nueva y el espacio queda vacío, no solo se pierden ventas: también se debilita una red de confianza que tardó años en tejerse. Los habitantes lo saben y por eso insisten en volver.",
+    "e": "La expresión «se debilita una red de confianza que tardó años en tejerse» se puede decir de otra forma como:",
+    "o": ["La confianza entre vecinos se construyó rápido", "Perder confianza cuesta años de trabajo", "Los vecinos dejaron de ser amigos para siempre", "La red de confianza nunca existió"],
+    "k": "B",
+    "x": "La red tardó años en tejerse, así que debilitarla significa perder algo que costó años construir. La opción B conserva la idea de esfuerzo y tiempo."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Paráfrasis",
+    "d": "media",
+    "ctx": "En muchos pueblos, el mercado semanal es más que un lugar para comprar. Allí se conocen las noticias, se cierran tratos y se resuelven pleitos menores. Una señora que vende mazorcas puede volver a casa con un préstamo para sembrar, conseguido gracias a la palabra de un vecino. Por eso, cuando el mercado se traslada a la plaza nueva y el espacio queda vacío, no solo se pierden ventas: también se debilita una red de confianza que tardó años en tejerse. Los habitantes lo saben y por eso insisten en volver.",
+    "e": "La frase «una señora que vende mazorcas puede volver a casa con un préstamo para sembrar, conseguido gracias a la palabra de un vecino» quiere decir que:",
+    "o": ["La vendedora paga el préstamo con mazorcas", "Un vecino le exige un documento firmado", "Un vecino le presta dinero porque confía en su palabra", "La vendedora no necesita dinero para sembrar"],
+    "k": "C",
+    "x": "El préstamo se consigue «gracias a la palabra de un vecino», es decir, por la confianza y no por un documento. La opción C conserva esa idea."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Paráfrasis",
+    "d": "media",
+    "ctx": "En muchos pueblos, el mercado semanal es más que un lugar para comprar. Allí se conocen las noticias, se cierran tratos y se resuelven pleitos menores. Una señora que vende mazorcas puede volver a casa con un préstamo para sembrar, conseguido gracias a la palabra de un vecino. Por eso, cuando el mercado se traslada a la plaza nueva y el espacio queda vacío, no solo se pierden ventas: también se debilita una red de confianza que tardó años en tejerse. Los habitantes lo saben y por eso insisten en volver.",
+    "e": "¿Cuál opción expresa lo mismo que «no solo se pierden ventas: también se debilita una red de confianza»?",
+    "o": ["Se pierden ventas, pero la confianza sigue igual", "La confianza crece cuando bajan las ventas", "Lo que se pierde es solo la confianza, no las ventas", "Se pierden ventas y también confianza"],
+    "k": "D",
+    "x": "La expresión «no solo… también» suma dos pérdidas: las ventas y la confianza. La opción D dice las dos cosas sin quitar ninguna."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Paráfrasis",
+    "d": "dificil",
+    "ctx": "En muchos pueblos, el mercado semanal es más que un lugar para comprar. Allí se conocen las noticias, se cierran tratos y se resuelven pleitos menores. Una señora que vende mazorcas puede volver a casa con un préstamo para sembrar, conseguido gracias a la palabra de un vecino. Por eso, cuando el mercado se traslada a la plaza nueva y el espacio queda vacío, no solo se pierden ventas: también se debilita una red de confianza que tardó años en tejerse. Los habitantes lo saben y por eso insisten en volver.",
+    "e": "¿Cuál opción parafrasea mejor «Los habitantes lo saben y por eso insisten en volver»?",
+    "o": ["Los habitantes valoran el mercado y quieren recuperarlo", "Los habitantes prefieren la plaza nueva", "Los habitantes no saben por qué vuelven", "Los habitantes dejaron de ir al mercado"],
+    "k": "A",
+    "x": "«Lo saben» se refiere a lo que se pierde con el traslado, y «vuelven» muestra que quieren recuperar el mercado. La opción A conserva las dos ideas."
+  }
+]
