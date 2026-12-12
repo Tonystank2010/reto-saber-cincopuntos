@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Ciencias Naturales",
+    "c": "Enlaces químicos",
+    "d": "facil",
+    "e": "¿Cuándo se forma un enlace iónico?",
+    "o": ["Un átomo cede electrones y otro los recibe", "Dos átomos comparten electrones", "Dos átomos comparten protones", "Un átomo pierde todo su núcleo"],
+    "k": "A",
+    "x": "En el enlace iónico un átomo transfiere electrones a otro y se forman iones con cargas opuestas que se atraen. Compartir electrones es un enlace covalente."
+  },
+  {
+    "a": "Ciencias Naturales",
+    "c": "Enlaces químicos",
+    "d": "facil",
+    "e": "El enlace de la molécula de agua (H₂O) es covalente porque:",
+    "o": ["Los átomos se atraen por sus cargas", "Los átomos comparten electrones", "Se transfieren protones entre átomos", "No hay electrones en el enlace"],
+    "k": "B",
+    "x": "En el agua, el oxígeno y los hidrógenos comparten electrones. Eso define el enlace covalente. Los protones no se transfieren en los enlaces químicos."
+  },
+  {
+    "a": "Ciencias Naturales",
+    "c": "Enlaces químicos",
+    "d": "media",
+    "e": "La sal de mesa (NaCl) conduce electricidad cuando está disuelta en agua porque:",
+    "o": ["Sus moléculas son neutras", "Comparte electrones con el agua", "Sus iones se mueven libres", "Forma enlaces de hidrógeno"],
+    "k": "C",
+    "x": "Al disolverse, el NaCl se separa en iones Na⁺ y Cl⁻. Los iones libres transportan la corriente eléctrica."
+  },
+  {
+    "a": "Ciencias Naturales",
+    "c": "Enlaces químicos",
+    "d": "media",
+    "e": "¿Qué tipo de enlace une a los dos átomos de oxígeno en la molécula O₂?",
+    "o": ["Iónico", "Metálico", "De hidrógeno", "Covalente"],
+    "k": "D",
+    "x": "Los dos átomos de oxígeno comparten electrones, así que el enlace es covalente. El iónico requiere transferencia de electrones entre átomos distintos."
+  },
+  {
+    "a": "Ciencias Naturales",
+    "c": "Enlaces químicos",
+    "d": "dificil",
+    "e": "El cloruro de sodio funde a 801 °C. ¿Cuál es la mejor explicación de ese punto de fusión alto?",
+    "o": ["Las fuerzas entre sus iones son fuertes", "Sus moléculas son muy pequeñas", "Comparte electrones por igual", "No tiene cargas eléctricas"],
+    "k": "A",
+    "x": "El NaCl forma una red de iones con cargas opuestas. Las atracciones entre ellos son fuertes y se necesita mucha energía para separarlos."
+  }
+]
