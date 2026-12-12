@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Lenguaje algebraico",
+    "d": "facil",
+    "e": "¿Cuál expresión representa «el doble de un número, más cinco»?",
+    "o": ["2x + 5", "x + 5", "2(x + 5)", "x + 10"],
+    "k": "A",
+    "x": "El doble de x es 2x; luego se suman 5 sin multiplicar esa suma. Por eso es 2x + 5 y no 2(x + 5)."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Lenguaje algebraico",
+    "d": "facil",
+    "e": "Un taxi cobra $3.000 de base y $1.200 por cada kilómetro. ¿Qué expresión da el costo de un viaje de x kilómetros?",
+    "o": ["3.000x + 1.200", "3.000 + 1.200x", "1.200x + 3.000x", "1.200(3.000 + x)"],
+    "k": "B",
+    "x": "La base se paga una vez y el precio por kilómetro se multiplica por x. El costo es 3.000 + 1.200x."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Lenguaje algebraico",
+    "d": "media",
+    "e": "La edad de Ana es el triple de la de su hermano, y entre los dos suman 20 años. Si x es la edad del hermano, ¿cuál ecuación permite hallarla?",
+    "o": ["3x = 20", "x + 3 = 20", "x + 3x = 20", "3x - x = 20"],
+    "k": "C",
+    "x": "La edad de Ana es 3x y la del hermano es x. Entre los dos suman 20, así que x + 3x = 20."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Lenguaje algebraico",
+    "d": "media",
+    "e": "Un rectángulo tiene largo x + 3 y ancho x. ¿Cuál expresión da su perímetro?",
+    "o": ["x + 3", "2x + 3", "x² + 3x", "4x + 6"],
+    "k": "D",
+    "x": "El perímetro es dos veces el largo más dos veces el ancho: 2(x + 3) + 2x = 4x + 6. La opción x² + 3x es el área."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Lenguaje algebraico",
+    "d": "dificil",
+    "e": "El perímetro de un cuadrado de lado x + 2 es 20. ¿Cuál ecuación permite hallar x?",
+    "o": ["4(x + 2) = 20", "x + 2 = 20", "4x + 2 = 20", "2(x + 2) = 20"],
+    "k": "A",
+    "x": "Un cuadrado tiene cuatro lados iguales, así que su perímetro es 4(x + 2). Igualado a 20 queda 4(x + 2) = 20."
+  }
+]
