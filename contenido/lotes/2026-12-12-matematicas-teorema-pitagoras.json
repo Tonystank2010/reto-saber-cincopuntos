@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Teorema de Pitágoras",
+    "d": "facil",
+    "e": "Una rampa recta avanza 5 m en horizontal y sube 12 m en vertical. ¿Cuánto mide la rampa?",
+    "o": ["13 m", "12 m", "17 m", "7 m"],
+    "k": "A",
+    "x": "La rampa es la hipotenusa: 5² + 12² = 25 + 144 = 169. Su raíz es 13 m. Sumar los dos recorridos da 17, que es un error."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Teorema de Pitágoras",
+    "d": "facil",
+    "e": "El teorema de Pitágoras se usa para:",
+    "o": ["Hallar el área de un círculo", "Hallar un lado de un triángulo rectángulo", "Sumar fracciones con distinto denominador", "Calcular porcentajes de descuento"],
+    "k": "B",
+    "x": "El teorema relaciona los tres lados de un triángulo rectángulo. Sirve para hallar un lado cuando se conocen los otros dos."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Teorema de Pitágoras",
+    "d": "media",
+    "e": "Una escalera de 5 m se apoya en una pared. Su base está a 3 m de la pared. ¿A qué altura llega la escalera?",
+    "o": ["3 m", "4 m", "5 m", "6 m"],
+    "k": "C",
+    "x": "La escalera es la hipotenusa. La altura es 5² - 3² = 25 - 9 = 16, y su raíz es 4 m."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Teorema de Pitágoras",
+    "d": "media",
+    "e": "Un triángulo tiene lados de 6, 8 y 10 cm. ¿Qué tipo de triángulo es?",
+    "o": ["Acutángulo", "Obtusángulo", "Equilátero", "Rectángulo"],
+    "k": "D",
+    "x": "Se cumple 6² + 8² = 36 + 64 = 100 = 10². Por eso el triángulo es rectángulo, con el lado de 10 cm como hipotenusa."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Teorema de Pitágoras",
+    "d": "dificil",
+    "e": "Un televisor de 40 pulgadas mide 32 pulgadas de ancho. Si la pantalla es rectangular, ¿cuánto mide de alto?",
+    "o": ["24 pulgadas", "8 pulgadas", "28 pulgadas", "36 pulgadas"],
+    "k": "A",
+    "x": "La diagonal mide 40 y el ancho 32. El alto es √(40² - 32²) = √(1600 - 1024) = √576 = 24 pulgadas."
+  }
+]
