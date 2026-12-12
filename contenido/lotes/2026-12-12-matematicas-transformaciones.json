@@ -13,7 +13,7 @@
     "c": "Transformaciones",
     "d": "facil",
     "e": "Al girar una figura 90° alrededor del origen, la figura conserva:",
-    "o": ["Su tamaño y su forma", "Solo su color original", "Su posición en el plano", "Su orientación inicial"],
+    "o": ["Solo su color original", "Su tamaño y su forma", "Su posición en el plano", "Su orientación inicial"],
     "k": "B",
     "x": "Una rotación es un movimiento rígido: cambia la posición y la orientación, pero no el tamaño ni la forma."
   },

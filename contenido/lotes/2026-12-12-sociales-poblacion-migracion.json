@@ -22,9 +22,9 @@
     "c": "Población y migración",
     "d": "media",
     "e": "Cuando una persona sale de su país por la violencia, se habla de:",
-    "o": ["Turismo por vacaciones", "Migración dentro del país", "Desplazamiento forzado", "Crecimiento vegetativo anual"],
+    "o": ["Turismo por vacaciones", "Migración dentro del país", "Exilio", "Crecimiento vegetativo anual"],
     "k": "C",
-    "x": "El desplazamiento forzado ocurre cuando la persona debe salir por amenazas o violencia, no por elección. La migración interna es dentro del país."
+    "x": "El exilio ocurre cuando la persona debe salir de su país por amenazas o violencia, no por elección. El desplazamiento forzado suele ocurrir dentro del país."
   },
   {
     "a": "Sociales y Ciudadanas",
