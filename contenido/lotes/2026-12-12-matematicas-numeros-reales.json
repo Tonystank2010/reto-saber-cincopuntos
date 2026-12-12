@@ -13,7 +13,7 @@
     "c": "Números reales y operaciones",
     "d": "facil",
     "e": "El resultado de la suma 3² + 4² es:",
-    "o": ["9", "25", "12", "49"],
+    "o": ["49", "25", "13", "12"],
     "k": "B",
     "x": "3² = 9 y 4² = 16. Al sumar, 9 + 16 = 25. El error típico es sumar 3 + 4 y elevar el resultado."
   },
