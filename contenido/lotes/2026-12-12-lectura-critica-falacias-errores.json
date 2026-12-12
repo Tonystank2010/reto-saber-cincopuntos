@@ -13,9 +13,9 @@
     "c": "Falacias y errores",
     "d": "facil",
     "e": "«Si no estudias, vas a terminar mal.» ¿Qué tipo de argumento es?",
-    "o": ["Una estadística sin fuente", "Una amenaza o falsa disyuntiva", "Una cita de autoridad", "Un dato histórico comprobado"],
+    "o": ["Una estadística sin fuente", "Apelación al miedo", "Una cita de autoridad", "Un dato histórico comprobado"],
     "k": "B",
-    "x": "El argumento presenta solo dos caminos y anuncia un castigo. Eso es una amenaza con falsa disyuntiva, no una prueba."
+    "x": "El argumento anuncia un castigo para obligar a estudiar. Eso es una apelación al miedo, no una prueba."
   },
   {
     "a": "Lectura Crítica",
