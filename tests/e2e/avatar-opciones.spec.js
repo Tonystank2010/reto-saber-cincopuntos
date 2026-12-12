@@ -10,7 +10,7 @@ test('editor del avatar: opciones nuevas disponibles y se guardan', async ({ pag
   expect(await cuenta('f')).toBe(12)
   expect(await cuenta('o')).toBe(7)
   expect(await cuenta('b')).toBe(7)
-  expect(await cuenta('a')).toBe(30)
+  expect(await cuenta('a')).toBe(33)
   for (const v of ['f:dino', 'o:5', 'b:6', 'a:26', 'c:#0f766e']) {
     await page.evaluate(v => { const [k] = v.split(':'); const b = document.querySelector(`[data-a="rs37cat"][data-v="${k}"]`); if (b) b.click() }, v)
     await page.locator(`[data-a="rs37v"][data-v="${v}"]`).click()
