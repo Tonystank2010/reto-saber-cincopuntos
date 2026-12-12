@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Números reales y operaciones",
+    "d": "facil",
+    "e": "¿Cuál de estos números es irracional?",
+    "o": ["√2", "0,5", "3/4", "-7"],
+    "k": "A",
+    "x": "La raíz de 2 no se puede escribir como una fracción exacta. 0,5, 3/4 y -7 sí son racionales."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Números reales y operaciones",
+    "d": "facil",
+    "e": "El resultado de la suma 3² + 4² es:",
+    "o": ["9 unidades", "25 unidades", "12 unidades", "49 unidades"],
+    "k": "B",
+    "x": "3² = 9 y 4² = 16. Al sumar, 9 + 16 = 25. El error típico es sumar 3 + 4 y elevar el resultado."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Números reales y operaciones",
+    "d": "media",
+    "e": "Un producto cuesta $80.000 y sube un 15 %. ¿Cuál es el nuevo precio?",
+    "o": ["$88.000", "$90.000", "$92.000", "$95.000"],
+    "k": "C",
+    "x": "El 15 % de 80.000 es 12.000. Al sumarlo al precio inicial: 80.000 + 12.000 = 92.000."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Números reales y operaciones",
+    "d": "media",
+    "e": "Al resolver 2/3 + 1/6 se obtiene:",
+    "o": ["3/9", "1/2", "3/6", "5/6"],
+    "k": "D",
+    "x": "Se pasa todo a sextos: 2/3 = 4/6. Entonces 4/6 + 1/6 = 5/6. Sumar numeradores y denominadores da 3/9, que es un error."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Números reales y operaciones",
+    "d": "dificil",
+    "e": "Un celular de $600.000 tiene 20 % de descuento y, sobre el precio rebajado, otro 10 %. ¿Cuánto se paga al final?",
+    "o": ["$432.000", "$420.000", "$450.000", "$480.000"],
+    "k": "A",
+    "x": "Con el primer descuento queda 600.000 × 0,80 = 480.000. El segundo descuento se aplica sobre esa cifra: 480.000 × 0,90 = 432.000. Los descuentos no se suman."
+  }
+]
