@@ -3,7 +3,7 @@
     "a": "Ciencias Naturales",
     "c": "La célula",
     "d": "facil",
-    "e": "¿Qué organelo de la célula produce la mayor parte de la energía que la célula necesita?",
+    "e": "¿Qué organelo produce la mayor parte de la energía que usa la célula?",
     "o": ["La mitocondria", "El núcleo", "El ribosoma", "La vacuola"],
     "k": "A",
     "x": "La mitocondria obtiene energía a partir de los nutrientes mediante la respiración celular. El núcleo guarda el material genético y el ribosoma arma proteínas."
@@ -12,7 +12,7 @@
     "a": "Ciencias Naturales",
     "c": "La célula",
     "d": "facil",
-    "e": "¿Qué estructura es típica de las células vegetales y no está presente en las células animales?",
+    "e": "¿Cuál estructura de las células vegetales les permite hacer la fotosíntesis?",
     "o": ["La membrana celular", "El cloroplasto", "La mitocondria", "El ribosoma"],
     "k": "B",
     "x": "El cloroplasto permite la fotosíntesis y es propio de las células vegetales. La membrana, la mitocondria y el ribosoma están en ambos tipos de célula."
@@ -30,17 +30,17 @@
     "a": "Ciencias Naturales",
     "c": "La célula",
     "d": "media",
-    "e": "Las bacterias son células procariotas. ¿Cuál característica las define?",
-    "o": ["Tienen núcleo definido", "Tienen cloroplastos", "Forman tejidos complejos", "Carecen de núcleo"],
+    "e": "En una muestra de bacterias, ¿dónde se encuentra el material genético?",
+    "o": ["Dentro de un núcleo definido", "Dentro del cloroplasto", "En la pared celular", "Libre en el citoplasma"],
     "k": "D",
-    "x": "En las procariotas el material genético está suelto en el citoplasma, sin una membrana que lo encierre en un núcleo. Las bacterias son unicelulares y no forman tejidos."
+    "x": "Las bacterias son procariotas: su ADN está suelto en el citoplasma, sin una membrana nuclear. Tampoco tienen cloroplastos. La pared celular las protege, pero no guarda el material genético."
   },
   {
     "a": "Ciencias Naturales",
     "c": "La célula",
     "d": "dificil",
     "e": "Una célula de la piel y una neurona de la misma persona tienen el mismo ADN, pero producen proteínas distintas. ¿Cuál es la mejor explicación?",
-    "o": ["Uso de distintos genes en cada tipo de célula", "Pérdida de parte del ADN en la neurona", "Mayor número de mitocondrias en la piel", "Cambio del ADN por el ambiente"],
+    "o": ["Cada tipo de célula usa genes distintos", "Pérdida de parte del ADN en la neurona", "Mayor número de mitocondrias en la piel", "Cambio del ADN por el ambiente"],
     "k": "A",
     "x": "Todas las células de un organismo tienen el mismo ADN, pero cada tipo activa un grupo distinto de genes. Por eso fabrican proteínas distintas y cumplen funciones distintas."
   }
