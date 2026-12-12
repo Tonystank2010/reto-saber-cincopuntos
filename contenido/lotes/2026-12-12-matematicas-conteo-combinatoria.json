@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Conteo y combinatoria",
+    "d": "facil",
+    "e": "Una camisa se ofrece en 4 colores y un pantalón en 3 colores. ¿Cuántos conjuntos distintos de camisa y pantalón se pueden formar?",
+    "o": ["12 menús", "7 menús", "3 menús", "24 menús"],
+    "k": "A",
+    "x": "Por cada camisa se puede elegir cualquiera de los 3 pantalones. Son 4 × 3 = 12 combinaciones distintas."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Conteo y combinatoria",
+    "d": "facil",
+    "e": "¿De cuántas formas se pueden ordenar 3 libros distintos en un estante?",
+    "o": ["3", "6", "9", "27"],
+    "k": "B",
+    "x": "Para el primer lugar hay 3 opciones, para el segundo 2 y para el tercero 1. Son 3 × 2 × 1 = 6 formas."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Conteo y combinatoria",
+    "d": "media",
+    "e": "Un restaurante ofrece 2 entradas, 3 platos y 2 postres. ¿Cuántos menús distintos, con una entrada, un plato y un postre, se pueden armar?",
+    "o": ["7 menús", "8 menús", "12 menús", "18 menús"],
+    "k": "C",
+    "x": "Las opciones se multiplican: 2 × 3 × 2 = 12 menús distintos. Sumarlas daría 7, que no cuenta las combinaciones."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Conteo y combinatoria",
+    "d": "media",
+    "e": "¿Cuántas claves de 2 letras distintas se pueden formar con las letras A, B y C?",
+    "o": ["3", "9", "27", "6"],
+    "k": "D",
+    "x": "Para la primera letra hay 3 opciones y para la segunda quedan 2, porque no se repite. Son 3 × 2 = 6 claves."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Conteo y combinatoria",
+    "d": "dificil",
+    "e": "En un grupo de 5 personas se elige una pareja para un concurso. ¿Cuántas parejas distintas se pueden formar?",
+    "o": ["10 parejas", "20 parejas", "25 parejas", "5 parejas"],
+    "k": "A",
+    "x": "Hay 5 × 4 = 20 ordenamientos, pero cada pareja se cuenta dos veces (A con B y B con A). Son 20 ÷ 2 = 10 parejas."
+  }
+]
