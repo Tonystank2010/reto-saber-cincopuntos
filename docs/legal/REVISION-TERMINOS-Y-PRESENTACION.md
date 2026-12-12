@@ -14,6 +14,8 @@ Antes de registrar nada, hay que **elegir un solo nombre legal**, el que figura 
 
 ## 2. La marca RETO 5ABER
 
+> Decisión de la titular (12 de diciembre de 2026): **el nombre del juego es Reto 5aber**. Lo de abajo no cambia esa decisión: son los riesgos que hay que comprobar con la SIC y el abogado antes de radicar.
+
 - El documento dice que la S de SABER se cambia por el 5 «como elemento diferenciador». Ojo: **SABER 11, SABER PRO y SABER TyT son signos del Icfes**. Cambiar una letra por un número no evita la semejanza fonética ni visual, y la SIC puede rechazar o el Icfes puede oponerse. Hace falta una **búsqueda de antecedentes marcarios** (fonética y gráfica) antes de invertir en logos o impresos.
 - El documento llama «Marca comercial: RETO 5ABER» como si ya estuviera registrada. Mientras no haya certificado de la SIC, es mejor decir «nombre del juego» o usar «TM» solo como señal de uso, no «®».
 - Una alternativa a evaluar con el abogado: registrar un nombre sin la palabra SABER (los finalistas de la Parte A del dossier) y dejar «preparación para pruebas Saber» como descripción.

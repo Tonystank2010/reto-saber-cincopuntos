@@ -29,7 +29,7 @@ Si un día no alcanza para 30, mejor entregar 20 bien hechos que 30 con errores:
 
 ## Dueña
 
-- Completar los campos del documento `docs/legal/DOSSIER-REGISTRO-PROYECTO.md` y elegir 3 nombres finalistas.
+- Completar los campos del documento `docs/legal/DOSSIER-REGISTRO-PROYECTO.md` (el nombre ya está decidido: Reto 5aber; falta la búsqueda de antecedentes en la SIC).
 - Decidir si el banco completo se protege desde el servidor.
 - Docentes que revisen una muestra de los lotes de Freebuff (P09 y P12).
 
