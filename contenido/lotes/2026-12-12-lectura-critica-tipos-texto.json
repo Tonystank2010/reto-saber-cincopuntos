@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Lectura Crítica",
+    "c": "Tipos de texto",
+    "d": "facil",
+    "e": "«Primero hierva el agua. Luego agregue la pasta y revuelva durante ocho minutos.» Este texto es:",
+    "o": ["Un instructivo", "Una noticia", "Una carta breve", "Un poema corto"],
+    "k": "A",
+    "x": "El texto da pasos en orden para hacer algo. Esa es la función de un instructivo, como una receta."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Tipos de texto",
+    "d": "facil",
+    "e": "«El alcalde anunció ayer la construcción de un nuevo parque en el barrio.» Este texto pertenece a:",
+    "o": ["Una receta", "Una noticia", "Un cuento", "Un aviso publicitario"],
+    "k": "B",
+    "x": "El texto informa un hecho reciente con cuándo y quién. Esa estructura corresponde a una noticia."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Tipos de texto",
+    "d": "media",
+    "e": "«Querida tía: te escribo para contarte que ya conseguí trabajo.» Este texto es:",
+    "o": ["Un informe escolar", "Una noticia breve", "Una carta personal", "Un reglamento interno"],
+    "k": "C",
+    "x": "El texto se dirige a una persona cercana con un saludo y cuenta algo personal. Eso lo hace una carta personal."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Tipos de texto",
+    "d": "media",
+    "e": "«Queda prohibido arrojar basura en el parque. Quien lo haga recibirá una multa.» Este texto es:",
+    "o": ["Un cuento", "Una receta", "Una noticia", "Una norma"],
+    "k": "D",
+    "x": "El texto prohíbe una conducta y anuncia una sanción. Esa es la función de una norma o reglamento."
+  },
+  {
+    "a": "Lectura Crítica",
+    "c": "Tipos de texto",
+    "d": "dificil",
+    "e": "Un texto que explica las causas de una inundación y usa datos y términos técnicos se clasifica como:",
+    "o": ["Texto expositivo", "Texto narrativo", "Texto instructivo", "Texto argumentativo"],
+    "k": "A",
+    "x": "El texto expositivo explica un fenómeno con información y datos. No cuenta una historia, no da pasos ni defiende una postura."
+  }
+]
