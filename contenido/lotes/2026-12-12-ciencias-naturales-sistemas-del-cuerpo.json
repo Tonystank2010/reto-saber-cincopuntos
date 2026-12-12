@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Ciencias Naturales",
+    "c": "Sistemas del cuerpo humano",
+    "d": "facil",
+    "e": "¿Qué sistema transporta el oxígeno y los nutrientes a todas las partes del cuerpo?",
+    "o": ["El sistema circulatorio", "El sistema digestivo", "El sistema nervioso", "El sistema respiratorio"],
+    "k": "A",
+    "x": "El sistema circulatorio lleva la sangre con oxígeno y nutrientes por todo el cuerpo. El digestivo procesa los alimentos, el respiratorio toma oxígeno y el nervioso coordina las funciones."
+  },
+  {
+    "a": "Ciencias Naturales",
+    "c": "Sistemas del cuerpo humano",
+    "d": "facil",
+    "e": "¿Qué sistema tiene la función principal de intercambiar oxígeno y dióxido de carbono con el ambiente?",
+    "o": ["El sistema circulatorio", "El sistema respiratorio", "El sistema digestivo", "El sistema excretor"],
+    "k": "B",
+    "x": "El sistema respiratorio toma oxígeno del aire y expulsa dióxido de carbono en los pulmones. El circulatorio reparte los gases, pero no los intercambia con el ambiente."
+  },
+  {
+    "a": "Ciencias Naturales",
+    "c": "Sistemas del cuerpo humano",
+    "d": "media",
+    "e": "Una enfermedad daña los riñones de una persona. ¿Qué función se afecta directamente?",
+    "o": ["La filtración de la sangre", "La producción de insulina", "El intercambio de gases", "La digestión de grasas"],
+    "k": "C",
+    "x": "Los riñones filtran la sangre y forman la orina para eliminar desechos. La insulina la produce el páncreas y el intercambio de gases ocurre en los pulmones."
+  },
+  {
+    "a": "Ciencias Naturales",
+    "c": "Sistemas del cuerpo humano",
+    "d": "media",
+    "e": "Cuando una persona hace ejercicio, su corazón late más rápido. ¿Cuál es la función principal de ese cambio?",
+    "o": ["Enfriar la sangre del cuerpo", "Producir más glóbulos rojos", "Bajar la presión arterial", "Llevar más oxígeno a los músculos"],
+    "k": "D",
+    "x": "Los músculos en movimiento necesitan más oxígeno. El corazón acelera para enviar más sangre oxigenada. Los glóbulos rojos no se producen en el corazón."
+  },
+  {
+    "a": "Ciencias Naturales",
+    "c": "Sistemas del cuerpo humano",
+    "d": "dificil",
+    "e": "En la enfermedad celíaca, el intestino delgado no absorbe bien los nutrientes. ¿Cuál es una consecuencia directa de ese problema?",
+    "o": ["Falta de nutrientes en el cuerpo", "Aumento del oxígeno en la sangre", "Exceso de glóbulos rojos", "Mayor producción de orina"],
+    "k": "A",
+    "x": "Si el intestino delgado no absorbe los nutrientes, el cuerpo deja de recibirlos y aparecen desnutrición y falta de energía. El oxígeno y los glóbulos rojos dependen de otros sistemas."
+  }
+]
