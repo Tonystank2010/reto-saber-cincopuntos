@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Sociales y Ciudadanas",
+    "c": "Población y migración",
+    "d": "facil",
+    "e": "La migración es:",
+    "o": ["El cambio de residencia de un lugar a otro", "El aumento de la natalidad en un país", "La disminución de la mortalidad", "El crecimiento natural de una ciudad"],
+    "k": "A",
+    "x": "Migrar es cambiar de lugar de residencia, dentro del país o hacia otro país. La natalidad y la mortalidad son otros fenómenos."
+  },
+  {
+    "a": "Sociales y Ciudadanas",
+    "c": "Población y migración",
+    "d": "facil",
+    "e": "Una consecuencia de la migración del campo a la ciudad es:",
+    "o": ["Menos vivienda en el campo", "Mayor demanda de servicios urbanos", "Menos transporte en la ciudad", "Desaparición de las ciudades"],
+    "k": "B",
+    "x": "Al llegar más personas a la ciudad crece la demanda de agua, vivienda, transporte y salud. Eso puede superar la oferta disponible."
+  },
+  {
+    "a": "Sociales y Ciudadanas",
+    "c": "Población y migración",
+    "d": "media",
+    "e": "Cuando una persona sale de su país por la violencia, se habla de:",
+    "o": ["Turismo por vacaciones", "Migración dentro del país", "Desplazamiento forzado", "Crecimiento vegetativo anual"],
+    "k": "C",
+    "x": "El desplazamiento forzado ocurre cuando la persona debe salir por amenazas o violencia, no por elección. La migración interna es dentro del país."
+  },
+  {
+    "a": "Sociales y Ciudadanas",
+    "c": "Población y migración",
+    "d": "media",
+    "e": "¿Cuál dato permite calcular el crecimiento natural de una población?",
+    "o": ["Las llegadas desde otros países", "Las salidas hacia otras regiones", "El número de viviendas construidas", "La diferencia entre nacimientos y muertes"],
+    "k": "D",
+    "x": "El crecimiento natural es la diferencia entre nacimientos y muertes. Las llegadas y salidas corresponden al crecimiento migratorio."
+  },
+  {
+    "a": "Sociales y Ciudadanas",
+    "c": "Población y migración",
+    "d": "dificil",
+    "e": "Una ciudad recibe muchos migrantes jóvenes en edad de trabajar. ¿Qué efecto es más directo?",
+    "o": ["Aumenta la población en edad de trabajar", "Disminuye la población total", "Sube la mortalidad infantil", "Cae la natalidad de inmediato"],
+    "k": "A",
+    "x": "Si llegan personas jóvenes, crece el grupo en edad de trabajar. La población total sube, no baja, y la natalidad no cambia de inmediato."
+  }
+]
