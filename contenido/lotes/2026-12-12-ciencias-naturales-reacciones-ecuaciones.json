@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Ciencias Naturales",
+    "c": "Reacciones y ecuaciones",
+    "d": "facil",
+    "e": "En una reacción química, la masa de los reactivos es:",
+    "o": ["Igual a la masa de los productos", "Mayor que la masa de los productos", "Menor que la masa de los productos", "No se puede saber"],
+    "k": "A",
+    "x": "La ley de conservación de la masa dice que los átomos no se crean ni se destruyen. La masa total de los reactivos es igual a la de los productos."
+  },
+  {
+    "a": "Ciencias Naturales",
+    "c": "Reacciones y ecuaciones",
+    "d": "facil",
+    "e": "En la ecuación 2H₂ + O₂ → 2H₂O, ¿cuántos átomos de oxígeno hay en los reactivos?",
+    "o": ["1", "2", "3", "4"],
+    "k": "B",
+    "x": "El O₂ tiene dos átomos de oxígeno. El coeficiente 2 del H₂ afecta al hidrógeno, no al oxígeno."
+  },
+  {
+    "a": "Ciencias Naturales",
+    "c": "Reacciones y ecuaciones",
+    "d": "media",
+    "e": "En la ecuación CH₄ + 2O₂ → CO₂ + 2H₂O, ¿qué se conserva?",
+    "o": ["Solo el carbono", "Solo el oxígeno", "Todos los átomos", "Solo las moléculas"],
+    "k": "C",
+    "x": "Hay 1 carbono, 4 hidrógenos y 4 oxígenos a cada lado. Todos los átomos se conservan; las moléculas cambian."
+  },
+  {
+    "a": "Ciencias Naturales",
+    "c": "Reacciones y ecuaciones",
+    "d": "media",
+    "e": "Al balancear la ecuación H₂ + O₂ → H₂O, los coeficientes correctos son:",
+    "o": ["1, 1, 1", "2, 2, 2", "1, 2, 1", "2, 1, 2"],
+    "k": "D",
+    "x": "Con 2H₂ + O₂ → 2H₂O quedan 4 hidrógenos y 2 oxígenos a cada lado. Los otros juegos de coeficientes dejan átomos sin balancear."
+  },
+  {
+    "a": "Ciencias Naturales",
+    "c": "Reacciones y ecuaciones",
+    "d": "dificil",
+    "e": "En una reacción se forman 44 g de CO₂ a partir de 12 g de carbono y oxígeno. ¿Qué masa de oxígeno reaccionó?",
+    "o": ["32 g", "44 g", "12 g", "56 g"],
+    "k": "A",
+    "x": "Por conservación de la masa, la masa de los reactivos es igual a la de los productos: 12 + oxígeno = 44. Entonces reaccionaron 32 g de oxígeno."
+  }
+]
