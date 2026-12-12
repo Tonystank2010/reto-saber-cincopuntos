@@ -4,7 +4,7 @@
     "c": "Sucesiones y patrones",
     "d": "facil",
     "e": "En la sucesión 2, 4, 6, 8, ¿qué número sigue?",
-    "o": ["10 unidades", "9 unidades", "12 unidades", "16 unidades"],
+    "o": ["10", "9", "12", "16"],
     "k": "A",
     "x": "Cada término aumenta de 2 en 2. Después del 8 viene el 10, no el 9 ni el 12."
   },
