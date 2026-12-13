@@ -135,7 +135,7 @@ select is(
   'F3 tercera consulta de A: ya no queda cupo (limite diario)');
 
 select is(
-  (select conteo from public.uso_ia
+  (select conteo::bigint from public.uso_ia
     where usuario = '00000000-0000-0000-0000-0000000e0001'::uuid
       and dia = (now() at time zone 'America/Bogota')::date),
   3::bigint,
