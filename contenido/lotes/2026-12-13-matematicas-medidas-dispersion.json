@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Medidas de dispersión",
+    "d": "facil",
+    "e": "¿Cuál es el rango de los datos 12, 15, 20 y 25?",
+    "o": ["13 puntos", "12 puntos", "25 puntos", "5 puntos"],
+    "k": "A",
+    "x": "El rango es la diferencia entre el mayor y el menor: 25 − 12 = 13. Los otros valores son datos sueltos o la diferencia entre datos vecinos."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Medidas de dispersión",
+    "d": "facil",
+    "e": "Dos conjuntos tienen la misma media, pero el rango de A es 4 y el de B es 20. ¿Qué se concluye?",
+    "o": ["Los datos de A están más dispersos", "Los datos de B están más dispersos", "Los dos tienen igual dispersión", "B tiene menor dispersión"],
+    "k": "B",
+    "x": "Un rango mayor indica que los datos extremos están más lejos entre sí. Como el de B es 20 y el de A es 4, B tiene mayor dispersión."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Medidas de dispersión",
+    "d": "media",
+    "e": "Las notas de un grupo son 3, 4, 4, 5 y 9. ¿Cuál medida cambia más por causa del 9?",
+    "o": ["La moda", "La mediana", "La media", "El número de datos"],
+    "k": "C",
+    "x": "La media usa todos los valores y el 9 la sube mucho. La mediana y la moda casi no cambian, porque dependen del orden y de las repeticiones."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Medidas de dispersión",
+    "d": "media",
+    "e": "Los datos 3, 5, 5 y 7 tienen media 5. ¿Cuánto se aleja el valor 7 de la media?",
+    "o": ["1 unidad", "5 unidades", "7 unidades", "2 unidades"],
+    "k": "D",
+    "x": "La distancia a la media es 7 − 5 = 2 unidades. El 5 es la media y el 7 es el dato, no la diferencia."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Medidas de dispersión",
+    "d": "dificil",
+    "e": "¿Qué información da la desviación estándar de un conjunto de datos?",
+    "o": ["Qué tan lejos están los datos de la media", "El valor que más se repite", "El valor central de los datos ordenados", "La diferencia entre el mayor y el menor"],
+    "k": "A",
+    "x": "La desviación estándar resume la distancia típica entre los datos y la media. El valor que más se repite es la moda y la diferencia entre extremos es el rango."
+  }
+]

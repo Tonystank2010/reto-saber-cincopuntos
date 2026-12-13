@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Lenguaje algebraico",
+    "d": "facil",
+    "e": "¿Cómo se escribe «el doble de un número, aumentado en 5»?",
+    "o": ["2x + 5", "2(x + 5)", "x² + 5", "5 − 2x"],
+    "k": "A",
+    "x": "El doble del número es 2x y luego se suman 5: 2x + 5. La opción 2(x + 5) también duplica el 5, y 5 − 2x resta en lugar de sumar."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Lenguaje algebraico",
+    "d": "facil",
+    "e": "Al simplificar 3x + 2x − x se obtiene",
+    "o": ["5x", "6x", "2x", "4x"],
+    "k": "D",
+    "x": "3x + 2x = 5x y 5x − x = 4x. La opción 5x sale de olvidar restar la última x y 6x, de sumar las tres."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Lenguaje algebraico",
+    "d": "media",
+    "e": "Un rectángulo tiene lados de medidas a y b. ¿Qué expresión da su perímetro?",
+    "o": ["2ab", "a + b", "2a + b", "2(a + b)"],
+    "k": "C",
+    "x": "El perímetro suma los cuatro lados: a + b + a + b = 2(a + b). La opción ab es el área y a + b solo suma dos lados."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Lenguaje algebraico",
+    "d": "media",
+    "e": "Hoy Ana tiene a años. ¿Qué expresión da su edad dentro de 4 años?",
+    "o": ["4a años", "la mitad de a", "a + 4 años", "4 − a años"],
+    "k": "C",
+    "x": "Dentro de 4 años tendrá 4 años más: a + 4. La opción 4a multiplica la edad por 4 y 4 − a invierte el orden."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Lenguaje algebraico",
+    "d": "dificil",
+    "e": "Si a = 3 y b = 4, ¿qué número resulta de 2a² − b?",
+    "o": ["32", "14", "10", "18"],
+    "k": "B",
+    "x": "a² = 9; 2 × 9 = 18; 18 − 4 = 14. El 32 sale de calcular (2a)² = 36 y restar 4, y el 18, de olvidar restar b."
+  }
+]

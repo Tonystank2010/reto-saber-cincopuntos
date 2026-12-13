@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Lectura de gráficos",
+    "d": "facil",
+    "e": "Según un gráfico de líneas, a las 8 de la mañana el termómetro marcó 19 °C y al mediodía, 27 °C. ¿Cuánto subió la temperatura en ese lapso?",
+    "o": ["8 °C", "4 °C", "5 °C", "46 °C"],
+    "k": "A",
+    "x": "El cambio es la diferencia entre el valor final y el inicial: 27 − 19 = 8 °C. El 46 sale de sumar los dos valores."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Lectura de gráficos",
+    "d": "facil",
+    "e": "Una gráfica de barras muestra las visitas de cuatro días: 18, 25, 12 y 20. ¿Cuántas visitas hubo en total?",
+    "o": ["65 visitas", "75 visitas", "70 visitas", "80 visitas"],
+    "k": "B",
+    "x": "Se suman las cuatro barras: 18 + 25 + 12 + 20 = 75 visitas. El 65 sale de dejar por fuera una de las barras."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Lectura de gráficos",
+    "d": "media",
+    "e": "En una gráfica circular de 250 estudiantes, el 40 % prefiere leer. ¿Cuántos estudiantes prefieren leer?",
+    "o": ["50 estudiantes", "80 estudiantes", "100 estudiantes", "125 estudiantes"],
+    "k": "C",
+    "x": "El 40 % de 250 es 250 × 40 ÷ 100 = 100 estudiantes. El 125 sería la mitad, es decir, el 50 %."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Lectura de gráficos",
+    "d": "media",
+    "e": "En un gráfico de líneas, la línea se mantiene horizontal entre las 2 y las 4 de la tarde. ¿Qué significa?",
+    "o": ["El valor bajó en ese tiempo", "El valor subió en ese tiempo", "No hay datos en ese tiempo", "El valor no cambió en ese tiempo"],
+    "k": "D",
+    "x": "Una línea horizontal indica que el valor es el mismo en todos esos puntos. Si hubiera subido o bajado, la línea tendría inclinación."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Lectura de gráficos",
+    "d": "dificil",
+    "e": "En una gráfica de barras, la barra de 2024 es el doble de la de 2023. Si la de 2023 marca 30, ¿qué marca la de 2024?",
+    "o": ["60", "45", "90", "33"],
+    "k": "A",
+    "x": "El doble de 30 es 60. El 45 saldría de sumar la mitad del valor y el 90, de triplicarlo."
+  }
+]
