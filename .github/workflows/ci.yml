@@ -84,3 +84,13 @@ jobs:
       # (linea base nueva). Desde la segunda corrida compara.
       - name: Pruebas E2E (registro, camino, leccion con atajos, capturas)
         run: npx playwright test
+
+      # Las capturas de la regresion visual se guardan por sistema operativo.
+      # Este paso sube las de Linux para que se puedan agregar al repositorio.
+      - name: Guardar capturas de la regresion visual
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas-visuales-linux
+          path: tests/e2e/__capturas__
+          if-no-files-found: ignore
