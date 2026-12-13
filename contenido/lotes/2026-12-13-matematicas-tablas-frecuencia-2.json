@@ -4,7 +4,12 @@
     "c": "Tablas de frecuencia",
     "d": "facil",
     "e": "En una tabla de frecuencias, la frecuencia absoluta indica:",
-    "o": ["cuántas veces aparece un dato", "el total de la tabla", "el promedio de los datos", "el porcentaje de un dato"],
+    "o": [
+      "cuántas veces aparece un dato",
+      "el total de la tabla",
+      "el promedio de los datos",
+      "el porcentaje de un dato"
+    ],
     "k": "A",
     "x": "La frecuencia absoluta es el número de veces que se repite un dato. El porcentaje se llama frecuencia relativa."
   },
@@ -13,8 +18,13 @@
     "c": "Tablas de frecuencia",
     "d": "facil",
     "e": "Las frecuencias de una tabla suman 50. Si un dato tiene frecuencia 10, su frecuencia relativa es:",
-    "o": ["0,1", "0,2", "0,3", "0,4"],
-    "k": "C",
+    "o": [
+      "0,1",
+      "0,2",
+      "0,3",
+      "0,4"
+    ],
+    "k": "B",
     "x": "La frecuencia relativa es la frecuencia absoluta dividida entre el total: 10 ÷ 50 = 0,2, es decir, el 20 %."
   },
   {
@@ -22,7 +32,12 @@
     "c": "Tablas de frecuencia",
     "d": "media",
     "e": "De 60 personas encuestadas, 15 prefieren té. ¿Qué porcentaje representa?",
-    "o": ["15 %", "25 %", "40 %", "20 %"],
+    "o": [
+      "15 %",
+      "25 %",
+      "40 %",
+      "20 %"
+    ],
     "k": "B",
     "x": "El porcentaje es (15 ÷ 60) × 100 = 25 %. El 15 % confunde la frecuencia absoluta con el porcentaje."
   },
@@ -31,7 +46,12 @@
     "c": "Tablas de frecuencia",
     "d": "media",
     "e": "Un dato tiene frecuencia relativa 0,35 y el total de la tabla es 200. ¿Cuál es su frecuencia absoluta?",
-    "o": ["35", "65", "135", "70"],
+    "o": [
+      "35",
+      "65",
+      "135",
+      "70"
+    ],
     "k": "D",
     "x": "La frecuencia absoluta es la relativa por el total: 0,35 × 200 = 70."
   },
@@ -40,8 +60,13 @@
     "c": "Tablas de frecuencia",
     "d": "dificil",
     "e": "Un estudio registró las frecuencias 8, 12, 5 y 15 (total 40). La categoría más frecuente equivale a:",
-    "o": ["37,5 %", "15 %", "40 %", "25 %"],
-    "k": "A",
+    "o": [
+      "15 %",
+      "40 %",
+      "37,5 %",
+      "25 %"
+    ],
+    "k": "C",
     "x": "El total es 8 + 12 + 5 + 15 = 40. La frecuencia mayor es 15, y 15 ÷ 40 = 0,375, es decir, 37,5 %."
   }
 ]

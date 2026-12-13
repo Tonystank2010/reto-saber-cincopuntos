@@ -4,17 +4,27 @@
     "c": "Conteo y combinatoria",
     "d": "facil",
     "e": "Un menú ofrece 3 sopas y 4 platos principales. ¿Cuántas combinaciones distintas de sopa y plato se pueden elegir?",
-    "o": ["12", "10", "15", "18"],
+    "o": [
+      "12",
+      "10",
+      "15",
+      "18"
+    ],
     "k": "A",
-    "x": "Por cada sopa hay 4 platos posibles. El total es 3 × 4 = 12. La opción 7 sale de sumar en lugar de multiplicar."
+    "x": "Por cada sopa hay 4 platos posibles. El total es 3 × 4 = 12. Sumar (3 + 4 = 7) en lugar de multiplicar sería un error."
   },
   {
     "a": "Matemáticas",
     "c": "Conteo y combinatoria",
     "d": "facil",
     "e": "En una repisa se deben acomodar 4 cuadros diferentes en fila. ¿De cuántas maneras distintas se pueden ordenar?",
-    "o": ["24", "12", "16", "20"],
-    "k": "C",
+    "o": [
+      "24",
+      "12",
+      "16",
+      "20"
+    ],
+    "k": "A",
     "x": "El número de ordenamientos es 4! = 4 × 3 × 2 × 1 = 24."
   },
   {
@@ -22,7 +32,12 @@
     "c": "Conteo y combinatoria",
     "d": "media",
     "e": "¿Cuántas claves de 3 dígitos se pueden formar con los dígitos del 0 al 9 si se permite repetir?",
-    "o": ["720", "300", "100", "1000"],
+    "o": [
+      "720",
+      "300",
+      "100",
+      "1000"
+    ],
     "k": "D",
     "x": "Cada posición tiene 10 opciones y se permite repetir: 10 × 10 × 10 = 1.000. Las 720 claves salen solo si se prohíbe repetir."
   },
@@ -31,7 +46,12 @@
     "c": "Conteo y combinatoria",
     "d": "media",
     "e": "Un grupo de 6 personas elige presidente y secretario, sin que nadie ocupe los dos cargos. ¿Cuántas parejas ordenadas se pueden formar?",
-    "o": ["15", "30", "12", "36"],
+    "o": [
+      "15",
+      "30",
+      "12",
+      "36"
+    ],
     "k": "B",
     "x": "Hay 6 opciones para presidente y luego 5 para secretario: 6 × 5 = 30. El 15 corresponde a las parejas sin importar el orden."
   },
@@ -40,7 +60,12 @@
     "c": "Conteo y combinatoria",
     "d": "dificil",
     "e": "De un grupo de 5 estudiantes se elige un comité de 3, sin que importe el orden. ¿Cuántos comités distintos se pueden formar?",
-    "o": ["60", "15", "10", "20"],
+    "o": [
+      "60",
+      "15",
+      "10",
+      "20"
+    ],
     "k": "C",
     "x": "Es una combinación: 5! ÷ (3! × 2!) = 120 ÷ 12 = 10. El 60 sale de contar los ordenamientos internos del comité, que no cambian el comité."
   }

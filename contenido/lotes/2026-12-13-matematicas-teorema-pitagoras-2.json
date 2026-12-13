@@ -4,7 +4,12 @@
     "c": "Teorema de Pitágoras",
     "d": "facil",
     "e": "En un triángulo rectángulo, un cateto mide 9 cm y el otro 12 cm. La hipotenusa mide:",
-    "o": ["21 cm", "15 cm", "18 cm", "13 cm"],
+    "o": [
+      "21 cm",
+      "15 cm",
+      "18 cm",
+      "13 cm"
+    ],
     "k": "B",
     "x": "La hipotenusa al cuadrado es 9² + 12² = 81 + 144 = 225. La raíz cuadrada de 225 es 15 cm. 21 cm sale de sumar los catetos."
   },
@@ -13,7 +18,12 @@
     "c": "Teorema de Pitágoras",
     "d": "facil",
     "e": "En un triángulo rectángulo la hipotenusa mide 13 cm y un cateto mide 5 cm. ¿Cuánto mide el otro cateto?",
-    "o": ["8 cm", "14 cm", "10 cm", "12 cm"],
+    "o": [
+      "8 cm",
+      "14 cm",
+      "10 cm",
+      "12 cm"
+    ],
     "k": "D",
     "x": "Se despeja el cateto: 13² - 5² = 169 - 25 = 144. La raíz cuadrada de 144 es 12 cm."
   },
@@ -22,7 +32,12 @@
     "c": "Teorema de Pitágoras",
     "d": "media",
     "e": "Un cuadrado tiene 5 cm de lado. ¿Cuánto mide su diagonal?",
-    "o": ["5√2 cm", "10 cm", "5 cm", "25 cm"],
+    "o": [
+      "5√2 cm",
+      "10 cm",
+      "5 cm",
+      "25 cm"
+    ],
     "k": "A",
     "x": "La diagonal es la hipotenusa de un triángulo rectángulo de catetos 5 y 5: √(25 + 25) = √50 = 5√2 cm, aproximadamente 7,07 cm."
   },
@@ -31,16 +46,26 @@
     "c": "Teorema de Pitágoras",
     "d": "media",
     "e": "Una cancha rectangular mide 7 m por 24 m. Su diagonal mide:",
-    "o": ["31 m", "17 m", "25 m", "23 m"],
+    "o": [
+      "31 m",
+      "17 m",
+      "25 m",
+      "23 m"
+    ],
     "k": "C",
-    "x": "La hipotenusa al cuadrado es 7² + 24² = 49 + 576 = 625. La raíz cuadrada de 625 es 25 cm."
+    "x": "La hipotenusa al cuadrado es 7² + 24² = 49 + 576 = 625. La raíz cuadrada de 625 es 25 m."
   },
   {
     "a": "Matemáticas",
     "c": "Teorema de Pitágoras",
     "d": "dificil",
     "e": "Dos ciudades están separadas 60 km hacia el norte y 80 km hacia el este. ¿Cuál es la distancia en línea recta entre ellas?",
-    "o": ["140 km", "120 km", "90 km", "100 km"],
+    "o": [
+      "140 km",
+      "120 km",
+      "90 km",
+      "100 km"
+    ],
     "k": "D",
     "x": "Los dos recorridos son catetos perpendiculares: 60² + 80² = 3.600 + 6.400 = 10.000. La raíz cuadrada de 10.000 es 100 km. 140 km sale de sumar las distancias."
   }
