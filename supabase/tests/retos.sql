@@ -36,6 +36,18 @@
 -- =====================================================================
 
 begin;
+-- Ayuda de la prueba (se deshace con el rollback): cuenta las filas que un UPDATE logra cambiar
+-- con los derechos del rol actual (un UPDATE no puede ir dentro de una subconsulta).
+create function public.rs_t_upd(c text, e text) returns bigint
+language plpgsql as $f$
+declare n bigint;
+begin
+  update public.retos set estado = e, respondido = now() where codigo = c;
+  get diagnostics n = row_count;
+  return n;
+end
+$f$;
+
 -- El registro exige llave; estas pruebas crean usuarios directo (se deshace al final)
 do $$ begin if exists (select 1 from pg_trigger where tgname = 'on_auth_user_llave') then
   execute 'alter table auth.users disable trigger on_auth_user_llave'; end if; end $$;
@@ -232,9 +244,7 @@ select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000d0001
 select set_config('role', 'authenticated', true);
 
 select is(
-  (select count(*) from
-     (update public.retos set estado = 'aceptado', respondido = now()
-       where codigo = 'rs63test01') t),
+  public.rs_t_upd('rs63test01', 'aceptado'),
   0::bigint,
   'R25 el retador no puede aceptar/rechazar ni cambiar su reto por UPDATE');
 
@@ -259,9 +269,7 @@ select is(
   'R28 el reto queda aceptado');
 
 select is(
-  (select count(*) from
-     (update public.retos set estado = 'rechazado', respondido = now()
-       where codigo = 'rs63test01') t),
+  public.rs_t_upd('rs63test01', 'rechazado'),
   0::bigint,
   'R29 el retado no puede responder dos veces (ya no esta pendiente)');
 
@@ -288,9 +296,7 @@ select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000d0003
 select set_config('role', 'authenticated', true);
 
 select is(
-  (select count(*) from
-     (update public.retos set estado = 'aceptado', respondido = now()
-       where codigo = 'rs63test06') t),
+  public.rs_t_upd('rs63test06', 'aceptado'),
   0::bigint,
   'R31 un tercero no puede responder ni cambiar el reto ajeno');
 
@@ -306,9 +312,7 @@ select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000d0002
 select set_config('role', 'authenticated', true);
 
 select is(
-  (select count(*) from
-     (update public.retos set estado = 'aceptado', respondido = now()
-       where codigo = 'rs63test07') t),
+  public.rs_t_upd('rs63test07', 'aceptado'),
   0::bigint,
   'R32 el retado no puede responder un reto vencido');
 

@@ -84,6 +84,8 @@ create policy retos_crear_retador on public.retos
 -- ---------------------------------------------------------------------
 drop policy if exists retos_responder_participantes on public.retos;
 
+drop policy if exists retos_responder_retado on public.retos;
+
 create policy retos_responder_retado on public.retos
   for update to authenticated
   using (
