@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Transformaciones",
+    "d": "facil",
+    "e": "Al punto (2, 3) se le aplica una traslación de 4 unidades a la derecha y 1 hacia abajo. ¿Cuál es el punto resultante?",
+    "o": ["(6, 2)", "(6, 4)", "(−2, 2)", "(5, 3)"],
+    "k": "A",
+    "x": "A la coordenada x se le suma 4: 2 + 4 = 6. A la y se le resta 1: 3 − 1 = 2. El resultado es (6, 2); restar en vez de sumar daría (−2, 2)."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Transformaciones",
+    "d": "facil",
+    "e": "El punto P(3, −5) se refleja sobre el eje x. ¿Cuál de estos puntos es su imagen?",
+    "o": ["A(−3, −5)", "B(3, 5)", "C(3, −5)", "D(−3, 5)"],
+    "k": "B",
+    "x": "Reflejar sobre el eje x cambia el signo de la coordenada y: (3, −5) pasa a (3, 5), que es el punto B. Cambiar también la x sería reflejar sobre el eje y."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Transformaciones",
+    "d": "media",
+    "e": "El punto P(2, 3) gira 180° alrededor del origen. ¿En cuál de estos puntos queda?",
+    "o": ["A(2, 3)", "B(−2, 3)", "C(2, −3)", "D(−2, −3)"],
+    "k": "D",
+    "x": "Un giro de 180° cambia el signo de las dos coordenadas: (2, 3) pasa a (−2, −3), el punto D. Cambiar solo una sería un giro de 90° o una reflexión."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Transformaciones",
+    "d": "media",
+    "e": "El punto P(−4, 1) se refleja sobre el eje y. ¿Cuál de estos puntos es su imagen?",
+    "o": ["A(−4, 1)", "B(−4, −1)", "C(4, 1)", "D(4, −1)"],
+    "k": "C",
+    "x": "Reflejar sobre el eje y cambia el signo de la coordenada x: (−4, 1) pasa a (4, 1), el punto C. La y se mantiene igual."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Transformaciones",
+    "d": "dificil",
+    "e": "¿Qué se conserva siempre en una traslación?",
+    "o": ["La forma y el tamaño de la figura", "Solo el área, pero no los lados", "La posición, pero no la forma", "Nada de la figura original"],
+    "k": "A",
+    "x": "Una traslación solo mueve la figura: conserva lados, ángulos, forma y tamaño. Lo que cambia es la posición en el plano."
+  }
+]
