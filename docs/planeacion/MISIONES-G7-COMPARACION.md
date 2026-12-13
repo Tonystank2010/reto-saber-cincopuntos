@@ -37,8 +37,8 @@ Leyenda: **Ya existe** = equivale a una misión actual; **Lista** = integrable c
 ## Resumen
 - Ya existen: 1 (#6).
 - Listas con una fila y un `misAdd`: 9 (#3, #10, #11, #12, #13, #14, #16, #18, #19).
-- Necesitan una condición nueva sencilla: 6 (#1, #2, #4, #8, #15, y #5 que además necesita un temporizador).
-- No recomendadas: 4 (#9, #17, #20 y #7 hasta que exista pregunta del día).
+- Necesitan una condición nueva: 7 (#1, #2, #4, #5, #7, #8, #15). La #5 necesita un temporizador y la #7 una función nueva (pregunta del día).
+- No recomendadas: 3 (#9, #17, #20).
 
 ## Propuesta de integración (para Claude, en un PR aparte)
 Empezar por las 9 listas en una sola pasada: añadir sus filas a `MIS`, las llamadas `misAdd`, correr `tools/sincronizar-copias.cjs`, subir la `V` del `public/sw.js` y probar con E2E (completar una misión nueva). Las de área (#11 a #14) se ofrecen solo si el área está en el examen del usuario; hay que ajustar `misSel` para filtrarlas.
