@@ -10,3 +10,6 @@ playwright-report/
 metricas/
 entregables/
 __pycache__/
+
+# capturas visuales que genera cada maquina (solo se versionan las de win32)
+tests/e2e/__capturas__/linux/
