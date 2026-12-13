@@ -40,6 +40,27 @@ Claude o Mistral lo comprueban con una consulta de solo lectura.
 | `20261211170000_correo_unico_normalizado.sql` | Correo unico por cuenta, comparado en minusculas y sin espacios: no se puede duplicar una cuenta cambiando mayusculas o espacios del correo | Aplicada por la duena (11-dic) | Plan del 12 de diciembre (tarea M14, issue 271) |
 | `20261211180000_nombre_unico.sql` | Nombre de usuario unico para las cuentas nuevas (juego y base alineados) | Aplicada por la duena (11-dic) | Plan del 12 de diciembre (tarea M14, issue 271) |
 | `20261213100000_liga_fin_semana.sql` | M12 del tablero: aviso especial de liga sabado y domingo 15:00 Colombia (20:00 UTC); acepta la franja "liga" en `rs_push_franja` y crea los dos jobs; el envio real esta en la Edge Function `enviar-push` (modo liga, lee progreso y agrupa con `avisosLigaDeFilas`) | En archivo, sin aplicar. Orden: despues de la 115000 y la 12100000, con la Edge Function ya desplegada y con backup | Tablero (tarea M12, `ROLES-GROK-MISTRAL-Y-TOKENS.md` seccion 4); prueba de la logica: `tests/push-liga.cjs` |
+| `20261214100000_retos.sql` | M15: tabla `public.retos` del duelo en tiempo real contra un rival real (invitacion cuando el rival no esta en linea), RLS con `(select auth.uid())` donde solo retador y retado leen y escriben su reto, sin funciones definer en `public`, y limpieza de vencidos en `privado.rs_limpiar_retos()` | En archivo, sin aplicar. Aplicar con backup; correr la pgTAP en Postgres local antes | Plan del 13 de diciembre (tarea M15); prueba: `supabase/tests/retos.sql` |
+
+### Orden de aplicacion de las migraciones pendientes (M17, actualizado el 13 de diciembre)
+
+Ninguna de las siguientes esta aplicada en produccion (verificacion de solo lectura del
+12 de diciembre en el plan del 13; el estado de cada una esta en la tabla de arriba).
+Aplicar con backup previo (Database > Backups) y EN ESTE ORDEN, desde el SQL Editor:
+
+1. `20261211100000_llaves_y_acudientes.sql`
+2. `20261211130000_baneo_temporal.sql`
+3. `20261211140000_llave_local.sql` (el juego nuevo llama `rs_llave_estado`, `rs_mi_llave`, `rs_reclamar_llave`, `rs_mi_baneo`: nunca aplicar la `11100000` sola si el juego nuevo ya esta desplegado)
+4. Desplegar la Edge Function `enviar-push` (codigo en `supabase/functions/enviar-push/`)
+5. `20261211150000_push_cinco_avisos.sql` y enseguida `20261212100000_push_franja_search_path.sql` (la correccion de search_path va pegada a la 115000)
+6. `20261211160000_cuentas_anteriores_sin_llave.sql`
+7. `20261213100000_liga_fin_semana.sql` (al final, con la Edge Function ya desplegada)
+8. `20261214100000_retos.sql` (independiente de las anteriores; del PR de M15)
+
+Ya aplicadas en produccion, fuera de esta lista: `20261210100000`, `20261210130000`,
+`20261210150000`, `20261211170000` y `20261211180000` (correo y nombre unicos, aplicadas por la
+duena el 11-dic). Correr las pruebas pgTAP en Postgres local ANTES de aplicar nada en
+produccion; nunca contra produccion.
 
 **Nota sobre llaves y acudientes:** en produccion existen las tablas de llaves y acudientes en el
 esquema `privado` (`llaves_acceso`, `llaves_usos`, `correos_permitidos`, `acudientes`,
@@ -55,8 +76,8 @@ search_path `20261212100000_push_franja_search_path.sql` (revision M13 en
 
 Pruebas pgTAP en `supabase/tests/` (solo en local o en una base desechable): `rls.sql`,
 `demo_control.sql`, `uso_diario.sql`, `push_endpoint_auditoria.sql`, `definer_a_privado.sql`,
-`senales_piloto.sql`, `rol_solo_estudiante.sql`, `llaves_acudientes.sql`, `baneo_temporal.sql` y
-`llave_local.sql`.
+`senales_piloto.sql`, `rol_solo_estudiante.sql`, `llaves_acudientes.sql`, `baneo_temporal.sql`,
+`llave_local.sql`, `push_franja_search_path.sql`, `retos.sql` (M15) y `push_franja_liga.sql` (M16).
 
 Respaldo de datos sin instalar nada (plan gratuito): `respaldos/exportar-datos.sql` (solo
 lectura) y `respaldos/restaurar-datos.sql`; instrucciones en `BACKUP.md`.
