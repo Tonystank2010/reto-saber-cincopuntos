@@ -4,7 +4,12 @@
     "c": "Ecuaciones cuadráticas",
     "d": "facil",
     "e": "¿Cuáles son las soluciones de x² − 9 = 0?",
-    "o": ["3 y −3", "9 y −9", "3 solamente", "0 y 3"],
+    "o": [
+      "3 y −3",
+      "9 y −9",
+      "3 solamente",
+      "0 y 3"
+    ],
     "k": "A",
     "x": "x² = 9. Las dos raíces son 3 y −3 porque (−3)² también da 9. El 9 y −9 sale de no aplicar la raíz cuadrada."
   },
@@ -13,7 +18,12 @@
     "c": "Ecuaciones cuadráticas",
     "d": "media",
     "e": "¿Cuáles son las soluciones de x² − 7x + 12 = 0?",
-    "o": ["2 y 6", "3 y 4", "1 y 12", "5 y 7"],
+    "o": [
+      "2 y 6",
+      "3 y 4",
+      "1 y 12",
+      "5 y 7"
+    ],
     "k": "B",
     "x": "Se buscan dos números que sumen 7 y multipliquen 12: 3 y 4. Así (x − 3)(x − 4) = 0. La opción 2 y 6 multiplica 12 pero suma 8."
   },
@@ -22,7 +32,12 @@
     "c": "Ecuaciones cuadráticas",
     "d": "media",
     "e": "Un rectángulo tiene ancho x y largo x + 3. Su área es 40. ¿Cuánto mide el ancho?",
-    "o": ["4", "8", "5", "10"],
+    "o": [
+      "4",
+      "8",
+      "5",
+      "10"
+    ],
     "k": "C",
     "x": "x(x + 3) = 40 da x² + 3x − 40 = 0, que se factoriza (x + 8)(x − 5). Solo vale x = 5 porque una medida no puede ser negativa. El 8 sale de confundir el ancho con el largo."
   },
@@ -31,7 +46,12 @@
     "c": "Ecuaciones cuadráticas",
     "d": "facil",
     "e": "Al resolver 2x² = 50, ¿qué valores toma x?",
-    "o": ["25 y −25", "5 solamente", "10 y −10", "5 y −5"],
+    "o": [
+      "25 y −25",
+      "5 solamente",
+      "10 y −10",
+      "5 y −5"
+    ],
     "k": "D",
     "x": "x² = 50 ÷ 2 = 25, así que x = 5 o x = −5. El 25 y −25 sale de olvidar dividir entre 2 antes de la raíz."
   },
@@ -39,9 +59,14 @@
     "a": "Matemáticas",
     "c": "Ecuaciones cuadráticas",
     "d": "dificil",
-    "e": "¿Cuántas soluciones reales tiene la ecuación x² + 4x + 8 = 0?",
-    "o": ["Dos", "Una", "Ninguna", "Infinitas"],
+    "e": "Determina cuántas raíces reales distintas tiene x² − 6x + 9 = 0.",
+    "o": [
+      "Dos",
+      "Ninguna",
+      "Una",
+      "Infinitas"
+    ],
     "k": "C",
-    "x": "El discriminante es 4² − 4 × 1 × 8 = 16 − 32 = −8. Al ser negativo no hay soluciones reales. Una sola solución solo ocurre cuando el discriminante es 0."
+    "x": "El discriminante es (−6)² − 4 × 1 × 9 = 36 − 36 = 0. Con discriminante 0 hay una sola solución real: x = 3."
   }
 ]

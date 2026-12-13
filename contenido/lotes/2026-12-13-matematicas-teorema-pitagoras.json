@@ -3,26 +3,41 @@
     "a": "Matemáticas",
     "c": "Teorema de Pitágoras",
     "d": "facil",
-    "e": "Un triángulo rectángulo tiene catetos de 5 cm y 12 cm. ¿Cuánto mide la hipotenusa?",
-    "o": ["13 cm", "17 cm", "7 cm", "12 cm"],
-    "k": "A",
-    "x": "5² + 12² = 25 + 144 = 169 y √169 = 13. El 17 sale de sumar 5 + 12 y el 7, de restarlos."
+    "e": "Un barco navega 20 km hacia el este y luego 21 km hacia el norte. ¿A qué distancia en línea recta queda del punto de partida?",
+    "o": [
+      "41 km",
+      "29 km",
+      "1 km",
+      "20,5 km"
+    ],
+    "k": "B",
+    "x": "Los dos tramos son catetos: 20² + 21² = 400 + 441 = 841 y √841 = 29 km. El 41 sale de sumar 20 + 21."
   },
   {
     "a": "Matemáticas",
     "c": "Teorema de Pitágoras",
     "d": "media",
-    "e": "En un triángulo rectángulo la hipotenusa mide 17 cm y un cateto mide 8 cm. ¿Cuánto mide el otro cateto?",
-    "o": ["9 cm", "15 cm", "25 cm", "11 cm"],
-    "k": "B",
-    "x": "17² − 8² = 289 − 64 = 225 y √225 = 15. El 9 sale de restar 17 − 8 y el 25, de sumar los datos."
+    "e": "Una cometa vuela con el hilo tenso de 10 m y su sombra queda a 6 m del niño que la sostiene. ¿A qué altura está la cometa?",
+    "o": [
+      "4 m",
+      "16 m",
+      "8 m",
+      "6,5 m"
+    ],
+    "k": "C",
+    "x": "El hilo es la hipotenusa: 10² − 6² = 100 − 36 = 64 y √64 = 8 m. El 4 sale de restar 10 − 6 y el 16, de sumarlos."
   },
   {
     "a": "Matemáticas",
     "c": "Teorema de Pitágoras",
     "d": "media",
     "e": "Una escalera de 5 m se apoya en una pared y su base queda a 3 m del muro. ¿A qué altura llega la escalera?",
-    "o": ["3,5 m", "5,8 m", "4 m", "4,5 m"],
+    "o": [
+      "3,5 m",
+      "5,8 m",
+      "4 m",
+      "4,5 m"
+    ],
     "k": "C",
     "x": "5² − 3² = 25 − 9 = 16 y √16 = 4. El 5,8 sale de sumar 25 + 9 y sacar la raíz."
   },
@@ -31,7 +46,12 @@
     "c": "Teorema de Pitágoras",
     "d": "dificil",
     "e": "¿Cuáles de estas medidas pueden ser los lados de un triángulo rectángulo?",
-    "o": ["5, 6 y 7", "6, 8 y 9", "9, 12 y 14", "7, 24 y 25"],
+    "o": [
+      "5, 6 y 7",
+      "6, 8 y 9",
+      "9, 12 y 14",
+      "7, 24 y 25"
+    ],
     "k": "D",
     "x": "Solo 7, 24 y 25 cumple: 49 + 576 = 625 = 25². En las otras, la suma de los cuadrados de los catetos no da el cuadrado del lado mayor; por ejemplo, 5² + 6² = 61, no 49."
   },
@@ -40,7 +60,12 @@
     "c": "Teorema de Pitágoras",
     "d": "facil",
     "e": "Un rectángulo mide 9 cm de ancho y 12 cm de largo. ¿Cuánto mide su diagonal?",
-    "o": ["15 cm", "21 cm", "18 cm", "13 cm"],
+    "o": [
+      "15 cm",
+      "21 cm",
+      "18 cm",
+      "13 cm"
+    ],
     "k": "A",
     "x": "La diagonal es la hipotenusa: 9² + 12² = 81 + 144 = 225 y √225 = 15. El 21 sale de sumar 9 + 12."
   }

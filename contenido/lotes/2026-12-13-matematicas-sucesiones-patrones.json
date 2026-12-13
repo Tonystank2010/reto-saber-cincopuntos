@@ -3,8 +3,13 @@
     "a": "Matemáticas",
     "c": "Sucesiones y patrones",
     "d": "facil",
-    "e": "En la secuencia 3, 7, 11, 15, ¿qué número sigue?",
-    "o": ["19", "18", "20", "17"],
+    "e": "Una secuencia comienza con 3, 7, 11 y 15. ¿Qué valor aparece a continuación?",
+    "o": [
+      "19",
+      "18",
+      "20",
+      "17"
+    ],
     "k": "A",
     "x": "Cada término aumenta 4: 15 + 4 = 19. El 18 sale de sumar 3 en lugar de 4."
   },
@@ -12,35 +17,55 @@
     "a": "Matemáticas",
     "c": "Sucesiones y patrones",
     "d": "facil",
-    "e": "En la secuencia 1, 3, 9, 27, ¿qué número sigue?",
-    "o": ["54", "81", "108", "243"],
+    "e": "Los términos de una secuencia son 1, 3, 9 y 27, y cada uno resulta de multiplicar el anterior por un mismo número. ¿Cuál es el siguiente?",
+    "o": [
+      "54",
+      "81",
+      "108",
+      "243"
+    ],
     "k": "B",
-    "x": "Cada término se multiplica por 3: 27 × 3 = 81. El 54 sale de sumar 27, que la vuelve una secuencia de suma."
+    "x": "Cada término se multiplica por 3: 27 × 3 = 81. El 54 sale de sumar 27."
   },
   {
     "a": "Matemáticas",
     "c": "Sucesiones y patrones",
     "d": "media",
-    "e": "En la secuencia 1, 4, 9, 16, ¿qué número sigue?",
-    "o": ["20", "24", "25", "32"],
+    "e": "Una secuencia numérica empieza con 1, 4, 9 y 16. ¿Cuál es el término que sigue?",
+    "o": [
+      "20",
+      "24",
+      "25",
+      "32"
+    ],
     "k": "C",
-    "x": "Son los cuadrados de 1, 2, 3 y 4, así que el siguiente es 5² = 25. El 20 sale de sumar 4 otra vez en lugar de sumar 5."
+    "x": "Son los cuadrados de 1, 2, 3 y 4, así que sigue 5² = 25. El 20 sale de sumar 4 en lugar de 9 al término anterior."
   },
   {
     "a": "Matemáticas",
     "c": "Sucesiones y patrones",
     "d": "media",
-    "e": "En la secuencia 1, 1, 2, 3, 5, 8, ¿qué número sigue?",
-    "o": ["11", "12", "16", "13"],
+    "e": "Cada término de una secuencia es la suma de los dos anteriores: 1, 1, 2, 3, 5, 8. ¿Cuál es el término que sigue?",
+    "o": [
+      "11",
+      "12",
+      "16",
+      "13"
+    ],
     "k": "D",
-    "x": "Cada término es la suma de los dos anteriores: 5 + 8 = 13. El 16 sale de sumar 8 + 8 y el 11, de sumar 3 + 8."
+    "x": "Se suman los dos últimos: 5 + 8 = 13. El 16 sale de sumar 8 + 8 y el 11, de sumar 3 + 8."
   },
   {
     "a": "Matemáticas",
     "c": "Sucesiones y patrones",
     "d": "dificil",
     "e": "Con palitos se arman figuras que usan 5, 9, 13 y 17 palitos. ¿Cuántos palitos usa la figura número 10?",
-    "o": ["41", "45", "50", "37"],
+    "o": [
+      "41",
+      "45",
+      "50",
+      "37"
+    ],
     "k": "A",
     "x": "Cada figura suma 4 palitos, así que la regla es 5 + 4(n − 1). Para n = 10: 5 + 36 = 41. El 45 sale de calcular 5 × 9 y el 37, de empezar en 1 en lugar de 5."
   }

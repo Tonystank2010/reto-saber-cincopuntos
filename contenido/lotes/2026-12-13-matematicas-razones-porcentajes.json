@@ -3,44 +3,69 @@
     "a": "Matemáticas",
     "c": "Razones, proporciones y porcentajes",
     "d": "facil",
-    "e": "En un salón hay 12 niñas y 18 niños. ¿Cuál es la razón entre niñas y niños?",
-    "o": ["2:3", "1:3", "3:2", "2:5"],
-    "k": "A",
-    "x": "La razón es 12:18, que se simplifica dividiendo entre 6 y da 2:3. La razón 3:2 sería la comparación de niños a niñas."
+    "e": "En un equipo hay 15 mujeres y 10 hombres. ¿Cuál es la razón entre mujeres y hombres?",
+    "o": [
+      "2:3",
+      "3:2",
+      "5:3",
+      "3:5"
+    ],
+    "k": "B",
+    "x": "La razón es 15:10, que se simplifica dividiendo entre 5 y da 3:2. La razón 2:3 compara hombres con mujeres."
   },
   {
     "a": "Matemáticas",
     "c": "Razones, proporciones y porcentajes",
     "d": "facil",
-    "e": "¿Cuál es el 25 % de 240?",
-    "o": ["48", "60", "75", "96"],
-    "k": "B",
-    "x": "El 25 % es la cuarta parte: 240 ÷ 4 = 60. El 48 corresponde al 20 % y el 96, al 40 %."
-  },
-  {
-    "a": "Matemáticas",
-    "c": "Razones, proporciones y porcentajes",
-    "d": "media",
-    "e": "Un producto cuesta 40 000 pesos y tiene un descuento del 15 %. ¿Cuánto se paga?",
-    "o": ["6 000 pesos", "36 500 pesos", "34 000 pesos", "25 000 pesos"],
+    "e": "En una tienda, 30 de cada 100 clientes pagan con tarjeta. Si hoy entraron 200 clientes, ¿cuántos pagaron con tarjeta?",
+    "o": [
+      "30 clientes",
+      "70 clientes",
+      "60 clientes",
+      "150 clientes"
+    ],
     "k": "C",
-    "x": "El descuento es el 15 % de 40 000 = 6 000. Se paga 40 000 − 6 000 = 34 000 pesos; el 6 000 es solo el descuento."
+    "x": "Como 200 es el doble de 100, se duplica 30: 30 × 2 = 60 clientes. El 30 es el valor por cada 100."
   },
   {
     "a": "Matemáticas",
     "c": "Razones, proporciones y porcentajes",
     "d": "media",
-    "e": "Si 3 lápices cuestan 2 400 pesos, ¿cuánto cuestan 5 lápices del mismo precio?",
-    "o": ["3 600 pesos", "4 800 pesos", "3 200 pesos", "4 000 pesos"],
+    "e": "Una bicicleta cuesta 300 000 pesos y su precio sube un 10 %. ¿Cuál es el nuevo precio?",
+    "o": [
+      "30 000 pesos",
+      "270 000 pesos",
+      "310 000 pesos",
+      "330 000 pesos"
+    ],
     "k": "D",
-    "x": "Cada lápiz cuesta 2 400 ÷ 3 = 800 pesos. Entonces 5 lápices cuestan 5 × 800 = 4 000 pesos; 3 600 sería el precio de 4,5 lápices."
+    "x": "El aumento es 300 000 ÷ 10 = 30 000. El nuevo precio es 300 000 + 30 000 = 330 000 pesos. El 270 000 sería un descuento."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Razones, proporciones y porcentajes",
+    "d": "media",
+    "e": "Si 4 kg de naranjas cuestan 10 000 pesos, ¿cuánto cuestan 6 kg?",
+    "o": [
+      "12 500 pesos",
+      "15 000 pesos",
+      "16 000 pesos",
+      "20 000 pesos"
+    ],
+    "k": "B",
+    "x": "Cada kilo cuesta 10 000 ÷ 4 = 2 500 pesos. Entonces 6 kg cuestan 6 × 2 500 = 15 000 pesos."
   },
   {
     "a": "Matemáticas",
     "c": "Razones, proporciones y porcentajes",
     "d": "dificil",
     "e": "¿Qué porcentaje de 80 es 20?",
-    "o": ["25 %", "20 %", "40 %", "4 %"],
+    "o": [
+      "25 %",
+      "20 %",
+      "40 %",
+      "4 %"
+    ],
     "k": "A",
     "x": "Se divide la parte entre el total: 20 ÷ 80 = 0,25, que equivale al 25 %. El 20 % sale de comparar 20 con 100, no con 80."
   }
