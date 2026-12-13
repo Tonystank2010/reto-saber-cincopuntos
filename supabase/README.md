@@ -77,7 +77,8 @@ search_path `20261212100000_push_franja_search_path.sql` (revision M13 en
 Pruebas pgTAP en `supabase/tests/` (solo en local o en una base desechable): `rls.sql`,
 `demo_control.sql`, `uso_diario.sql`, `push_endpoint_auditoria.sql`, `definer_a_privado.sql`,
 `senales_piloto.sql`, `rol_solo_estudiante.sql`, `llaves_acudientes.sql`, `baneo_temporal.sql`,
-`llave_local.sql`, `push_franja_search_path.sql`, `retos.sql` (M15) y `push_franja_liga.sql` (M16).
+`llave_local.sql`, `push_franja_search_path.sql`, `retos.sql` (M15), `push_franja_liga.sql` (M16)
+y `liga.sql` (M9: `rs_liga`, 16 casos).
 
 Respaldo de datos sin instalar nada (plan gratuito): `respaldos/exportar-datos.sql` (solo
 lectura) y `respaldos/restaurar-datos.sql`; instrucciones en `BACKUP.md`.
