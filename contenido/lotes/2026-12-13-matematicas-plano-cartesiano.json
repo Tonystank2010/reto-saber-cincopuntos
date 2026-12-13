@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Plano cartesiano",
+    "d": "facil",
+    "e": "¿Cuál es la distancia del punto (3, 4) al origen (0, 0)?",
+    "o": ["7 unidades", "5 unidades", "4 unidades", "12 unidades"],
+    "k": "B",
+    "x": "La distancia es la hipotenusa del triángulo de catetos 3 y 4: √(3² + 4²) = √25 = 5. El 7 sale de sumar las coordenadas."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Plano cartesiano",
+    "d": "facil",
+    "e": "Los puntos A(−2, 5) y B(3, 5) están en el plano. ¿Cuál es la distancia entre ellos?",
+    "o": ["5 unidades", "3 unidades", "2 unidades", "8 unidades"],
+    "k": "A",
+    "x": "Los dos puntos tienen la misma coordenada y, así que la distancia es la diferencia en x: 3 − (−2) = 5. El 8 sale de sumar los valores absolutos con signo cambiado."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Plano cartesiano",
+    "d": "media",
+    "e": "¿Cuál de estos puntos está en el segundo cuadrante?",
+    "o": ["(4, 1)", "(−3, 8)", "(6, −2)", "(−7, −5)"],
+    "k": "B",
+    "x": "En el segundo cuadrante la x es negativa y la y es positiva. Solo (−3, 8) cumple eso; (4, 1) está en el primero y (−7, −5), en el tercero."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Plano cartesiano",
+    "d": "media",
+    "e": "¿Cuál es el punto medio del segmento que une (2, 6) y (8, 4)?",
+    "o": ["(10, 10)", "(6, 2)", "(3, 1)", "(5, 5)"],
+    "k": "D",
+    "x": "El punto medio promedia cada coordenada: (2 + 8) ÷ 2 = 5 y (6 + 4) ÷ 2 = 5. Por eso es (5, 5); (10, 10) es la suma, no el promedio."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Plano cartesiano",
+    "d": "dificil",
+    "e": "Si un punto está sobre el eje y, ¿qué se puede afirmar de sus coordenadas?",
+    "o": ["Su coordenada y es 0", "Las dos coordenadas son iguales", "Su coordenada x es 0", "Las dos coordenadas son positivas"],
+    "k": "C",
+    "x": "Todo punto del eje y tiene x = 0, porque no se mueve hacia la derecha ni hacia la izquierda. La coordenada y puede ser cualquier número."
+  }
+]

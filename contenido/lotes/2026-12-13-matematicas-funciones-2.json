@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Funciones",
+    "d": "facil",
+    "e": "Si f(x) = 3x − 1, ¿cuál es el valor de f(2)?",
+    "o": ["3", "6", "5", "7"],
+    "k": "C",
+    "x": "Se reemplaza x por 2: 3 × 2 − 1 = 6 − 1 = 5. El 6 es el producto antes de restar y el 7, la suma en vez de la resta."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Funciones",
+    "d": "facil",
+    "e": "¿Cuál de estas funciones pasa por el origen (0, 0)?",
+    "o": ["y = 4x + 1", "y = x + 4", "y = 4", "y = 4x"],
+    "k": "D",
+    "x": "En y = 4x, si x = 0 entonces y = 0, así que la recta pasa por el origen. Las otras tienen un valor distinto de 0 cuando x = 0."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Funciones",
+    "d": "media",
+    "e": "En la función y = x², si x pasa de 2 a 3, ¿cuánto aumenta y?",
+    "o": ["5", "1", "6", "9"],
+    "k": "A",
+    "x": "Con x = 2, y = 4; con x = 3, y = 9. El aumento es 9 − 4 = 5. El 9 es el valor final, no el cambio."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Funciones",
+    "d": "media",
+    "e": "Un plan de internet cobra 20 000 pesos fijos más 5 000 por cada hora de uso. ¿Qué expresión da el costo C para h horas?",
+    "o": ["C = 5 000 + 20 000h", "C = 20 000 + 5 000h", "C = 20 000h − 5 000", "C = 25 000h"],
+    "k": "B",
+    "x": "El cobro fijo se suma una vez y el costo por hora se multiplica por h: C = 20 000 + 5 000h. La primera opción cambia el papel de los dos valores."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Funciones",
+    "d": "dificil",
+    "e": "¿Qué tipo de función modela una cantidad que crece un 10 % cada año?",
+    "o": ["Lineal", "Cuadrática", "Constante", "Exponencial"],
+    "k": "D",
+    "x": "Cada año la cantidad se multiplica por 1,10, y eso es un crecimiento exponencial. La lineal sumaría una cantidad fija y la constante no cambiaría."
+  }
+]
