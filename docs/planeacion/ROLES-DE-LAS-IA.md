@@ -63,3 +63,22 @@ Los prompts completos están en el chat de la dueña. Dato común que debe queda
 > El proyecto es la app de práctica de pruebas Icfes **Reto 5aber** (Saber 11, Saber Pro y Saber TyT). **No usa Next.js**: el juego es un archivo `public/juego/Reto-Saber.html`, con Supabase y Vercel, y Node solo para pruebas y herramientas. Las fuentes de verdad son `docs/planeacion/PROYECTO.md`, `docs/planeacion/DECISIONES.md` (o `docs/DECISIONES.md` si existe) y los issues de GitHub.
 
 Reglas comunes: no inventar alcance ni cambiar la arquitectura sin pedir aprobación; si falta información, preguntar antes de asumir; todo cambio responde a un issue; no agregar dependencias sin justificarlo; al terminar, resumir qué se hizo, cómo probarlo y qué riesgos quedan.
+
+## Rol ampliado de Codex (aprobado por la dueña el 13-dic, issue #310)
+
+Todo es de **solo lectura**: Codex entrega un informe o comentario, nunca cambia archivos ni decide por otros.
+
+1. Revisar issues antes de implementar (claridad, criterios, alcance, riesgos); comenta, no edita.
+2. Revisar planes de prueba y casos ausentes (Freebuff sigue escribiendo las pruebas).
+3. Informe de seguridad, privacidad, rendimiento y RLS (Mistral implementa).
+4. Revisar la preparación de un PR para producción, sin desplegar ni tocar secretos.
+5. Diagnosticar PR fallidos con experimentos pequeños en una copia local descartable; el arreglo lo hace Claude o Mistral.
+6. Implementar tareas complejas pero aisladas: solo con issue aprobado por la dueña, rama `codex/*`, archivos que nadie más toque y revisión obligatoria de Claude. Primera prueba con algo pequeño.
+7. **Segunda clave independiente** de las preguntas nuevas (resolver sin ver la clave y comparar) antes de fusionar lotes de Freebuff o Gemini.
+8. Revisar explicaciones y distractores del banco.
+9. Auditoría psicométrica de otros módulos (como el issue #300); un humano o Claude valida antes de guardar.
+10. Triage de PR abiertos (qué cambia, zona, riesgos, copias y `V` del `sw.js`).
+11. Revisión de accesibilidad y de español sencillo.
+12. Conciliar la documentación con lo que hay en `main`.
+
+**Límites:** sin SQL remoto, secretos, despliegues, fusionar, cerrar PR ni editar issues ajenos. Antes de empezar, Codex comenta en el issue qué archivos lee, para no pisar a otro agente.
