@@ -45,6 +45,19 @@ Claude es el jefe de Grok y de Mistral: Claude escribe cada tarea (con archivo, 
 | G5 | Auditar duplicados y typos en los cuentos del camino | `docs/calidad/` | Informe con ubicaciones |
 | G6 | Proponer 20 misiones del día nuevas (texto + condición) para la beta | `docs/planeacion/` | Tabla lista para que Claude integre |
 
+### Estado de las tareas de Grok (13 de diciembre de 2026)
+
+Las seis están hechas y en `main`. Evidencia:
+
+| # | Estado | Evidencia |
+|---|---|---|
+| G1 | Hecha | `docs/calidad/REVISION-TEXTOS-NOTIFICACIONES-G1.md`: 3 variantes por franja (mañana, media, almuerzo, tarde, racha). |
+| G2 | Hecha | `tests/push-reglas.cjs`: ligas de 7, 10 y 30 personas y empates, con el tipo de aviso esperado en cada puesto. |
+| G3 | Hecha | `docs/calidad/REVISION-ACCESIBILIDAD-MONEDAS-PLAN-G3.md`: lista priorizada. |
+| G4 | Hecha | `docs/GUIA-AYUDA-LLAVE-Y-FAQ-G4.md`: guion y preguntas frecuentes. |
+| G5 | Hecha | `docs/calidad/AUDITORIA-CUENTOS-CAMINO-G5.md`: criterios y procedimiento; no encontró duplicados. |
+| G6 | Hecha | `docs/planeacion/MISIONES-DIA-NUEVAS-G6.md`: 20 misiones con condición. |
+
 ## 4. Tareas de Mistral pendientes
 
 | # | Tarea | Estado |
