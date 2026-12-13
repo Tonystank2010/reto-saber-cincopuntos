@@ -110,15 +110,6 @@ export default function Game({ user, supa }) {
             importar(data.datos)
           }
         }
-      } else if (m.tipo === 'rs-ai-question') {
-        try {
-          const respuesta = await preguntarOpenRouter(m.pregunta)
-          iframe.current?.contentWindow?.postMessage(
-            { origen: 'rs-app', tipo: 'rs-ai-answer', id: m.id, respuesta }, '/')
-        } catch (error) {
-          iframe.current?.contentWindow?.postMessage(
-            { origen: 'rs-app', tipo: 'rs-ai-answer', id: m.id, error: error.message }, '/')
-        }
       } else if (m.tipo === 'rs-export') {
         if (!m.datos || typeof m.datos !== 'object' || Array.isArray(m.datos)) return
         estado.current = m.datos
