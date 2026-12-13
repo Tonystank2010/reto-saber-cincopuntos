@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Tablas de frecuencia",
+    "d": "facil",
+    "e": "En una tabla de frecuencia, las frecuencias absolutas son 4, 7 y 9. ¿Cuántos datos hay en total?",
+    "o": ["20 datos", "11 datos", "16 datos", "13 datos"],
+    "k": "A",
+    "x": "La frecuencia absoluta cuenta cuántas veces aparece cada valor. El total es la suma: 4 + 7 + 9 = 20 datos."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Tablas de frecuencia",
+    "d": "facil",
+    "e": "Un valor aparece 6 veces en un total de 30 datos. ¿Cuál es su frecuencia relativa?",
+    "o": ["6 %", "20 %", "30 %", "60 %"],
+    "k": "B",
+    "x": "La frecuencia relativa es la frecuencia dividida entre el total: 6 ÷ 30 = 0,2, que equivale al 20 %. El 6 % es la frecuencia absoluta, no el porcentaje."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Tablas de frecuencia",
+    "d": "media",
+    "e": "Los datos de una tabla son 2, 4, 4 y 6. ¿Cuál es la moda?",
+    "o": ["2", "3", "4", "6"],
+    "k": "C",
+    "x": "La moda es el valor que más se repite. El 4 aparece dos veces y los otros una sola vez, así que la moda es 4."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Tablas de frecuencia",
+    "d": "media",
+    "e": "Una tabla tiene frecuencias 5, 8 y 12. ¿Cuál es la frecuencia acumulada hasta el segundo valor?",
+    "o": ["8 datos", "12 datos", "25 datos", "13 datos"],
+    "k": "D",
+    "x": "La frecuencia acumulada suma las frecuencias hasta esa fila: 5 + 8 = 13. El 25 es la suma de las tres frecuencias."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Tablas de frecuencia",
+    "d": "dificil",
+    "e": "En una encuesta, 12 personas prefieren fútbol, 8 baloncesto y 5 natación. ¿Cuántas personas respondieron?",
+    "o": ["25 personas", "20 personas", "17 personas", "13 personas"],
+    "k": "A",
+    "x": "El total es la suma de las frecuencias: 12 + 8 + 5 = 25 personas. El 17 sale de sumar solo dos categorías."
+  }
+]

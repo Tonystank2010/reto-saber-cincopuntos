@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Regla de tres",
+    "d": "facil",
+    "e": "Si 4 obreros terminan una obra en 10 días, ¿en cuántos días la terminan 8 obreros trabajando al mismo ritmo?",
+    "o": ["20 días", "5 días", "8 días", "2 días"],
+    "k": "B",
+    "x": "Al haber el doble de obreros, el tiempo se reduce a la mitad: 10 ÷ 2 = 5 días. Es una proporción inversa, no directa."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Regla de tres",
+    "d": "facil",
+    "e": "Si 5 kg de arroz cuestan 20 000 pesos, ¿cuánto cuestan 8 kg al mismo precio por kilo?",
+    "o": ["25 000 pesos", "28 000 pesos", "32 000 pesos", "40 000 pesos"],
+    "k": "C",
+    "x": "El kilo cuesta 20 000 ÷ 5 = 4 000 pesos. Entonces 8 kg cuestan 8 × 4 000 = 32 000 pesos."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Regla de tres",
+    "d": "media",
+    "e": "Un carro gasta 6 litros de gasolina cada 100 km. ¿Cuántos litros gasta en 250 km?",
+    "o": ["12 litros", "18 litros", "10 litros", "15 litros"],
+    "k": "D",
+    "x": "Se plantea 6/100 = x/250. Entonces x = 6 × 250 ÷ 100 = 15 litros. El 12 saldría de calcular para 200 km."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Regla de tres",
+    "d": "media",
+    "e": "Si 2 máquinas empacan 600 cajas en 3 horas, ¿cuántas cajas empacan 4 máquinas en el mismo tiempo?",
+    "o": ["1 200 cajas", "900 cajas", "600 cajas", "2 400 cajas"],
+    "k": "A",
+    "x": "Al duplicar el número de máquinas, se duplica la producción: 600 × 2 = 1 200 cajas. El 2 400 saldría de duplicar dos veces."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Regla de tres",
+    "d": "dificil",
+    "e": "Si 3 cuadernos cuestan 9 000 pesos, ¿cuánto cuesta un cuaderno?",
+    "o": ["2 700 pesos", "3 000 pesos", "4 500 pesos", "9 000 pesos"],
+    "k": "B",
+    "x": "Se divide el total entre la cantidad: 9 000 ÷ 3 = 3 000 pesos. El 2 700 saldría de restar 300 al total."
+  }
+]

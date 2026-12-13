@@ -3,45 +3,45 @@
     "a": "Matemáticas",
     "c": "Tendencia central",
     "d": "facil",
-    "e": "La media de los datos 4, 6, 8 y 10 es:",
-    "o": ["6", "8", "28", "7"],
-    "k": "D",
-    "x": "La suma es 4 + 6 + 8 + 10 = 28. La media es 28 ÷ 4 = 7."
+    "e": "¿Cuál es la media de los números 6, 8, 10 y 12?",
+    "o": ["9", "8", "10", "36"],
+    "k": "A",
+    "x": "La media es la suma dividida entre la cantidad de datos: (6 + 8 + 10 + 12) ÷ 4 = 36 ÷ 4 = 9. El 36 es la suma, sin dividir."
   },
   {
     "a": "Matemáticas",
     "c": "Tendencia central",
     "d": "facil",
-    "e": "La mediana de los datos 3, 7, 9, 12 y 15 es:",
-    "o": ["7", "9", "12", "3"],
+    "e": "¿Cuál es la mediana de los números 3, 7, 9, 11 y 15?",
+    "o": ["7", "9", "11", "15"],
     "k": "B",
-    "x": "Los datos ya están en orden y son cinco, así que la mediana es el valor del centro: 9."
+    "x": "Los datos ya están en orden y son cinco, así que la mediana es el del centro: 9. No es la media, que valdría 9 también por casualidad, sino el valor central."
   },
   {
     "a": "Matemáticas",
     "c": "Tendencia central",
     "d": "media",
-    "e": "La moda de los datos 2, 3, 3, 5, 7, 7, 7 es:",
-    "o": ["7", "3", "5", "2"],
-    "k": "A",
-    "x": "La moda es el valor que más se repite. El 7 aparece tres veces, el 3 dos veces y los demás una vez."
+    "e": "Las edades de un grupo son 12, 14, 14, 15, 16 y 16. ¿Qué se puede decir de la moda?",
+    "o": ["Una moda: 14", "Una moda: 16", "No hay moda", "Dos modas: 14 y 16"],
+    "k": "D",
+    "x": "El 14 y el 16 aparecen dos veces cada uno, más que los demás valores. Por eso el conjunto tiene dos modas y se llama bimodal."
   },
   {
     "a": "Matemáticas",
     "c": "Tendencia central",
     "d": "media",
-    "e": "Para los datos 5, 6, 7, 8 y 9, la media y la mediana son:",
-    "o": ["media 7 y mediana 8", "media 8 y mediana 7", "media 7 y mediana 7", "media 6 y mediana 7"],
+    "e": "La media de cinco números es 8. Cuatro de ellos son 6, 7, 9 y 10. ¿Cuál es el quinto número?",
+    "o": ["6", "7", "8", "9"],
     "k": "C",
-    "x": "La media es (5 + 6 + 7 + 8 + 9) ÷ 5 = 35 ÷ 5 = 7. La mediana es el valor central, 7. Las dos coinciden."
+    "x": "Si la media es 8, la suma total es 8 × 5 = 40. Los cuatro conocidos suman 32, así que falta 40 − 32 = 8."
   },
   {
     "a": "Matemáticas",
     "c": "Tendencia central",
     "d": "dificil",
-    "e": "Cinco datos tienen media 10. Si se agrega un dato 16, ¿cuál es la nueva media de los seis datos?",
-    "o": ["10", "11", "12", "13"],
+    "e": "En un conjunto de datos hay un valor mucho más grande que todos los demás. ¿Qué medida representa mejor el centro?",
+    "o": ["La media", "La mediana", "El rango", "La desviación estándar"],
     "k": "B",
-    "x": "La suma de los cinco datos es 10 × 5 = 50. Al agregar 16 la suma es 66, y la nueva media es 66 ÷ 6 = 11."
+    "x": "Un dato extremo arrastra la media hacia su lado, pero cambia poco la mediana, que solo depende del orden. Por eso la mediana es más estable en ese caso."
   }
 ]
