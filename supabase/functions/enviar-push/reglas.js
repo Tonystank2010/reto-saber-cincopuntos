@@ -107,6 +107,40 @@ export function avisosLiga(miembros, alcance = ALCANCE_LIGA) {
   return out
 }
 
+// ---- 13-dic (M12 del tablero): aviso especial de liga los fines de semana ----
+// Formula de semana del juego (wk = floor((day()+3)/7), dia UTC), aqui en
+// milisegundos, para que servidor y juego acuerden la misma semana sin duplicar
+// logica en dos archivos.
+/** @param {number} ms @returns {number} */
+export const semanaDe = ms => Math.floor((Math.floor(ms / 864e5) + 3) / 7)
+
+/**
+ * De las filas de progreso (una por usuario, como las lee el servidor) a los
+ * avisos de liga listos para enviar. Agrupa por liga de la semana en curso y
+ * delega en avisosLiga (posiciones, zona de descenso y ascenso).
+ * - Excluye baneados (igual que rs_liga) y a quien no tenga suscripcion push.
+ * - Las preferencias las aplica avisosLiga: solo pf "normal" recibe;
+ *   "nunca" y "pocas" quedan fuera.
+ * - Un solo aviso por persona: lo garantiza avisosLiga.
+ * @param {{uid:string,liga:number,wk:number,wxp:number,pf:string,baneado?:boolean,conPush:boolean}[]} filas
+ * @param {number} semana
+ * @returns {{uid:string,tipo:string,titulo:string,cuerpo:string}[]}
+ */
+export function avisosLigaDeFilas(filas, semana) {
+  const porLiga = new Map()
+  for (const f of filas || []) {
+    if (!f || f.baneado || !f.conPush) continue
+    if (f.liga === null || f.liga === undefined || f.wk !== semana) continue
+    if (!porLiga.has(f.liga)) porLiga.set(f.liga, [])
+    porLiga.get(f.liga).push({ uid: f.uid, wxp: Number(f.wxp) || 0, pf: String(f.pf || 'normal') })
+  }
+  const out = []
+  for (const miembros of porLiga.values()) {
+    for (const a of avisosLiga(miembros)) out.push(a)
+  }
+  return out
+}
+
 // 5-dic (A10, SSRF): solo se envian avisos a los servicios de push conocidos. Es la misma regla
 // que el CHECK push_endpoint_servicio_conocido de la migracion 20261205100000; aqui protege
 // tambien mientras esa migracion no este aplicada.
