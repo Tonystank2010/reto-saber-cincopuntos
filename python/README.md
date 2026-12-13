@@ -12,7 +12,8 @@ Claude Code.
 - Corrige mojibake tipico (UTF-8 leido como Latin-1: `Ã©` -> `é`).
 - Unicode NFC (tildes compuestas -> simples).
 - Quita caracteres no imprimibles, de control y de ancho cero; conserva
-  saltos de linea y tabuladores.
+  los saltos de linea (los tabuladores y espacios multiples se colapsan a
+  un solo espacio).
 - Normaliza comillas tipograficas a comillas rectas, guiones raros a `-` y
   elipsis a `...`.
 - Vinetas tipograficas al inicio de linea -> `- `.

@@ -4,7 +4,8 @@
 Que hace (solo normalizaciones seguras, nunca cambia el contenido):
   - Corrige artefactos de codificacion UTF-8 mal interpretado (mojibake: "Ã©" -> "é").
   - Unicode NFC (tildes compuestas -> simples).
-  - Quita caracteres no imprimibles y de ancho cero; conserva saltos de linea y tabuladores.
+  - Quita caracteres no imprimibles y de ancho cero; conserva los saltos de linea
+    (los tabuladores y espacios multiples se colapsan a un solo espacio).
   - Normaliza comillas tipograficas a comillas rectas, guiones raros a "-" y elipsis a "...".
   - Vinetas tipograficas al inicio de linea -> "- ".
   - Espacios dobles, espacios finales de linea, espacios duros (nbsp) y saltos en exceso.
