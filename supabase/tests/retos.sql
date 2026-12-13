@@ -62,8 +62,7 @@ select is(
 select ok(
   (select count(*) from pg_policies
     where schemaname = 'public' and tablename = 'retos'
-      and (coalesce(pg_get_expr(qual, polrelid), '') || ' ' ||
-           coalesce(pg_get_expr(with_check, polrelid), '')) like '%(select auth.uid())%') = 3,
+      and (coalesce(qual, '') || ' ' || coalesce(with_check, '')) ~* 'select auth\.uid\(\)') = 3,
   'R5 las politicas comparan con (select auth.uid())');
 
 select is(
@@ -140,8 +139,8 @@ select throws_ok(
   $$insert into public.retos (retador, retado, codigo)
       values ('00000000-0000-0000-0000-0000000d0001',
               '00000000-0000-0000-0000-0000000d0001', 'rs63test03')$$,
-  '23514', null,
-  'R15 no se puede retar a uno mismo (CHECK retos_participantes)');
+  '42501', null,
+  'R15 no se puede retar a uno mismo (la RLS lo bloquea antes que el CHECK retos_participantes_check)');
 
 -- A ve su reto; el tercero no lo ve
 select is(

@@ -67,7 +67,7 @@ create table if not exists public.retos (
   creado     timestamptz not null default now(),
   vence      timestamptz not null default now() + interval '60 seconds',
   respondido timestamptz,
-  constraint retos_participantes check (retador <> retado)
+  constraint retos_participantes_check check (retador <> retado)
 );
 
 alter table public.retos enable row level security;
