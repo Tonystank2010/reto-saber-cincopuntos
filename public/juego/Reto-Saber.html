@@ -510,7 +510,8 @@ Object.assign(A,{
   if(!q||!out)return;
   out.innerHTML='<p class="mu">Consultando a Nemotron…</p>';
   try{
-   if(!sb)throw new Error('Inicia sesión con una cuenta conectada para usar el asistente.');
+   const sb=window.RS27&&RS27.cliente?RS27.cliente():null;
+   if(!sb||!sb.auth)throw new Error('Inicia sesión con una cuenta conectada para usar el asistente.');
    const ses=await sb.auth.getSession(),tok=ses&&ses.data&&ses.data.session&&ses.data.session.access_token;
    if(!tok)throw new Error('Inicia sesión de nuevo para usar el asistente.');
    const correcta=q.opciones.find(o=>o.id===q.respuesta),elegida=q.opciones.find(o=>o.id===L.sel);
@@ -1066,7 +1067,7 @@ const _lesson=lesson;lesson=function(){const L=S.L;if(L){if(L.kind==='flash'&&!L
 const _answer=answer;answer=function(sel,to){const L=S.L,q=L.qs[L.i],ok=sel===q.respuesta;_answer(sel,to);rec(q,ok);if(ok)misAdd('ac',1);
  if(L.kind==='duel'&&!L.vivo){L.bl=L.bl||[];const b=Math.random()<L.bp;L.bl[L.i]=b;if(b)L.bs++}if(L.kind==='duel'&&L.vivo){L.bl=L.bl||[];L.bl[L.i]=undefined;if(ok)L.su++;if(window.RS63&&RS63.prog)RS63.prog(L.i,ok)}
  if(DB.pref&&DB.pref.tts&&window.speechSynthesis){try{speechSynthesis.cancel();const t=new SpeechSynthesisUtterance(q.explicacion);t.lang='es-ES';t.rate=DB.pref.rate||1;speechSynthesis.speak(t)}catch(e){}}};
-const _fb=fb;fb=function(q,sel,to){return _fb(q,sel,to)+paso(q)};
+const _fb=fb;fb=function(q,sel,to){return _fb(q,sel,to)+paso(q)+'<div class="row" style="margin-top:8px"><button class="g" data-a="nemotron">Pedir otra explicación</button></div><div id="rs-ai-respuesta" role="status" aria-live="polite"></div>'};
 const _fin=fin;fin=function(){const L=S.L;if(L&&L.kind==='duel'){finDuel(L);return}_fin();if(L&&L.end){ses(MODO[L.kind]||L.kind,L.ok,L.qs.length,L.end.xp);if(L.kind==='les')misAdd('les',1);if(L.kind==='rev')misAdd('rep',1)}};
 const _finDs=finDs;finDs=function(){const L=S.L;_finDs();if(L&&L.end)ses('Desafío semanal',L.ok,L.qs.length,L.end.xp)};
 const _roll=roll;roll=function(u){if(u.wk!==wk()){const w=u.wk,l=u.liga,xp=u.wxp,k=board(w,l,1,[{n:u.name,xp,me:1}]).findIndex(x=>x.me)+1;_roll(u);u.tmp=[{w,liga:l,xp,puesto:k}].concat(Array.isArray(u.tmp)?u.tmp:[]).slice(0,8);save()}else _roll(u)};
