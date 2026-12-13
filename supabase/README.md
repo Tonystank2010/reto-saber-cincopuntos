@@ -41,7 +41,8 @@ Claude o Mistral lo comprueban con una consulta de solo lectura.
 | `20261211180000_nombre_unico.sql` | Nombre de usuario unico para las cuentas nuevas (juego y base alineados) | Aplicada por la duena (11-dic) | Plan del 12 de diciembre (tarea M14, issue 271) |
 | `20261213100000_liga_fin_semana.sql` | M12 del tablero: aviso especial de liga sabado y domingo 15:00 Colombia (20:00 UTC); acepta la franja "liga" en `rs_push_franja` y crea los dos jobs; el envio real esta en la Edge Function `enviar-push` (modo liga, lee progreso y agrupa con `avisosLigaDeFilas`) | En archivo, sin aplicar. Orden: despues de la 115000 y la 12100000, con la Edge Function ya desplegada y con backup | Tablero (tarea M12, `ROLES-GROK-MISTRAL-Y-TOKENS.md` seccion 4); prueba de la logica: `tests/push-liga.cjs` |
 | `20261214100000_retos.sql` | M15: tabla `public.retos` del duelo en tiempo real contra un rival real (invitacion cuando el rival no esta en linea), RLS con `(select auth.uid())` donde solo retador y retado leen y escriben su reto, sin funciones definer en `public`, y limpieza de vencidos en `privado.rs_limpiar_retos()` | En archivo, sin aplicar. Aplicar con backup; correr la pgTAP en Postgres local antes | Plan del 13 de diciembre (tarea M15); prueba: `supabase/tests/retos.sql` |
-| `20261214110000_limite_ia.sql` | M18: limite diario del asistente de IA (Nemotron via OpenRouter). Tabla `public.uso_ia` (usuario, dia, conteo) con RLS activada y SIN politicas para clientes (el cliente no lee ni escribe; solo el servidor con service_role), `privado.rs_ia_usar(usuario, limite)` definer con `search_path` vacia que suma de forma atomica y devuelve si queda cupo (20 por estudiante por defecto, dia en hora de Colombia) y envoltorio `public.rs_ia_usar` invoker con EXECUTE solo para service_role | En archivo, sin aplicar. Aplicar con backup; correr la pgTAP en Postgres local antes | Plan del 13 de diciembre (tarea M18); prueba: `supabase/tests/limite_ia.sql` |
+| `20261214110000_limite_ia.sql` | M18: limite diario del asistente de IA (Nemotron via OpenRouter). Tabla `public.uso_ia` (usuario, dia, conteo) con RLS activada y SIN politicas para clientes (el cliente no lee ni escribe; solo el servidor con service_role), `privado.rs_ia_usar(usuario, limite)` definer con `search_path` vacia que suma de forma atomica y devuelve si queda cupo (20 por estudiante por defecto, dia en hora de Colombia) y envoltorio `public.rs_ia_usar` invoker con EXECUTE solo para service_role | Aplicada por la duena (13-dic, con la correccion de la pgTAP del PR 319; 23/23 en local) | Plan del 13 de diciembre (tarea M18); prueba: `supabase/tests/limite_ia.sql` |
+| `20261214120000_retos_transiciones.sql` | Correctiva del issue 317: endurece `retos` (INSERT exige estado 'pendiente', respondido nulo y vencimiento entre ahora y 5 minutos; la unica politica de UPDATE es del retado, que solo puede aceptar o rechazar una vez y antes del vencimiento; el retador queda sin UPDATE) y agrega el trigger `privado.rs_retos_proteger()` (definer, `search_path` vacia) que protege retador/retado/codigo/creado/vence y valida las transiciones comparando OLD y NEW; la limpieza interna solo puede pasar pendiente a caducado; el chequeo de indices del bloque VERIFICACION ya si levanta excepcion si falta uno | En archivo, sin aplicar. Aplicar con backup despues de la 20261214100000; correr la pgTAP en Postgres local antes | Issue 317 (revision posterior al merge de M15); prueba: `supabase/tests/retos.sql` (35 casos) |
 
 ### Orden de aplicacion de las migraciones pendientes (M17, actualizado el 13 de diciembre)
 
@@ -58,6 +59,7 @@ Aplicar con backup previo (Database > Backups) y EN ESTE ORDEN, desde el SQL Edi
 7. `20261213100000_liga_fin_semana.sql` (al final, con la Edge Function ya desplegada)
 8. `20261214100000_retos.sql` (independiente de las anteriores; del PR de M15)
 9. `20261214110000_limite_ia.sql` (independiente; del PR de M18. Antes de integrar la llamada en `api/nemotron.js`, que lo hace Claude)
+10. `20261214120000_retos_transiciones.sql` (correctiva del issue 317; requiere la 20261214100000 aplicada antes)
 
 Ya aplicadas en produccion, fuera de esta lista: `20261210100000`, `20261210130000`,
 `20261210150000`, `20261211170000` y `20261211180000` (correo y nombre unicos, aplicadas por la
@@ -80,7 +82,8 @@ Pruebas pgTAP en `supabase/tests/` (solo en local o en una base desechable): `rl
 `demo_control.sql`, `uso_diario.sql`, `push_endpoint_auditoria.sql`, `definer_a_privado.sql`,
 `senales_piloto.sql`, `rol_solo_estudiante.sql`, `llaves_acudientes.sql`, `baneo_temporal.sql`,
 `llave_local.sql`, `push_franja_search_path.sql`, `retos.sql` (M15), `push_franja_liga.sql` (M16),
-`liga.sql` (M9: `rs_liga`, 16 casos) y `limite_ia.sql` (M18: `rs_ia_usar`, 23 casos).
+`liga.sql` (M9: `rs_liga`, 16 casos) y `limite_ia.sql` (M18: `rs_ia_usar`, 23 casos). La de
+`retos.sql` quedo en 35 casos con la correctiva del issue 317.
 
 Respaldo de datos sin instalar nada (plan gratuito): `respaldos/exportar-datos.sql` (solo
 lectura) y `respaldos/restaurar-datos.sql`; instrucciones en `BACKUP.md`.
