@@ -22,3 +22,17 @@ test('misiones nuevas: responder suma a "Responde 20 preguntas" y a "Consigue 15
   expect(await page.evaluate(() => U().mis.p.seg)).toBe(0)
   expect(await page.evaluate(() => U().mis.p.resp)).toBe(2)
 })
+
+test('misiones nuevas: el tiempo activo suma un minuto cada 60 s de practica', async ({ page }) => {
+  await createLocalAccount(page, 'E2E misiones tiempo')
+  await page.evaluate(() => { S.tab = 'camino'; S.area = 'Matemáticas'; S.etapa = 0; render() })
+  await page.locator('button[data-a="les"].dot').first().click()
+  const ini = page.locator('button[data-a="ini"]')
+  if (await ini.count()) await ini.first().click()
+  // se deja el contador a 1 segundo de completar el primer minuto
+  await page.evaluate(() => { const u = U(); RS63N.misInit(u); u.mis.sg = 59.999 })
+  const v = await page.evaluate(() => S.L.qs[S.L.i].respuesta)
+  await page.locator(`button.opt[data-v="${v}"]`).click()
+  await page.locator('button[data-a="go"]').click()
+  expect(await page.evaluate(() => U().mis.p.min)).toBe(1)
+})
