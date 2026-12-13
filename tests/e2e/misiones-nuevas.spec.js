@@ -36,3 +36,20 @@ test('misiones nuevas: el tiempo activo suma un minuto cada 60 s de practica', a
   await page.locator('button[data-a="go"]').click()
   expect(await page.evaluate(() => U().mis.p.min)).toBe(1)
 })
+
+test('misiones nuevas: terminar una leccion suma a la mision del area', async ({ page }) => {
+  await createLocalAccount(page, 'E2E misiones area')
+  await page.evaluate(() => { S.tab = 'camino'; S.area = 'Matemáticas'; S.etapa = 0; render() })
+  await page.locator('button[data-a="les"].dot').first().click()
+  const ini = page.locator('button[data-a="ini"]')
+  if (await ini.count()) await ini.first().click()
+  for (let i = 0; i < 5; i++) {
+    const v = await page.evaluate(() => S.L.qs[S.L.i].respuesta)
+    await page.locator(`button.opt[data-v="${v}"]`).click()
+    await page.locator('button[data-a="go"]').click()
+    await page.locator('button[data-a="go"]').click()
+  }
+  await expect(page.locator('[data-finb]')).toBeVisible()
+  expect(await page.evaluate(() => U().mis.p['a:Matemáticas'])).toBe(1)
+  expect(await page.evaluate(() => U().mis.ar)).toEqual(['Matemáticas'])
+})
