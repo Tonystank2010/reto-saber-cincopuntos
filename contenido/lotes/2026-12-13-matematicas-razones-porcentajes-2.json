@@ -1,0 +1,72 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Razones, proporciones y porcentajes",
+    "d": "facil",
+    "e": "En un mapa, 2 cm representan 10 km. ¿Cuántos kilómetros representan 7 cm?",
+    "o": [
+      "35 km",
+      "14 km",
+      "20 km",
+      "70 km"
+    ],
+    "k": "A",
+    "x": "Cada centímetro representa 5 km. Entonces 7 cm representan 7 × 5 = 35 km; el 14 sale de multiplicar 7 por 2."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Razones, proporciones y porcentajes",
+    "d": "facil",
+    "e": "Un televisor cuesta 500 000 pesos y se vende con un 10 % de descuento. ¿Cuánto se paga?",
+    "o": [
+      "50 000 pesos",
+      "450 000 pesos",
+      "490 000 pesos",
+      "400 000 pesos"
+    ],
+    "k": "B",
+    "x": "El descuento es 500 000 ÷ 10 = 50 000. Se paga 500 000 − 50 000 = 450 000 pesos; el 50 000 es solo el descuento."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Razones, proporciones y porcentajes",
+    "d": "media",
+    "e": "Un curso tiene 60 estudiantes y el 5 % faltó hoy. ¿Cuántos estudiantes faltaron?",
+    "o": [
+      "5 estudiantes",
+      "12 estudiantes",
+      "30 estudiantes",
+      "3 estudiantes"
+    ],
+    "k": "D",
+    "x": "El 5 % de 60 es 60 × 5 ÷ 100 = 3 estudiantes. El 30 sería el 50 % del curso."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Razones, proporciones y porcentajes",
+    "d": "media",
+    "e": "Una receta usa 3 tazas de harina para 12 galletas. ¿Cuántas tazas se necesitan para 20 galletas?",
+    "o": [
+      "4 tazas",
+      "6 tazas",
+      "5 tazas",
+      "8 tazas"
+    ],
+    "k": "C",
+    "x": "Cada galleta usa 3 ÷ 12 = 1/4 de taza. Entonces 20 galletas usan 20 ÷ 4 = 5 tazas."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Razones, proporciones y porcentajes",
+    "d": "dificil",
+    "e": "Si el 40 % de los estudiantes de una institución son 120, ¿cuántos estudiantes hay en total?",
+    "o": [
+      "300",
+      "48",
+      "240",
+      "480"
+    ],
+    "k": "A",
+    "x": "Si el 40 % es 120, el 100 % es 120 × 100 ÷ 40 = 300 estudiantes. El 48 sale de calcular el 40 % de 120, que no es lo que se pide."
+  }
+]

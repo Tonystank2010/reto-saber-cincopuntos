@@ -1,0 +1,72 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Razones, proporciones y porcentajes",
+    "d": "facil",
+    "e": "En un equipo hay 15 mujeres y 10 hombres. ¿Cuál es la razón entre mujeres y hombres?",
+    "o": [
+      "2:3",
+      "3:2",
+      "5:3",
+      "3:5"
+    ],
+    "k": "B",
+    "x": "La razón es 15:10, que se simplifica dividiendo entre 5 y da 3:2. La razón 2:3 compara hombres con mujeres."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Razones, proporciones y porcentajes",
+    "d": "facil",
+    "e": "En una tienda, 30 de cada 100 clientes pagan con tarjeta. Si hoy entraron 200 clientes, ¿cuántos pagaron con tarjeta?",
+    "o": [
+      "30 clientes",
+      "70 clientes",
+      "60 clientes",
+      "150 clientes"
+    ],
+    "k": "C",
+    "x": "Como 200 es el doble de 100, se duplica 30: 30 × 2 = 60 clientes. El 30 es el valor por cada 100."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Razones, proporciones y porcentajes",
+    "d": "media",
+    "e": "Una bicicleta cuesta 300 000 pesos y su precio sube un 10 %. ¿Cuál es el nuevo precio?",
+    "o": [
+      "30 000 pesos",
+      "270 000 pesos",
+      "310 000 pesos",
+      "330 000 pesos"
+    ],
+    "k": "D",
+    "x": "El aumento es 300 000 ÷ 10 = 30 000. El nuevo precio es 300 000 + 30 000 = 330 000 pesos. El 270 000 sería un descuento."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Razones, proporciones y porcentajes",
+    "d": "media",
+    "e": "Si 4 kg de naranjas cuestan 10 000 pesos, ¿cuánto cuestan 6 kg?",
+    "o": [
+      "12 500 pesos",
+      "15 000 pesos",
+      "16 000 pesos",
+      "20 000 pesos"
+    ],
+    "k": "B",
+    "x": "Cada kilo cuesta 10 000 ÷ 4 = 2 500 pesos. Entonces 6 kg cuestan 6 × 2 500 = 15 000 pesos."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Razones, proporciones y porcentajes",
+    "d": "dificil",
+    "e": "¿Qué porcentaje de 80 es 20?",
+    "o": [
+      "25 %",
+      "20 %",
+      "40 %",
+      "4 %"
+    ],
+    "k": "A",
+    "x": "Se divide la parte entre el total: 20 ÷ 80 = 0,25, que equivale al 25 %. El 20 % sale de comparar 20 con 100, no con 80."
+  }
+]

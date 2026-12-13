@@ -1,0 +1,72 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Regla de tres",
+    "d": "facil",
+    "e": "Si 3 grifos iguales llenan un tanque en 12 horas, ¿en cuántas horas lo llenan 6 de esos grifos?",
+    "o": [
+      "24 horas",
+      "18 horas",
+      "6 horas",
+      "4 horas"
+    ],
+    "k": "C",
+    "x": "Con el doble de grifos, el tiempo se reduce a la mitad: 12 ÷ 2 = 6 horas. Es una proporción inversa; el 24 saldría de tratarla como directa."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Regla de tres",
+    "d": "facil",
+    "e": "Si 5 kg de arroz cuestan 20 000 pesos, ¿cuánto cuestan 8 kg al mismo precio por kilo?",
+    "o": [
+      "25 000 pesos",
+      "28 000 pesos",
+      "32 000 pesos",
+      "40 000 pesos"
+    ],
+    "k": "C",
+    "x": "El kilo cuesta 20 000 ÷ 5 = 4 000 pesos. Entonces 8 kg cuestan 8 × 4 000 = 32 000 pesos."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Regla de tres",
+    "d": "media",
+    "e": "Un carro gasta 6 litros de gasolina cada 100 km. ¿Cuántos litros gasta en 250 km?",
+    "o": [
+      "12 litros",
+      "18 litros",
+      "10 litros",
+      "15 litros"
+    ],
+    "k": "D",
+    "x": "Se plantea 6/100 = x/250. Entonces x = 6 × 250 ÷ 100 = 15 litros. El 12 saldría de calcular para 200 km."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Regla de tres",
+    "d": "media",
+    "e": "Si 2 máquinas empacan 600 cajas en 3 horas, ¿cuántas cajas empacan 4 máquinas en el mismo tiempo?",
+    "o": [
+      "1 200 cajas",
+      "900 cajas",
+      "600 cajas",
+      "2 400 cajas"
+    ],
+    "k": "A",
+    "x": "Al duplicar el número de máquinas, se duplica la producción: 600 × 2 = 1 200 cajas. El 2 400 saldría de duplicar dos veces."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Regla de tres",
+    "d": "dificil",
+    "e": "Si 3 cuadernos cuestan 9 000 pesos, ¿cuánto cuesta un cuaderno?",
+    "o": [
+      "2 700 pesos",
+      "3 000 pesos",
+      "4 500 pesos",
+      "9 000 pesos"
+    ],
+    "k": "B",
+    "x": "Se divide el total entre la cantidad: 9 000 ÷ 3 = 3 000 pesos. El 2 700 saldría de restar 300 al total."
+  }
+]

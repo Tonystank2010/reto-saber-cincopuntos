@@ -1,0 +1,72 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Perímetro, área y volumen",
+    "d": "facil",
+    "e": "Calcula la superficie de una región triangular de 9 cm de base y 8 cm de altura.",
+    "o": [
+      "72 cm²",
+      "17 cm²",
+      "36 cm²",
+      "34 cm²"
+    ],
+    "k": "C",
+    "x": "El área es base por altura dividida entre 2: 9 × 8 = 72 y 72 ÷ 2 = 36 cm². El 72 sale de olvidar dividir."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Perímetro, área y volumen",
+    "d": "facil",
+    "e": "Una rueda tiene 10 cm de diámetro. Si se toma π = 3,14, ¿cuánto mide su borde, es decir, su perímetro?",
+    "o": [
+      "31,4 cm",
+      "78,5 cm",
+      "15,7 cm",
+      "10 cm"
+    ],
+    "k": "A",
+    "x": "El perímetro del círculo es π × diámetro: 3,14 × 10 = 31,4 cm. El 78,5 sería el área con radio 5."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Perímetro, área y volumen",
+    "d": "media",
+    "e": "Determina la capacidad de un recipiente en forma de caja con 5 cm de largo, 4 cm de ancho y 3 cm de alto.",
+    "o": [
+      "12 cm³",
+      "60 cm³",
+      "47 cm³",
+      "20 cm³"
+    ],
+    "k": "B",
+    "x": "El volumen es largo × ancho × alto: 5 × 4 × 3 = 60 cm³. El 20 sale de multiplicar solo largo y ancho."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Perímetro, área y volumen",
+    "d": "media",
+    "e": "Un cuadrado tiene un área de 49 cm². ¿Cuál es su perímetro?",
+    "o": [
+      "14 cm",
+      "49 cm",
+      "21 cm",
+      "28 cm"
+    ],
+    "k": "D",
+    "x": "El lado mide √49 = 7 cm. Entonces el perímetro es 4 × 7 = 28 cm; el 14 sale de sumar solo dos lados."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Perímetro, área y volumen",
+    "d": "dificil",
+    "e": "Un rectángulo tiene un área de 24 cm² y un ancho de 4 cm. ¿Cuál es su largo?",
+    "o": [
+      "6 cm",
+      "8 cm",
+      "20 cm",
+      "96 cm"
+    ],
+    "k": "A",
+    "x": "El área es largo × ancho, así que el largo es 24 ÷ 4 = 6 cm. El 20 sale de restar 4 del área y el 96, de multiplicarla."
+  }
+]

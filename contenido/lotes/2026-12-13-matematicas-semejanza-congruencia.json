@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Semejanza y congruencia",
+    "d": "facil",
+    "e": "Dos triángulos semejantes tienen lados correspondientes de 4 cm y 10 cm. ¿Cuál es la razón entre el lado del primero y el del segundo?",
+    "o": ["2/5", "5/2", "1/2", "4/5"],
+    "k": "A",
+    "x": "La razón compara lado con lado en el mismo orden: 4/10, que se simplifica a 2/5. La razón 5/2 sería la comparación al revés."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Semejanza y congruencia",
+    "d": "facil",
+    "e": "Si dos figuras son congruentes, ¿qué se cumple entre ellas?",
+    "o": ["Tienen la misma forma, pero distinto tamaño", "Tienen la misma forma y el mismo tamaño", "Tienen el mismo perímetro, pero distinta forma", "Tienen la misma área, pero distinta forma"],
+    "k": "B",
+    "x": "La congruencia exige igual forma e igual tamaño: las figuras coinciden al superponerlas. La semejanza solo pide la misma forma, sin importar el tamaño."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Semejanza y congruencia",
+    "d": "media",
+    "e": "Dos triángulos son semejantes con razón de semejanza 3. Si el lado menor del primero mide 5 cm, ¿cuánto mide el lado correspondiente del segundo?",
+    "o": ["8 cm", "10 cm", "15 cm", "25 cm"],
+    "k": "C",
+    "x": "El lado correspondiente se multiplica por la razón: 5 × 3 = 15 cm. El 8 sale de sumar la razón al lado."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Semejanza y congruencia",
+    "d": "media",
+    "e": "Un triángulo tiene lados de 3 cm, 4 cm y 5 cm. ¿Cuál de estos triángulos es semejante a él?",
+    "o": ["6 cm, 8 cm y 9 cm", "3 cm, 4 cm y 6 cm", "6 cm, 8 cm y 12 cm", "9 cm, 12 cm y 15 cm"],
+    "k": "D",
+    "x": "El triángulo 9, 12 y 15 tiene cada lado multiplicado por 3: 3 × 3 = 9, 4 × 3 = 12 y 5 × 3 = 15. Los otros no conservan la misma proporción entre los tres lados."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Semejanza y congruencia",
+    "d": "dificil",
+    "e": "Dos triángulos semejantes tienen razón de semejanza 1/2 del pequeño al grande. Si el área del grande es 36 cm², ¿cuál es el área del pequeño?",
+    "o": ["9 cm²", "18 cm²", "12 cm²", "6 cm²"],
+    "k": "A",
+    "x": "Las áreas se relacionan con el cuadrado de la razón: (1/2)² = 1/4. Entonces el área pequeña es 36 ÷ 4 = 9 cm²; 18 saldría de usar solo la razón."
+  }
+]

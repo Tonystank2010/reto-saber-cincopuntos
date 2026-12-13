@@ -1,0 +1,72 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Ecuaciones lineales y sistemas",
+    "d": "facil",
+    "e": "Resuelve la ecuación 5x + 2 = 3x + 12 y da el valor de la incógnita.",
+    "o": [
+      "5",
+      "2",
+      "7",
+      "10"
+    ],
+    "k": "A",
+    "x": "Se restan 3x en ambos lados: 2x + 2 = 12. Luego 2x = 10 y x = 5. El 10 es el valor de 2x, no de x."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Ecuaciones lineales y sistemas",
+    "d": "facil",
+    "e": "Halla la incógnita que cumple 7 − 2x = 1.",
+    "o": [
+      "4",
+      "3",
+      "6",
+      "5"
+    ],
+    "k": "B",
+    "x": "Se resta 7: −2x = −6, y se divide entre −2: x = 3. El 6 es el valor de 2x."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Ecuaciones lineales y sistemas",
+    "d": "media",
+    "e": "Determina el número x tal que la mitad de (x − 4) es igual a 6.",
+    "o": [
+      "18",
+      "14",
+      "12",
+      "16"
+    ],
+    "k": "D",
+    "x": "Si la mitad de (x − 4) es 6, entonces x − 4 = 12 y x = 16. El 12 es el valor de x − 4."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Ecuaciones lineales y sistemas",
+    "d": "media",
+    "e": "En el sistema 2x + y = 11 y x − y = 1, ¿cuál es el valor de x?",
+    "o": [
+      "3",
+      "5",
+      "4",
+      "6"
+    ],
+    "k": "C",
+    "x": "Al sumar las dos ecuaciones se elimina y: 3x = 12, así que x = 4. Luego y = 3, pero la pregunta pide x."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Ecuaciones lineales y sistemas",
+    "d": "dificil",
+    "e": "La suma de dos números consecutivos es 31. ¿Cuáles son los números?",
+    "o": [
+      "14 y 17",
+      "15 y 16",
+      "13 y 18",
+      "12 y 19"
+    ],
+    "k": "B",
+    "x": "Si el menor es n, el siguiente es n + 1 y n + n + 1 = 31. Entonces 2n = 30, n = 15 y el otro número es 16. Las otras parejas no son consecutivas."
+  }
+]

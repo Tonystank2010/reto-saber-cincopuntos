@@ -1,0 +1,72 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Conteo y combinatoria",
+    "d": "facil",
+    "e": "Una contraseña tiene 2 dígitos y los dígitos se pueden repetir. Si se usan los dígitos del 0 al 9, ¿cuántas contraseñas distintas se pueden formar?",
+    "o": [
+      "20",
+      "100",
+      "90",
+      "10"
+    ],
+    "k": "B",
+    "x": "Para cada posición hay 10 opciones y se permiten repeticiones: 10 × 10 = 100 contraseñas. El 20 sale de sumar las opciones y el 90, de no permitir repetir."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Conteo y combinatoria",
+    "d": "facil",
+    "e": "¿Cuántos subconjuntos de 2 elementos se pueden formar con un conjunto de 4 elementos?",
+    "o": [
+      "4",
+      "8",
+      "6",
+      "12"
+    ],
+    "k": "C",
+    "x": "Hay 4 × 3 = 12 ordenamientos, pero cada pareja se cuenta dos veces. Entonces son 12 ÷ 2 = 6 subconjuntos."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Conteo y combinatoria",
+    "d": "media",
+    "e": "Cuatro personas se sientan en cuatro sillas en fila. ¿De cuántas formas distintas se pueden ubicar?",
+    "o": [
+      "4 formas",
+      "16 formas",
+      "12 formas",
+      "24 formas"
+    ],
+    "k": "D",
+    "x": "Para la primera silla hay 4 opciones, luego 3, luego 2 y al final 1: 4 × 3 × 2 × 1 = 24 formas. El 16 sale de elevar 4 al cuadrado."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Conteo y combinatoria",
+    "d": "media",
+    "e": "Una tienda vende 5 camisetas distintas y 2 gorras distintas. ¿De cuántas maneras se puede elegir una camiseta y una gorra?",
+    "o": [
+      "10 maneras",
+      "7 maneras",
+      "3 maneras",
+      "25 maneras"
+    ],
+    "k": "A",
+    "x": "Cada camiseta se combina con las 2 gorras: 5 × 2 = 10 maneras. El 7 sale de sumar en vez de multiplicar."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Conteo y combinatoria",
+    "d": "dificil",
+    "e": "Ocho personas participan en un torneo y cada partida enfrenta a dos de ellas. ¿Cuántas parejas distintas se pueden formar?",
+    "o": [
+      "12 parejas",
+      "28 parejas",
+      "56 parejas",
+      "64 parejas"
+    ],
+    "k": "B",
+    "x": "Hay 8 × 7 = 56 ordenamientos, pero cada pareja se cuenta dos veces. Son 56 ÷ 2 = 28 parejas distintas."
+  }
+]
