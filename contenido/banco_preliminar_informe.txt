@@ -1,0 +1,68 @@
+INFORME DE LIMPIEZA Y VALIDACION DEL BANCO (preliminar)
+Fecha: 2026-12-13
+Preguntas procesadas: 4210
+
+Por fuente:
+   1020  base-de-datos/banco-preguntas.json
+    900  contenido/banco-original/banco.json
+      5  contenido/lotes/2026-12-12-ciencias-naturales-enlaces-quimicos.json
+      5  contenido/lotes/2026-12-12-ciencias-naturales-estados-materia.json
+      5  contenido/lotes/2026-12-12-ciencias-naturales-estructura-atomica.json
+      5  contenido/lotes/2026-12-12-ciencias-naturales-la-celula.json
+      5  contenido/lotes/2026-12-12-ciencias-naturales-reacciones-ecuaciones.json
+      5  contenido/lotes/2026-12-12-ciencias-naturales-sistemas-del-cuerpo.json
+      5  contenido/lotes/2026-12-12-ingles-expresiones-cotidianas.json
+      5  contenido/lotes/2026-12-12-ingles-idea-principal.json
+      5  contenido/lotes/2026-12-12-ingles-palabras-contexto.json
+      5  contenido/lotes/2026-12-12-ingles-proposito-comunicativo.json
+      5  contenido/lotes/2026-12-12-ingles-sinonimos-antonimos.json
+      5  contenido/lotes/2026-12-12-lectura-critica-contexto-enunciacion.json
+      5  contenido/lotes/2026-12-12-lectura-critica-falacias-errores.json
+      5  contenido/lotes/2026-12-12-lectura-critica-funcion-social.json
+      5  contenido/lotes/2026-12-12-lectura-critica-intencion-proposito.json
+      5  contenido/lotes/2026-12-12-lectura-critica-parafrasis.json
+      5  contenido/lotes/2026-12-12-lectura-critica-punto-vista-postura.json
+      5  contenido/lotes/2026-12-12-lectura-critica-referentes-pronombres.json
+      5  contenido/lotes/2026-12-12-lectura-critica-tipos-texto.json
+      5  contenido/lotes/2026-12-12-matematicas-conteo-combinatoria.json
+      5  contenido/lotes/2026-12-12-matematicas-ecuaciones-cuadraticas.json
+      5  contenido/lotes/2026-12-12-matematicas-lectura-graficos.json
+      5  contenido/lotes/2026-12-12-matematicas-lenguaje-algebraico.json
+      5  contenido/lotes/2026-12-12-matematicas-medidas-dispersion.json
+      5  contenido/lotes/2026-12-12-matematicas-numeros-reales.json
+      5  contenido/lotes/2026-12-12-matematicas-plano-cartesiano.json
+      5  contenido/lotes/2026-12-12-matematicas-regla-de-tres.json
+      5  contenido/lotes/2026-12-12-matematicas-semejanza-congruencia.json
+      5  contenido/lotes/2026-12-12-matematicas-solidos-geometricos.json
+      5  contenido/lotes/2026-12-12-matematicas-sucesiones-patrones.json
+      5  contenido/lotes/2026-12-12-matematicas-tablas-frecuencia.json
+      5  contenido/lotes/2026-12-12-matematicas-teorema-pitagoras.json
+      5  contenido/lotes/2026-12-12-matematicas-transformaciones.json
+      5  contenido/lotes/2026-12-12-sociales-conflicto-memoria.json
+      5  contenido/lotes/2026-12-12-sociales-deberes-ciudadanos.json
+      5  contenido/lotes/2026-12-12-sociales-derechos-humanos.json
+      5  contenido/lotes/2026-12-12-sociales-poblacion-migracion.json
+      5  contenido/lotes/2026-12-12-sociales-territorio-conflictos.json
+   2100  public/juego/banco-rs68.js
+
+Por examen:
+   1585  Saber 11
+    800  Saber Pro
+   1020  Saber Pro / TyT
+    805  Saber TyT
+
+Banderas de error sintactico/estructural:
+    673  FLAG_DUP_ENUNCIADO
+   3537  (sin bandera)
+
+Preguntas repetidas entre fuentes (informativo, no es error): 660
+  (el banco del juego consolida las demas fuentes; las banderas de duplicado
+   solo cuentan repeticiones DENTRO de la misma fuente)
+
+Ejemplos por bandera (hasta 5):
+- FLAG_DUP_ENUNCIADO:
+    [S11LEC-B001] ¿Cuál de estas afirmaciones es un hecho verificable?
+    [S11LEC-B006] ¿Cuál de estas afirmaciones es un hecho verificable?
+    [S11LEC-B007] ¿Cuál de estas afirmaciones es un hecho verificable?
+    [S11LEC-B008] ¿Cuál de estas afirmaciones es una opinión?
+    [S11LEC-B011] ¿Cuál de estas afirmaciones es una opinión?
