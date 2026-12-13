@@ -9,7 +9,7 @@ Reemplaza la sección 1 de `ROLES-GROK-MISTRAL-Y-TOKENS.md`. Lo decidió la due�
 |---|---|---|---|
 | **Claude Code** | Implementador principal: convierte un issue aprobado en código, en una rama `feat/`, `fix/` o `chore/`. Reparte las tareas, reúne la evidencia y fusiona los PR que pasan la revisión (autorización permanente del 12-dic). | `public/juego/**`, pruebas E2E, documentos, revisión de contenido | Aplicar SQL, desplegar funciones o tocar secretos en producción. Cambiar el alcance o la arquitectura sin aprobación |
 | **Mistral** (el más exigente) | Todo lo difícil o de riesgo: base de datos, servidor, seguridad, rendimiento y depuración. | `supabase/**`, `vercel.json`, funciones edge, `python/**`, `tools/**`, pruebas de seguridad y de carga | El juego (`public/juego/**`). Ejecutar SQL remoto |
-| **Codex** | Revisor técnico del diff o PR contra el issue: errores de lógica, validación, seguridad, rendimiento y experiencia; especial cuidado con Supabase y RLS. Hallazgos por severidad y veredicto: aprobar, aprobar con cambios o rechazar. | Solo lectura de PR | Implementar la función principal. Proponer un rediseño si basta un cambio puntual |
+| **Codex** | Revisor técnico y colaborador de tareas aprobadas. Revisa PR, issues, pruebas, seguridad/RLS, contenido, accesibilidad y documentación; entrega hallazgos por severidad y veredicto. Puede implementar una tarea aislada solo bajo las condiciones de la sección «Rol ampliado». | Revisiones de solo lectura; para implementación, rama `codex/*` e issue aprobado por la dueña | Tocar `main`, fusionar, cerrar issues ajenos, desplegar, aplicar SQL remoto, manejar secretos, cambiar arquitectura o trabajar en archivos reservados a otro agente |
 | **Freebuff** | Explorador de soluciones para problemas pequeños y aislados (2 o 3 alternativas y el fragmento mínimo para probarlas). Además, por ser gratuito y de terminal, hace el trabajo mecánico que era de Grok: pruebas unitarias, documentos de calidad, tablas comparativas y borradores de misiones y textos. | `tests/**`, `docs/**`, borradores en `contenido/lotes/` | Tocar `main`, decidir arquitectura, recibir llaves o datos de estudiantes |
 | **Gemini Notebook** | Diseñador instruccional: organiza los temas por área y competencia, detecta vacíos y genera preguntas con explicación, separando Saber 11, Saber Pro y Saber TyT. Pasa a ser la fuente principal de preguntas nuevas. | Borradores de lotes (JSON) a partir de apuntes y temarios | Inventar temario oficial: si falta la fuente, lo dice |
 | **Perplexity** | Arquitecto de producto: compara opciones y documenta la elegida en formato ADR (contexto, opciones, decisión y consecuencias). Antes de responder pregunta por el issue o la decisión exacta. | Decisiones que van a `DECISIONES.md` | Escribir código de producción |
@@ -66,19 +66,19 @@ Reglas comunes: no inventar alcance ni cambiar la arquitectura sin pedir aprobac
 
 ## Rol ampliado de Codex (aprobado por la dueña el 13-dic, issue #310)
 
-Todo es de **solo lectura**: Codex entrega un informe o comentario, nunca cambia archivos ni decide por otros.
+Las propuestas 1–5 y 7–12 son revisiones de **solo lectura**: Codex entrega informes y no modifica el artefacto revisado. La propuesta 6 permite implementación aislada con los límites de abajo.
 
-1. Revisar issues antes de implementar (claridad, criterios, alcance, riesgos); comenta, no edita.
-2. Revisar planes de prueba y casos ausentes (Freebuff sigue escribiendo las pruebas).
-3. Informe de seguridad, privacidad, rendimiento y RLS (Mistral implementa).
-4. Revisar la preparación de un PR para producción, sin desplegar ni tocar secretos.
-5. Diagnosticar PR fallidos con experimentos pequeños en una copia local descartable; el arreglo lo hace Claude o Mistral.
-6. Implementar tareas complejas pero aisladas: solo con issue aprobado por la dueña, rama `codex/*`, archivos que nadie más toque y revisión obligatoria de Claude. Primera prueba con algo pequeño.
-7. **Segunda clave independiente** de las preguntas nuevas (resolver sin ver la clave y comparar) antes de fusionar lotes de Freebuff o Gemini.
-8. Revisar explicaciones y distractores del banco.
-9. Auditoría psicométrica de otros módulos (como el issue #300); un humano o Claude valida antes de guardar.
-10. Triage de PR abiertos (qué cambia, zona, riesgos, copias y `V` del `sw.js`).
-11. Revisión de accesibilidad y de español sencillo.
-12. Conciliar la documentación con lo que hay en `main`.
+1. Revisar issues antes de implementar: claridad de criterios, alcance, riesgos y consistencia con las fuentes de verdad; informar en comentario, sin editar el issue.
+2. Revisar planes de prueba y casos ausentes; Freebuff sigue escribiendo las pruebas.
+3. Informar riesgos de seguridad, privacidad, rendimiento y RLS; Mistral implementa en sus áreas.
+4. Revisar preparación de PR para producción, sin desplegar ni tocar secretos.
+5. Diagnosticar fallos de PR con experimentos pequeños en una copia local descartable; Claude o Mistral hacen el arreglo.
+6. Implementar tareas complejas pero aisladas solo con un issue aprobado por la dueña que especifique alcance, criterios y archivos. La primera implementación será una tarea pequeña de prueba. Usar una rama `codex/*`; confirmar que ningún otro agente trabaja en esos archivos; Claude revisa y fusiona el PR.
+7. Hacer una segunda verificación independiente de claves: recibir preguntas y opciones sin clave ni pistas, resolverlas primero y después comparar. No editar el banco.
+8. Revisar explicaciones y distractores; informar discrepancias sin cambiar el contenido.
+9. Hacer auditoría psicométrica de otros módulos solo con un issue distinto y sin duplicar una auditoría activa de Gemini; una persona o Claude valida antes de guardar.
+10. Hacer triage de PR abiertos: resumen, zona, riesgos y comprobaciones de copias/caché. La monitorización automatizada es de solo lectura.
+11. Revisar accesibilidad y español sencillo cuando no haya otra auditoría activa de Freebuff sobre el mismo alcance.
+12. Conciliar documentación con `main`; informar diferencias, sin editar los documentos auditados.
 
-**Límites:** sin SQL remoto, secretos, despliegues, fusionar, cerrar PR ni editar issues ajenos. Antes de empezar, Codex comenta en el issue qué archivos lee, para no pisar a otro agente.
+**Límites:** no tocar `main`, fusionar, cerrar issues ajenos, desplegar, aplicar SQL remoto, manejar secretos ni entrar en las zonas asignadas a Mistral. Antes de una implementación, dejar en el issue el archivo o archivos asignados y confirmar que no haya trabajo simultáneo; si no se puede confirmar, detenerse y coordinar con Claude. Toda implementación la revisa Claude antes de fusionar. La aprobación del rol no sustituye la aprobación de cada issue.
