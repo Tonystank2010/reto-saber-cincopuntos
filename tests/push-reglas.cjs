@@ -55,35 +55,58 @@ ok('liga: un solo aviso por persona', new Set(av.map(a => a.uid)).size === av.le
 ok('liga: liga chica no genera avisos', R.avisosLiga(mk([5, 4, 3, 2, 1]), 150).length === 0);
 ok('liga: respeta "Solo racha" y "nunca"', R.avisosLiga(L11.map(m => Object.assign({}, m, { pf: 'pocas' })), 150).length === 0 && R.avisosLiga(L11.map(m => Object.assign({}, m, { pf: 'nunca' })), 150).length === 0);
 
-// G2: más casos — ligas de 7, 10, 30 y empates
-const L7 = mk([800, 600, 450, 300, 200, 100, 50]);
-const av7 = R.avisosLiga(L7);
-ok('liga 7: genera avisos (n >= 7)', av7.length > 0);
-ok('liga 7: un solo aviso por persona', new Set(av7.map(a => a.uid)).size === av7.length);
+// G2 (13-dic): mas casos — ligas de 7, 10 y 30 personas, y empates.
+// Se comprueba el tipo de aviso de cada puesto, no solo que haya avisos.
+const de = set => { const m = new Map(set.map(a => [a.uid, a.tipo])); return u => m.get(u); };
+const todos = set => set.map(a => a.uid + ':' + a.tipo).sort().join(' ');
 
-const L10 = mk([1000, 800, 600, 500, 400, 350, 300, 200, 150, 100]);
-const av10 = R.avisosLiga(L10);
-ok('liga 10: genera avisos', av10.length > 0);
-ok('liga 10: un solo aviso por persona', new Set(av10.map(a => a.uid)).size === av10.length);
+// Liga de 7: puestos 1-3 ascenden o defienden, el 4 defiende, y 5-7 van al descenso.
+const av7 = R.avisosLiga(mk([800, 600, 450, 300, 200, 100, 50]));
+const t7 = de(av7);
+ok('liga 7: solo avisa a quien tiene algo en juego',
+  todos(av7) === 'u3:defiendeAscenso u4:defiende u5:sube u6:riesgo u7:riesgo');
+ok('liga 7: 1.o y 2.o con ventaja no reciben aviso; el 3.o si lo alcanzan',
+  t7('u1') === undefined && t7('u2') === undefined && t7('u3') === 'defiendeAscenso');
+ok('liga 7: los avisos de puesto dicen el puesto y el total del grupo',
+  ['u4', 'u5', 'u6', 'u7'].every(u => /puesto \d+ de 7/.test(av7.find(a => a.uid === u).cuerpo)));
 
-const L30 = mk(Array.from({length: 30}, (_, i) => 1000 - i * 20));
-const av30 = R.avisosLiga(L30);
-ok('liga 30: genera avisos', av30.length > 0);
+// Liga de 10: hay puestos intermedios que pueden alcanzar el ascenso.
+const av10 = R.avisosLiga(mk([1000, 800, 600, 500, 400, 350, 300, 200, 150, 100]));
+const t10 = de(av10);
+ok('liga 10: seis avisos con el tipo esperado en cada puesto',
+  todos(av10) === 'u10:riesgo u3:defiendeAscenso u4:asciende u7:defiende u8:sube u9:riesgo');
+ok('liga 10: quien puede entrar al top 3 recibe "asciende" y quien esta lejos no',
+  t10('u4') === 'asciende' && t10('u5') === undefined && t10('u6') === undefined);
+
+// Liga de 30: misma regla con un grupo grande (zona segura hasta el puesto 27).
+const av30 = R.avisosLiga(mk(Array.from({ length: 30 }, (_, i) => 1000 - i * 20)));
+const t30 = de(av30);
+ok('liga 30: avisa a los 3 primeros, a los intermedios cercanos y a los 4 ultimos',
+  av30.length === 14 && ['u1', 'u2', 'u3'].every(u => t30(u) === 'defiendeAscenso') &&
+  t30('u4') === 'asciende' && t30('u10') === 'asciende' && t30('u11') === undefined &&
+  t30('u27') === 'defiende' && t30('u28') === 'sube' && t30('u30') === 'sube');
 ok('liga 30: un solo aviso por persona', new Set(av30.map(a => a.uid)).size === av30.length);
 
-// Empates: mismos XP, se ordena por uid
-const Lempate = [
-  { uid: 'u2', wxp: 500, pf: 'normal' },
-  { uid: 'u1', wxp: 500, pf: 'normal' },
-  { uid: 'u3', wxp: 400, pf: 'normal' },
-  { uid: 'u4', wxp: 300, pf: 'normal' },
-  { uid: 'u5', wxp: 200, pf: 'normal' },
+// Empates: a igual XP manda el uid menor, sin importar el orden de entrada.
+const avEmp = R.avisosLiga([
+  { uid: 'z4', wxp: 300, pf: 'normal' },
+  { uid: 'a5', wxp: 300, pf: 'normal' },
+  { uid: 'u1', wxp: 800, pf: 'normal' },
+  { uid: 'u2', wxp: 600, pf: 'normal' },
+  { uid: 'u3', wxp: 450, pf: 'normal' },
   { uid: 'u6', wxp: 100, pf: 'normal' },
   { uid: 'u7', wxp: 50, pf: 'normal' }
-];
-const avEmp = R.avisosLiga(Lempate);
-ok('liga con empates: genera avisos y no falla', avEmp.length >= 0);
-ok('liga con empates: un solo aviso por persona', new Set(avEmp.map(a => a.uid)).size === avEmp.length);
+]);
+const tEmp = de(avEmp);
+ok('empate: el uid menor queda arriba y defiende el puesto',
+  tEmp('a5') === 'defiende' && tEmp('z4') === 'sube');
+ok('empate: el aviso del que va debajo dice que falta 1 XP, no 0',
+  /a 1 XP/.test((avEmp.find(a => a.uid === 'z4') || {}).titulo || ''));
+ok('empate: un solo aviso por persona', new Set(avEmp.map(a => a.uid)).size === avEmp.length);
+
+// Un grupo de 6 no tiene zona clara: nadie recibe aviso (minimo 2 * 3 + 1 = 7).
+ok('liga de 6: sin ascenso ni descenso claros, nadie recibe aviso',
+  R.avisosLiga(mk([600, 500, 400, 300, 200, 100])).length === 0);
 
 if (fallos) { console.log('FALLOS: ' + fallos); process.exit(1); }
 console.log('push-reglas OK');
