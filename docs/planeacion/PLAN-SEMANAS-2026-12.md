@@ -172,6 +172,12 @@ Detalle en `PLAN-2026-12-03.md`.
   `supabase/README.md` y PR [#147](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/147).
 - [ ] Elegir a los dos docentes revisores.
 
+### Cierre de la semana 2 (domingo 13 de diciembre)
+
+Logrado, con evidencia: liga sin vista `SECURITY DEFINER` y `rs_liga` en producción (PRs 141, 143, 147); hoja de revisión del banco (PR 155); accesibilidad y accesos directos del ícono (PRs 152, 158); la revisión de `push_cinco_avisos` con su corrección (PRs 278 y 281) y los avisos de liga del fin de semana (PRs 282 y 285), ambos **sin aplicar**; el banco original pasó a 1.090 preguntas con los 38 lotes de Freebuff revisados (PRs 267, 275); pruebas de accesibilidad móvil, presupuesto de rendimiento y ligas (PRs 283, 288, 289).
+Sin lograr: los dos docentes revisores de la muestra (decisión de la dueña) y aplicar las migraciones pendientes (las aplica la dueña; ver `PLAN-2026-12-13.md`).
+Ajuste de la semana 3: Freebuff sube a 30 lotes por día (`PLAN-PROXIMOS-DIAS-FREEBUFF.md`); se suman la tabla `retos` del duelo, la integración de las mejoras UX y el aviso © cuando la dueña elija el titular.
+
 ---
 
 ## Semana 3 · lunes 14 a domingo 20 de diciembre
