@@ -1037,7 +1037,7 @@ document.addEventListener('change',e=>{if(e.target.id==='fc'&&e.target.files[0])
 Object.assign(A,{rcs:()=>{const p=U().rev.filter(x=>x.cf==='s').slice(0,5).map(x=>tw(x.q));if(p.length){S.L=mk('rev',p,{t0:0});render()}}});
 /* ---- v18: duelo, tarjetas, contrarreloj, simulacro a medida, misiones, cuadernillo, marcadores, paso a paso, dominio, historial, insignias extra, temporadas, voz, ficha, copia ampliada ---- */
 (function(){
-const MIS=[{id:'les',t:'Completa 2 lecciones',n:2},{id:'rep',t:'Haz 1 repaso',n:1},{id:'duelo',t:'Juega 1 duelo',n:1},{id:'con',t:'Haz 1 contrarreloj',n:1},{id:'tar',t:'Repasa 10 tarjetas',n:10},{id:'ac',t:'Consigue 15 aciertos',n:15},{id:'sim',t:'Termina 1 simulacro',n:1}];
+const MIS=[{id:'les',t:'Completa 2 lecciones',n:2},{id:'rep',t:'Haz 1 repaso',n:1},{id:'duelo',t:'Juega 1 duelo',n:1},{id:'con',t:'Haz 1 contrarreloj',n:1},{id:'tar',t:'Repasa 10 tarjetas',n:10},{id:'ac',t:'Consigue 15 aciertos',n:15},{id:'sim',t:'Termina 1 simulacro',n:1},{id:'cuad',t:'Practica tus errores del cuadernillo',n:1},{id:'banco',t:'Termina 1 práctica del banco 5puntos',n:1},{id:'resp',t:'Responde 20 preguntas',n:20}];
 const MODO={les:'Lección',diag:'Evaluación',rev:'Repaso',vid:'Recuperar vida',cu:'Cuentos',ds:'Desafío semanal',sim:'Simulacro',duel:'Duelo',con:'Contrarreloj',flash:'Tarjetas'};
 const isO=x=>x&&typeof x==='object'&&!Array.isArray(x);
 function misSel(d){let k=d%2147483646+1;const o=[];while(o.length<3){k=k*48271%2147483647;const id=MIS[k%MIS.length].id;if(!o.includes(id))o.push(id)}return o}
@@ -1064,11 +1064,11 @@ setInterval(()=>{const L=S.L;if(!L||L.kind!=='con'||L.end)return;const left=L.du
 const _lesson=lesson;lesson=function(){const L=S.L;if(L){if(L.kind==='flash'&&!L.end)return flashView(L);if(L.kind==='con'&&!L.end)return conView(L);if(L.end&&['duel','flash','con'].includes(L.kind))return endNew(L)}
  let h=_lesson();if(L&&!L.end&&!L.intro&&!L.blk&&L.qs&&L.qs[L.i]&&L.kind!=='flash'&&L.kind!=='con'){h=h.replace('<div class="card">','<div class="card">'+markBtn(L.qs[L.i]));
   if(L.kind==='duel')h=`<div class="card" role="status">⟦duelo⟧ <b>Tú ${L.su}</b> · <b>${esc(L.bn)} ${L.bs}</b> <span class="mu">(pregunta ${L.i+1} de ${L.qs.length})${L.chk&&L.bl&&(L.vivo?L.bl[L.i]!==undefined:true)?' · '+(L.bl[L.i]?(L.rival?'tu rival acertó':'el bot acertó'):(L.rival?'tu rival falló':'el bot falló')):(L.vivo&&L.chk?' · esperando a tu rival…':'')}</span></div>`+h}return h};
-const _answer=answer;answer=function(sel,to){const L=S.L,q=L.qs[L.i],ok=sel===q.respuesta;_answer(sel,to);rec(q,ok);if(ok)misAdd('ac',1);
+const _answer=answer;answer=function(sel,to){const L=S.L,q=L.qs[L.i],ok=sel===q.respuesta;_answer(sel,to);rec(q,ok);misAdd('resp',1);if(ok)misAdd('ac',1);
  if(L.kind==='duel'&&!L.vivo){L.bl=L.bl||[];const b=Math.random()<L.bp;L.bl[L.i]=b;if(b)L.bs++}if(L.kind==='duel'&&L.vivo){L.bl=L.bl||[];L.bl[L.i]=undefined;if(ok)L.su++;if(window.RS63&&RS63.prog)RS63.prog(L.i,ok)}
  if(DB.pref&&DB.pref.tts&&window.speechSynthesis){try{speechSynthesis.cancel();const t=new SpeechSynthesisUtterance(q.explicacion);t.lang='es-ES';t.rate=DB.pref.rate||1;speechSynthesis.speak(t)}catch(e){}}};
 const _fb=fb;fb=function(q,sel,to){return _fb(q,sel,to)+paso(q)+'<div class="row" style="margin-top:8px"><button class="g" data-a="nemotron">Pedir otra explicación</button></div><div id="rs-ai-respuesta" role="status" aria-live="polite"></div>'};
-const _fin=fin;fin=function(){const L=S.L;if(L&&L.kind==='duel'){finDuel(L);return}_fin();if(L&&L.end){ses(MODO[L.kind]||L.kind,L.ok,L.qs.length,L.end.xp);if(L.kind==='les')misAdd('les',1);if(L.kind==='rev')misAdd('rep',1)}};
+const _fin=fin;fin=function(){const L=S.L;if(L&&L.kind==='duel'){finDuel(L);return}_fin();if(L&&L.end){ses(MODO[L.kind]||L.kind,L.ok,L.qs.length,L.end.xp);if(L.kind==='les')misAdd('les',1);if(L.kind==='rev'){misAdd('rep',1);if(L.cd)misAdd('cuad',1);if(L.bo)misAdd('banco',1)}}};
 const _finDs=finDs;finDs=function(){const L=S.L;_finDs();if(L&&L.end)ses('Desafío semanal',L.ok,L.qs.length,L.end.xp)};
 const _roll=roll;roll=function(u){if(u.wk!==wk()){const w=u.wk,l=u.liga,xp=u.wxp,k=board(w,l,1,[{n:u.name,xp,me:1}]).findIndex(x=>x.me)+1;_roll(u);u.tmp=[{w,liga:l,xp,puesto:k}].concat(Array.isArray(u.tmp)?u.tmp:[]).slice(0,8);save()}else _roll(u)};
 const _ins=ins;ins=function(u){return _ins(u)+insX(u)};
@@ -1136,7 +1136,7 @@ Object.assign(A,{
  cq:v=>{const L=S.L;if(!L||L.end||L.kind!=='con')return;const q=L.qs[L.i],ok=v===q.respuesta;L.tot++;if(ok){L.ok++;L.rs++;L.mrs=Math.max(L.mrs,L.rs);misAdd('ac',1)}else{L.rs=0;L.bad.push({q,pick:v})}rec(q,ok);L.i++;if(L.i>=L.qs.length)finCon();else render()},
  ssz:v=>{S.ssz=+v;render()},
  simc:()=>{const n=S.ssz||8;S.L=mk('sim',AR.flatMap(a=>draw(a,null,n)),{ans:{},tt:Date.now(),dur:n*5*90000});render()},
- cuad:()=>{const p=U().rev.slice().sort((a,b)=>a.due-b.due).slice(0,15).map(x=>tw(x.q));if(p.length){S.L=mk('rev',p,{t0:0});render()}},
+ cuad:()=>{const p=U().rev.slice().sort((a,b)=>a.due-b.due).slice(0,15).map(x=>tw(x.q));if(p.length){S.L=mk('rev',p,{t0:0,cd:1});render()}},
  mark:()=>{const u=U(),L=S.L,q=L.qs[L.i];u.mrk=isO(u.mrk)?u.mrk:{};if(u.mrk[q.id])delete u.mrk[q.id];else u.mrk[q.id]={q:JSON.parse(JSON.stringify(q)),n:'',t:Date.now()};save();render()},
  nota:v=>{const u=U(),id=Object.keys(u.mrk||{})[+v];if(id){u.mrk[id].n=document.getElementById('nt'+v).value.slice(0,400);save();say('Nota guardada');render()}},
  qmk:v=>{const u=U(),id=Object.keys(u.mrk||{})[+v];if(id){delete u.mrk[id];save();render()}},
