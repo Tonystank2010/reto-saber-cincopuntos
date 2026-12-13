@@ -1,48 +1,61 @@
-# Revisión G3 — Accesibilidad de “Comprar monedas” y “Mi plan”
+# Revisión G3 — Accesibilidad de «Comprar monedas» y «Mi plan»
 
-Fecha: 11 de diciembre de 2026  
-Agente: Grok  
-Alcance: tarjetas de interfaz relacionadas con monedas y plan del usuario.
+Fecha de la primera versión: 11 de diciembre de 2026
+Fecha de la medición: 13 de diciembre de 2026
+Agente: Grok
+Prueba que lo mide: `tests/e2e/accesibilidad-monedas-plan.spec.js`
 
-## Nota
-La revisión se basa en el flujo general del juego (archivo HTML único publicado) y prácticas estándar de accesibilidad (WCAG 2.2). Una auditoría visual completa con lector de pantalla o axe requiere la UI desplegada. Los puntos listados son prioritarios y fáciles de verificar.
+## Cómo se midió
 
-## Lista priorizada de posibles fallos
+`npx playwright test tests/e2e/accesibilidad-monedas-plan.spec.js`
 
-### Alta prioridad
-1. **Contraste de texto y botones**  
-   Verificar que el texto de los precios, botones “Comprar” y estados de plan cumplan contraste mínimo 4.5:1 (texto normal) o 3:1 (texto grande). Especialmente en fondos claros o degradados.
+La prueba crea una cuenta local, abre las dos tarjetas y corre axe-core con las
+etiquetas WCAG 2.1 A y AA, primero en la tarjeta y después en toda la pantalla.
+Además mide dos cosas que axe no ve: el área táctil de cada control y el foco visible
+con tabulación real (el foco puesto por código no cuenta, porque el juego usa `:focus-visible`).
 
-2. **Etiquetas accesibles en botones e inputs**  
-   Los botones de compra y selección de plan deben tener texto visible o `aria-label` claro. Evitar solo iconos sin texto alternativo.
+## Resultado medido
 
-3. **Foco visible**  
-   Asegurar que el foco del teclado sea claramente visible en las tarjetas, botones y opciones de plan (outline o similar, no eliminado por CSS).
+| Pantalla | Reglas axe | Fallos | Controles | Área táctil menor de 44 px | Foco visible | Anuncios (`aria-live`) |
+|---|---|---|---|---|---|---|
+| Comprar monedas (tarjeta) | 60 | 0 | 6 | 0 | 0 de 0 | 0 |
+| Comprar monedas (pantalla) | 63 | 0 | — | — | — | — |
+| Mi plan (tarjeta) | 60 | 0 | 6 | 0 | 4 de 4 | 0 |
+| Mi plan (pantalla) | 62 | 0 | — | — | — | — |
 
-4. **Roles y estructura**  
-   Las tarjetas deben tener roles adecuados (`region`, `group` o encabezados) y el orden de tabulación debe ser lógico.
+No hay infracciones de contraste, etiquetas, roles, idioma ni foco. Las dos tarjetas
+cumplen lo que axe puede comprobar de WCAG 2.1 A y AA.
 
-### Media prioridad
-5. **Estados de carga y error**  
-   Mensajes de “procesando pago”, error o éxito deben anunciarse a lectores de pantalla (`aria-live` o similar).
+## Fallos y huecos reales
 
-6. **Tamaño de área táctil**  
-   Botones de compra y opciones de plan deben tener al menos 44×44 px en móvil.
+1. **Comprar monedas no se puede recorrer con el teclado (informativo, no es error).**
+   Los seis paquetes están desactivados mientras no haya pasarela de pago, y un botón
+   desactivado no recibe foco. La tarjeta no tiene ningún control enfocable. Cuando se
+   active el cobro hay que repetir esta medición; entonces sí habrá controles.
 
-7. **Idioma y texto claro**  
-   Precios, beneficios del plan y textos de monedas en español sencillo. Evitar jerga técnica sin explicación.
+2. **Ninguna de las dos tarjetas anuncia cambios de estado (`aria-live` = 0).**
+   Es el hueco de verdad. Cuando exista el pago, mensajes como «procesando pago», «pago
+   aprobado» o «error al registrar la tarjeta» no se anuncian a un lector de pantalla.
+   Recomendación: un `div` con `role="status"` dentro de cada tarjeta, y `role="alert"`
+   para los errores.
 
-### Baja prioridad / mejoras
-8. **Reducción de movimiento**  
-   Respetar `prefers-reduced-motion` en animaciones de las tarjetas o transiciones de compra.
+3. **El aviso «Próximamente» está dentro del texto de cada botón desactivado.**
+   Un lector de pantalla lo lee como parte del nombre del botón («100 monedas
+   Próximamente»). Es aceptable, pero al activar los pagos conviene mover ese aviso a un
+   texto aparte y dejar el nombre del botón limpio.
 
-9. **Zoom y reflow**  
-   Las tarjetas no deben romper el diseño al hacer zoom al 200 % o en pantallas pequeñas.
+## Lo que ya estaba bien
 
-10. **Ayuda contextual**  
-    Enlazar o mostrar texto de ayuda cerca de “Comprar monedas” y “Mi plan” (ver G4).
+- Área táctil: los seis controles de cada tarjeta miden 44 px o más.
+- Foco: los cuatro planes de «Mi plan» y su botón muestran un cambio visible de estilo
+  al recorrerlos con Tab.
+- Contraste y estructura: axe no encuentra fallos en las dos pantallas completas.
 
-## Recomendación
-Claude puede verificar estos puntos en la UI actual de `public/juego/Reto-Saber.html` y priorizar los de alta importancia antes de la beta. Si se añade pasarela de pagos, revisar de nuevo el flujo completo.
+## Cómo mantenerlo
 
-No se modificó ningún archivo de código.
+La prueba corre con el resto del E2E (`npx playwright test`) y falla si aparece una
+infracción seria o crítica en estas dos tarjetas o en sus pantallas. Los recuentos de
+área táctil, foco y anuncios se imprimen en la salida; no hacen fallar la prueba porque
+hoy no hay fallos que corregir en esos puntos.
+
+No se modificó el juego. Solo se agregó la prueba y este informe.
