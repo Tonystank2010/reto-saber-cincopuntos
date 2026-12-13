@@ -63,6 +63,33 @@ Notas:
   en `contenido/banco-original/banco.json` varias preguntas comparten el
   contexto del bloque.
 
+## `procesar_banco_mistral.py` — pre-procesamiento del dataset RAW externo
+
+Script para el formato del dataset grande crudo (el de 10.090 preguntas, cuando
+llegue del proveedor o Freebuff), donde cada pregunta trae `id_pregunta`,
+`enunciado`, `opciones` (dict `{"A": "...", ...}` o lista), `respuesta_correcta`
+y campos de clasificacion (`tipo_modulo`, `modulo_materia`, `grupo_referencia`,
+`afirmacion`, `evidencia`, `nivel_dificultad`, `justificacion`):
+
+```bash
+python3 python/procesar_banco_mistral.py --entrada banco_preguntas_raw.json
+# salida: contenido/banco_10090_limpio.json
+# log:    contenido/log_limpieza_mistral.txt
+```
+
+Marca `FLAG_NO_KEY`, `FLAG_MISSING_OPTION` y `FLAG_SHORT_TEXT` (enunciado de
+menos de 15 caracteres, sin contar el contexto), mas `FLAG_DUP_ID` y
+`FLAG_DUP_ENUNCIADO` como apoyo para la auditoria. La salida no pisa la del
+validador del repo: usa `contenido/banco_10090_limpio.json`.
+
+## Cual script usar
+
+| Caso | Script |
+| --- | --- |
+| Bancos del repositorio (las 4 fuentes, ~4.210 preguntas) | `validar_estructura.py` (sin `--entrada`) |
+| Dataset externo en formato del repo (claves largas o `e/o/k/x`) | `validar_estructura.py --entrada <ruta>` |
+| Dataset RAW del proveedor (`id_pregunta`, `opciones` dict A-D, `respuesta_correcta`) | `procesar_banco_mistral.py --entrada <ruta>` |
+
 ## Formato del dataset de 10.090 preguntas
 
 El dataset completo (10.090 preguntas) NO esta en el repositorio; en el repo
