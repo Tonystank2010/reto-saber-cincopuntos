@@ -1,0 +1,72 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Ecuaciones lineales y sistemas",
+    "d": "facil",
+    "e": "La solución de la ecuación 3x + 6 = 21 es:",
+    "o": [
+      "3",
+      "9",
+      "7",
+      "5"
+    ],
+    "k": "D",
+    "x": "Se resta 6 en los dos lados: 3x = 15. Luego se divide entre 3: x = 5."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Ecuaciones lineales y sistemas",
+    "d": "facil",
+    "e": "En el sistema x + y = 10 y x - y = 4, la incógnita x vale:",
+    "o": [
+      "3",
+      "7",
+      "6",
+      "5"
+    ],
+    "k": "B",
+    "x": "Al sumar las dos ecuaciones se elimina y: 2x = 14, así que x = 7. Entonces y vale 3."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Ecuaciones lineales y sistemas",
+    "d": "media",
+    "e": "Un bolígrafo cuesta $2.000 más que un lápiz. Entre los dos cuestan $8.000. ¿Cuánto cuesta el bolígrafo?",
+    "o": [
+      "$5.000",
+      "$3.000",
+      "$6.000",
+      "$4.000"
+    ],
+    "k": "A",
+    "x": "Si el lápiz cuesta x, el bolígrafo cuesta x + 2.000. Entonces x + x + 2.000 = 8.000, es decir, 2x = 6.000 y x = 3.000. El bolígrafo cuesta 5.000."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Ecuaciones lineales y sistemas",
+    "d": "media",
+    "e": "La recta y = 2x + 4 corta al eje y en el valor:",
+    "o": [
+      "3",
+      "5",
+      "4",
+      "6"
+    ],
+    "k": "C",
+    "x": "El corte con el eje y ocurre cuando x = 0. Entonces y = 2 × 0 + 4 = 4."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Ecuaciones lineales y sistemas",
+    "d": "dificil",
+    "e": "Dos números suman 28. El mayor es el triple del menor. ¿Cuál es el mayor?",
+    "o": [
+      "21",
+      "14",
+      "28",
+      "24"
+    ],
+    "k": "A",
+    "x": "Si el menor es x, el mayor es 3x. Como x + 3x = 28, entonces 4x = 28 y x = 7. El mayor es 3 × 7 = 21."
+  }
+]

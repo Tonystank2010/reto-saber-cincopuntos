@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Semejanza y congruencia",
+    "d": "facil",
+    "e": "Dos figuras semejantes tienen:",
+    "o": ["la misma área y el mismo perímetro", "el mismo perímetro y distinto tamaño", "la misma forma y distinto tamaño", "los mismos lados y los mismos ángulos"],
+    "k": "C",
+    "x": "La semejanza conserva la forma y los ángulos, pero cambia el tamaño. Si además tuvieran los mismos lados, serían congruentes."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Semejanza y congruencia",
+    "d": "facil",
+    "e": "Si dos triángulos son congruentes, sus áreas son:",
+    "o": ["iguales", "distintas", "una el doble de la otra", "no se puede saber"],
+    "k": "A",
+    "x": "La congruencia significa que las figuras son idénticas en forma y tamaño, así que sus áreas son iguales."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Semejanza y congruencia",
+    "d": "media",
+    "e": "Un mapa usa una escala de 1:50.000. ¿A qué distancia real corresponden 4 cm del mapa?",
+    "o": ["20 km", "200 m", "500 m", "2 km"],
+    "k": "D",
+    "x": "4 cm en el mapa son 4 × 50.000 = 200.000 cm en la realidad. Como 100.000 cm son 1 km, son 2 km."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Semejanza y congruencia",
+    "d": "media",
+    "e": "Dos rectángulos son semejantes. El primero mide 3 cm por 5 cm y el segundo tiene el lado menor de 9 cm. ¿Cuánto mide el lado mayor del segundo?",
+    "o": ["12 cm", "15 cm", "18 cm", "11 cm"],
+    "k": "B",
+    "x": "El lado menor creció de 3 a 9, es decir, se multiplicó por 3. El lado mayor también: 5 × 3 = 15 cm."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Semejanza y congruencia",
+    "d": "dificil",
+    "e": "Dos triángulos semejantes tienen lados 4, 5 y 6 cm. El lado mayor del segundo mide 18 cm. ¿Cuál es el perímetro del segundo triángulo?",
+    "o": ["27 cm", "54 cm", "45 cm", "36 cm"],
+    "k": "C",
+    "x": "El lado mayor pasó de 6 a 18, así que la razón de semejanza es 3. El perímetro del primero es 4 + 5 + 6 = 15 cm, y el del segundo es 15 × 3 = 45 cm."
+  }
+]

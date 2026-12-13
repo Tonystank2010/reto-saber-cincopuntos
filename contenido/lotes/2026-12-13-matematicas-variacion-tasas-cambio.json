@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Variación y tasas de cambio",
+    "d": "facil",
+    "e": "Un tren avanza 150 km en 2 horas. ¿A qué velocidad media va?",
+    "o": ["75 km/h", "300 km/h", "150 km/h", "37,5 km/h"],
+    "k": "A",
+    "x": "La velocidad media es distancia entre tiempo: 150 ÷ 2 = 75 km/h. 300 sale de multiplicar en vez de dividir."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Variación y tasas de cambio",
+    "d": "facil",
+    "e": "Si el precio de un artículo sube $500 cada mes, la variación mensual es:",
+    "o": ["creciente", "decreciente", "constante", "nula"],
+    "k": "C",
+    "x": "La variación es siempre de $500, así que es constante. Sería creciente si cada mes subiera más que el anterior."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Variación y tasas de cambio",
+    "d": "media",
+    "e": "Una cuenta bancaria pasa de $200.000 a $250.000 en un año. ¿En qué porcentaje aumentó?",
+    "o": ["20 %", "25 %", "50 %", "12,5 %"],
+    "k": "B",
+    "x": "El aumento es 50.000. Sobre el valor inicial: 50.000 ÷ 200.000 = 0,25, es decir, 25 %. El 20 % sale de comparar con el valor final."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Variación y tasas de cambio",
+    "d": "media",
+    "e": "La temperatura baja de 20 °C a 8 °C en 4 horas. ¿Cuál es el cambio medio por hora?",
+    "o": ["sube 3 °C cada hora", "baja 4 °C cada hora", "sube 12 °C cada hora", "baja 3 °C cada hora"],
+    "k": "D",
+    "x": "El cambio total es 8 - 20 = -12 °C. Dividido entre 4 horas da -3 °C por hora. El signo negativo indica que baja."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Variación y tasas de cambio",
+    "d": "dificil",
+    "e": "Una empresa tenía 80 empleados en 2020 y 100 empleados en 2024. ¿Cuál fue la tasa media de cambio por año?",
+    "o": ["5 empleados por año", "20 empleados por año", "4 empleados por año", "25 empleados por año"],
+    "k": "A",
+    "x": "El cambio total es 100 - 80 = 20 empleados en 4 años. La tasa media es 20 ÷ 4 = 5 empleados por año."
+  }
+]

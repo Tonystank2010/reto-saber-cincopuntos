@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Figuras planas",
+    "d": "facil",
+    "e": "¿Cuántos lados tiene un hexágono?",
+    "o": ["5", "7", "8", "6"],
+    "k": "D",
+    "x": "El prefijo «hexa» significa seis. Un hexágono tiene 6 lados y 6 vértices."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Figuras planas",
+    "d": "facil",
+    "e": "Un triángulo que tiene sus tres lados iguales se llama:",
+    "o": ["isósceles", "equilátero", "escaleno", "rectángulo"],
+    "k": "B",
+    "x": "Equilátero significa lados iguales. El isósceles tiene dos lados iguales, el escaleno ninguno, y rectángulo describe un ángulo, no los lados."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Figuras planas",
+    "d": "media",
+    "e": "La suma de los ángulos internos de un cuadrilátero es:",
+    "o": ["360°", "180°", "540°", "270°"],
+    "k": "A",
+    "x": "La suma se calcula con (n - 2) × 180°, donde n es el número de lados. Para un cuadrilátero: (4 - 2) × 180° = 360°."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Figuras planas",
+    "d": "media",
+    "e": "Un círculo tiene 5 cm de radio. ¿Cuánto mide su diámetro?",
+    "o": ["5 cm", "25 cm", "10 cm", "15 cm"],
+    "k": "C",
+    "x": "El diámetro es el doble del radio: 2 × 5 = 10 cm. 25 cm² sería el área aproximada, no el diámetro."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Figuras planas",
+    "d": "dificil",
+    "e": "¿Cuánto mide cada ángulo interno de un polígono regular de 12 lados?",
+    "o": ["120°", "144°", "180°", "150°"],
+    "k": "D",
+    "x": "La suma de los ángulos internos es (12 - 2) × 180° = 1.800°. Como los 12 ángulos son iguales, cada uno mide 1.800 ÷ 12 = 150°."
+  }
+]

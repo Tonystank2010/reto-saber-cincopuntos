@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Ecuaciones cuadráticas",
+    "d": "facil",
+    "e": "¿Cuáles son las soluciones de la ecuación x² - 9 = 0?",
+    "o": ["3 y -3", "9 y -9", "3 y 9", "0 y 3"],
+    "k": "A",
+    "x": "Se despeja x² = 9. Las dos raíces son 3 y -3, porque ambos números elevados al cuadrado dan 9."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Ecuaciones cuadráticas",
+    "d": "facil",
+    "e": "¿Cuántas soluciones reales tiene la ecuación x² + 2x + 5 = 0?",
+    "o": ["una", "dos", "ninguna", "infinitas"],
+    "k": "C",
+    "x": "El discriminante es 2² - 4 × 1 × 5 = 4 - 20 = -16. Como es negativo, la ecuación no tiene soluciones reales."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Ecuaciones cuadráticas",
+    "d": "media",
+    "e": "¿Cuál es el producto de las soluciones de x² - 7x + 10 = 0?",
+    "o": ["70", "10", "17", "27"],
+    "k": "B",
+    "x": "En ax² + bx + c = 0 el producto de las raíces es c/a, es decir, 10/1 = 10. También se ve al factorizar: (x - 5)(x - 2)."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Ecuaciones cuadráticas",
+    "d": "media",
+    "e": "El discriminante de la ecuación x² - 4x + 4 = 0 vale:",
+    "o": ["16", "8", "-4", "0"],
+    "k": "D",
+    "x": "El discriminante es b² - 4ac = (-4)² - 4 × 1 × 4 = 16 - 16 = 0. Por eso la ecuación tiene una sola solución real, x = 2."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Ecuaciones cuadráticas",
+    "d": "dificil",
+    "e": "Un jardín rectangular tiene 40 m de perímetro y 96 m² de área. ¿Cuáles son sus dimensiones?",
+    "o": ["12 m y 8 m", "16 m y 4 m", "10 m y 6 m", "14 m y 6 m"],
+    "k": "A",
+    "x": "Largo más ancho es 20 y largo por ancho es 96. Si el ancho es x, entonces x(20 - x) = 96, que lleva a x² - 20x + 96 = 0. Sus soluciones son 12 y 8, y cumplen las dos condiciones."
+  }
+]

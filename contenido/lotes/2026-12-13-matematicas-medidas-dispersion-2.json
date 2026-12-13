@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Medidas de dispersión",
+    "d": "facil",
+    "e": "El rango de un conjunto de datos es:",
+    "o": ["el valor que más se repite", "el valor que está en el centro", "la distancia entre el mayor y el menor", "el promedio de todos los datos"],
+    "k": "C",
+    "x": "El rango mide la amplitud total: se resta el menor del mayor. Las otras opciones son la moda, la mediana y la media."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Medidas de dispersión",
+    "d": "facil",
+    "e": "Si todos los datos de un conjunto son iguales, su rango es:",
+    "o": ["0", "1", "igual al dato", "no se puede saber"],
+    "k": "A",
+    "x": "Si todos los datos son iguales, el mayor y el menor coinciden, así que su diferencia es 0."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Medidas de dispersión",
+    "d": "media",
+    "e": "El rango de los datos 12, 15, 15, 18 y 20 es:",
+    "o": ["5", "15", "20", "8"],
+    "k": "D",
+    "x": "El mayor es 20 y el menor es 12. El rango es 20 - 12 = 8."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Medidas de dispersión",
+    "d": "media",
+    "e": "Dos grupos tienen media 10. El grupo A tiene los datos 9, 10 y 11; el grupo B tiene 4, 10 y 16. ¿Cuál tiene mayor dispersión?",
+    "o": ["El grupo A", "El grupo B", "Los dos igual", "No se puede saber"],
+    "k": "B",
+    "x": "El grupo B tiene datos más alejados de la media (4 y 16) que el grupo A (9 y 11). Por eso su dispersión es mayor, aunque las medias sean iguales."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Medidas de dispersión",
+    "d": "dificil",
+    "e": "La varianza poblacional de los datos 4, 6, 8 y 10 es:",
+    "o": ["5", "4", "20", "2,5"],
+    "k": "A",
+    "x": "La media es 7. Las diferencias son -3, -1, 1 y 3, y sus cuadrados suman 9 + 1 + 1 + 9 = 20. La varianza es 20 ÷ 4 = 5. El 20 es la suma de los cuadrados."
+  }
+]
