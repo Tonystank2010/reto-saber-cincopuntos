@@ -19,40 +19,29 @@ export default function Game({ user, supa }) {
     if (typeof pregunta !== 'string' || !pregunta.trim()) {
       throw new Error('La pregunta no puede estar vacía.')
     }
+    if (!supa) throw new Error('Inicia sesión para usar el asistente.')
 
-    const apiKey = import.meta.env.VITE_OPENROUTER_API_KEY
-    if (!apiKey) {
-      throw new Error('Falta configurar VITE_OPENROUTER_API_KEY.')
-    }
+    const { data, error } = await supa.auth.getSession()
+    const token = data?.session?.access_token
+    if (error || !token) throw new Error('Inicia sesión de nuevo para usar el asistente.')
 
-    const respuesta = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+    const respuesta = await fetch('/api/nemotron', {
       method: 'POST',
       headers: {
-        Authorization: `Bearer ${apiKey}`,
+        Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json',
-        'HTTP-Referer': window.location.origin,
-        'X-Title': 'Reto 5aber',
       },
-      body: JSON.stringify({
-        model: 'nvidia/nemotron-4-340b-instruct',
-        messages: [
-          { role: 'system', content: 'Eres el asistente educativo de Reto 5aber. Responde en español con claridad y brevedad, ayudando a comprender la pregunta sin inventar datos.' },
-          { role: 'user', content: pregunta.trim() },
-        ],
-      }),
+      body: JSON.stringify({ pregunta: pregunta.trim() }),
     })
-
-    const datos = await respuesta.json()
+    const datos = await respuesta.json().catch(() => ({}))
     if (!respuesta.ok) {
-      throw new Error(datos.error?.message || 'OpenRouter no pudo responder la pregunta.')
+      throw new Error(datos.error || 'Nemotron no pudo responder la pregunta.')
     }
-
-    const texto = datos.choices?.[0]?.message?.content
-    if (typeof texto !== 'string' || !texto.trim()) {
-      throw new Error('OpenRouter devolvió una respuesta vacía.')
+    if (typeof datos.respuesta !== 'string' || !datos.respuesta.trim()) {
+      throw new Error('Nemotron devolvió una respuesta vacía.')
     }
-    return texto.trim()
-  }, [])
+    return datos.respuesta.trim()
+  }, [supa])
 
   const conectarIA = () => {
     const juego = iframe.current?.contentWindow
