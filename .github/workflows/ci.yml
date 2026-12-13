@@ -42,6 +42,7 @@ jobs:
       - name: Lotes de contenido validos y banco sincronizado con los lotes
         run: |
           node tools/validar-lotes.cjs
+          node tests/validar-lote-autoprueba.cjs
           node contenido/banco-original/construir.cjs --check
 
       - name: Reglas de los recordatorios push (sin hostigar)
