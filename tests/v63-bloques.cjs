@@ -373,7 +373,7 @@ const bancoOriginal = fs.readFileSync(path.join(RAIZ, 'public/juego/banco-origin
 check('v97: banco original 5puntos en lugar del material oficial (sin «Clave oficial del Icfes» ni módulo v56)',
   !html.includes('Clave oficial del Icfes') && !html.includes('window.RS56') && !html.includes('v56: material oficial') &&
   html.includes("window.RS97={cargar:cargar") && html.includes("sc.src='banco-original.js'") &&
-  bancoOriginal.startsWith('/* Reto 5aber v97') && (bancoOriginal.match(/"id":"(S11|TYT|PRO)-/g) || []).length === 1210 &&
+  bancoOriginal.startsWith('/* Reto 5aber v97') && (bancoOriginal.match(/"id":"(S11|TYT|PRO)-/g) || []).length === 1220 &&
   !/icfes/i.test(bancoOriginal.replace(/^\/\*[\s\S]*?\*\//, '')));
 
 // Plan del 3 de diciembre (Mistral): el plan de desarrollo del cliente se confirma con rpc rs_mi_plan; sin correo en el cliente; cache subida

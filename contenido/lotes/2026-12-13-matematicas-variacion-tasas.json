@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Variación y tasas de cambio",
+    "d": "facil",
+    "e": "Un artículo costaba 80 000 pesos y ahora cuesta 100 000. ¿Cuál fue el aumento porcentual?",
+    "o": ["20 %", "25 %", "30 %", "80 %"],
+    "k": "B",
+    "x": "El aumento es 20 000 sobre el precio inicial: 20 000 ÷ 80 000 = 0,25, o sea 25 %. Dividir entre el precio nuevo daría un resultado equivocado."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Variación y tasas de cambio",
+    "d": "facil",
+    "e": "Un carro recorre 180 km en 3 horas. ¿Cuál es su rapidez media?",
+    "o": ["45 km/h", "90 km/h", "60 km/h", "540 km/h"],
+    "k": "C",
+    "x": "La rapidez es la distancia dividida entre el tiempo: 180 ÷ 3 = 60 km/h. El 540 sale de multiplicar los datos."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Variación y tasas de cambio",
+    "d": "media",
+    "e": "Un tanque recibe 120 litros en 8 minutos. ¿A qué tasa entra el agua?",
+    "o": ["8 litros por minuto", "12 litros por minuto", "20 litros por minuto", "15 litros por minuto"],
+    "k": "D",
+    "x": "La tasa es el volumen dividido entre el tiempo: 120 ÷ 8 = 15 litros por minuto. El 20 saldría de dividir 120 entre 6."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Variación y tasas de cambio",
+    "d": "media",
+    "e": "El precio de un producto baja de 50 000 a 40 000 pesos. ¿Qué porcentaje bajó?",
+    "o": ["20 %", "10 %", "25 %", "40 %"],
+    "k": "A",
+    "x": "La baja es 10 000 sobre el precio inicial: 10 000 ÷ 50 000 = 0,20, es decir, 20 %. El 25 % saldría de dividir entre el precio final."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Variación y tasas de cambio",
+    "d": "dificil",
+    "e": "Una población pasó de 2 000 a 2 500 habitantes. ¿Cuántos habitantes aumentó?",
+    "o": ["250 habitantes", "500 habitantes", "700 habitantes", "1 500 habitantes"],
+    "k": "B",
+    "x": "El aumento absoluto es la diferencia: 2 500 − 2 000 = 500 habitantes. Eso equivale al 25 %, pero la pregunta pide la cantidad, no el porcentaje."
+  }
+]
