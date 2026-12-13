@@ -124,7 +124,7 @@ begin
          and active) <> 5 then
     raise exception 'VERIFICACION: los cinco jobs diarios deben seguir activos y sin cambios';
   end if;
-  if (select coalesce(proconfig ->> 'search_path', '') from pg_proc
+  if (select coalesce((select replace(substring(c from '^search_path=(.*)$'), '"', '') from unnest(proconfig) c where c like 'search_path=%'), '') from pg_proc
        where proname = 'rs_push_franja'
          and pronamespace = 'public'::regnamespace) <> '' then
     raise exception 'VERIFICACION: la search_path de rs_push_franja debe quedar vacia';
