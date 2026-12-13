@@ -1,5 +1,7 @@
 # Roles de los agentes, tareas de Grok y plan de tokens
 
+> **13 de diciembre:** Grok salió del proyecto y Mistral toma las tareas más exigentes. El reparto vigente está en [`ROLES-DE-LAS-IA.md`](ROLES-DE-LAS-IA.md); las secciones sobre Grok de este archivo quedan como historial.
+
 Fecha: 11 de diciembre de 2026. Mantiene la dueña (Tonystank2010).
 
 ## 1. Quién hace qué
