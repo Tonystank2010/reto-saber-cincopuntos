@@ -13,4 +13,12 @@ test('misiones nuevas: responder suma a "Responde 20 preguntas" y a "Consigue 15
   await page.locator('button[data-a="go"]').click()
   expect(await page.evaluate(() => U().mis.p.resp)).toBe(1)
   expect(await page.evaluate(() => U().mis.p.ac)).toBe(1)
+  expect(await page.evaluate(() => U().mis.p.seg)).toBe(1)
+  // una respuesta equivocada reinicia la racha de aciertos seguidos
+  await page.locator('button[data-a="go"]').click()
+  const mala = await page.evaluate(() => { const q = S.L.qs[S.L.i]; return q.opciones.map(o => o.id).find(x => x !== q.respuesta) })
+  await page.locator(`button.opt[data-v="${mala}"]`).click()
+  await page.locator('button[data-a="go"]').click()
+  expect(await page.evaluate(() => U().mis.p.seg)).toBe(0)
+  expect(await page.evaluate(() => U().mis.p.resp)).toBe(2)
 })
