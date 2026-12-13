@@ -1,0 +1,132 @@
+[
+  {
+    "id_pregunta": "SPRO-LC-0031",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Reflexionar a partir de un texto y evaluar su contenido",
+    "afirmacion": "Detecta un desacuerdo aparente que se debe a un cambio de criterio.",
+    "evidencia": "Distingue la existencia de la biblioteca y su horario completo.",
+    "nivel_dificultad": "Difícil",
+    "enunciado": "¿Por qué las dos afirmaciones pueden ser verdaderas al mismo tiempo?",
+    "contexto": "TEXTO 9. Un informe de una ONG señala: «El 70 % de los municipios del país no tiene una biblioteca pública con horario completo». Un funcionario responde: «Eso es falso: todos los municipios tienen biblioteca pública».",
+    "opciones": {
+      "A": "Porque una habla de existencia de bibliotecas y la otra de su horario completo.",
+      "B": "Porque ambos mienten.",
+      "C": "Porque los porcentajes no son datos.",
+      "D": "Porque se refieren a países distintos."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "La ONG habla de horario completo; el funcionario, de existencia. Cada uno responde a un criterio distinto, por eso las dos frases pueden ser verdaderas.",
+      "distractores": "B no hay razón para suponer mentira. C los porcentajes sí son datos. D ambos hablan del mismo país."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0032",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Reflexionar a partir de un texto y evaluar su contenido",
+    "afirmacion": "Identifica una falacia de cambio de afirmación.",
+    "evidencia": "Reconoce que responde a una afirmación distinta de la que se hizo.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "El funcionario comete el error de",
+    "contexto": "TEXTO 9. Un informe de una ONG señala: «El 70 % de los municipios del país no tiene una biblioteca pública con horario completo». Un funcionario responde: «Eso es falso: todos los municipios tienen biblioteca pública».",
+    "opciones": {
+      "A": "responder a una afirmación distinta de la que hizo la ONG.",
+      "B": "usar una cifra exacta.",
+      "C": "citar una fuente.",
+      "D": "aceptar la crítica."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "La ONG dijo «sin horario completo» y el funcionario rebate «tienen biblioteca». Ataca una afirmación que nadie hizo.",
+      "distractores": "B y C describen rasgos que no son errores. D es lo contrario: no acepta la crítica."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0033",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Reflexionar a partir de un texto y evaluar su contenido",
+    "afirmacion": "Propone la evidencia que resolvería el desacuerdo.",
+    "evidencia": "Elige los horarios reales de atención como dato decisivo.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "Para aclarar el debate, sería necesario conocer",
+    "contexto": "TEXTO 9. Un informe de una ONG señala: «El 70 % de los municipios del país no tiene una biblioteca pública con horario completo». Un funcionario responde: «Eso es falso: todos los municipios tienen biblioteca pública».",
+    "opciones": {
+      "A": "los horarios reales de atención de las bibliotecas municipales.",
+      "B": "el color de las bibliotecas.",
+      "C": "el nombre del funcionario.",
+      "D": "la fecha de fundación de la ONG."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "El desacuerdo es sobre horarios completos. La evidencia pertinente es cuántas horas abren al día las bibliotecas municipales.",
+      "distractores": "B, C y D no tocan el punto en discusión."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0034",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Identificar y entender los contenidos globales del texto",
+    "afirmacion": "Reconoce el blanco de la crítica del autor.",
+    "evidencia": "Identifica la crítica a la idea de que emprender es igual de accesible.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "El autor critica principalmente",
+    "contexto": "TEXTO 10. «El emprendimiento se presenta como la solución al desempleo juvenil. Pero emprender requiere capital, redes de contacto y tolerancia al riesgo, recursos que no se distribuyen por igual. Cuando se celebra solo a quienes triunfaron, se olvida a la mayoría cuyos negocios cerraron antes de cumplir dos años».",
+    "opciones": {
+      "A": "la idea de que emprender es una solución igualmente accesible para todos.",
+      "B": "a los emprendedores exitosos.",
+      "C": "a los bancos.",
+      "D": "a los jóvenes desempleados."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "El «Pero» introduce la objeción: emprender exige recursos que no todos tienen. La crítica es presentarlo como solución general.",
+      "distractores": "B el autor no ataca a los exitosos, sino la costumbre de celebrar solo ese caso. C los bancos no aparecen. D los jóvenes son las víctimas del problema, no la causa."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0035",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Identificar y entender los contenidos globales del texto",
+    "afirmacion": "Nombra el sesgo que describe la última oración.",
+    "evidencia": "Reconoce el sesgo de supervivencia.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "La última oración alude a un sesgo conocido como",
+    "contexto": "TEXTO 10. «El emprendimiento se presenta como la solución al desempleo juvenil. Pero emprender requiere capital, redes de contacto y tolerancia al riesgo, recursos que no se distribuyen por igual. Cuando se celebra solo a quienes triunfaron, se olvida a la mayoría cuyos negocios cerraron antes de cumplir dos años».",
+    "opciones": {
+      "A": "sesgo de supervivencia: solo se observan los casos exitosos.",
+      "B": "sesgo de confirmación por buscar datos favorables.",
+      "C": "efecto placebo.",
+      "D": "sesgo de anclaje."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "Solo se mira a quienes triunfaron y se ignora a los que cerraron. Eso es el sesgo de supervivencia.",
+      "distractores": "B, C y D nombran otros sesgos que el texto no describe."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  }
+]

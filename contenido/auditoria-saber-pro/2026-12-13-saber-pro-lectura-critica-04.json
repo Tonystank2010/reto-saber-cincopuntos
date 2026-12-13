@@ -1,0 +1,132 @@
+[
+  {
+    "id_pregunta": "SPRO-LC-0016",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Reflexionar a partir de un texto y evaluar su contenido",
+    "afirmacion": "Evalúa la carga valorativa de una expresión dentro de un texto argumentativo.",
+    "evidencia": "Reconoce que la expresión presenta la relación laboral desde el interés de la empresa.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "La expresión «socios independientes» en el informe de la empresa cumple una función",
+    "contexto": "TEXTO 4. Una empresa de domicilios afirma en su informe anual: «Nuestros repartidores son socios independientes que eligen libremente sus horarios». Un sindicato responde que los repartidores no pueden fijar sus tarifas, son desactivados de la aplicación si rechazan pedidos y no tienen seguridad social, por lo que en la práctica tienen una relación de subordinación.",
+    "opciones": {
+      "A": "descriptiva neutral.",
+      "B": "de enmarcar la relación de forma favorable a la empresa.",
+      "C": "de reconocer derechos laborales.",
+      "D": "de criticar a los repartidores."
+    },
+    "respuesta_correcta": "B",
+    "justificacion": {
+      "correcta": "La empresa elige dos palabras que presentan a los repartidores como dueños de su trabajo. Con esa elección evita hablar de empleo y de subordinación, que es justo lo que el sindicato discute.",
+      "distractores": "A es falsa: la expresión no es neutral, porque toma partido en el desacuerdo. C tampoco: llamar «socio» a alguien no le reconoce derechos laborales; el texto muestra lo contrario. D no la usa la empresa contra los repartidores, sino a favor de su propio interés."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0017",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Reflexionar a partir de un texto y evaluar su contenido",
+    "afirmacion": "Propone la evidencia que permitiría resolver un desacuerdo entre dos partes.",
+    "evidencia": "Elige la revisión del contrato y de las prácticas reales de asignación y sanción.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "Para decidir quién tiene razón, lo más pertinente sería revisar",
+    "contexto": "TEXTO 4. Una empresa de domicilios afirma en su informe anual: «Nuestros repartidores son socios independientes que eligen libremente sus horarios». Un sindicato responde que los repartidores no pueden fijar sus tarifas, son desactivados de la aplicación si rechazan pedidos y no tienen seguridad social, por lo que en la práctica tienen una relación de subordinación.",
+    "opciones": {
+      "A": "los colores de la marca.",
+      "B": "los términos del contrato y las prácticas reales de asignación y sanción.",
+      "C": "la cantidad de seguidores de la empresa.",
+      "D": "las opiniones de los clientes sobre la comida."
+    },
+    "respuesta_correcta": "B",
+    "justificacion": {
+      "correcta": "El desacuerdo es si hay o no subordinación. Eso se prueba con el contrato y con lo que pasa en la práctica: cómo se asignan los pedidos y cómo se sanciona al repartidor que rechaza uno.",
+      "distractores": "A y C no dicen nada sobre la relación de trabajo. D trata del servicio de comida, que no es el punto en discusión."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0018",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Identificar y entender los contenidos globales",
+    "afirmacion": "Identifica la conclusión de un texto que compara dos formatos de lectura.",
+    "evidencia": "Reconoce que el formato se elige según la tarea y no por una superioridad fija.",
+    "nivel_dificultad": "Fácil",
+    "enunciado": "La conclusión del texto es que",
+    "contexto": "TEXTO 5. «La lectura en pantalla favorece la búsqueda rápida de información, pero algunas investigaciones sugieren que reduce la comprensión de textos largos y complejos. No se trata de elegir entre papel y pantalla, sino de saber qué tipo de lectura exige cada tarea».",
+    "opciones": {
+      "A": "el papel siempre es mejor que la pantalla.",
+      "B": "la pantalla siempre es mejor que el papel.",
+      "C": "el formato debe elegirse según el tipo de lectura requerida.",
+      "D": "no se debe leer en pantalla."
+    },
+    "respuesta_correcta": "C",
+    "justificacion": {
+      "correcta": "El autor niega que haya un formato mejor en general. Su conclusión es que la elección depende de la tarea: buscar rápido no pide lo mismo que comprender un texto largo.",
+      "distractores": "A y B eligen un ganador, y el texto rechaza esa elección. D va más allá: el autor reconoce que la pantalla sirve para buscar información."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0019",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Reflexionar a partir de un texto y evaluar su contenido",
+    "afirmacion": "Interpreta el grado de certeza que un verbo da a la evidencia presentada.",
+    "evidencia": "Reconoce que «sugieren» presenta la evidencia como provisional y no como prueba definitiva.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "La palabra «sugieren» indica que el autor",
+    "contexto": "TEXTO 5. «La lectura en pantalla favorece la búsqueda rápida de información, pero algunas investigaciones sugieren que reduce la comprensión de textos largos y complejos. No se trata de elegir entre papel y pantalla, sino de saber qué tipo de lectura exige cada tarea».",
+    "opciones": {
+      "A": "presenta la evidencia con cautela.",
+      "B": "considera la evidencia definitiva.",
+      "C": "rechaza la evidencia.",
+      "D": "inventó los datos."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "«Sugerir» es más débil que «demostrar». El autor dice que las investigaciones apuntan a un resultado, sin afirmar que lo prueban del todo. Ese verbo mide la fuerza de la evidencia.",
+      "distractores": "B pide una certeza que el verbo no da. C es lo contrario: el autor toma la evidencia en cuenta. D no se sigue del texto: el autor atribuye los datos a investigaciones, no a una invención."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0020",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Reflexionar a partir de un texto y evaluar su contenido",
+    "afirmacion": "Aplica la tesis del texto a una situación de lectura concreta.",
+    "evidencia": "Elige el formato adecuado para un texto largo y complejo, según el criterio del autor.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "Según el texto, para estudiar un capítulo extenso de un libro de derecho, lo más recomendable sería",
+    "contexto": "TEXTO 5. «La lectura en pantalla favorece la búsqueda rápida de información, pero algunas investigaciones sugieren que reduce la comprensión de textos largos y complejos. No se trata de elegir entre papel y pantalla, sino de saber qué tipo de lectura exige cada tarea».",
+    "opciones": {
+      "A": "un formato que favorezca la lectura profunda y sostenida.",
+      "B": "leer solo los titulares.",
+      "C": "usar exclusivamente la búsqueda rápida.",
+      "D": "no leerlo."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "El texto dice que la pantalla sirve para buscar rápido, pero puede reducir la comprensión de textos largos. Un capítulo extenso pide lectura sostenida; por eso conviene un formato que la favorezca.",
+      "distractores": "B y C sirven para buscar datos, no para comprender un texto largo. D no es una forma de estudiar y el texto no la propone."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  }
+]

@@ -1,0 +1,132 @@
+[
+  {
+    "id_pregunta": "SPRO-LC-0011",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Identificar y entender los contenidos globales",
+    "afirmacion": "Interpreta una tesis sobre la tradición cultural expresada con una formulación en apariencia contradictoria.",
+    "evidencia": "Explica que conservar la tradición permite cambios si se mantiene la memoria.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "Según el autor, defender la tradición implica",
+    "contexto": "TEXTO 3 (fragmento de ensayo). «Llamamos “tradición” a lo que ayer fue innovación. El tiple, hoy símbolo de la música andina colombiana, fue en su momento una adaptación de instrumentos europeos. Defender la tradición no puede significar congelarla: las culturas vivas se transforman, y su fuerza está en la capacidad de incorporar lo nuevo sin perder la memoria».",
+    "opciones": {
+      "A": "prohibir cualquier cambio.",
+      "B": "permitir transformaciones conservando la memoria cultural.",
+      "C": "abandonar las prácticas antiguas.",
+      "D": "imitar las culturas extranjeras."
+    },
+    "respuesta_correcta": "B",
+    "justificacion": {
+      "correcta": "El autor dice que defender la tradición no puede significar congelarla. Su idea es que las culturas vivas cambian y conservan su memoria. Por eso defender la tradición es permitir transformaciones sin perder lo heredado.",
+      "distractores": "A contradice la idea de culturas vivas. C invierte la propuesta: el autor no pide abandonar lo antiguo. D no aparece en el fragmento; el ejemplo del tiple habla de adaptación, no de imitación."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0012",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Reflexionar a partir de un texto y evaluar su contenido",
+    "afirmacion": "Identifica una postura contraria a la tesis del autor.",
+    "evidencia": "Reconoce que exigir tradiciones sin cambios se opone a la idea de cultura viva.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "¿Cuál de estas posturas se opone a la del autor?",
+    "contexto": "TEXTO 3 (fragmento de ensayo). «Llamamos “tradición” a lo que ayer fue innovación. El tiple, hoy símbolo de la música andina colombiana, fue en su momento una adaptación de instrumentos europeos. Defender la tradición no puede significar congelarla: las culturas vivas se transforman, y su fuerza está en la capacidad de incorporar lo nuevo sin perder la memoria».",
+    "opciones": {
+      "A": "«Las tradiciones deben conservarse exactamente como eran para ser auténticas».",
+      "B": "«Las culturas cambian con el tiempo».",
+      "C": "«La memoria es importante».",
+      "D": "«La innovación puede enriquecer la cultura»."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "El autor sostiene que las culturas vivas se transforman. La opción A pide conservar las tradiciones exactamente como eran, es decir, congelarlas, y eso es lo que el autor rechaza.",
+      "distractores": "B, C y D coinciden con el autor: el cambio cultural, la memoria y la innovación aparecen en el fragmento como ideas propias. Por eso no se oponen a su postura."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0013",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Comprender cómo se articulan las partes de un texto",
+    "afirmacion": "Reconoce el recurso retórico con que se abre el fragmento.",
+    "evidencia": "Identifica que la primera oración une dos términos opuestos para condensar la tesis.",
+    "nivel_dificultad": "Difícil",
+    "enunciado": "La primera oración del fragmento es",
+    "contexto": "TEXTO 3 (fragmento de ensayo). «Llamamos “tradición” a lo que ayer fue innovación. El tiple, hoy símbolo de la música andina colombiana, fue en su momento una adaptación de instrumentos europeos. Defender la tradición no puede significar congelarla: las culturas vivas se transforman, y su fuerza está en la capacidad de incorporar lo nuevo sin perder la memoria».",
+    "opciones": {
+      "A": "una paradoja que resume la tesis.",
+      "B": "un dato histórico verificable.",
+      "C": "una pregunta retórica.",
+      "D": "una definición técnica musical."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "La oración junta dos ideas que parecen contrarias: tradición e innovación. Con esa unión el autor resume su tesis en una sola frase, y el resto del fragmento la explica.",
+      "distractores": "B es falsa: no hay fecha ni fuente que convierta la frase en un dato verificable. C no hay pregunta: la oración es afirmativa. D no define un término musical; el tiple aparece después, como ejemplo."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0014",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Identificar y entender los contenidos globales",
+    "afirmacion": "Identifica el punto de desacuerdo entre dos versiones de un mismo hecho.",
+    "evidencia": "Distingue que la disputa es sobre si hay o no una relación laboral.",
+    "nivel_dificultad": "Fácil",
+    "enunciado": "El desacuerdo central entre la empresa y el sindicato es sobre",
+    "contexto": "TEXTO 4. Una empresa de domicilios afirma en su informe anual: «Nuestros repartidores son socios independientes que eligen libremente sus horarios». Un sindicato responde que los repartidores no pueden fijar sus tarifas, son desactivados de la aplicación si rechazan pedidos y no tienen seguridad social, por lo que en la práctica tienen una relación de subordinación.",
+    "opciones": {
+      "A": "el precio de los domicilios.",
+      "B": "la naturaleza de la relación laboral de los repartidores.",
+      "C": "la calidad de la aplicación.",
+      "D": "el número de repartidores."
+    },
+    "respuesta_correcta": "B",
+    "justificacion": {
+      "correcta": "La empresa dice que los repartidores son socios independientes. El sindicato responde que en la práctica hay subordinación. El desacuerdo es, entonces, sobre la naturaleza de la relación laboral.",
+      "distractores": "A, C y D no aparecen en las dos versiones. El texto no discute precios, calidad de la aplicación ni cantidad de repartidores."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0015",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Comprender cómo se articulan las partes de un texto",
+    "afirmacion": "Reconoce el tipo de argumento que usa una de las partes.",
+    "evidencia": "Identifica que el sindicato contrasta la libertad declarada con hechos concretos.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "¿Qué argumento usa el sindicato?",
+    "contexto": "TEXTO 4. Una empresa de domicilios afirma en su informe anual: «Nuestros repartidores son socios independientes que eligen libremente sus horarios». Un sindicato responde que los repartidores no pueden fijar sus tarifas, son desactivados de la aplicación si rechazan pedidos y no tienen seguridad social, por lo que en la práctica tienen una relación de subordinación.",
+    "opciones": {
+      "A": "Que la empresa gana demasiado dinero.",
+      "B": "Que las condiciones reales contradicen la libertad que la empresa describe.",
+      "C": "Que los clientes se quejan.",
+      "D": "Que los repartidores no saben usar la aplicación."
+    },
+    "respuesta_correcta": "B",
+    "justificacion": {
+      "correcta": "El sindicato no opina sobre la empresa: enumera hechos. Los repartidores no fijan tarifas, son desactivados si rechazan pedidos y no tienen seguridad social. Con esos hechos muestra que la libertad descrita no se cumple.",
+      "distractores": "A habla de ganancias, dato que el texto no da. C menciona quejas de clientes, que no aparecen. D atribuye al sindicato una crítica que no hace: el problema no es saber usar la aplicación."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  }
+]

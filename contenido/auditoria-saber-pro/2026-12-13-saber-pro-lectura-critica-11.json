@@ -1,0 +1,132 @@
+[
+  {
+    "id_pregunta": "SPRO-LC-0051",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Identificar y entender los contenidos globales del texto",
+    "afirmacion": "Compara datos de una tabla y calcula la mayor variación.",
+    "evidencia": "Resta los porcentajes de 2018 y 2024 para cada institución.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "¿Qué institución tuvo la mayor caída en confianza?",
+    "contexto": "TEXTO C (tabla de un informe). Percepción de confianza en instituciones (porcentaje de encuestados que confía «mucho» o «algo»), 2018 y 2024: Universidades 72 % → 70 %. Medios de comunicación 41 % → 33 %. Congreso 25 % → 18 %. Bomberos 88 % → 89 %. Nota: «Muestra nacional de 2.500 personas; margen de error ± 2 puntos».",
+    "opciones": {
+      "A": "Medios de comunicación (8 puntos).",
+      "B": "Congreso (7 puntos).",
+      "C": "Universidades (2 puntos).",
+      "D": "Bomberos."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "Medios: 41 − 33 = 8 puntos. Congreso: 25 − 18 = 7. Universidades: 72 − 70 = 2. La mayor caída es la de los medios.",
+      "distractores": "B queda un punto abajo. C son solo 2 puntos. D subió un punto."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0052",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Reflexionar a partir de un texto y evaluar su contenido",
+    "afirmacion": "Evalúa un cambio a la luz del margen de error.",
+    "evidencia": "Concluye que una diferencia de 2 puntos no es significativa.",
+    "nivel_dificultad": "Difícil",
+    "enunciado": "Considerando el margen de error, el cambio de las universidades (72 % a 70 %)",
+    "contexto": "TEXTO C (tabla de un informe). Percepción de confianza en instituciones (porcentaje de encuestados que confía «mucho» o «algo»), 2018 y 2024: Universidades 72 % → 70 %. Medios de comunicación 41 % → 33 %. Congreso 25 % → 18 %. Bomberos 88 % → 89 %. Nota: «Muestra nacional de 2.500 personas; margen de error ± 2 puntos».",
+    "opciones": {
+      "A": "no permite afirmar con seguridad que la confianza bajó.",
+      "B": "demuestra una caída importante.",
+      "C": "demuestra que la confianza subió.",
+      "D": "es mayor que el de los medios."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "Una diferencia de 2 puntos cabe dentro del margen de ± 2. No se puede afirmar con seguridad que la confianza bajó.",
+      "distractores": "B ignora el margen de error. C no hay subida. D la caída de los medios es mayor."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0053",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Reflexionar a partir de un texto y evaluar su contenido",
+    "afirmacion": "Contrasta un titular con los datos de la tabla.",
+    "evidencia": "Señala que el titular generaliza y exagera.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "Un titular dice: «Los colombianos ya no confían en nadie». A la luz de la tabla, el titular",
+    "contexto": "TEXTO C (tabla de un informe). Percepción de confianza en instituciones (porcentaje de encuestados que confía «mucho» o «algo»), 2018 y 2024: Universidades 72 % → 70 %. Medios de comunicación 41 % → 33 %. Congreso 25 % → 18 %. Bomberos 88 % → 89 %. Nota: «Muestra nacional de 2.500 personas; margen de error ± 2 puntos».",
+    "opciones": {
+      "A": "exagera: algunas instituciones mantienen alta confianza.",
+      "B": "es exacto.",
+      "C": "subestima la caída.",
+      "D": "no tiene relación con la tabla."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "La tabla muestra instituciones con confianza alta: bomberos 89 % y universidades 70 %. El titular generaliza de más.",
+      "distractores": "B el titular no resiste la tabla. C no la subestima, la exagera. D la tabla sí trata el tema del titular."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0054",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Reflexionar a partir de un texto y evaluar su contenido",
+    "afirmacion": "Reconoce la utilidad de una nota metodológica.",
+    "evidencia": "Evalúa la confiabilidad de los datos con la muestra y el margen.",
+    "nivel_dificultad": "Fácil",
+    "enunciado": "La nota sobre la muestra y el margen de error permite",
+    "contexto": "TEXTO C (tabla de un informe). Percepción de confianza en instituciones (porcentaje de encuestados que confía «mucho» o «algo»), 2018 y 2024: Universidades 72 % → 70 %. Medios de comunicación 41 % → 33 %. Congreso 25 % → 18 %. Bomberos 88 % → 89 %. Nota: «Muestra nacional de 2.500 personas; margen de error ± 2 puntos».",
+    "opciones": {
+      "A": "evaluar la confiabilidad de los datos.",
+      "B": "conocer el nombre de los encuestados.",
+      "C": "saber por qué confían.",
+      "D": "saber la opinión del autor."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "Saber el tamaño de la muestra y el margen permite juzgar cuánto se puede confiar en las cifras.",
+      "distractores": "B la nota no da nombres. C no explica motivos. D no hay opinión del autor."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0055",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Reflexionar a partir de un texto y evaluar su contenido",
+    "afirmacion": "Distingue lo que los datos permiten responder de lo que no.",
+    "evidencia": "Reconoce que la tabla no da razones de la caída.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "¿Qué pregunta NO se puede responder con la tabla?",
+    "contexto": "TEXTO C (tabla de un informe). Percepción de confianza en instituciones (porcentaje de encuestados que confía «mucho» o «algo»), 2018 y 2024: Universidades 72 % → 70 %. Medios de comunicación 41 % → 33 %. Congreso 25 % → 18 %. Bomberos 88 % → 89 %. Nota: «Muestra nacional de 2.500 personas; margen de error ± 2 puntos».",
+    "opciones": {
+      "A": "¿Por qué bajó la confianza en el Congreso?",
+      "B": "¿Cuánto confiaban en los bomberos en 2024?",
+      "C": "¿Qué institución tiene menos confianza?",
+      "D": "¿Cuál fue el tamaño de la muestra?"
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "La tabla da porcentajes, no motivos. El porqué de la caída en el Congreso no está en los datos.",
+      "distractores": "B, C y D se responden con las cifras y con la nota de la tabla."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  }
+]

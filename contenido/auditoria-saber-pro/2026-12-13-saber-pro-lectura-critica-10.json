@@ -1,0 +1,132 @@
+[
+  {
+    "id_pregunta": "SPRO-LC-0046",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Reflexionar a partir de un texto y evaluar su contenido",
+    "afirmacion": "Infiere el motivo de un personaje a partir de sus actos.",
+    "evidencia": "Relaciona la rutina con el sentido y la identidad que da el trabajo.",
+    "nivel_dificultad": "Difícil",
+    "enunciado": "¿Por qué el padre mantiene su rutina después del cierre de la fábrica?",
+    "contexto": "TEXTO B (fragmento narrativo). «El día que cerraron la fábrica, mi padre siguió levantándose a las cinco. Se bañaba, se ponía la camisa planchada y salía. Volvía a las seis de la tarde y comía en silencio. Supimos después que pasaba el día en la biblioteca municipal leyendo el periódico de principio a fin, como quien cumple un turno que ya nadie le pagaba».",
+    "opciones": {
+      "A": "Porque la rutina le da sentido e identidad pese a haber perdido el empleo.",
+      "B": "Porque consiguió otro empleo.",
+      "C": "Porque no sabía que la fábrica cerró.",
+      "D": "Porque la biblioteca le pagaba."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "Sigue el horario, la camisa y el turno sin pago. La rutina sostiene su sentido de sí mismo después de perder el empleo.",
+      "distractores": "B no consiguió empleo: va a la biblioteca. C el cierre es el punto de partida del relato. D la biblioteca no le paga."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0047",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Comprender cómo se articulan las partes del texto",
+    "afirmacion": "Interpreta el sentido de una comparación dentro del relato.",
+    "evidencia": "Explica que la comparación destaca el hábito laboral sin salario.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "La frase «como quien cumple un turno que ya nadie le pagaba» destaca",
+    "contexto": "TEXTO B (fragmento narrativo). «El día que cerraron la fábrica, mi padre siguió levantándose a las cinco. Se bañaba, se ponía la camisa planchada y salía. Volvía a las seis de la tarde y comía en silencio. Supimos después que pasaba el día en la biblioteca municipal leyendo el periódico de principio a fin, como quien cumple un turno que ya nadie le pagaba».",
+    "opciones": {
+      "A": "la persistencia del hábito laboral más allá del empleo.",
+      "B": "que el padre trabajaba en la biblioteca.",
+      "C": "que el padre era perezoso.",
+      "D": "que la biblioteca abría de noche."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "La comparación con un turno muestra que conserva el hábito laboral aunque ya no haya salario.",
+      "distractores": "B el texto aclara que lee el periódico. C nada indica pereza. D la hora de la biblioteca no se discute."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0048",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Identificar y entender los contenidos globales del texto",
+    "afirmacion": "Identifica la voz que narra el fragmento.",
+    "evidencia": "Reconoce la primera persona de un hijo o hija que recuerda.",
+    "nivel_dificultad": "Fácil",
+    "enunciado": "El narrador del fragmento es",
+    "contexto": "TEXTO B (fragmento narrativo). «El día que cerraron la fábrica, mi padre siguió levantándose a las cinco. Se bañaba, se ponía la camisa planchada y salía. Volvía a las seis de la tarde y comía en silencio. Supimos después que pasaba el día en la biblioteca municipal leyendo el periódico de principio a fin, como quien cumple un turno que ya nadie le pagaba».",
+    "opciones": {
+      "A": "un hijo o hija que recuerda.",
+      "B": "el padre.",
+      "C": "un narrador omnisciente sin relación con los personajes.",
+      "D": "el dueño de la fábrica."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "Dice «mi padre» y «supimos»: habla un hijo o hija que recuerda, con una primera persona del plural.",
+      "distractores": "B el padre no narra. C hay marcas personales que descartan la omnisciencia. D el dueño de la fábrica no aparece como narrador."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0049",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Reflexionar a partir de un texto y evaluar su contenido",
+    "afirmacion": "Infiere un estado de ánimo a partir de una conducta.",
+    "evidencia": "Interpreta el silencio como ocultamiento o pesar.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "El silencio del padre en la comida sugiere",
+    "contexto": "TEXTO B (fragmento narrativo). «El día que cerraron la fábrica, mi padre siguió levantándose a las cinco. Se bañaba, se ponía la camisa planchada y salía. Volvía a las seis de la tarde y comía en silencio. Supimos después que pasaba el día en la biblioteca municipal leyendo el periódico de principio a fin, como quien cumple un turno que ya nadie le pagaba».",
+    "opciones": {
+      "A": "que oculta su situación o la vive con pesar.",
+      "B": "que estaba enfermo de la garganta.",
+      "C": "que no le gustaba la comida.",
+      "D": "que estaba feliz."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "El silencio en la comida, después de fingir un día de trabajo, sugiere que calla lo que vive y que eso le pesa.",
+      "distractores": "B y C buscan causas físicas o de gusto que el texto no da. D contradice el tono del fragmento."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0050",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Identificar y entender los contenidos globales del texto",
+    "afirmacion": "Reconoce el tema central de un fragmento narrativo.",
+    "evidencia": "Relaciona el trabajo perdido con la identidad y la dignidad.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "Un tema central del fragmento es",
+    "contexto": "TEXTO B (fragmento narrativo). «El día que cerraron la fábrica, mi padre siguió levantándose a las cinco. Se bañaba, se ponía la camisa planchada y salía. Volvía a las seis de la tarde y comía en silencio. Supimos después que pasaba el día en la biblioteca municipal leyendo el periódico de principio a fin, como quien cumple un turno que ya nadie le pagaba».",
+    "opciones": {
+      "A": "la relación entre trabajo, identidad y dignidad.",
+      "B": "la historia de la imprenta.",
+      "C": "las bibliotecas municipales.",
+      "D": "la moda masculina."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "El relato trata de un hombre que conserva la forma del trabajo cuando ya no tiene empleo: eso une trabajo, identidad y dignidad.",
+      "distractores": "B, C y D son elementos del escenario, no el tema del fragmento."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  }
+]
