@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Razones, proporciones y porcentajes",
+    "d": "facil",
+    "e": "En un mapa, 2 cm representan 10 km. ¿Cuántos kilómetros representan 7 cm?",
+    "o": ["35 km", "14 km", "20 km", "70 km"],
+    "k": "A",
+    "x": "Cada centímetro representa 5 km. Entonces 7 cm representan 7 × 5 = 35 km; el 14 sale de multiplicar 7 por 2."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Razones, proporciones y porcentajes",
+    "d": "facil",
+    "e": "Una camisa cuesta 60 000 pesos y tiene un descuento del 20 %. ¿Cuánto se paga?",
+    "o": ["12 000 pesos", "48 000 pesos", "40 000 pesos", "58 000 pesos"],
+    "k": "B",
+    "x": "El descuento es 60 000 × 20 ÷ 100 = 12 000. Se paga 60 000 − 12 000 = 48 000 pesos; el 12 000 es solo el descuento."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Razones, proporciones y porcentajes",
+    "d": "media",
+    "e": "¿Cuál es el 10 % de 350?",
+    "o": ["3,5", "30", "35", "350"],
+    "k": "C",
+    "x": "El 10 % es una décima parte: 350 ÷ 10 = 35. El 3,5 corresponde al 1 % y el 350, al 100 %."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Razones, proporciones y porcentajes",
+    "d": "media",
+    "e": "Si 5 cuadernos cuestan 12 500 pesos, ¿cuánto cuestan 8 cuadernos del mismo precio?",
+    "o": ["15 000 pesos", "18 000 pesos", "16 000 pesos", "20 000 pesos"],
+    "k": "D",
+    "x": "Cada cuaderno cuesta 12 500 ÷ 5 = 2 500 pesos. Entonces 8 cuestan 8 × 2 500 = 20 000 pesos."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Razones, proporciones y porcentajes",
+    "d": "dificil",
+    "e": "Si el 40 % de los estudiantes de una institución son 120, ¿cuántos estudiantes hay en total?",
+    "o": ["300", "48", "240", "480"],
+    "k": "A",
+    "x": "Si el 40 % es 120, el 100 % es 120 × 100 ÷ 40 = 300 estudiantes. El 48 sale de calcular el 40 % de 120, que no es lo que se pide."
+  }
+]

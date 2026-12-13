@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Sólidos geométricos",
+    "d": "facil",
+    "e": "El cubo es un cuerpo con caras cuadradas. ¿Cuántas caras cuadradas tiene?",
+    "o": ["4 caras", "6 caras", "8 caras", "12 caras"],
+    "k": "B",
+    "x": "El cubo tiene 6 caras cuadradas, como las seis partes de una caja cerrada. Los 8 son sus vértices y los 12, sus aristas."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Sólidos geométricos",
+    "d": "facil",
+    "e": "¿Cuántas caras tiene un prisma de base triangular?",
+    "o": ["4 caras", "5 caras", "6 caras", "9 caras"],
+    "k": "B",
+    "x": "Tiene 2 bases triangulares y 3 caras laterales rectangulares: 2 + 3 = 5 caras. El 9 corresponde a sus aristas."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Sólidos geométricos",
+    "d": "media",
+    "e": "¿Cuál de estos cuerpos no tiene aristas ni vértices?",
+    "o": ["La esfera", "El cubo", "El cono", "La pirámide"],
+    "k": "A",
+    "x": "La esfera es una superficie curva sin bordes ni esquinas, así que no tiene aristas ni vértices. El cono y la pirámide sí tienen vértice."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Sólidos geométricos",
+    "d": "media",
+    "e": "¿Qué cuerpo geométrico tiene una base circular y un solo vértice?",
+    "o": ["El cilindro", "La esfera", "El prisma", "El cono"],
+    "k": "D",
+    "x": "El cono tiene una base circular y se cierra en un vértice llamado cúspide. El cilindro tiene dos bases circulares y no tiene vértice."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Sólidos geométricos",
+    "d": "dificil",
+    "e": "Un cubo tiene aristas de 2 cm. ¿Cuál es su área total?",
+    "o": ["8 cm²", "12 cm²", "24 cm²", "36 cm²"],
+    "k": "C",
+    "x": "Cada cara mide 2 × 2 = 4 cm² y el cubo tiene 6 caras: 6 × 4 = 24 cm². El 8 es el volumen y el 12, la suma de las aristas."
+  }
+]
