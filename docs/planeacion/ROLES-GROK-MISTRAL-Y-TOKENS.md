@@ -58,13 +58,15 @@ Las seis están hechas y en `main`. Evidencia:
 | G5 | Hecha | `docs/calidad/AUDITORIA-CUENTOS-CAMINO-G5.md`: criterios y procedimiento; no encontró duplicados. |
 | G6 | Hecha | `docs/planeacion/MISIONES-DIA-NUEVAS-G6.md`: 20 misiones con condición. |
 
-## 4. Tareas de Mistral pendientes
+## 4. Tareas de Mistral (estado al 13 de diciembre)
 
 | # | Tarea | Estado |
 |---|---|---|
-| M11 | Pendiente del plan diario (issue 200) | Abierta |
-| M12 | Conectar `avisosLiga` (reglas.js) a una función programada de sábado y domingo ~15:00 hora de Colombia, leyendo la liga desde `rs_liga` / `progreso`. Solo avisos a quien tenga permiso y preferencia "Normal". Sin aplicar nada en producción: dejar la migración y la prueba lista para que la dueña la aplique. | Nueva |
-| M13 | Aplicar (preparar revisión de) `20261211150000_push_cinco_avisos.sql` tras desplegar `enviar-push`. Verificar con el bloque VERIFICACION. | Nueva |
+| M11 | Revisión de la migración de llaves y acudientes (plan del 11-dic, issue 200) | **Hecha.** PR [#215](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/215) fusionado; informe `docs/calidad/REVISION-M11.md`. pgTAP pendiente de correr en Supabase local antes de aplicar (sin Postgres/Docker en el entorno de los agentes) |
+| M12 | Conectar `avisosLiga` (reglas.js) a una función programada de sábado y domingo ~15:00 hora de Colombia, leyendo la liga desde `rs_liga` / `progreso`. Solo avisos a quien tenga permiso y preferencia "Normal". Sin aplicar nada en producción: dejar la migración y la prueba listas para que la dueña la aplique. | **Hecha.** Modo liga en `enviar-push` + `avisosLigaDeFilas`/`semanaDe` en reglas.js, migración `20261213100000_liga_fin_semana.sql` (sin aplicar) y prueba `tests/push-liga.cjs`: PR [#282](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/282) fusionado (revisión de Claude en PR #285). Falta de la dueña: desplegar la función y aplicar la migración |
+| M13 | Revisar `20261211150000_push_cinco_avisos.sql` sin aplicarla, con migración de corrección si hay errores | **Hecha.** PR [#278](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/278) fusionado; informe `docs/calidad/REVISION-M13.md` + corrección `20261212100000_push_franja_search_path.sql` con pgTAP de 8 casos. Aplicarla es de la dueña (con backup y tras desplegar `enviar-push`) |
+
+Pendiente de Mistral más adelante (según el reparto por semanas de la sección 5): RLS y funciones de pagos cuando la dueña elija la pasarela, la tabla `retos` del duelo en tiempo real, y backups y auditoría en la semana 3.
 
 ## 5. Plan de tokens (semanal)
 
