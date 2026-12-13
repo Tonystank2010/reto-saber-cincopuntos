@@ -504,7 +504,31 @@ const A={
    DB.cur=em;roll(u);S.view='app';S.tab='camino';S.niv=null;S.L=null;S.err='';S.f=null;save()}else S.err='Correo o contraseña incorrectos.';render()},
  out:()=>{try{window.RS27&&RS27.salir&&RS27.salir()}catch(e){}DB.cur=null;S.view='auth';S.at='in';S.L=null;save();render()},
  del:()=>{if(confirm('¿Eliminar esta cuenta y todo su progreso en este dispositivo?')){delete DB.users[DB.cur];A.out()}}};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
+Object.assign(A,{
+ nemotron:async()=>{
+  const L=S.L,q=L&&L.qs[L.i],out=document.getElementById('rs-ai-respuesta');
+  if(!q||!out)return;
+  out.innerHTML='<p class="mu">Consultando a Nemotron…</p>';
+  try{
+   const sb=window.RS27&&RS27.cliente?RS27.cliente():null;
+   if(!sb||!sb.auth)throw new Error('Inicia sesión con una cuenta conectada para usar el asistente.');
+   const ses=await sb.auth.getSession(),tok=ses&&ses.data&&ses.data.session&&ses.data.session.access_token;
+   if(!tok)throw new Error('Inicia sesión de nuevo para usar el asistente.');
+   const correcta=q.opciones.find(o=>o.id===q.respuesta),elegida=q.opciones.find(o=>o.id===L.sel);
+   const r=await fetch('/api/nemotron',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},body:JSON.stringify({
+    pregunta:q.enunciado,
+    opciones:q.opciones.map(o=>o.id+'. '+o.texto),
+    correcta:correcta?correcta.id+'. '+correcta.texto:'',
+    elegida:elegida?elegida.id+'. '+elegida.texto:'',
+    explicacion:q.explicacion
+   })});
+   const d=await r.json().catch(()=>({}));
+   if(!r.ok)throw new Error(d.error||'No se pudo obtener la explicación.');
+   if(out.isConnected)out.innerHTML='<div class="fb">'+esc(d.respuesta||'Nemotron devolvió una respuesta vacía.')+'</div>';
+  }catch(e){if(out.isConnected)out.innerHTML='<p class="err">'+esc(e&&e.message||'No se pudo conectar con Nemotron.')+'</p>'}
+ }
+});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled&&typeof A[b.dataset.a]==='function')A[b.dataset.a](b.dataset.v)});
 /* v66: atajo PWA (?ir=repaso o ?ir=simulacro) cuando ya hay sesion activa.
    3-dic: tambien ?ir=liga y ?ir=leccion (abre la leccion de hoy del camino) */
 function irLeccion(){try{if(S.tab!=='camino')A.tab('camino');let d=document.querySelector('.node.rs67h .dot');if(!d){const ar=document.querySelector('.rs77mapa button[data-a="area"]:not([data-v=""])');if(ar){ar.click();d=document.querySelector('.node.rs67h .dot')}}if(d&&!d.disabled)d.click()}catch(e){}}
@@ -647,9 +671,11 @@ function liga(u){const rows=Object.values(DB.users).filter(x=>x!==u&&x.liga===u.
 function perfil0(u){return`<div class="card"><b>${esc(u.name)}</b> <span class="mu">${esc(u.email)} ${esc(u.grado)}</span><p>⟦estrella⟧ ${Math.max(0,(u.xp|0)+(u.bono|0)-(u.gasto||0))} monedas · ⟦fuego⟧ racha ${u.streak} (${u.pr||0} protector(es)) · ⟦corazon⟧ ${u.v}/5 · ⟦medalla⟧ ${LG[u.liga]}<br>Aciertos: ${u.ok} de ${u.tot}${u.tot?` (${Math.round(u.ok/u.tot*100)}%)`:''}</p></div>
 ${ST(u).diag?`<div class="card"><b>Examen de conocimientos básicos</b>${diagRes(ST(u).diag,ST(u).hist)}<button class="g" data-a="diag">Repetir el examen</button></div>`:''}
 <div class="card"><div class="row"><button class="g" data-a="out">Cerrar sesión</button><button class="g" data-a="del">Eliminar cuenta</button></div><p class="mu">${(window.RS27&&RS27.sesion&&RS27.sesion())?'Tu progreso se guarda en la nube: entra con el mismo correo en otro dispositivo y lo verás igual.':'Esta cuenta todavía no está conectada a la nube. Para verla en el celular o en otro computador, cierra sesión y entra con tu correo y contraseña.'}${mem?' ⟦alerta⟧ Tu navegador bloqueó el guardado: el progreso se perderá al cerrar.':''}</p></div>${window.RS68?window.RS68.tarjeta(u):''}`}
-function fb(q,sel,to){if(sel===q.respuesta)return`<div class="fb ok"><b>¡Correcto!</b><br>${esc(q.explicacion)}</div>`;
+function fb(q,sel,to){
+ const ai='<div class="row" style="margin-top:8px"><button class="g" data-a="nemotron">Pedir otra explicación</button></div><div id="rs-ai-respuesta" role="status" aria-live="polite"></div>';
+ if(sel===q.respuesta)return`<div class="fb ok"><b>¡Correcto!</b><br>${esc(q.explicacion)}${ai}</div>`;
  const p=q.opciones.find(o=>o.id===sel),c=q.opciones.find(o=>o.id===q.respuesta);
- return`<div class="fb no"><b>${to?'⟦reloj⟧ Se acabó el tiempo.':'Tu error:'}</b> ${p?`elegiste «${esc(p.texto)}». ${esc(p.why||'Esa opción no responde a lo que se pregunta.')}`:''}<br><b>Correcta: ${c.id}. ${esc(c.texto)}</b><br>${esc(q.explicacion)}</div>`}
+ return`<div class="fb no"><b>${to?'⟦reloj⟧ Se acabó el tiempo.':'Tu error:'}</b> ${p?`elegiste «${esc(p.texto)}». ${esc(p.why||'Esa opción no responde a lo que se pregunta.')}`:''}<br><b>Correcta: ${c.id}. ${esc(c.texto)}</b><br>${esc(q.explicacion)}${ai}</div>`}
 /* v106 (11-dic, la duena eligio el boceto B): final de leccion como tarjeta de resultados. */
 function finB(L,u){const n=L.qs.length,hechas=Math.min(n,L.i+1),malas=new Set((L.bad||[]).map(b=>b.q)),pct=Math.round(L.ok/n*100),st=L.end.st|0,
  tit=L.dead?'Te quedaste sin vidas':L.ok>=3?'¡Superada!':'Sigue practicando',col=L.ok>=4?'#16a34a':L.ok>=3?'#f59e0b':'#e11d48',R=34,C=2*Math.PI*R;
@@ -1041,7 +1067,7 @@ const _lesson=lesson;lesson=function(){const L=S.L;if(L){if(L.kind==='flash'&&!L
 const _answer=answer;answer=function(sel,to){const L=S.L,q=L.qs[L.i],ok=sel===q.respuesta;_answer(sel,to);rec(q,ok);if(ok)misAdd('ac',1);
  if(L.kind==='duel'&&!L.vivo){L.bl=L.bl||[];const b=Math.random()<L.bp;L.bl[L.i]=b;if(b)L.bs++}if(L.kind==='duel'&&L.vivo){L.bl=L.bl||[];L.bl[L.i]=undefined;if(ok)L.su++;if(window.RS63&&RS63.prog)RS63.prog(L.i,ok)}
  if(DB.pref&&DB.pref.tts&&window.speechSynthesis){try{speechSynthesis.cancel();const t=new SpeechSynthesisUtterance(q.explicacion);t.lang='es-ES';t.rate=DB.pref.rate||1;speechSynthesis.speak(t)}catch(e){}}};
-const _fb=fb;fb=function(q,sel,to){return _fb(q,sel,to)+paso(q)};
+const _fb=fb;fb=function(q,sel,to){return _fb(q,sel,to)+paso(q)+'<div class="row" style="margin-top:8px"><button class="g" data-a="nemotron">Pedir otra explicación</button></div><div id="rs-ai-respuesta" role="status" aria-live="polite"></div>'};
 const _fin=fin;fin=function(){const L=S.L;if(L&&L.kind==='duel'){finDuel(L);return}_fin();if(L&&L.end){ses(MODO[L.kind]||L.kind,L.ok,L.qs.length,L.end.xp);if(L.kind==='les')misAdd('les',1);if(L.kind==='rev')misAdd('rep',1)}};
 const _finDs=finDs;finDs=function(){const L=S.L;_finDs();if(L&&L.end)ses('Desafío semanal',L.ok,L.qs.length,L.end.xp)};
 const _roll=roll;roll=function(u){if(u.wk!==wk()){const w=u.wk,l=u.liga,xp=u.wxp,k=board(w,l,1,[{n:u.name,xp,me:1}]).findIndex(x=>x.me)+1;_roll(u);u.tmp=[{w,liga:l,xp,puesto:k}].concat(Array.isArray(u.tmp)?u.tmp:[]).slice(0,8);save()}else _roll(u)};
