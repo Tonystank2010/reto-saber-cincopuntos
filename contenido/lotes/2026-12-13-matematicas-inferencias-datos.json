@@ -3,70 +3,45 @@
     "a": "Matemáticas",
     "c": "Inferencias a partir de datos",
     "d": "facil",
-    "e": "En una encuesta, 70 de 100 personas prefieren un producto. ¿Qué se puede concluir de esa muestra?",
-    "o": [
-      "Nadie prefiere el producto",
-      "La mayoría lo prefiere",
-      "Exactamente la mitad lo prefiere",
-      "El producto es nuevo"
-    ],
-    "k": "B",
-    "x": "70 de 100 es más de la mitad, así que la mayoría de las personas encuestadas prefiere el producto. No se puede afirmar nada sobre si es nuevo."
+    "e": "En una muestra de 50 estudiantes, 40 aprobaron el examen. ¿Qué se puede inferir sobre el grupo?",
+    "o": ["La mayoría aprobó", "Todos aprobaron", "La mayoría reprobó", "Nadie reprobó"],
+    "k": "A",
+    "x": "40 de 50 es el 80 %, es decir, más de la mitad. Por eso se infiere que la mayoría aprobó; no se puede decir que todos, porque 10 reprobaron."
   },
   {
     "a": "Matemáticas",
     "c": "Inferencias a partir de datos",
     "d": "facil",
-    "e": "Se encuestó a 20 estudiantes de un colegio. ¿Sobre qué grupo NO se puede concluir nada con esa muestra?",
-    "o": [
-      "Esos 20 estudiantes encuestados",
-      "El colegio donde se hizo la encuesta",
-      "Todos los estudiantes del país",
-      "El curso al que pertenecen"
-    ],
+    "e": "Una tienda vendió 300 camisetas en enero y 450 en febrero. ¿Qué se puede afirmar sobre las ventas?",
+    "o": ["Bajaron un 50 %", "Subieron un 50 %", "Fueron iguales", "Se duplicaron"],
+    "k": "B",
+    "x": "El aumento es 450 − 300 = 150, que es la mitad de 300, o sea el 50 %. No se duplicaron: para eso deberían llegar a 600."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Inferencias a partir de datos",
+    "d": "media",
+    "e": "La media de las notas de un curso es 3,2 sobre 5. ¿Qué se puede afirmar?",
+    "o": ["Todos sacaron 3,2", "Ninguno sacó menos de 3,2", "El promedio es 3,2", "La mitad sacó 3,2"],
     "k": "C",
-    "x": "Una muestra de un solo colegio no representa a todos los estudiantes del país. Las conclusiones válidas se limitan al grupo encuestado o, con cuidado, a su colegio."
+    "x": "La media es el promedio de todas las notas, no el valor de cada estudiante. Por eso solo se puede afirmar que el promedio del curso es 3,2."
   },
   {
     "a": "Matemáticas",
     "c": "Inferencias a partir de datos",
     "d": "media",
-    "e": "Una gráfica muestra que las ventas de una tienda aumentaron cada año durante cinco años. ¿Cuál es una conclusión razonable?",
-    "o": [
-      "La tendencia es creciente",
-      "Las ventas son iguales",
-      "No hay datos suficientes",
-      "Las ventas bajan"
-    ],
-    "k": "A",
-    "x": "Si las ventas subieron en los cinco años observados, la tendencia del periodo es creciente. No prueba que sigan subiendo para siempre."
-  },
-  {
-    "a": "Matemáticas",
-    "c": "Inferencias a partir de datos",
-    "d": "media",
-    "e": "En una ciudad de 50.000 habitantes, 3 de cada 10 personas usan bicicleta. ¿Cuántas personas se espera que la usen?",
-    "o": [
-      "5.000",
-      "30.000",
-      "3.000",
-      "15.000"
-    ],
+    "e": "El uso de bicicleta en una ciudad subió de 100 a 160 viajes diarios. ¿Qué se puede afirmar?",
+    "o": ["Aumentó un 6 %", "Se duplicó", "Bajó un 60 %", "Aumentó un 60 %"],
     "k": "D",
-    "x": "Tres de cada diez es el 30 %. El 30 % de 50.000 es 50.000 × 0,30 = 15.000."
+    "x": "El aumento es 60 sobre 100, es decir, el 60 %. No se duplicó, porque para eso tendría que llegar a 200 viajes."
   },
   {
     "a": "Matemáticas",
     "c": "Inferencias a partir de datos",
     "d": "dificil",
-    "e": "Una encuesta por internet sobre el uso del celular puede tener un sesgo porque:",
-    "o": [
-      "la muestra es demasiado grande",
-      "solo responde quien tiene internet",
-      "las preguntas son muy pocas",
-      "los datos son siempre exactos"
-    ],
-    "k": "B",
-    "x": "La encuesta solo llega a personas con internet, que no representan a toda la población. Ese es un sesgo de selección, aunque la muestra sea grande."
+    "e": "En una muestra de 20 personas, 15 responden que sí. Si la muestra representa a 400 personas, ¿cuántas se esperaría que respondieran que sí?",
+    "o": ["300", "75", "200", "320"],
+    "k": "A",
+    "x": "15 de 20 es el 75 %. El 75 % de 400 es 400 × 75 ÷ 100 = 300 personas. El 75 sale de no aplicar el porcentaje al total."
   }
 ]

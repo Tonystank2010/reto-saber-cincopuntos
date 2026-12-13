@@ -3,70 +3,45 @@
     "a": "Matemáticas",
     "c": "Ecuaciones lineales y sistemas",
     "d": "facil",
-    "e": "La solución de la ecuación 3x + 6 = 21 es:",
-    "o": [
-      "3",
-      "9",
-      "7",
-      "5"
-    ],
-    "k": "D",
-    "x": "Se resta 6 en los dos lados: 3x = 15. Luego se divide entre 3: x = 5."
+    "e": "¿Cuál es el valor de x en la ecuación 3x + 5 = 20?",
+    "o": ["3", "5", "8", "15"],
+    "k": "B",
+    "x": "Se resta 5 en los dos lados: 3x = 15, y se divide entre 3: x = 5. El 15 es el valor de 3x, antes del último paso."
   },
   {
     "a": "Matemáticas",
     "c": "Ecuaciones lineales y sistemas",
     "d": "facil",
-    "e": "En el sistema x + y = 10 y x - y = 4, la incógnita x vale:",
-    "o": [
-      "3",
-      "7",
-      "6",
-      "5"
-    ],
-    "k": "B",
-    "x": "Al sumar las dos ecuaciones se elimina y: 2x = 14, así que x = 7. Entonces y vale 3."
-  },
-  {
-    "a": "Matemáticas",
-    "c": "Ecuaciones lineales y sistemas",
-    "d": "media",
-    "e": "Un bolígrafo cuesta $2.000 más que un lápiz. Entre los dos cuestan $8.000. ¿Cuánto cuesta el bolígrafo?",
-    "o": [
-      "$5.000",
-      "$3.000",
-      "$6.000",
-      "$4.000"
-    ],
-    "k": "A",
-    "x": "Si el lápiz cuesta x, el bolígrafo cuesta x + 2.000. Entonces x + x + 2.000 = 8.000, es decir, 2x = 6.000 y x = 3.000. El bolígrafo cuesta 5.000."
-  },
-  {
-    "a": "Matemáticas",
-    "c": "Ecuaciones lineales y sistemas",
-    "d": "media",
-    "e": "La recta y = 2x + 4 corta al eje y en el valor:",
-    "o": [
-      "3",
-      "5",
-      "4",
-      "6"
-    ],
+    "e": "¿Cuál es el valor de x en la ecuación 2x − 7 = 11?",
+    "o": ["2", "7", "9", "18"],
     "k": "C",
-    "x": "El corte con el eje y ocurre cuando x = 0. Entonces y = 2 × 0 + 4 = 4."
+    "x": "Se suma 7 en los dos lados: 2x = 18, y se divide entre 2: x = 9. El 18 es el valor de 2x."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Ecuaciones lineales y sistemas",
+    "d": "media",
+    "e": "En el sistema x + y = 10 y x − y = 4, ¿cuál es el valor de x?",
+    "o": ["3", "4", "6", "7"],
+    "k": "D",
+    "x": "Al sumar las dos ecuaciones se elimina y: 2x = 14, así que x = 7. Luego y = 3, pero la pregunta pide x."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Ecuaciones lineales y sistemas",
+    "d": "media",
+    "e": "Dos números suman 15 y uno es el doble del otro. ¿Cuáles son los números?",
+    "o": ["5 y 10", "3 y 12", "7 y 8", "6 y 9"],
+    "k": "A",
+    "x": "Si el menor es n, el mayor es 2n y n + 2n = 15. Entonces 3n = 15, n = 5 y el otro número es 10. En las otras parejas uno no es el doble del otro."
   },
   {
     "a": "Matemáticas",
     "c": "Ecuaciones lineales y sistemas",
     "d": "dificil",
-    "e": "Dos números suman 28. El mayor es el triple del menor. ¿Cuál es el mayor?",
-    "o": [
-      "21",
-      "14",
-      "28",
-      "24"
-    ],
-    "k": "A",
-    "x": "Si el menor es x, el mayor es 3x. Como x + 3x = 28, entonces 4x = 28 y x = 7. El mayor es 3 × 7 = 21."
+    "e": "Un taxi cobra 3 000 pesos de base y 1 500 pesos por kilómetro. ¿Cuánto cuesta un viaje de 6 km?",
+    "o": ["9 000 pesos", "10 500 pesos", "12 000 pesos", "15 000 pesos"],
+    "k": "C",
+    "x": "El costo es 3 000 + 1 500 × 6 = 3 000 + 9 000 = 12 000 pesos. El 9 000 es solo el valor de los kilómetros, sin la base."
   }
 ]

@@ -3,45 +3,45 @@
     "a": "Matemáticas",
     "c": "Figuras planas",
     "d": "facil",
-    "e": "¿Cuántos lados tiene un hexágono?",
-    "o": ["5", "7", "8", "6"],
-    "k": "D",
-    "x": "El prefijo «hexa» significa seis. Un hexágono tiene 6 lados y 6 vértices."
+    "e": "Un triángulo tiene una base de 9 cm y una altura de 6 cm sobre esa base. ¿Cuál es su área?",
+    "o": ["27 cm²", "54 cm²", "15 cm²", "30 cm²"],
+    "k": "A",
+    "x": "El área del triángulo es base por altura dividida entre 2: 9 × 6 = 54 y 54 ÷ 2 = 27. El 54 sale de olvidar dividir entre 2."
   },
   {
     "a": "Matemáticas",
     "c": "Figuras planas",
     "d": "facil",
-    "e": "Un triángulo que tiene sus tres lados iguales se llama:",
-    "o": ["isósceles", "equilátero", "escaleno", "rectángulo"],
+    "e": "Un triángulo tiene dos lados de 7 cm y un tercer lado de 10 cm. ¿Qué clase de triángulo es?",
+    "o": ["Escaleno", "Isósceles", "Equilátero", "Rectángulo"],
     "k": "B",
-    "x": "Equilátero significa lados iguales. El isósceles tiene dos lados iguales, el escaleno ninguno, y rectángulo describe un ángulo, no los lados."
+    "x": "Tiene dos lados iguales de 7 cm y uno distinto de 10 cm, así que es isósceles. El equilátero tendría los tres lados iguales y el escaleno, los tres distintos."
   },
   {
     "a": "Matemáticas",
     "c": "Figuras planas",
     "d": "media",
-    "e": "La suma de los ángulos internos de un cuadrilátero es:",
-    "o": ["360°", "180°", "540°", "270°"],
-    "k": "A",
-    "x": "La suma se calcula con (n - 2) × 180°, donde n es el número de lados. Para un cuadrilátero: (4 - 2) × 180° = 360°."
-  },
-  {
-    "a": "Matemáticas",
-    "c": "Figuras planas",
-    "d": "media",
-    "e": "Un círculo tiene 5 cm de radio. ¿Cuánto mide su diámetro?",
-    "o": ["5 cm", "25 cm", "10 cm", "15 cm"],
+    "e": "Un cuadrado tiene 8 cm de lado. Si el lado se aumenta a 11 cm, ¿cuánto aumenta el perímetro?",
+    "o": ["3 cm", "44 cm", "12 cm", "19 cm"],
     "k": "C",
-    "x": "El diámetro es el doble del radio: 2 × 5 = 10 cm. 25 cm² sería el área aproximada, no el diámetro."
+    "x": "El perímetro inicial es 4 × 8 = 32 cm y el final es 4 × 11 = 44 cm. El aumento es 44 − 32 = 12 cm; el 3 es solo lo que creció el lado."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Figuras planas",
+    "d": "media",
+    "e": "Un rombo tiene diagonales de 6 cm y 8 cm. ¿Cuál es su área?",
+    "o": ["48 cm²", "28 cm²", "14 cm²", "24 cm²"],
+    "k": "D",
+    "x": "El área del rombo es el producto de las diagonales dividido entre 2: 6 × 8 = 48 y 48 ÷ 2 = 24. El 48 sale de no dividir."
   },
   {
     "a": "Matemáticas",
     "c": "Figuras planas",
     "d": "dificil",
-    "e": "¿Cuánto mide cada ángulo interno de un polígono regular de 12 lados?",
-    "o": ["120°", "144°", "180°", "150°"],
-    "k": "D",
-    "x": "La suma de los ángulos internos es (12 - 2) × 180° = 1.800°. Como los 12 ángulos son iguales, cada uno mide 1.800 ÷ 12 = 150°."
+    "e": "¿Cuánto suman los ángulos internos de un hexágono?",
+    "o": ["360°", "540°", "720°", "900°"],
+    "k": "C",
+    "x": "La suma es (n − 2) × 180° con n = 6: (6 − 2) × 180° = 4 × 180° = 720°. El 540° corresponde a un pentágono."
   }
 ]

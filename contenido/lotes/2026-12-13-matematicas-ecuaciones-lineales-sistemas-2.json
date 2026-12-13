@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Ecuaciones lineales y sistemas",
+    "d": "facil",
+    "e": "¿Cuál es el valor de x en la ecuación 4x − 3 = 13?",
+    "o": ["2", "4", "5", "10"],
+    "k": "B",
+    "x": "Se suma 3: 4x = 16, y se divide entre 4: x = 4. El 10 sale de olvidar dividir entre 4."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Ecuaciones lineales y sistemas",
+    "d": "facil",
+    "e": "¿Cuál es el valor de x en la ecuación x/3 + 2 = 7?",
+    "o": ["5", "9", "15", "21"],
+    "k": "C",
+    "x": "Se resta 2: x/3 = 5, y se multiplica por 3: x = 15. El 5 es el valor de x/3, antes del último paso."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Ecuaciones lineales y sistemas",
+    "d": "media",
+    "e": "¿Cuál es el valor de x en la ecuación 2(x + 3) = 18?",
+    "o": ["9", "7", "12", "6"],
+    "k": "D",
+    "x": "Se divide entre 2: x + 3 = 9, y se resta 3: x = 6. El 9 es el valor del paréntesis, no de x."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Ecuaciones lineales y sistemas",
+    "d": "media",
+    "e": "En el sistema 2x + y = 11 y x − y = 1, ¿cuál es el valor de x?",
+    "o": ["4", "3", "5", "6"],
+    "k": "A",
+    "x": "Al sumar las dos ecuaciones se elimina y: 3x = 12, así que x = 4. Luego y = 3, pero la pregunta pide x."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Ecuaciones lineales y sistemas",
+    "d": "dificil",
+    "e": "La suma de dos números consecutivos es 31. ¿Cuáles son los números?",
+    "o": ["14 y 17", "15 y 16", "13 y 18", "12 y 19"],
+    "k": "B",
+    "x": "Si el menor es n, el siguiente es n + 1 y n + n + 1 = 31. Entonces 2n = 30, n = 15 y el otro número es 16. Las otras parejas no son consecutivas."
+  }
+]
