@@ -3,22 +3,22 @@
    Comprueba que el validador rechaza un lote malo y acepta uno bueno, para que
    npm test note si el validador se rompe. Uso: node tests/validar-lote-autoprueba.cjs */
 const fs = require('fs')
+const os = require('os')
 const path = require('path')
 const { spawnSync } = require('child_process')
 
 const RAIZ = path.join(__dirname, '..')
-const DIR = path.join(RAIZ, 'contenido', 'lotes')
 const VALIDADOR = path.join(RAIZ, 'tools', 'validar-lote.cjs')
+// Los lotes de prueba van a la carpeta temporal del sistema: si la ejecucion se
+// corta, no quedan archivos sueltos en contenido/lotes ni en el repositorio.
+const DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'validar-lote-autoprueba-'))
+process.on('exit', () => { try { fs.rmSync(DIR, { recursive: true, force: true }) } catch (e) {} })
 let fallos = 0
 
 function validar (lote, nombre) {
   const f = path.join(DIR, nombre)
-  try {
-    fs.writeFileSync(f, JSON.stringify(lote, null, 1))
-    return spawnSync(process.execPath, [VALIDADOR, f], { encoding: 'utf8' })
-  } finally {
-    try { fs.unlinkSync(f) } catch (e) {}
-  }
+  fs.writeFileSync(f, JSON.stringify(lote, null, 1))
+  return spawnSync(process.execPath, [VALIDADOR, f], { encoding: 'utf8' })
 }
 function check (nombre, ok, detalle) {
   if (ok) { console.log('  ✓ ' + nombre); return }
