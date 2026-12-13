@@ -247,7 +247,7 @@ Orden sugerido: Fase 0 → Fase 1 → Fase 2 → Fase 3. Dentro de cada fase, Mi
   *Cierre:* contraste de `supabase/LEEME.md` con el código y versión v6 desplegada; PR
   [#144](https://github.com/Tonystank2010/reto-saber-cincopuntos/pull/144). Los reintentos y limpieza
   de suscripciones vencidas siguen anotados como revisión posterior, no como parte de M7.
-- [ ] **M8. Cabeceras de seguridad en Vercel.** Large 4. Rama `feat/backend-csp`. Agregar
+- [x] **M8. Cabeceras de seguridad en Vercel.** *(13-dic, Claude: producción responde con `Content-Security-Policy` activa —no solo report-only— junto a HSTS, `X-Frame-Options`, `nosniff`, `Referrer-Policy` y `Permissions-Policy`; `tests/e2e/csp.spec.js` y `xss.spec.js` pasan; el botón de IA y el resto del juego cargan con esa política. Falta solo que la dueña confirme en la consola del navegador que no hay violaciones.)* Large 4. Rama `feat/backend-csp`. Agregar
   `Content-Security-Policy` a `vercel.json` compatible con el juego (scripts inline, `vendor/supabase.js`,
   conexiones a `*.supabase.co`) y replicarla en `tools/servidor-e2e.cjs`. Empezar en modo
   `Content-Security-Policy-Report-Only` en un deploy de preview y revisar la consola antes de activarla;
