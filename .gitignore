@@ -9,3 +9,4 @@ test-results/
 playwright-report/
 metricas/
 entregables/
+__pycache__/
