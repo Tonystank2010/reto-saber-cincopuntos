@@ -10,6 +10,7 @@ test('misiones nuevas: responder suma a "Responde 20 preguntas" y a "Consigue 15
   if (await ini.count()) await ini.first().click()
   const v = await page.evaluate(() => S.L.qs[S.L.i].respuesta)
   await page.locator(`button.opt[data-v="${v}"]`).click()
+  await page.locator('button[data-a="go"]').click()
   expect(await page.evaluate(() => U().mis.p.resp)).toBe(1)
   expect(await page.evaluate(() => U().mis.p.ac)).toBe(1)
 })
