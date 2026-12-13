@@ -82,3 +82,6 @@ Las propuestas 1–5 y 7–12 son revisiones de **solo lectura**: Codex entrega 
 12. Conciliar documentación con `main`; informar diferencias, sin editar los documentos auditados.
 
 **Límites:** no tocar `main`, fusionar, cerrar issues ajenos, desplegar, aplicar SQL remoto, manejar secretos ni entrar en las zonas asignadas a Mistral. Antes de una implementación, dejar en el issue el archivo o archivos asignados y confirmar que no haya trabajo simultáneo; si no se puede confirmar, detenerse y coordinar con Claude. Toda implementación la revisa Claude antes de fusionar. La aprobación del rol no sustituye la aprobación de cada issue.
+
+## Nota del 13-dic: Gemini Notebook y la auditoría
+Gemini Notebook no puede conectarse a GitHub ni a ninguna plataforma: solo trabaja con las fuentes que la dueña le sube y entrega texto que alguien debe copiar. Por eso la auditoría psicométrica de Lectura Crítica Saber Pro (issue #300, lotes 4 a 12) pasa a **Codex**, con la rama `codex/300-auditoria-lectura-critica` y los archivos `contenido/auditoria-saber-pro/**` como únicos asignados. Gemini queda para tareas de contenido que la dueña le pase a mano.
