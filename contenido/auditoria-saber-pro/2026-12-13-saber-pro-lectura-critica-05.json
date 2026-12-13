@@ -1,0 +1,132 @@
+[
+  {
+    "id_pregunta": "SPRO-LC-0021",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Identificar y entender los contenidos globales del texto",
+    "afirmacion": "Reconoce el valor figurado de una enumeración en un texto poético.",
+    "evidencia": "Identifica que la lista une una planta concreta con una cualidad humana.",
+    "nivel_dificultad": "Fácil",
+    "enunciado": "La expresión «albahaca y paciencia» combina",
+    "contexto": "TEXTO 6 (poema breve). «Mi madre sembraba / en latas de galletas / albahaca y paciencia. / Nunca tuvimos jardín, / pero la ventana / olía a domingo».",
+    "opciones": {
+      "A": "dos plantas reales.",
+      "B": "un elemento concreto con una cualidad abstracta.",
+      "C": "dos sabores de galleta.",
+      "D": "dos nombres de personas."
+    },
+    "respuesta_correcta": "B",
+    "justificacion": {
+      "correcta": "«Albahaca» es una planta que se puede sembrar; «paciencia» no se siembra, es una cualidad. La enumeración junta lo concreto con lo abstracto y habla de lo que la madre cuidaba: la planta y la espera.",
+      "distractores": "A confunde la figura con una lista literal: la paciencia no es una planta. C inventa sabores que el poema no menciona. D no tiene apoyo: son sustantivos comunes, no nombres propios."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0022",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Reflexionar a partir de un texto y evaluar su contenido",
+    "afirmacion": "Interpreta una imagen sensorial y su carga afectiva.",
+    "evidencia": "Asocia el olor con descanso y hogar, no con un dato de calendario.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "El verso «olía a domingo» sugiere",
+    "contexto": "TEXTO 6 (poema breve). «Mi madre sembraba / en latas de galletas / albahaca y paciencia. / Nunca tuvimos jardín, / pero la ventana / olía a domingo».",
+    "opciones": {
+      "A": "que la familia solo cocinaba los domingos.",
+      "B": "una sensación de descanso, calidez y hogar.",
+      "C": "que la ventana estaba sucia.",
+      "D": "que el poema ocurre un domingo."
+    },
+    "respuesta_correcta": "B",
+    "justificacion": {
+      "correcta": "El domingo se asocia con descanso y reunión familiar; unido al olor de la ventana, la imagen transmite calidez de hogar, no una fecha.",
+      "distractores": "A toma la imagen al pie de la letra: el poema no habla de un día de cocina. C lee el verso como información sobre suciedad. D lo lee como un dato de calendario."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0023",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Comprender cómo se articulan las partes del texto",
+    "afirmacion": "Interpreta la función de un contraste adversativo.",
+    "evidencia": "Explica que el «pero» opone la falta de jardín a la belleza lograda.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "El contraste «Nunca tuvimos jardín, / pero…» destaca",
+    "contexto": "TEXTO 6 (poema breve). «Mi madre sembraba / en latas de galletas / albahaca y paciencia. / Nunca tuvimos jardín, / pero la ventana / olía a domingo».",
+    "opciones": {
+      "A": "la riqueza de la familia.",
+      "B": "la capacidad de crear belleza con pocos recursos.",
+      "C": "la tristeza de no tener casa.",
+      "D": "el desinterés de la madre por las plantas."
+    },
+    "respuesta_correcta": "B",
+    "justificacion": {
+      "correcta": "El «pero» reconoce una carencia (no había jardín) y la compensa: la madre creaba un jardín en latas. El contraste exalta la invención con pocos recursos.",
+      "distractores": "A no se sigue: el texto habla de escasez. C exagera: no tener jardín no es no tener casa. D contradice el poema, donde la madre sí siembra."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0024",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Identificar y entender los contenidos globales del texto",
+    "afirmacion": "Identifica el tipo de apoyo que sostiene una intervención.",
+    "evidencia": "Reconoce un dato sobre ingresos y su consecuencia práctica.",
+    "nivel_dificultad": "Fácil",
+    "enunciado": "La intervención de la investigadora se basa principalmente en",
+    "contexto": "TEXTO 7. En un debate sobre el uso del espacio público, un concejal dijo: «Los vendedores informales afean la ciudad y deben ser retirados». Una investigadora respondió: «Más de la mitad de los vendedores informales de la ciudad son el único ingreso de su hogar. Retirarlos sin alternativas traslada el problema, no lo resuelve».",
+    "opciones": {
+      "A": "un juicio estético.",
+      "B": "un dato socioeconómico y sus consecuencias.",
+      "C": "una opinión personal sin datos.",
+      "D": "una amenaza al concejal."
+    },
+    "respuesta_correcta": "B",
+    "justificacion": {
+      "correcta": "La investigadora cita un dato: más de la mitad de los vendedores son el único ingreso de su hogar. De ahí deriva una consecuencia: retirarlos traslada el problema.",
+      "distractores": "A es la base del concejal, no la de ella. C ignora que hay un dato. D no hay amenaza en su intervención."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0025",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Identificar y entender los contenidos globales del texto",
+    "afirmacion": "Distingue el criterio en que se apoya cada interlocutor.",
+    "evidencia": "Identifica la estética urbana como base del argumento del concejal.",
+    "nivel_dificultad": "Fácil",
+    "enunciado": "El argumento del concejal se centra en",
+    "contexto": "TEXTO 7. En un debate sobre el uso del espacio público, un concejal dijo: «Los vendedores informales afean la ciudad y deben ser retirados». Una investigadora respondió: «Más de la mitad de los vendedores informales de la ciudad son el único ingreso de su hogar. Retirarlos sin alternativas traslada el problema, no lo resuelve».",
+    "opciones": {
+      "A": "la estética urbana.",
+      "B": "la seguridad social de los vendedores.",
+      "C": "el costo de los arriendos.",
+      "D": "la calidad de los productos."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "El concejal dice que los vendedores «afean la ciudad». Su argumento se apoya en un juicio estético y no menciona otro criterio.",
+      "distractores": "B, C y D son temas que ninguno de los dos interlocutores menciona."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  }
+]

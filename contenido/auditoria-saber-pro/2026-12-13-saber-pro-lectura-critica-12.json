@@ -1,0 +1,132 @@
+[
+  {
+    "id_pregunta": "SPRO-LC-0056",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Identificar y entender los contenidos globales del texto",
+    "afirmacion": "Reconoce la idea central de un texto sobre algoritmos.",
+    "evidencia": "Identifica la reproducción de sesgos históricos en los datos.",
+    "nivel_dificultad": "Fácil",
+    "enunciado": "La idea central es que",
+    "contexto": "TEXTO D. «Un algoritmo de contratación fue entrenado con las hojas de vida de los empleados exitosos de una empresa durante diez años. Como la mayoría de esos empleados eran hombres, el sistema aprendió a puntuar peor las hojas de vida que mencionaban, por ejemplo, la participación en equipos deportivos femeninos. Nadie programó esa discriminación: el algoritmo simplemente aprendió el pasado».",
+    "opciones": {
+      "A": "los algoritmos pueden reproducir sesgos presentes en los datos históricos.",
+      "B": "los algoritmos son siempre neutrales.",
+      "C": "los programadores discriminaron a propósito.",
+      "D": "los equipos deportivos femeninos no existen."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "El caso muestra que el sistema aprendió el sesgo de los datos históricos sin que nadie lo programara.",
+      "distractores": "B es lo contrario del texto. C el texto dice que nadie programó la discriminación. D no se afirma en el texto."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0057",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Reflexionar a partir de un texto y evaluar su contenido",
+    "afirmacion": "Interpreta una frase y su consecuencia ética.",
+    "evidencia": "Concluye que los datos históricos pueden perpetuar desigualdades.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "La frase «el algoritmo simplemente aprendió el pasado» implica que",
+    "contexto": "TEXTO D. «Un algoritmo de contratación fue entrenado con las hojas de vida de los empleados exitosos de una empresa durante diez años. Como la mayoría de esos empleados eran hombres, el sistema aprendió a puntuar peor las hojas de vida que mencionaban, por ejemplo, la participación en equipos deportivos femeninos. Nadie programó esa discriminación: el algoritmo simplemente aprendió el pasado».",
+    "opciones": {
+      "A": "usar datos históricos sin revisar puede perpetuar desigualdades.",
+      "B": "el algoritmo predice el futuro con exactitud.",
+      "C": "el pasado no influye en el presente.",
+      "D": "la empresa no tenía datos."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "Si el sistema aprende del pasado, repite sus patrones. Usar datos históricos sin revisarlos puede mantener desigualdades.",
+      "distractores": "B el texto no promete acierto. C contradice la frase. D la empresa sí tenía datos."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0058",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Reflexionar a partir de un texto y evaluar su contenido",
+    "afirmacion": "Propone una medida frente a un sesgo algorítmico.",
+    "evidencia": "Elige auditar datos y resultados para detectar sesgos.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "¿Qué medida reduciría el problema descrito?",
+    "contexto": "TEXTO D. «Un algoritmo de contratación fue entrenado con las hojas de vida de los empleados exitosos de una empresa durante diez años. Como la mayoría de esos empleados eran hombres, el sistema aprendió a puntuar peor las hojas de vida que mencionaban, por ejemplo, la participación en equipos deportivos femeninos. Nadie programó esa discriminación: el algoritmo simplemente aprendió el pasado».",
+    "opciones": {
+      "A": "Auditar los datos y los resultados del algoritmo para detectar sesgos.",
+      "B": "Usar más años de los mismos datos.",
+      "C": "Eliminar a los evaluadores humanos.",
+      "D": "Ocultar el algoritmo."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "Revisar datos y resultados permite detectar y corregir el sesgo aprendido.",
+      "distractores": "B multiplica el mismo sesgo. C quita el control humano. D lo hace invisible."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0059",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Comprender cómo se articulan las partes del texto",
+    "afirmacion": "Distingue un ejemplo de la tesis que ilustra.",
+    "evidencia": "Identifica el caso de los equipos femeninos como ilustración del sesgo.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "El ejemplo de los equipos deportivos femeninos funciona como",
+    "contexto": "TEXTO D. «Un algoritmo de contratación fue entrenado con las hojas de vida de los empleados exitosos de una empresa durante diez años. Como la mayoría de esos empleados eran hombres, el sistema aprendió a puntuar peor las hojas de vida que mencionaban, por ejemplo, la participación en equipos deportivos femeninos. Nadie programó esa discriminación: el algoritmo simplemente aprendió el pasado».",
+    "opciones": {
+      "A": "una ilustración concreta del sesgo.",
+      "B": "la tesis del texto.",
+      "C": "un contraargumento.",
+      "D": "una estadística."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "El caso de los equipos deportivos femeninos es un ejemplo concreto del sesgo en la práctica.",
+      "distractores": "B la tesis está en la última oración. C no hay contraargumento. D no hay cifras."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0060",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Reflexionar a partir de un texto y evaluar su contenido",
+    "afirmacion": "Interpreta la intención de una aclaración del autor.",
+    "evidencia": "Explica que el sesgo puede surgir sin intención explícita.",
+    "nivel_dificultad": "Difícil",
+    "enunciado": "La afirmación «Nadie programó esa discriminación» busca",
+    "contexto": "TEXTO D. «Un algoritmo de contratación fue entrenado con las hojas de vida de los empleados exitosos de una empresa durante diez años. Como la mayoría de esos empleados eran hombres, el sistema aprendió a puntuar peor las hojas de vida que mencionaban, por ejemplo, la participación en equipos deportivos femeninos. Nadie programó esa discriminación: el algoritmo simplemente aprendió el pasado».",
+    "opciones": {
+      "A": "aclarar que la discriminación puede surgir sin intención explícita.",
+      "B": "negar que hubo discriminación.",
+      "C": "culpar a los candidatos.",
+      "D": "elogiar el algoritmo."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "La frase aclara que el sesgo surgió del aprendizaje con datos, sin intención de discriminar.",
+      "distractores": "B no lo niega: explica su origen. C no culpa a los candidatos. D no elogia el sistema."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  }
+]

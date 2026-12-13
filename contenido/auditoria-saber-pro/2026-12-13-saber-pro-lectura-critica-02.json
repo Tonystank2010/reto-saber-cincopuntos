@@ -1,0 +1,132 @@
+[
+  {
+    "id_pregunta": "SPRO-LC-0006",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Reflexionar a partir de un texto y evaluar su contenido",
+    "afirmacion": "Evalúa la validez de una afirmación causal que se apoya en un estudio observacional.",
+    "evidencia": "Distingue una relación de asociación de una relación de causa y efecto.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "El error principal del titular es",
+    "contexto": "TEXTO 2. Un estudio encontró que las personas que toman café todos los días viven, en promedio, dos años más que las que no lo toman. Un portal de noticias tituló: «El café alarga la vida». Los autores del estudio aclararon que su investigación era observacional y que los bebedores de café, en su muestra, también tenían mayores ingresos y mejor acceso a servicios de salud.",
+    "opciones": {
+      "A": "presentar una correlación como si fuera causalidad.",
+      "B": "usar datos falsos.",
+      "C": "no mencionar la marca del café.",
+      "D": "exagerar el número de años."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "El estudio solo observó que dos hechos ocurren juntos: tomar café y vivir más. Eso es una correlación. El titular afirma que el café produce el efecto, y esa conclusión no se sigue de los datos.",
+      "distractores": "B es falsa: el texto no indica que los datos estén inventados. C es un detalle sin efecto sobre la conclusión. D no es el error principal: los dos años son el dato del estudio, no una exageración del titular."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0007",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Reflexionar a partir de un texto y evaluar su contenido",
+    "afirmacion": "Identifica factores alternativos que pueden explicar un resultado observado.",
+    "evidencia": "Reconoce los ingresos y el acceso a la salud como variables de confusión del estudio.",
+    "nivel_dificultad": "Difícil",
+    "enunciado": "Los ingresos y el acceso a salud funcionan en este caso como",
+    "contexto": "TEXTO 2. Un estudio encontró que las personas que toman café todos los días viven, en promedio, dos años más que las que no lo toman. Un portal de noticias tituló: «El café alarga la vida». Los autores del estudio aclararon que su investigación era observacional y que los bebedores de café, en su muestra, también tenían mayores ingresos y mejor acceso a servicios de salud.",
+    "opciones": {
+      "A": "variables de confusión que podrían explicar la diferencia.",
+      "B": "pruebas de que el café es saludable.",
+      "C": "datos irrelevantes.",
+      "D": "la conclusión del estudio."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "Los ingresos y el acceso a la salud se asocian con vivir más y también con tomar café. Por eso pueden explicar la diferencia sin que el café sea la causa. Ese es el papel de una variable de confusión.",
+      "distractores": "B confunde la causa con una explicación alternativa. C descarta justo el dato que debilita la conclusión. D confunde un factor del estudio con su resultado."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0008",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Reflexionar a partir de un texto y evaluar su contenido",
+    "afirmacion": "Propone un diseño de estudio adecuado para probar una relación causal.",
+    "evidencia": "Elige la asignación aleatoria como forma de controlar variables de confusión.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "¿Qué tipo de estudio permitiría acercarse a una conclusión causal?",
+    "contexto": "TEXTO 2. Un estudio encontró que las personas que toman café todos los días viven, en promedio, dos años más que las que no lo toman. Un portal de noticias tituló: «El café alarga la vida». Los autores del estudio aclararon que su investigación era observacional y que los bebedores de café, en su muestra, también tenían mayores ingresos y mejor acceso a servicios de salud.",
+    "opciones": {
+      "A": "Un ensayo controlado con asignación aleatoria a tomar o no café.",
+      "B": "Una encuesta en redes sociales.",
+      "C": "La opinión de baristas.",
+      "D": "Un estudio con una sola persona."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "Si el grupo se asigna al azar, los ingresos y el acceso a la salud se reparten de forma parecida en ambos grupos. Así se controlan las variables de confusión y se puede hablar de causa.",
+      "distractores": "B mantiene los mismos sesgos del estudio observacional. C no aporta medición de resultados. D no permite comparar grupos ni generalizar."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0009",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Comprender cómo se articulan las partes de un texto",
+    "afirmacion": "Interpreta la intención de una aclaración dentro de una noticia científica.",
+    "evidencia": "Explica que la aclaración de los autores pone límites al alcance de los resultados.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "La aclaración de los autores tiene la intención de",
+    "contexto": "TEXTO 2. Un estudio encontró que las personas que toman café todos los días viven, en promedio, dos años más que las que no lo toman. Un portal de noticias tituló: «El café alarga la vida». Los autores del estudio aclararon que su investigación era observacional y que los bebedores de café, en su muestra, también tenían mayores ingresos y mejor acceso a servicios de salud.",
+    "opciones": {
+      "A": "matizar la interpretación de sus resultados.",
+      "B": "promover el consumo de café.",
+      "C": "desmentir que hicieron el estudio.",
+      "D": "criticar a los que no toman café."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "Los autores agregan dos datos que reducen el alcance de la conclusión: el estudio era observacional y había otras diferencias entre los grupos. Con eso piden leer el resultado con cuidado.",
+      "distractores": "B es lo contrario: la aclaración limita la lectura. C no ocurre, porque los autores no niegan su trabajo. D no aparece en el texto."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0010",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Comprender cómo se articulan las partes de un texto",
+    "afirmacion": "Interpreta la función de un ejemplo dentro de una argumentación.",
+    "evidencia": "Reconoce que el caso del tiple sirve de apoyo a la idea sobre las tradiciones.",
+    "nivel_dificultad": "Fácil",
+    "enunciado": "¿Qué función cumple el ejemplo del tiple?",
+    "contexto": "TEXTO 3 (fragmento de ensayo). «Llamamos “tradición” a lo que ayer fue innovación. El tiple, hoy símbolo de la música andina colombiana, fue en su momento una adaptación de instrumentos europeos. Defender la tradición no puede significar congelarla: las culturas vivas se transforman, y su fuerza está en la capacidad de incorporar lo nuevo sin perder la memoria».",
+    "opciones": {
+      "A": "Demostrar que la música andina es europea.",
+      "B": "Ilustrar que algo hoy tradicional fue antes una novedad.",
+      "C": "Criticar a los músicos que tocan tiple.",
+      "D": "Explicar cómo se fabrica un tiple."
+    },
+    "respuesta_correcta": "B",
+    "justificacion": {
+      "correcta": "El texto abre con la idea de que la tradición fue antes innovación. El tiple confirma esa idea: hoy es símbolo nacional y antes fue una adaptación de instrumentos europeos.",
+      "distractores": "A exagera el dato: el origen europeo es parcial y no es la tesis. C no tiene respaldo en el texto. D confunde un ejemplo con una descripción técnica."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  }
+]

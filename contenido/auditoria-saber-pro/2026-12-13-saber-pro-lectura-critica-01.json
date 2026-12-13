@@ -1,0 +1,132 @@
+[
+  {
+    "id_pregunta": "SPRO-LC-0001",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Identificar y entender los contenidos globales del texto",
+    "afirmacion": "Reconoce la tesis que sostiene el autor de un texto argumentativo breve.",
+    "evidencia": "Distingue la posición del autor de la frase que cita para cuestionarla.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "¿Cuál es la tesis del autor?",
+    "contexto": "TEXTO 1. «La inteligencia artificial no reemplazará a los profesionales; los reemplazarán los profesionales que sepan usar inteligencia artificial». Esta frase se repite en conferencias de tecnología. Sin embargo, plantea un problema: supone que todos los trabajadores tienen el mismo acceso a la formación tecnológica. En regiones con baja conectividad o en sectores donde la capacitación depende del empleador, la brecha podría ampliarse en lugar de reducirse. La pregunta entonces no es solo qué herramientas aprender, sino quién tiene la oportunidad de aprenderlas.",
+    "opciones": {
+      "A": "La inteligencia artificial reemplazará a todos los profesionales.",
+      "B": "La frase citada ignora la desigualdad en el acceso a la formación tecnológica.",
+      "C": "Los profesionales deben dejar de usar tecnología.",
+      "D": "La conectividad ya es igual en todas las regiones."
+    },
+    "respuesta_correcta": "B",
+    "justificacion": {
+      "correcta": "La tesis del autor aparece después del conector «Sin embargo»: la frase sobre la inteligencia artificial da por hecho un acceso igual a la formación y no lo dice. Todo el párrafo desarrolla esa objeción.",
+      "distractores": "A invierte el sentido: es la frase citada, no el autor, la que promete reemplazos. C es una conclusión extrema que el texto no propone. D contradice el texto, que habla de regiones con baja conectividad."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0002",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Comprender cómo se articulan las partes del texto",
+    "afirmacion": "Interpreta la función de un conector adversativo en la progresión del argumento.",
+    "evidencia": "Identifica el giro que introduce «Sin embargo» entre la idea citada y la objeción.",
+    "nivel_dificultad": "Fácil",
+    "enunciado": "El conector «Sin embargo» marca el paso de",
+    "contexto": "TEXTO 1. «La inteligencia artificial no reemplazará a los profesionales; los reemplazarán los profesionales que sepan usar inteligencia artificial». Esta frase se repite en conferencias de tecnología. Sin embargo, plantea un problema: supone que todos los trabajadores tienen el mismo acceso a la formación tecnológica. En regiones con baja conectividad o en sectores donde la capacitación depende del empleador, la brecha podría ampliarse en lugar de reducirse. La pregunta entonces no es solo qué herramientas aprender, sino quién tiene la oportunidad de aprenderlas.",
+    "opciones": {
+      "A": "una idea aceptada a una objeción del autor.",
+      "B": "un ejemplo a una definición.",
+      "C": "una causa a su consecuencia.",
+      "D": "una pregunta a su respuesta."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "El texto presenta una frase que se repite en conferencias y luego la cuestiona. «Sin embargo» señala ese cambio: de la idea aceptada a la objeción del autor.",
+      "distractores": "B falla porque no hay definición ni ejemplo alrededor del conector. C falla porque el texto no plantea una relación de causa y efecto en ese punto. D falla porque la pregunta aparece al final del párrafo, no antes del conector."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0003",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Reflexionar a partir de un texto y evaluar su contenido",
+    "afirmacion": "Evalúa qué tipo de dato sostiene mejor la premisa central de un argumento.",
+    "evidencia": "Elige la evidencia que confirma la desigualdad de acceso a la formación tecnológica.",
+    "nivel_dificultad": "Difícil",
+    "enunciado": "¿Qué evidencia fortalecería MÁS el argumento del autor?",
+    "contexto": "TEXTO 1. «La inteligencia artificial no reemplazará a los profesionales; los reemplazarán los profesionales que sepan usar inteligencia artificial». Esta frase se repite en conferencias de tecnología. Sin embargo, plantea un problema: supone que todos los trabajadores tienen el mismo acceso a la formación tecnológica. En regiones con baja conectividad o en sectores donde la capacitación depende del empleador, la brecha podría ampliarse en lugar de reducirse. La pregunta entonces no es solo qué herramientas aprender, sino quién tiene la oportunidad de aprenderlas.",
+    "opciones": {
+      "A": "Datos que muestren que los programas de formación en IA se concentran en las grandes ciudades y en empresas grandes.",
+      "B": "Una lista de herramientas de IA populares.",
+      "C": "La biografía del creador de la frase.",
+      "D": "El número de conferencias de tecnología al año."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "La premisa central del autor es que el acceso a la formación no es igual para todos. Un dato sobre dónde se concentran los programas confirma esa premisa y refuerza la objeción.",
+      "distractores": "B no dice quién puede capacitarse, solo qué herramientas existen. C atiende al autor de la frase y no a la desigualdad. D mide la difusión de la idea, no el acceso a la formación."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0004",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Comprender cómo se articulan las partes del texto",
+    "afirmacion": "Interpreta la función de la pregunta con la que cierra el texto.",
+    "evidencia": "Reconoce que la pregunta final desplaza el foco del contenido técnico al acceso social.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "La pregunta final del texto busca",
+    "contexto": "TEXTO 1. «La inteligencia artificial no reemplazará a los profesionales; los reemplazarán los profesionales que sepan usar inteligencia artificial». Esta frase se repite en conferencias de tecnología. Sin embargo, plantea un problema: supone que todos los trabajadores tienen el mismo acceso a la formación tecnológica. En regiones con baja conectividad o en sectores donde la capacitación depende del empleador, la brecha podría ampliarse en lugar de reducirse. La pregunta entonces no es solo qué herramientas aprender, sino quién tiene la oportunidad de aprenderlas.",
+    "opciones": {
+      "A": "desviar la discusión hacia el costo de los computadores.",
+      "B": "trasladar el debate de lo técnico a lo social.",
+      "C": "negar la importancia de aprender herramientas.",
+      "D": "proponer una ley concreta."
+    },
+    "respuesta_correcta": "B",
+    "justificacion": {
+      "correcta": "El cierre cambia el eje: pasa de «qué herramientas aprender» a «quién tiene la oportunidad de aprenderlas». Con eso lleva la discusión al terreno social del acceso.",
+      "distractores": "A agrega un tema, el costo, que el texto no menciona. C contradice al autor, que sí valora aprender herramientas. D no aparece: el texto no propone normas."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0005",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Reflexionar a partir de un texto y evaluar su contenido",
+    "afirmacion": "Infiere una posición coherente con la tesis del autor frente a una medida pública.",
+    "evidencia": "Relaciona la preocupación por la brecha de acceso con una política de formación digital.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "El autor probablemente estaría de acuerdo con",
+    "contexto": "TEXTO 1. «La inteligencia artificial no reemplazará a los profesionales; los reemplazarán los profesionales que sepan usar inteligencia artificial». Esta frase se repite en conferencias de tecnología. Sin embargo, plantea un problema: supone que todos los trabajadores tienen el mismo acceso a la formación tecnológica. En regiones con baja conectividad o en sectores donde la capacitación depende del empleador, la brecha podría ampliarse en lugar de reducirse. La pregunta entonces no es solo qué herramientas aprender, sino quién tiene la oportunidad de aprenderlas.",
+    "opciones": {
+      "A": "programas públicos de formación digital en regiones apartadas.",
+      "B": "eliminar la enseñanza de tecnología.",
+      "C": "dejar la capacitación solo en manos de cada trabajador.",
+      "D": "prohibir la inteligencia artificial."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "El autor se preocupa por quienes no tienen acceso a la formación. Un programa público en regiones apartadas ataca justamente esa brecha.",
+      "distractores": "B y D van contra el uso de la tecnología, que el autor no rechaza. C agrava el problema, porque deja la capacitación en manos de quien ya tiene recursos."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  }
+]

@@ -1,0 +1,132 @@
+[
+  {
+    "id_pregunta": "SPRO-LC-0026",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Identificar y entender los contenidos globales del texto",
+    "afirmacion": "Parafrasea una expresión y su alcance causal.",
+    "evidencia": "Explica que la medida desplaza el efecto y deja la causa.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "«Traslada el problema, no lo resuelve» significa que retirar a los vendedores",
+    "contexto": "TEXTO 7. En un debate sobre el uso del espacio público, un concejal dijo: «Los vendedores informales afean la ciudad y deben ser retirados». Una investigadora respondió: «Más de la mitad de los vendedores informales de la ciudad son el único ingreso de su hogar. Retirarlos sin alternativas traslada el problema, no lo resuelve».",
+    "opciones": {
+      "A": "elimina la pobreza.",
+      "B": "mueve las consecuencias a otro lugar sin atender su causa.",
+      "C": "aumenta los empleos formales.",
+      "D": "mejora la estética sin efectos secundarios."
+    },
+    "respuesta_correcta": "B",
+    "justificacion": {
+      "correcta": "Si desaparece el ingreso, la necesidad sigue y aparece en otro lugar. La frase dice que la medida mueve el problema en vez de atender su causa.",
+      "distractores": "A es lo contrario de lo que dice. C supone un efecto que el texto no afirma. D ignora la segunda parte: «no lo resuelve»."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0027",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Reflexionar a partir de un texto y evaluar su contenido",
+    "afirmacion": "Propone una salida que atienda los dos criterios del debate.",
+    "evidencia": "Combina orden del espacio público con apoyo económico a los vendedores.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "Una propuesta que integre ambas posturas sería",
+    "contexto": "TEXTO 7. En un debate sobre el uso del espacio público, un concejal dijo: «Los vendedores informales afean la ciudad y deben ser retirados». Una investigadora respondió: «Más de la mitad de los vendedores informales de la ciudad son el único ingreso de su hogar. Retirarlos sin alternativas traslada el problema, no lo resuelve».",
+    "opciones": {
+      "A": "retirar a los vendedores sin aviso.",
+      "B": "reubicarlos en zonas organizadas con apoyo para formalizar su actividad.",
+      "C": "ignorar el espacio público.",
+      "D": "prohibir las ventas en toda la ciudad."
+    },
+    "respuesta_correcta": "B",
+    "justificacion": {
+      "correcta": "Reubicar y apoyar la formalización atiende la estética que preocupa al concejal y el ingreso que defiende la investigadora.",
+      "distractores": "A repite la medida criticada. C ignora el problema del espacio. D es más extrema que la propuesta del concejal."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0028",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Comprender cómo se articulan las partes del texto",
+    "afirmacion": "Reconoce la estructura de contraste del párrafo.",
+    "evidencia": "Señala el paso de una creencia antigua a un hallazgo actual.",
+    "nivel_dificultad": "Fácil",
+    "enunciado": "El texto contrasta",
+    "contexto": "TEXTO 8. «Durante siglos se creyó que el cerebro adulto no podía generar nuevas conexiones. Hoy sabemos que la plasticidad neuronal continúa a lo largo de la vida: aprender un idioma a los cincuenta años modifica la estructura cerebral. Esto no significa que aprender sea igual de fácil a cualquier edad, pero sí que nunca es demasiado tarde».",
+    "opciones": {
+      "A": "una creencia antigua con un conocimiento actual.",
+      "B": "dos idiomas diferentes.",
+      "C": "la infancia y la vejez sin relación con el cerebro.",
+      "D": "la opinión de dos científicos con nombre propio."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "El texto abre con «Durante siglos se creyó» y sigue con «Hoy sabemos»: opone una creencia vieja a un conocimiento actual.",
+      "distractores": "B no hay dos idiomas en contraste. C el texto no compara edades entre sí. D no hay científicos con nombre propio."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0029",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Comprender cómo se articulan las partes del texto",
+    "afirmacion": "Interpreta la función de una reserva o matización.",
+    "evidencia": "Explica que la aclaración limita el alcance de la idea principal.",
+    "nivel_dificultad": "Medio",
+    "enunciado": "La aclaración «Esto no significa que aprender sea igual de fácil» sirve para",
+    "contexto": "TEXTO 8. «Durante siglos se creyó que el cerebro adulto no podía generar nuevas conexiones. Hoy sabemos que la plasticidad neuronal continúa a lo largo de la vida: aprender un idioma a los cincuenta años modifica la estructura cerebral. Esto no significa que aprender sea igual de fácil a cualquier edad, pero sí que nunca es demasiado tarde».",
+    "opciones": {
+      "A": "evitar una interpretación exagerada de la idea principal.",
+      "B": "contradecir la plasticidad neuronal.",
+      "C": "afirmar que los adultos no pueden aprender.",
+      "D": "cambiar de tema."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "La aclaración evita que el lector entienda «nunca es tarde» como «aprender es igual de fácil a toda edad». Limita la tesis y no la niega.",
+      "distractores": "B y C contradicen el texto, que sostiene la plasticidad. D no hay cambio de tema."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  },
+  {
+    "id_pregunta": "SPRO-LC-0030",
+    "examen": "Saber Pro",
+    "tipo_modulo": "Genérico",
+    "modulo_materia": "Lectura Crítica",
+    "grupo_referencia": "General",
+    "competencia": "Comprender cómo se articulan las partes del texto",
+    "afirmacion": "Distingue un ejemplo de la tesis que ilustra.",
+    "evidencia": "Identifica el caso del idioma como apoyo concreto.",
+    "nivel_dificultad": "Fácil",
+    "enunciado": "El ejemplo del idioma a los cincuenta años funciona como",
+    "contexto": "TEXTO 8. «Durante siglos se creyó que el cerebro adulto no podía generar nuevas conexiones. Hoy sabemos que la plasticidad neuronal continúa a lo largo de la vida: aprender un idioma a los cincuenta años modifica la estructura cerebral. Esto no significa que aprender sea igual de fácil a cualquier edad, pero sí que nunca es demasiado tarde».",
+    "opciones": {
+      "A": "evidencia ilustrativa de la plasticidad en adultos.",
+      "B": "la tesis del texto.",
+      "C": "una crítica a los profesores de idiomas.",
+      "D": "un dato irrelevante."
+    },
+    "respuesta_correcta": "A",
+    "justificacion": {
+      "correcta": "El idioma a los cincuenta es un caso concreto que muestra la plasticidad en adultos. La tesis está antes, en «la plasticidad continúa».",
+      "distractores": "B confunde el apoyo con la tesis. C no hay crítica a profesores. D el ejemplo sí es pertinente para el argumento."
+    },
+    "estado_evaluacion": "Aprobado",
+    "flags": []
+  }
+]
