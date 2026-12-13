@@ -19,5 +19,12 @@ export default defineConfig({
     port: 4173,
     reuseExistingServer: !process.env.CI
   },
-  reporter: process.env.CI ? 'line' : 'list'
+  reporter: process.env.CI ? 'line' : 'list',
+  // Regresion visual (tests/e2e/visual.spec.js): una carpeta por sistema
+  // operativo. Windows, Linux y macOS dibujan las fuentes distinto; comparar
+  // capturas entre sistemas da fallos falsos. Ver el comentario del spec.
+  snapshotPathTemplate: '{testDir}/__capturas__/{platform}/{arg}{ext}',
+  expect: {
+    toHaveScreenshot: { animations: 'disabled', caret: 'hide', maxDiffPixelRatio: 0.01 }
+  }
 })

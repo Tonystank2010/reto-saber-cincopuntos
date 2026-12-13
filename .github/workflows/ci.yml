@@ -78,5 +78,9 @@ jobs:
       - name: Instalar navegador Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Pruebas E2E (registro, camino, leccion con atajos)
+      # Incluye la regresion visual (tests/e2e/visual.spec.js). Las capturas se
+      # guardan por sistema operativo: tests/e2e/__capturas__/linux/*.png. En la
+      # primera corrida en Linux no hay capturas, asi que la prueba las crea y pasa
+      # (linea base nueva). Desde la segunda corrida compara.
+      - name: Pruebas E2E (registro, camino, leccion con atajos, capturas)
         run: npx playwright test
