@@ -202,8 +202,17 @@ main .card .row>button:not(.chip):not(.opt):not(.dot):not(.g):not([disabled]):ac
    CSS solo, sin tocar markup ni logica. Respeta prefers-reduced-motion.
    Se inyecta como <style> estatico antes de </head> en las 3 copias. */
 @media (prefers-reduced-motion: no-preference){
+  /* v144: la entrada se anima solo al CAMBIAR de pestana, pantalla o pregunta (clase rsin), no en cada repintado */
   .card{animation:rs30in .28s ease both}
-  @keyframes rs30in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  #app.rsin main>*:not(.top){animation:rs30in .3s cubic-bezier(.2,.8,.2,1) both}
+  #app.rsin main>*:nth-child(3){animation-delay:.04s}#app.rsin main>*:nth-child(4){animation-delay:.08s}#app.rsin main>*:nth-child(n+5){animation-delay:.12s}
+  @keyframes rs30in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  nav button{transition:color .2s ease,background-color .2s ease,transform .12s ease}
+  nav button:active{transform:scale(.92)}
+  nav button.on .rsic,nav button.on svg{transform:translateY(-2px) scale(1.12)}
+  nav button .rsic,nav button svg{transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+  .rs42m{animation:rs144m .22s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes rs144m{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
   .chip:not(:disabled){transition:border-color .15s ease,color .15s ease,transform .06s ease}
   .chip:active{transform:scale(.97)}
   .opt{transition:border-color .15s ease,background .15s ease,transform .06s ease}
@@ -214,7 +223,8 @@ main .card .row>button:not(.chip):not(.opt):not(.dot):not(.g):not([disabled]):ac
   .dot{transition:transform .15s ease,filter .15s ease}
   .dot:not(.lk):hover{transform:scale(1.05);filter:brightness(1.05)}
   button:not([disabled]){transition:filter .15s ease,transform .06s ease}
-  button:not([disabled]):active{transform:translateY(1px)}
+  button:not([disabled]):active{transform:scale(.97)}
+  .opt:not(:disabled):active{transform:scale(.98)}
 }
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 .card{box-shadow:0 1px 2px rgba(15,18,35,.06)}
@@ -7852,6 +7862,9 @@ var vio=0;setInterval(function(){try{if(typeof S!=='undefined'&&S.view==='app'&&
 window.RSBAN={activo:activo,pantalla:pantalla,revisarLlave:revisarLlave};
 })();
 
+
+/* v144: transiciones entre pestanas y pantallas. Marca #app con .rsin ~0,35 s solo cuando cambia la pantalla (pestana, pregunta, ventana); un repintado normal no repite la animacion. */
+try{let _k144='',_t144=0;const _r144=render;render=function(){const r=_r144.apply(this,arguments);try{const L=S.L,k=[S.view,S.tab,S.area,S.niv,S.etapa,S.rs42,S.R?1:0,S.at,L?(L.kind||'')+':'+(L.i|0)+':'+((L.chk?1:0)+(L.end?2:0)+(L.intro?4:0)):''].join('|');if(k!==_k144){_k144=k;const a=document.getElementById('app');if(a&&S.view==='app'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){a.classList.remove('rsin');void a.offsetWidth;a.classList.add('rsin');clearTimeout(_t144);_t144=setTimeout(()=>a.classList.remove('rsin'),420)}}}catch(e){}return r};window.render=render}catch(e){}
 </script>
 <style id="rs94btn">
 /* v94: todos los botones del juego en cuadros redondeados, con el mismo lenguaje
