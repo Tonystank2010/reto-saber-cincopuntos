@@ -3,45 +3,45 @@
     "a": "Matemáticas",
     "c": "Probabilidad básica",
     "d": "facil",
-    "e": "Al lanzar un dado justo de seis caras, ¿cuál es la probabilidad de sacar un 3?",
-    "o": ["1/3", "1/6", "3/6", "1/2"],
-    "k": "B",
-    "x": "Hay un caso favorable (el 3) entre seis casos posibles. La probabilidad es 1/6."
+    "e": "Una bolsa tiene 5 bolas rojas y 3 azules. Si se saca una bola sin mirar, ¿cuál es la probabilidad de que sea roja?",
+    "o": ["5/8", "3/8", "5/3", "1/2"],
+    "k": "A",
+    "x": "Hay 5 casos favorables de 8 bolas en total, así que la probabilidad es 5/8. El 3/8 es la probabilidad de sacar azul."
   },
   {
     "a": "Matemáticas",
     "c": "Probabilidad básica",
     "d": "facil",
-    "e": "Al lanzar una moneda justa, ¿cuál es la probabilidad de obtener cara?",
-    "o": ["1/3", "1/6", "1/4", "1/2"],
-    "k": "D",
-    "x": "Hay dos resultados posibles y uno es favorable: 1/2. La probabilidad 1 sería un evento seguro y 0, uno imposible."
+    "e": "Al lanzar un dado de seis caras, ¿cuál es la probabilidad de obtener un número par?",
+    "o": ["1/6", "1/2", "1/3", "2/3"],
+    "k": "B",
+    "x": "Los números pares son 2, 4 y 6: son 3 casos de 6 posibles, y 3/6 = 1/2. El 1/3 saldría de contar solo dos pares."
   },
   {
     "a": "Matemáticas",
     "c": "Probabilidad básica",
     "d": "media",
-    "e": "En una urna hay 3 esferas rojas y 5 azules. Al sacar una al azar, la probabilidad de que sea roja es:",
-    "o": ["3/8", "3/5", "5/8", "1/3"],
-    "k": "A",
-    "x": "Hay 3 casos favorables entre 3 + 5 = 8 bolas. La probabilidad es 3/8. La opción 3/5 compara rojas con azules, no con el total."
-  },
-  {
-    "a": "Matemáticas",
-    "c": "Probabilidad básica",
-    "d": "media",
-    "e": "Al lanzar un dado justo, ¿cuál es la probabilidad de sacar un número par?",
-    "o": ["1/6", "2/6", "1/2", "1/3"],
+    "e": "Se elige al azar una tarjeta numerada del 1 al 10. ¿Cuál es la probabilidad de que sea múltiplo de 3?",
+    "o": ["1/10", "2/10", "3/10", "3/7"],
     "k": "C",
-    "x": "Los números pares son 2, 4 y 6: tres casos favorables de seis posibles. La probabilidad es 3/6 = 1/2."
+    "x": "Los múltiplos de 3 entre 1 y 10 son 3, 6 y 9: hay 3 casos de 10 posibles. Por eso la probabilidad es 3/10."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Probabilidad básica",
+    "d": "media",
+    "e": "Se lanza una moneda dos veces. ¿Cuál es la probabilidad de obtener cara en los dos lanzamientos?",
+    "o": ["1/2", "3/4", "1/3", "1/4"],
+    "k": "D",
+    "x": "Los resultados posibles son CC, CS, SC y SS. Solo uno de los cuatro es CC, así que la probabilidad es 1/4."
   },
   {
     "a": "Matemáticas",
     "c": "Probabilidad básica",
     "d": "dificil",
-    "e": "Se lanzan dos monedas justas. ¿Cuál es la probabilidad de obtener dos caras?",
-    "o": ["1/2", "1/4", "1/8", "3/4"],
-    "k": "B",
-    "x": "Hay cuatro resultados posibles (cara-cara, cara-sello, sello-cara, sello-sello) y solo uno es favorable. La probabilidad es 1/4."
+    "e": "¿Cuál es la probabilidad de un evento imposible?",
+    "o": ["0", "1", "1/2", "100"],
+    "k": "A",
+    "x": "Un evento imposible no tiene ningún caso favorable, así que su probabilidad es 0. La probabilidad 1 corresponde a un evento seguro."
   }
 ]

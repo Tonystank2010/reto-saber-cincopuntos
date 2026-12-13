@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Números reales y operaciones",
+    "d": "media",
+    "e": "Calcula (−3)² − 2³ + |−5|.",
+    "o": ["6", "0", "16", "−4"],
+    "k": "A",
+    "x": "(−3)² = 9, 2³ = 8 y |−5| = 5. Entonces 9 − 8 + 5 = 6. El 16 sale de sumar los tres valores sin restar y el 0, de tomar (−3)² como −9."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Números reales y operaciones",
+    "d": "facil",
+    "e": "Un tanque está lleno hasta 3/4 de su capacidad y se le agrega 1/8 más. ¿Qué fracción de la capacidad falta para llenarlo?",
+    "o": ["1/4", "1/8", "3/8", "1/2"],
+    "k": "B",
+    "x": "3/4 = 6/8. Con el 1/8 que se agrega, el tanque queda en 7/8. Falta 1/8. El 3/8 sale de restar 6/8 − 1/8 dos veces y el 1/4, de sumar sin igualar denominadores."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Números reales y operaciones",
+    "d": "facil",
+    "e": "Calcula √144 + 2³.",
+    "o": ["18", "24", "20", "16"],
+    "k": "C",
+    "x": "√144 = 12 y 2³ = 8, así que 12 + 8 = 20. El 24 sale de multiplicar 12 × 2 y el 18, de restar 12 − 8."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Números reales y operaciones",
+    "d": "media",
+    "e": "Resuelve 2 + 3 × 4².",
+    "o": ["80", "26", "144", "50"],
+    "k": "D",
+    "x": "Primero la potencia: 4² = 16. Luego la multiplicación: 3 × 16 = 48. Al final 2 + 48 = 50. El 26 sale de hacer 3 × 4 antes de la potencia y el 80, de multiplicar 2 × 3 × 16 sin orden."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Números reales y operaciones",
+    "d": "dificil",
+    "e": "En una ciudad la temperatura era de 4 °C y bajó a −7 °C. ¿Cuántos grados bajó?",
+    "o": ["3 grados", "11 grados", "7 grados", "4 grados"],
+    "k": "B",
+    "x": "De 4 °C a 0 hay 4 grados y de 0 a −7 hay 7. En total bajó 4 + 7 = 11 grados. El 3 sale de restar 7 − 4 y el 4, de tomar solo la temperatura inicial."
+  }
+]
