@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Sólidos geométricos",
+    "d": "facil",
+    "e": "¿Cuántas aristas tiene un cubo?",
+    "o": ["10", "14", "12", "16"],
+    "k": "C",
+    "x": "El cubo tiene 6 caras, 8 vértices y 12 aristas. Las aristas son las líneas donde se unen dos caras."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Sólidos geométricos",
+    "d": "facil",
+    "e": "¿Cuál de estas características corresponde a una esfera?",
+    "o": ["una superficie curva", "seis caras planas", "doce aristas rectas", "ocho vértices"],
+    "k": "A",
+    "x": "La esfera solo tiene una superficie curva, sin caras planas, aristas ni vértices. Las otras características son del cubo."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Sólidos geométricos",
+    "d": "media",
+    "e": "Una pirámide tiene una base de 36 cm² y 10 cm de altura. ¿Cuál es su volumen?",
+    "o": ["360 cm³", "120 cm³", "180 cm³", "90 cm³"],
+    "k": "B",
+    "x": "El volumen de una pirámide es un tercio del área de la base por la altura: (36 × 10) ÷ 3 = 120 cm³. 360 cm³ sale de olvidar dividir entre 3."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Sólidos geométricos",
+    "d": "media",
+    "e": "Un cono y un cilindro tienen la misma base y la misma altura. El volumen del cono es:",
+    "o": ["el doble del cilindro", "la mitad del cilindro", "igual al del cilindro", "un tercio del cilindro"],
+    "k": "D",
+    "x": "El volumen del cono es un tercio del área de la base por la altura, y el del cilindro es el área de la base por la altura. Por eso el cono tiene un tercio del volumen."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Sólidos geométricos",
+    "d": "dificil",
+    "e": "Una caja cúbica tiene 2 m de arista. ¿Cuántos cubos de 1 m³ caben dentro?",
+    "o": ["8", "4", "6", "12"],
+    "k": "A",
+    "x": "El volumen de la caja es 2³ = 8 m³. Como cada cubo ocupa 1 m³, caben 8 cubos."
+  }
+]

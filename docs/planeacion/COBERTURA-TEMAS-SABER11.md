@@ -164,3 +164,10 @@ Esta lista es el punto de partida del cierre. Todos estos temas ya tienen su lot
 - Los 38 lotes pasan `node tools/validar-lote.cjs` con exit 0 y sin avisos.
 - Los estados de la tabla siguen en Poca hasta que un docente apruebe cada lote. Cuando se apruebe, pasan a Ok.
 - Falta la revisión de Claude y la aprobación de un docente.
+
+## Segunda tanda de Matemáticas (2026-12-13)
+
+- 24 lotes nuevos en `contenido/lotes/` (120 preguntas): uno por cada uno de los 24 temas de Matemáticas. Los 14 temas que ya tenían lote pasan a 2 lotes y los 10 que no tenían lote pasan a 1.
+- Cada tema de Matemáticas queda con 10 preguntas escritas. Faltan 5 más por tema para llegar a 15.
+- Los 24 lotes pasan `node tools/validar-lote.cjs` sin avisos. `node tools/validar-lotes.cjs` da 62 lotes OK.
+- El banco del juego todavía no incluye estos lotes: Claude debe regenerarlo después de fusionar el PR.

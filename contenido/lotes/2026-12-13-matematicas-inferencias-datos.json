@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Inferencias a partir de datos",
+    "d": "facil",
+    "e": "En una encuesta, 70 de 100 personas prefieren un producto. ¿Qué se puede concluir de esa muestra?",
+    "o": ["Nadie prefiere el producto", "La mayoría lo prefiere", "Exactamente la mitad lo prefiere", "El producto es nuevo"],
+    "k": "B",
+    "x": "70 de 100 es más de la mitad, así que la mayoría de las personas encuestadas prefiere el producto. No se puede afirmar nada sobre si es nuevo."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Inferencias a partir de datos",
+    "d": "facil",
+    "e": "Se encuestó a 20 estudiantes de un colegio. ¿Sobre qué grupo NO se puede concluir nada con esa muestra?",
+    "o": ["Esos 20 estudiantes", "El colegio", "Todos los estudiantes del país", "El curso encuestado"],
+    "k": "D",
+    "x": "Una muestra de un solo colegio no representa a todos los estudiantes del país. Las conclusiones válidas se limitan al grupo encuestado o, con cuidado, a su colegio."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Inferencias a partir de datos",
+    "d": "media",
+    "e": "Una gráfica muestra que las ventas de una tienda aumentaron cada año durante cinco años. ¿Cuál es una conclusión razonable?",
+    "o": ["La tendencia es creciente", "Las ventas son iguales", "No hay datos suficientes", "Las ventas bajan"],
+    "k": "A",
+    "x": "Si las ventas subieron en los cinco años observados, la tendencia del periodo es creciente. No prueba que sigan subiendo para siempre."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Inferencias a partir de datos",
+    "d": "media",
+    "e": "En una ciudad de 50.000 habitantes, 3 de cada 10 personas usan bicicleta. ¿Cuántas personas se espera que la usen?",
+    "o": ["5.000", "30.000", "15.000", "3.000"],
+    "k": "C",
+    "x": "Tres de cada diez es el 30 %. El 30 % de 50.000 es 50.000 × 0,30 = 15.000."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Inferencias a partir de datos",
+    "d": "dificil",
+    "e": "Una encuesta por internet sobre el uso del celular puede tener un sesgo porque:",
+    "o": ["la muestra es demasiado grande", "solo responde quien tiene internet", "las preguntas son muy pocas", "los datos son siempre exactos"],
+    "k": "B",
+    "x": "La encuesta solo llega a personas con internet, que no representan a toda la población. Ese es un sesgo de selección, aunque la muestra sea grande."
+  }
+]

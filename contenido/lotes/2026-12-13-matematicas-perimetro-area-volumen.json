@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Perímetro, área y volumen",
+    "d": "facil",
+    "e": "El perímetro de un cuadrado de 7 cm de lado es:",
+    "o": ["28 cm", "49 cm", "14 cm", "21 cm"],
+    "k": "A",
+    "x": "El perímetro suma los cuatro lados: 4 × 7 = 28 cm. 49 cm² sería el área."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Perímetro, área y volumen",
+    "d": "facil",
+    "e": "El área de un triángulo de base 10 cm y altura 6 cm es:",
+    "o": ["60 cm²", "16 cm²", "30 cm²", "20 cm²"],
+    "k": "C",
+    "x": "El área del triángulo es base por altura dividido entre 2: (10 × 6) ÷ 2 = 30 cm². 60 cm² sale de olvidar dividir entre 2."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Perímetro, área y volumen",
+    "d": "media",
+    "e": "Un círculo mide 3 cm de radio. Su área, con π ≈ 3,14, es:",
+    "o": ["28,26 cm²", "18,84 cm²", "9,42 cm²", "28,00 cm²"],
+    "k": "B",
+    "x": "El área es π × r² = 3,14 × 3² = 3,14 × 9 = 28,26 cm². 18,84 cm es el perímetro de la circunferencia."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Perímetro, área y volumen",
+    "d": "media",
+    "e": "Un tanque rectangular mide 2 m de largo, 1,5 m de ancho y 1 m de alto. ¿Cuál es su volumen?",
+    "o": ["4,5 m³", "2 m³", "1,5 m³", "3 m³"],
+    "k": "D",
+    "x": "El volumen de un prisma rectangular es largo × ancho × alto: 2 × 1,5 × 1 = 3 m³."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Perímetro, área y volumen",
+    "d": "dificil",
+    "e": "El perímetro de un rectángulo es 36 cm y su largo es el doble del ancho. ¿Cuál es su área?",
+    "o": ["72 cm²", "36 cm²", "48 cm²", "108 cm²"],
+    "k": "A",
+    "x": "Si el ancho es x, el largo es 2x y el perímetro es 2(x + 2x) = 6x = 36. Entonces x = 6, el largo es 12 y el área es 6 × 12 = 72 cm²."
+  }
+]

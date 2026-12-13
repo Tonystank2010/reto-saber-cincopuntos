@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Ángulos y rectas",
+    "d": "facil",
+    "e": "Dos ángulos que suman 90° se llaman:",
+    "o": ["suplementarios", "complementarios", "opuestos por el vértice", "adyacentes"],
+    "k": "B",
+    "x": "Los ángulos complementarios suman 90°. Los suplementarios suman 180°."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Ángulos y rectas",
+    "d": "facil",
+    "e": "¿Cuánto mide un ángulo llano?",
+    "o": ["45°", "180°", "60°", "90°"],
+    "k": "D",
+    "x": "El ángulo recto mide 90°. El de 180° es llano y el de 45° es la mitad de un recto."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Ángulos y rectas",
+    "d": "media",
+    "e": "Dos ángulos opuestos por el vértice:",
+    "o": ["son iguales", "suman 90°", "suman 180°", "son complementarios"],
+    "k": "A",
+    "x": "Los ángulos opuestos por el vértice se forman con las mismas dos rectas y tienen la misma medida."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Ángulos y rectas",
+    "d": "media",
+    "e": "Una recta transversal corta dos rectas paralelas. Si uno de los ángulos mide 65°, ¿cuánto mide su ángulo alterno interno?",
+    "o": ["115°", "25°", "65°", "130°"],
+    "k": "C",
+    "x": "Los ángulos alternos internos entre paralelas son iguales, así que también miden 65°. El de 115° es su suplementario."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Ángulos y rectas",
+    "d": "dificil",
+    "e": "Los ángulos internos de un triángulo están en la razón 1:2:3. ¿Cuánto mide el ángulo mayor?",
+    "o": ["60°", "90°", "120°", "180°"],
+    "k": "B",
+    "x": "Si los ángulos son x, 2x y 3x, entonces 6x = 180°, así que x = 30°. El mayor mide 3 × 30° = 90°."
+  }
+]

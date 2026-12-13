@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Números reales y operaciones",
+    "d": "facil",
+    "e": "¿Cuál de estos números NO es racional?",
+    "o": ["√7", "0,5", "1/4", "-3"],
+    "k": "A",
+    "x": "√7 tiene un decimal infinito no periódico, así que es irracional. 0,5 y 1/4 son fracciones exactas, y -3 es un entero; los tres son racionales."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Números reales y operaciones",
+    "d": "facil",
+    "e": "El resultado de (2/5) ÷ (4/15) es:",
+    "o": ["8/75", "15/8", "3/2", "6/5"],
+    "k": "C",
+    "x": "Dividir entre 4/15 es multiplicar por 15/4: (2/5) × (15/4) = 30/20 = 3/2."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Números reales y operaciones",
+    "d": "media",
+    "e": "Un artículo de $45.000 sube un 20 % y después baja un 10 % sobre el nuevo precio. ¿Cuánto cuesta al final?",
+    "o": ["$49.500", "$45.000", "$47.250", "$48.600"],
+    "k": "D",
+    "x": "45.000 × 1,20 = 54.000. Luego 54.000 × 0,90 = 48.600. El 10 % se aplica sobre el precio nuevo, no sobre el inicial. 49.500 sale de sumar 20 % y restar 10 % al mismo tiempo."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Números reales y operaciones",
+    "d": "media",
+    "e": "El resultado de |-9| - |4 - 9| es:",
+    "o": ["4", "14", "5", "9"],
+    "k": "A",
+    "x": "El valor absoluto quita el signo: |-9| = 9 y |4 - 9| = |-5| = 5. La resta es 9 - 5 = 4."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Números reales y operaciones",
+    "d": "dificil",
+    "e": "El promedio de tres números es 12. Si dos de ellos son 8 y 15, ¿cuál es el tercero?",
+    "o": ["12", "13", "11", "14"],
+    "k": "B",
+    "x": "La suma de los tres números es 12 × 3 = 36. Ya hay 8 + 15 = 23, así que el tercero es 36 - 23 = 13."
+  }
+]

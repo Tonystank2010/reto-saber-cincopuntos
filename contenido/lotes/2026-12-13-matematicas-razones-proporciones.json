@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Razones, proporciones y porcentajes",
+    "d": "facil",
+    "e": "En un salón hay 12 niñas y 18 niños. ¿Cuál es la razón entre niñas y niños, simplificada?",
+    "o": ["2:3", "3:2", "4:6", "1:2"],
+    "k": "A",
+    "x": "La razón es 12:18. Al dividir los dos términos entre 6 queda 2:3. La opción 3:2 invierte el orden."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Razones, proporciones y porcentajes",
+    "d": "facil",
+    "e": "El 25 % de 320 es:",
+    "o": ["64", "90", "80", "75"],
+    "k": "C",
+    "x": "El 25 % es la cuarta parte: 320 ÷ 4 = 80. 64 es el 20 % y 90 no corresponde a ningún cálculo simple."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Razones, proporciones y porcentajes",
+    "d": "media",
+    "e": "En un curso de 40 estudiantes aprobó el 60 %. ¿Cuántos estudiantes no aprobaron?",
+    "o": ["24", "16", "20", "14"],
+    "k": "B",
+    "x": "Aprobó el 60 %, así que no aprobó el 40 %. El 40 % de 40 es 16. 24 son los que aprobaron."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Razones, proporciones y porcentajes",
+    "d": "media",
+    "e": "Si 3 kg de arroz cuestan $9.600, ¿cuánto cuestan 5 kg del mismo arroz?",
+    "o": ["$14.400", "$12.800", "$15.000", "$16.000"],
+    "k": "D",
+    "x": "Cada kilogramo cuesta 9.600 ÷ 3 = 3.200. Cinco kilogramos cuestan 5 × 3.200 = 16.000."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Razones, proporciones y porcentajes",
+    "d": "dificil",
+    "e": "Un artículo se vende en $23.800 con un IVA del 19 % ya incluido. ¿Cuál es su precio sin IVA?",
+    "o": ["$20.000", "$19.278", "$21.000", "$18.000"],
+    "k": "A",
+    "x": "El precio con IVA es el 119 % del precio base: 23.800 ÷ 1,19 = 20.000. Restar el 19 % a 23.800 da 19.278, que es un error común porque el IVA se calcula sobre el precio base."
+  }
+]

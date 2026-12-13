@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Plano cartesiano",
+    "d": "facil",
+    "e": "El punto (5, 0) está ubicado sobre:",
+    "o": ["el eje x", "el eje y", "el origen", "el cuadrante II"],
+    "k": "A",
+    "x": "La segunda coordenada es 0, así que el punto está sobre el eje x. El origen es (0, 0)."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Plano cartesiano",
+    "d": "facil",
+    "e": "El punto (-3, -7) se encuentra en el cuadrante:",
+    "o": ["primero", "segundo", "tercero", "cuarto"],
+    "k": "C",
+    "x": "Las dos coordenadas son negativas. Los puntos con x negativa e y negativa están en el cuadrante III."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Plano cartesiano",
+    "d": "media",
+    "e": "¿Cuál es la distancia entre los puntos (1, 2) y (1, 7)?",
+    "o": ["3", "5", "6", "9"],
+    "k": "B",
+    "x": "Los dos puntos tienen la misma x, así que la distancia es la diferencia de las y: 7 - 2 = 5."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Plano cartesiano",
+    "d": "media",
+    "e": "Un móvil se mueve en línea recta y su gráfica pasa por (2, 3) y (6, 11). Su rapidez, en unidades por unidad de tiempo, es:",
+    "o": ["4", "8", "0,5", "2"],
+    "k": "D",
+    "x": "La pendiente es (11 - 3) ÷ (6 - 2) = 8 ÷ 4 = 2. Indica que la recta sube 2 unidades por cada unidad que avanza."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Plano cartesiano",
+    "d": "dificil",
+    "e": "El segmento que une los puntos (-4, 6) y (2, -2) tiene su punto medio en:",
+    "o": ["(-1, 2)", "(-2, 4)", "(3, 2)", "(-1, 4)"],
+    "k": "A",
+    "x": "El punto medio se halla promediando cada coordenada: x = (-4 + 2) ÷ 2 = -1 y y = (6 - 2) ÷ 2 = 2. El punto es (-1, 2)."
+  }
+]

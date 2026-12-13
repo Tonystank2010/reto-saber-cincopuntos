@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Lectura de gráficos",
+    "d": "facil",
+    "e": "En una gráfica de barras, una barra marca 30 y otra marca 45. ¿Cuánto más marca la segunda?",
+    "o": ["10", "30", "75", "15"],
+    "k": "D",
+    "x": "La diferencia es 45 - 30 = 15."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Lectura de gráficos",
+    "d": "facil",
+    "e": "En un gráfico circular, la mitad del círculo corresponde a:",
+    "o": ["25 %", "50 %", "75 %", "100 %"],
+    "k": "B",
+    "x": "El círculo completo representa el 100 %, así que la mitad representa el 50 %."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Lectura de gráficos",
+    "d": "media",
+    "e": "Las ventas de una tienda en cuatro meses fueron 20, 30, 25 y 35 unidades. ¿Cuál fue el promedio?",
+    "o": ["27,5", "30,0", "25,0", "110"],
+    "k": "A",
+    "x": "La suma es 20 + 30 + 25 + 35 = 110. El promedio es 110 ÷ 4 = 27,5. 110 es la suma total, no el promedio."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Lectura de gráficos",
+    "d": "media",
+    "e": "Un gráfico de líneas muestra los valores 10, 18, 14, 30 y 22 en cinco meses seguidos. ¿Entre qué meses se dio el mayor aumento?",
+    "o": ["Del mes 1 al 2", "Del mes 2 al 3", "Del mes 3 al 4", "Del mes 4 al 5"],
+    "k": "C",
+    "x": "Los cambios son +8, -4, +16 y -8. El mayor aumento es 30 - 14 = 16, entre el mes 3 y el mes 4."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Lectura de gráficos",
+    "d": "dificil",
+    "e": "Una gráfica de barras muestra la preferencia de 300 estudiantes: 40 % por A, 25 % por B y 20 % por C. El resto prefiere D. ¿Cuántos prefieren D?",
+    "o": ["30", "45", "60", "15"],
+    "k": "B",
+    "x": "A, B y C suman 40 + 25 + 20 = 85 %, así que D tiene el 15 %. El 15 % de 300 es 45 estudiantes."
+  }
+]

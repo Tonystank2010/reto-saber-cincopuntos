@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Regla de tres",
+    "d": "facil",
+    "e": "Con 2 litros de pintura se cubren 16 m² de pared. ¿Cuántos litros hacen falta para 40 m²?",
+    "o": ["4 litros", "5 litros", "6 litros", "8 litros"],
+    "k": "B",
+    "x": "Un litro cubre 16 ÷ 2 = 8 m². Para 40 m² se necesitan 40 ÷ 8 = 5 litros."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Regla de tres",
+    "d": "facil",
+    "e": "Cinco panes cuestan $6.000. ¿Cuánto cuestan ocho panes del mismo precio?",
+    "o": ["$7.500", "$8.000", "$9.000", "$9.600"],
+    "k": "D",
+    "x": "Cada pan cuesta 6.000 ÷ 5 = 1.200. Ocho panes cuestan 8 × 1.200 = 9.600."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Regla de tres",
+    "d": "media",
+    "e": "Seis trabajadores terminan una obra en 20 días. Si trabajan al mismo ritmo, ¿en cuántos días la terminan ocho trabajadores?",
+    "o": ["15 días", "26,7 días", "18 días", "12 días"],
+    "k": "A",
+    "x": "El trabajo total es 6 × 20 = 120 días de un trabajador. Repartido entre 8: 120 ÷ 8 = 15 días. Es proporción inversa: más trabajadores tardan menos. 26,7 días sale de aplicar proporción directa."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Regla de tres",
+    "d": "media",
+    "e": "Un grifo llena 3 tanques en 5 horas. Manteniendo el mismo caudal, ¿cuántos tanques llena en 8 horas?",
+    "o": ["4 tanques", "5 tanques", "4,8 tanques", "6 tanques"],
+    "k": "C",
+    "x": "En una hora llena 3 ÷ 5 = 0,6 tanques. En 8 horas llena 8 × 0,6 = 4,8 tanques."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Regla de tres",
+    "d": "dificil",
+    "e": "Cuatro máquinas empacan 600 cajas en 5 horas. Si todas trabajan al mismo ritmo, ¿cuántas cajas empacan seis máquinas en 8 horas?",
+    "o": ["1.200 cajas", "1.080 cajas", "1.500 cajas", "1.440 cajas"],
+    "k": "D",
+    "x": "Una máquina empaca 600 ÷ 4 = 150 cajas en 5 horas, es decir, 30 cajas por hora. Seis máquinas en 8 horas empacan 6 × 8 × 30 = 1.440 cajas. 1.200 sale de ignorar las horas adicionales."
+  }
+]

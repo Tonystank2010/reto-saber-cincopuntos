@@ -1,0 +1,47 @@
+[
+  {
+    "a": "Matemáticas",
+    "c": "Lenguaje algebraico",
+    "d": "facil",
+    "e": "¿Cuál expresión representa «el triple de un número, menos cuatro»?",
+    "o": ["3(x - 4)", "x/3 - 4", "3x - 4", "4 - 3x"],
+    "k": "C",
+    "x": "El triple de un número es 3x y «menos cuatro» se resta al final: 3x - 4. La opción 3(x - 4) resta cuatro antes de multiplicar."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Lenguaje algebraico",
+    "d": "facil",
+    "e": "«Un número aumentado en siete» se escribe como:",
+    "o": ["x + 7", "x + 5", "x + 3", "x + 9"],
+    "k": "A",
+    "x": "Aumentar en siete es sumar siete al número: x + 7. 7x es multiplicar por siete."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Lenguaje algebraico",
+    "d": "media",
+    "e": "El área de un cuadrado es x² + 6x + 9. ¿Cuánto mide su lado?",
+    "o": ["x + 6", "x + 2", "x + 9", "x + 3"],
+    "k": "D",
+    "x": "El área es (x + 3)² = x² + 6x + 9, así que el lado mide x + 3. La opción x + 6 daría x² + 12x + 36, que no coincide."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Lenguaje algebraico",
+    "d": "media",
+    "e": "Si x = 3, la expresión x² + 2x vale:",
+    "o": ["11", "15", "19", "18"],
+    "k": "B",
+    "x": "Se reemplaza x por 3: 3² + 2 × 3 = 9 + 6 = 15. El 11 sale de sumar 9 + 2 sin multiplicar por 3."
+  },
+  {
+    "a": "Matemáticas",
+    "c": "Lenguaje algebraico",
+    "d": "dificil",
+    "e": "La suma de tres números enteros consecutivos es 72. ¿Cuál es el menor de ellos?",
+    "o": ["23", "24", "22", "25"],
+    "k": "A",
+    "x": "Si el menor es x, los otros son x + 1 y x + 2. Entonces x + x + 1 + x + 2 = 72, es decir, 3x + 3 = 72. Así 3x = 69 y x = 23."
+  }
+]
