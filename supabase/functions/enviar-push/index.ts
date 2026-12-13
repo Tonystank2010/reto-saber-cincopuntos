@@ -33,7 +33,7 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.119.2'
 import webpush from 'npm:web-push@3.6.7'
-import { FRANJAS, reglasFranja, mensaje, endpointPermitido } from './reglas.js'
+import { FRANJAS, reglasFranja, mensaje, endpointPermitido, avisosLigaDeFilas, semanaDe } from './reglas.js'
 type PerfilPush = { uid: string; streak: number; last: number; pr: number; pf: string }
 
 const VAPID_PUBLICA = Deno.env.get('VAPID_PUBLICA')!
@@ -163,6 +163,52 @@ async function candidatos(): Promise<PerfilPush[]> {
 }
 
 
+// ---------- 13-dic (M12 del tablero): aviso especial de la liga, fines de semana ----------
+// El cron llama los sabados y domingos a las 15:00 de Colombia (20:00 UTC) con
+// {"tipo":"recordatorio","franja":"liga"} via rs_push_franja (migracion
+// 20261213100000). Lee la misma base que rs_liga (progreso, usuarios no
+// baneados, semana en curso), agrupa por liga y delega en avisosLiga (reglas.js).
+// Solo llega a quien tiene suscripcion push activa y preferencia "Normal";
+// no cuenta en los cinco avisos del dia.
+async function avisosDeLigaDelFinDeSemana(cab: Record<string, string>): Promise<Response> {
+  const semana = semanaDe(Date.now())
+  const { data: subs, error } = await admin.from('push_suscripciones').select('usuario')
+  if (error) return new Response('Error leyendo suscripciones: ' + (error.message || error), { status: 500, headers: cab })
+  const conPush = new Set((subs || []).map((s: { usuario: string }) => s.usuario))
+  const { data: prog, error: e2 } = await admin.from('progreso').select('user_id,datos').limit(LIMITE)
+  if (e2) return new Response('Error leyendo progreso: ' + (e2.message || e2), { status: 500, headers: cab })
+  const filasTodas = prog || []
+  const uids = filasTodas.map((p: { user_id: string }) => p.user_id)
+  let baneado = new Set<string>()
+  if (uids.length) {
+    const { data: perfiles, error: e3 } = await admin.from('perfiles').select('id,baneado').in('id', uids)
+    if (e3) return new Response('Error leyendo perfiles: ' + (e3.message || e3), { status: 500, headers: cab })
+    baneado = new Set((perfiles || []).filter((p: { baneado: boolean }) => p.baneado).map((p: { id: string }) => p.id))
+  }
+  const filas = filasTodas.map((p: { user_id: string; datos: any }) => {
+    const d = p.datos || {}
+    const u = (d.users && d.cur && d.users[d.cur]) || {}
+    return {
+      uid: p.user_id,
+      liga: Number(u.liga) || 0,
+      wk: Number(u.wk) || 0,
+      wxp: Number(u.wxp) || 0,
+      pf: String(u.pf || 'normal'),
+      baneado: baneado.has(p.user_id),
+      conPush: conPush.has(p.user_id)
+    }
+  })
+  const avisos = avisosLigaDeFilas(filas, semana).slice(0, LIMITE)
+  let enviados = 0, borradas = 0
+  for (const a of avisos) {
+    const r = await enviarAUsuario(a.uid, a.titulo, a.cuerpo, '/juego/Reto-Saber.html')
+    enviados += r.enviados
+    borradas += r.borradas
+  }
+  const grupos = new Set(filas.filter(f => f.wk === semana).map(f => String(f.liga))).size
+  return Response.json({ tipo: 'liga', semana, grupos, avisos: avisos.length, enviados, borradas }, { headers: cab })
+}
+
 // 4-dic: el cron manda la clave service_role guardada en el Vault (rs_service_role).
 // Desde el 3-dic la variable SUPABASE_SERVICE_ROLE_KEY de la funcion ya no coincide
 // con esa clave (los tres envios del 3-dic respondieron 401 "Sesion no valida"),
@@ -213,6 +259,8 @@ Deno.serve(async req => {
   if (await esClaveDeServicio(auth)) {
     if (tipo === 'racha' || tipo === 'recordatorio') {
       const franja = tipo === 'racha' ? 'racha' : String(body.franja || '')
+      // M12: la liga es un aviso especial aparte, no una franja del dia.
+      if (franja === 'liga') return await avisosDeLigaDelFinDeSemana(cab)
       if (!FRANJAS.includes(franja)) return new Response('Franja no valida', { status: 400, headers: cab })
       let perfiles: PerfilPush[]
       try { perfiles = await candidatos() } catch (e: any) {

@@ -11,7 +11,7 @@
     "test:unit": "node --test tests/unit/*.test.cjs",
     "test:seguridad": "node tests/seguridad.cjs && node tests/vulnerabilidades.cjs && npm audit --audit-level=moderate",
     "demo": "node tools/generar-demo.cjs",
-    "test": "node tests/v21-unicidad.cjs && node tests/explicaciones-genpro.cjs && node tests/claves-banco.cjs && node tests/v63-bloques.cjs && node tools/validar-lotes.cjs && node contenido/banco-original/construir.cjs --check && node tests/push-reglas.cjs && node tests/push-animado.cjs && node tests/github-pages-paths.cjs && node tools/contraste.cjs && npm run test:unit && npm run test:seguridad && node tools/generar-demo.cjs --check && node tools/generar-beta.cjs --check && node tools/hojas-docentes.cjs --check"
+    "test": "node tests/v21-unicidad.cjs && node tests/explicaciones-genpro.cjs && node tests/claves-banco.cjs && node tests/v63-bloques.cjs && node tools/validar-lotes.cjs && node contenido/banco-original/construir.cjs --check && node tests/push-reglas.cjs && node tests/push-liga.cjs && node tests/push-animado.cjs && node tests/github-pages-paths.cjs && node tools/contraste.cjs && npm run test:unit && npm run test:seguridad && node tools/generar-demo.cjs --check && node tools/generar-beta.cjs --check && node tools/hojas-docentes.cjs --check"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.45.0",
