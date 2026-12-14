@@ -24,8 +24,9 @@ const REESCRITURAS = {
 // Misma politica que vercel.json (M8). Desde el 2 de diciembre de 2026 es obligatoria
 // (Content-Security-Policy): las pruebas E2E corren con la misma restriccion que produccion.
 const CSP =
-  "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; " +
-  "connect-src 'self' https://*.supabase.co wss://*.supabase.co; " +
+  "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com; " +
+  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://challenges.cloudflare.com; " +
+  "frame-src https://challenges.cloudflare.com; " +
   "img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; " +
   "media-src 'self' data: blob:; manifest-src 'self' data:; worker-src 'self' blob:; " +
   "object-src 'none'; base-uri 'self'; form-action 'self'"
