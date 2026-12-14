@@ -6877,7 +6877,7 @@ function parchear(){
   var sb=nube();if(!sb||parcheado||!sb.auth)return;parcheado=true;
   var up=sb.auth.signUp.bind(sb.auth),inp=sb.auth.signInWithPassword.bind(sb.auth);
   sb.auth.signUp=function(a){a=a||{};a.options=Object.assign({},a.options||{},{emailRedirectTo:urlJuego()});
-    return up(a).then(function(r){try{if(r&&r.data&&r.data.user&&!r.data.session&&!r.error){setPend({em:a.email,t:Date.now()});avisar()}}catch(e){}return r})};
+    return (window.rsCaptcha?window.rsCaptcha():Promise.resolve('')).then(function(tk){if(tk)a.options.captchaToken=tk;return up(a)}).then(function(r){try{if(r&&r.data&&r.data.user&&!r.data.session&&!r.error){setPend({em:a.email,t:Date.now()});avisar()}}catch(e){}return r})};
   sb.auth.signInWithPassword=function(a){return inp(a).then(function(r){try{var m=r&&r.error&&String(r.error.message||'').toLowerCase();
     if(m&&m.indexOf('not confirmed')>=0){setPend({em:a.email,t:Date.now()});avisar()}else if(r&&r.data&&r.data.session)setPend(null)}catch(e){}return r})};
   try{sb.auth.onAuthStateChange(function(ev,s){
@@ -7821,7 +7821,7 @@ try{A.llvok=async function(){
             if(!okp){pw.value='';di('Tu cuenta todavía no existe en la nube. Escribe una contraseña nueva de mínimo 8 caracteres con una mayúscula, una minúscula y un número, y pulsa Activar para crearla.');try{pw.focus()}catch(_){}return}
             var nm=(uu&&uu.name)||'',gr=(uu&&uu.grado)||'',mt={llave:ll};if(nm)mt.nombre=nm;if(gr)mt.grado=gr;
             di('Creando tu cuenta en la nube…');
-            var su=await cl.auth.signUp({email:String(em).trim().toLowerCase(),password:pv,options:{data:mt}});nuevaLlv=1;
+            var tkc=window.rsCaptcha?await window.rsCaptcha():'',opc={data:mt};if(tkc)opc.captchaToken=tkc;var su=await cl.auth.signUp({email:String(em).trim().toLowerCase(),password:pv,options:opc});nuevaLlv=1;
             if(su&&su.error){di('No pudimos crear tu cuenta en la nube: '+(/password/i.test(String(su.error.message))?'la contraseña no cumple la regla (8+, mayúscula, minúscula y número).':'revisa tu internet e inténtalo de nuevo.'));return}
             if(!(su&&su.data&&su.data.session)){di('Te enviamos un correo para confirmar tu cuenta. Ábrelo y luego vuelve a pulsar Activar.');return}
             cs=cl;si=null}
@@ -7866,6 +7866,20 @@ window.RSBAN={activo:activo,pantalla:pantalla,revisarLlave:revisarLlave};
 
 /* v144: transiciones entre pestanas y pantallas. Marca #app con .rsin ~0,35 s solo cuando cambia la pantalla (pestana, pregunta, ventana); un repintado normal no repite la animacion. */
 try{let _k144='',_t144=0;const _r144=render;render=function(){const r=_r144.apply(this,arguments);try{const L=S.L,k=[S.view,S.tab,S.area,S.niv,S.etapa,S.rs42,S.R?1:0,S.at,L?(L.kind||'')+':'+(L.i|0)+':'+((L.chk?1:0)+(L.end?2:0)+(L.intro?4:0)):''].join('|');if(k!==_k144){_k144=k;const a=document.getElementById('app');if(a&&S.view==='app'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){a.classList.remove('rsin');void a.offsetWidth;a.classList.add('rsin');clearTimeout(_t144);_t144=setTimeout(()=>a.classList.remove('rsin'),420)}}}catch(e){}return r};window.render=render}catch(e){}
+
+/* v145: captcha Cloudflare Turnstile en el registro. Apagado por defecto: solo funciona si window.RS_TURNSTILE (clave publica del sitio) esta definida.
+   rsCaptcha() devuelve una promesa con el token ('' si esta apagado o falla). La clave secreta vive solo en Supabase (Auth > Attack Protection). */
+window.rsCaptcha=function(){return new Promise(function(res){
+  var k=window.RS_TURNSTILE;if(!k){res('');return}
+  var fin=false,box=null,t=null;function listo(v){if(fin)return;fin=true;clearTimeout(t);try{box&&box.remove()}catch(e){}res(v||'')}
+  function pinta(){try{box=document.createElement('div');box.id='rs-captcha';box.setAttribute('role','dialog');box.setAttribute('aria-label','Verificación');
+    box.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,.45);padding:16px';
+    box.innerHTML='<div style="background:var(--cd,#fff);color:var(--tx,#111);border-radius:18px;padding:18px;max-width:340px;width:100%;text-align:center"><p style="margin:0 0 10px"><b>Verificando que eres una persona</b></p><div id="rs-captcha-w"></div></div>';
+    document.body.appendChild(box);
+    window.turnstile.render('#rs-captcha-w',{sitekey:k,callback:function(tok){listo(tok)},'error-callback':function(){listo('')},'expired-callback':function(){listo('')}})}catch(e){listo('')}}
+  t=setTimeout(function(){listo('')},60000);
+  if(window.turnstile){pinta();return}
+  var sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';sc.async=true;sc.onload=pinta;sc.onerror=function(){listo('')};document.head.appendChild(sc)})};
 </script>
 <style id="rs94btn">
 /* v94: todos los botones del juego en cuadros redondeados, con el mismo lenguaje
